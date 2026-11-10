@@ -40,6 +40,7 @@
     { "name": "szd-Thema7", "page": "szd-Thema", "input": "data:data/Issue/Masereel-Aufsatz/szd-thema7-masareel.xml" },
     { "name": "szd-Thema8", "page": "szd-Thema", "input": "data:data/Issue/Familienkorrespondenz/szd-thema8.xml" },
     { "name": "szd-context", "page": "szd-context", "input": "fixture:context-szd.METADATA.xml", "modes": ["", "about", "imprint", "miscellaneous", "databasket", "memory"] },
+    { "name": "szd-klawiter", "page": "szd-klawiter", "input": "data:data/Klawiter/SZDKLA.xml", "modes": ["", "kla.fiction", "kla.fiction.volumes.german", "kla.secondary-literature.authors.french"] },
     { "name": "szd-Briefedition", "page": "szd-Briefedition", "input": "fixture:o-szd.SZDBRI.1.TEI_SOURCE.xml" },
     { "name": "szd-Suche", "page": "szd-Suche", "input": "fixture:query-szd.person_search.xml" },
     { "name": "szd-Suche-Volltext", "page": "szd-Suche", "input": "fixture:query-szd.fulltext.xml" }
