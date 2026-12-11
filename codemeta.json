@@ -4,17 +4,48 @@
   "name": "Stefan Zweig Digital (SZD)",
   "description": "Ontology, data-processing scripts, and tooling for the digital reconstruction of Stefan Zweig's literary estate.",
   "codeRepository": "https://github.com/chpollin/SZD",
-  "author": {
-    "type": "Person",
-    "givenName": "Christopher",
-    "familyName": "Pollin",
-    "affiliation": {
-      "type": "Organization",
-      "name": "Digital Humanities Craft OG"
+  "author": [
+    {
+      "type": "Person",
+      "givenName": "Lina Maria",
+      "familyName": "Zangerl",
+      "affiliation": {
+        "type": "Organization",
+        "name": "Literaturarchiv Salzburg, Paris Lodron Universität Salzburg"
+      },
+      "id": "https://orcid.org/0000-0001-9709-3669"
     },
-    "id": "https://orcid.org/0000-0002-4879-129X",
-    "sameAs": ["https://github.com/chpollin"]
-  },
+    {
+      "type": "Person",
+      "givenName": "Julia Rebecca",
+      "familyName": "Glunk",
+      "affiliation": {
+        "type": "Organization",
+        "name": "Literaturarchiv Salzburg, Paris Lodron Universität Salzburg"
+      },
+      "id": "https://orcid.org/0000-0001-6647-9729"
+    },
+    {
+      "type": "Person",
+      "givenName": "Oliver",
+      "familyName": "Matuschek",
+      "affiliation": {
+        "type": "Organization",
+        "name": "Literaturarchiv Salzburg, Paris Lodron Universität Salzburg"
+      }
+    },
+    {
+      "type": "Person",
+      "givenName": "Christopher",
+      "familyName": "Pollin",
+      "affiliation": {
+        "type": "Organization",
+        "name": "Digital Humanities Craft OG"
+      },
+      "id": "https://orcid.org/0000-0002-4879-129X",
+      "sameAs": ["https://github.com/chpollin"]
+    }
+  ],
   "license": "https://spdx.org/licenses/MIT",
-  "dateModified": "2026-07-23"
+  "dateModified": "2026-12-11"
 }

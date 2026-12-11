@@ -25,8 +25,8 @@ url: 'https://stefanzweig.digital'
 abstract: >-
   Digitale Nachlassrekonstruktion Stefan Zweigs. TEI-XML-kodierte
   Sammlungen (Werke, Korrespondenz, Autographen, Bibliothek,
-  Lebensdokumente), formale Nachlass-Ontologie (SZDO v1.2.0), und
-  Forschungsdokumentation. Gehostet auf GAMS (Universität Graz),
+  Lebensdokumente), formale Nachlass-Ontologie (SZDO, siehe ontology/),
+  und Forschungsdokumentation. Gehostet auf GAMS (Universität Graz),
   archiviert auf Zenodo.
 keywords:
   - Stefan Zweig
@@ -40,6 +40,8 @@ keywords:
   - CIDOC-CRM
   - linked data
   - GAMS
-license: CC-BY-4.0
+license:
+  - CC-BY-4.0
+  - MIT
 version: 1.2.0
 date-released: '2026-03-29'

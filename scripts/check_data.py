@@ -303,7 +303,10 @@ def main() -> int:
 # leaves this list when the data no longer shows it, a new one comes in only with its question.
 KNOWN_EXCEPTIONS: frozenset[tuple[str, str, str, str]] = frozenset({
     # dangling-ref. SZDPER.1026 is a name variant of SZDPER.818 since a108c6f3, SZDPER.1304 never
-    # existed (plan, Person index).
+    # existed, and SZDPER.2321 was retired in the merge 92b51549 while theme page 8 still names
+    # Donald Prater with it. master repoints it to SZDPER.2329 (74e08d03), so this entry goes
+    # with the merge of master (plan, Person index).
+    ("dangling-ref", "data/Issue/Familienkorrespondenz/szd-thema8.xml", "", "SZDPER.2321"),
     ("dangling-ref", "data/Library/SZDBIB.xml", "SZDBIB.397", "SZDPER.1304"),
     ("dangling-ref", "data/Library/SZDBIB.xml", "SZDBIB.802", "SZDPER.1304"),
     ("dangling-ref", "data/Library/SZDBIB.xml", "SZDBIB.884", "SZDPER.1026"),

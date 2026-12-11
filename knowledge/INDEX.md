@@ -26,7 +26,7 @@ Entry point to the project knowledge of the Stefan Zweig Digital data repository
 | [MAPPING](MAPPING.md) | How does each column of the correspondence catalogue CSV map to the TEI of the Konvolut files? |
 | [ARCHITECTURE](ARCHITECTURE.md) | How do the two repositories, the staging and production ingest, the derived timeline assets, Zenodo and GitHub Pages fit together? |
 | [ONTOLOGY](ONTOLOGY.md) | How is SZDO built, with its two layers, alignments, validation and competency questions? |
-| [RICO-EXTENSION-PROPOSAL](RICO-EXTENSION-PROPOSAL.md) | Which RiC-O 1.1 gaps justify the Nachlass Ontology extension, how is `nachlass:` 0.3.0 disposed across the five pillars, how does it position against BoDi and M3GIM, and what does the Variant 1b proposal for `grounds:` cover? |
+| [RICO-EXTENSION-PROPOSAL](RICO-EXTENSION-PROPOSAL.md) | Which RiC-O 1.1 gaps justify the Nachlass Ontology extension, how is `nachlass:` disposed across the five pillars, how does it position against BoDi and M3GIM, and what does the Variant 1b proposal for `grounds:` cover? |
 | [Lebenskalender-Lanes](Lebenskalender-Lanes.md) | How are the timeline lanes derived from the TEI, with which event schema and dating rules, and where are they delivered? |
 | [plan](plan.md) | Which technical work and which operator and archive questions are open on the data side? |
 | [journal](journal.md) | What changed and was decided in which session? |
@@ -37,7 +37,7 @@ Further documentation sits beside the material it describes, [ontology/README.md
 
 ## Scripts
 
-Every script folder has a README with procedure, options and log format. Scripts that rewrite files under `data/` read and write through [scripts/_szd_io.py](../scripts/_szd_io.py), which keeps each file's line endings and writes only after a well-formedness check, and they append every change to a CSV log beside them. The same module holds the TEI namespaces, the person id and GND patterns, the UTF-8 console setup and the reads from `HEAD` that the newer scripts share. The finished `checkup_2026_09_*` scripts keep their own copies as the record of the changes they made.
+Most script folders have a README with procedure, options and log format, the exceptions are `staging_package/`, `datenkorrektur_2026_09_29/` and `SZ-AAL-Pipeline/` (open in the [plan](plan.md#scripts-and-documentation)). Scripts that rewrite files under `data/` read and write through [scripts/_szd_io.py](../scripts/_szd_io.py), which keeps each file's line endings and writes only after a well-formedness check, and they append every change to a CSV log beside them. The same module holds the TEI namespaces, the person id and GND patterns, the UTF-8 console setup and the reads from `HEAD` that the newer scripts share. The finished `checkup_2026_09_*` scripts keep their own copies as the record of the changes they made.
 
 | Path | Purpose |
 |---|---|
@@ -49,6 +49,7 @@ Every script folder has a README with procedure, options and log format. Scripts
 | [checkup_2026_09_index/](../scripts/checkup_2026_09_index/README.md) | Person duplicates, reference form, essay author references and further IIIF label repairs, the survey of unlinked persons (`find_unlinked_persons.py`), and the check and removal of certainly unreferenced persons (`verify_orphan_persons.py`, `remove_orphan_persons.py`, removed entries kept in `removed_persons.xml`) |
 | [organisationen_index/](../scripts/organisationen_index/README.md) | Build (historical) and maintenance of the organisation index, country and place from the GND (`reconcile_org_places.py`) |
 | [personen_ohne_verweis/](../scripts/personen_ohne_verweis/README.md) | Person entries the RDF mapping finds no reference to |
+| `datenkorrektur_2026_09_29/` | Finished repairs of mojibake, empty `@when` attributes and `@ref` separators with their CSV logs, read by `check_data.py` as the record of those changes |
 | [datenkorrektur_2026_10_13/](../scripts/datenkorrektur_2026_10_13/README.md) | Data findings of the live audit of 2026-10-13: news numbering, an empty provenance, an empty essay identifier, an empty Wikidata element |
 | [encoding_reparatur_2026_10_13/](../scripts/encoding_reparatur_2026_10_13/README.md) | Run-wise repair of double-encoded UTF-8 in the Konvolut files, including mixed text nodes |
 | [referenzen_2026_10_13/](../scripts/referenzen_2026_10_13/README.md) | Dead object references in the correspondence index, theme pages and news, repointed to the evidenced production objects |

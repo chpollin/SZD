@@ -8,7 +8,7 @@ method:
   url: https://dhcraft.org/Promptotyping/
 status: complete
 created: 2026-03-29
-updated: 2026-09-24
+updated: 2026-12-11
 ---
 
 # Project
@@ -104,6 +104,7 @@ The ontology thereby joins three perspectives, the archival perspective of SZD w
 | 11 September 2026 | Timeline with derived lanes in the GAMS frontend on staging, state and acceptance in [Lebenskalender-Lanes.md](Lebenskalender-Lanes.md#delivery-state) |
 | September 2026 | Archive checkup of the catalogue views evaluated and applied to the data, result in [DATA.md](DATA.md#archive-checkup-september-2026). Corporate bodies moved from the person index to the organisation index. The first editions, never published productively, removed from the repository |
 | 24 September 2026 | Every correspondence Konvolut of production in the repository, organisation index with country and place from the GND, certainly unreferenced persons removed from the person index, SZDO 2.0.0 with English identifiers, staging ingest package generated from the repository |
+| 11 December 2026 | SZDO 2.1.1 with the generic `nachlass:` 0.3.1 and the assertion layer 0.1.0, a RiC-O 1.1 extension proposal, on the branch `ontology-assertion-layer` that is not yet merged |
 
 ## 8. Participants
 

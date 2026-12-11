@@ -17,6 +17,18 @@ def corpus() -> tuple[list[dict[str, object]], list[dict[str, object]]]:
     return lanes.correspondence_sources(by_gnd, names, lanes.Report())
 
 
+@pytest.fixture(scope="module")
+def lane_dir() -> Path:
+    """The generated lane files, which are gitignored and so absent from a fresh checkout."""
+    if not (lanes.DEFAULT_OUT_DIR / "index.json").is_file():
+        pytest.fail(
+            f"{lanes.DEFAULT_OUT_DIR} is missing. Generate it first with "
+            "`python scripts/lebenskalender_lanes/build_lanes.py --no-docs`.",
+            pytrace=False,
+        )
+    return lanes.DEFAULT_OUT_DIR
+
+
 # Facsimile groups of the complete holdings whose records disagree on signature, date or
 # place. Read from the run of 2026-09-24; each needs an editorial look, not a merge.
 CONFLICTING_FACSIMILES = frozenset({
@@ -61,11 +73,11 @@ def test_every_source_record_and_its_metadata_survive(corpus) -> None:
     )
 
 
-def test_ids_are_unique_across_all_lanes() -> None:
+def test_ids_are_unique_across_all_lanes(lane_dir: Path) -> None:
     event_ids: list[str] = []
     record_ids: list[str] = []
     for lane in lanes.LANES:
-        events = json.loads((lanes.DEFAULT_OUT_DIR / f"{lane}.json").read_text(encoding="utf-8"))
+        events = json.loads((lane_dir / f"{lane}.json").read_text(encoding="utf-8"))
         event_ids.extend(event["id"] for event in events)
         # A merged event repeats its own id as the first of its sources.
         record_ids.extend(
@@ -100,9 +112,9 @@ def test_konvolut_hrefs_use_the_pid_of_the_file_name(corpus) -> None:
         assert event["href"].endswith("#" + event["id"].split("~")[0])
 
 
-def test_href_pids_are_plain() -> None:
+def test_href_pids_are_plain(lane_dir: Path) -> None:
     for lane in lanes.LANES:
-        events = json.loads((lanes.DEFAULT_OUT_DIR / f"{lane}.json").read_text(encoding="utf-8"))
+        events = json.loads((lane_dir / f"{lane}.json").read_text(encoding="utf-8"))
         for event in events:
             for record in event.get("sources", [event]):
                 assert re.fullmatch(r"/o:[A-Za-z0-9._-]+/sdef:TEI/get#.+", record["href"])
@@ -232,11 +244,11 @@ def test_post_1950_dates_are_preserved_from_tei(corpus) -> None:
     assert actual == expected
 
 
-def test_generated_payload_matches_corpus_and_docs_copy(corpus) -> None:
+def test_generated_payload_matches_corpus_and_docs_copy(corpus, lane_dir: Path) -> None:
     index, pieces = corpus
     report = lanes.Report()
     expected = sorted(lanes.merge_on_facsimile(index + pieces, report), key=lanes.sort_key)
-    output = lanes.DEFAULT_OUT_DIR
+    output = lane_dir
     actual = json.loads((output / "correspondence.json").read_text(encoding="utf-8"))
     assert actual == [lanes.slim(event) for event in expected]
     manifest = json.loads((output / "index.json").read_text(encoding="utf-8"))
@@ -247,7 +259,12 @@ def test_generated_payload_matches_corpus_and_docs_copy(corpus) -> None:
     assert lane["events"] == len(actual)
     assert lane["datePrecision"] == dict(Counter(event["datePrecision"] for event in actual))
     for name in [f"{lane}.json" for lane in lanes.LANES] + ["index.json"]:
-        assert (output / name).read_bytes() == (lanes.DEFAULT_DOCS_DIR / name).read_bytes()
+        # The docs copy is stored with LF in Git but checked out with CRLF where autocrlf is on.
+        docs_copy = (lanes.DEFAULT_DOCS_DIR / name).read_bytes().replace(b"\r\n", b"\n")
+        assert (output / name).read_bytes() == docs_copy, (
+            f"docs/lebenskalender/lanes/{name} is stale; regenerate it with "
+            "`python scripts/lebenskalender_lanes/build_lanes.py`"
+        )
 
 
 def test_lane_output_is_deterministic(corpus, tmp_path: Path) -> None:

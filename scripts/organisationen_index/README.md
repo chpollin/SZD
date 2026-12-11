@@ -94,3 +94,9 @@ GND 117322695 stands in the holdings at an `orgName` „Schweizerisches Vereinss
 ## Scope
 
 The scripts leave the location index as it is, even where SZDORG names the same body. The presentation layer, `szd-TORDF.xsl` and the other stylesheets, lives in `ZIMLAB/szd`.
+
+## Tests
+
+```
+python -m pytest -q scripts/organisationen_index/test_reconcile_org_places.py
+```

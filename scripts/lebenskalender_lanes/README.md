@@ -47,6 +47,8 @@ The run reports on `stderr` the date texts it could not resolve, the irregularit
 
 The generator parses all sources and reports unresolvable dates. The corpus tests also check that all correspondence records including their metadata and permalinks are preserved. They cover incomplete konvolute, shared signatures, contradictory facsimile metadata, ids unique across all lanes, the dates after 1950 and the Konvolut links, repositories and extents of the index entries. They further check the deterministic export and the identical copy below `docs/`.
 
+Three tests read the generated files in `data/derived/lebenskalender/`, which Git ignores because the generator reproduces them. On a fresh checkout they fail with the instruction to run `python scripts/lebenskalender_lanes/build_lanes.py --no-docs` first. The copy below `docs/` is compared as well, and a stale copy fails with the instruction to rerun the generator without `--no-docs`. Comparison ignores line endings, because Git stores the copy with LF and a checkout with `autocrlf` writes CRLF.
+
 ```
 python -m pytest scripts/lebenskalender_lanes/test_build_lanes.py -q
 ```
