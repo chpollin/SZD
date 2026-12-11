@@ -1079,6 +1079,15 @@
     "place": "Orte",
     "provenance": "Provenienz"
   },
+  "layersEn": {
+    "archival": "Archival layer",
+    "digital": "Digital objects",
+    "work": "Work layer",
+    "agent": "Agents",
+    "biography": "Biography & events",
+    "place": "Places",
+    "provenance": "Provenance"
+  },
   "layerColors": {
     "archival": "#1a6b47",
     "digital": "#2c7da0",
@@ -1089,7 +1098,11 @@
     "provenance": "#9b3a4e"
   },
   "meta": {
-    "title": "Stefan Zweig Digital Nachlass-Ontologie",
+    "title": "Stefan Zweig Digital Estate Ontology",
+    "titles": {
+      "de": "Stefan Zweig Digital Nachlass-Ontologie",
+      "en": "Stefan Zweig Digital Estate Ontology"
+    },
     "version": "2.1.1",
     "nodeCount": 56,
     "edgeCount": 61

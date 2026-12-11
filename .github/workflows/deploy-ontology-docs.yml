@@ -6,6 +6,11 @@ on:
     paths:
       - 'ontology/szd-ontology.ttl'
       - 'ontology/nachlass-ontology.ttl'
+      - 'ontology/nachlass-assertion.ttl'
+      - 'ontology/nachlass-assertion-shapes.ttl'
+      - 'ontology/materialise-confirmed.rq'
+      - 'ontology/graph-config.json'
+      - 'docs/ontology/ontology-pages.css'
       - 'ontology/szd-shapes.ttl'
       - 'ontology/generate_docs.py'
       - 'ontology/generate_graph.py'

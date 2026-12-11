@@ -1,0 +1,366 @@
+@prefix nla:      <https://w3id.org/nachlass/assertion#> .
+@prefix nachlass: <https://w3id.org/nachlass#> .
+@prefix findbuch: <https://chpollin.github.io/findbuch#> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+
+# Assertion layer (layer B) of the estate ontology.
+#
+# Layer A (nachlass:, szdo:) describes what the estate holds: records, their
+# instantiations, record sets, works and agents. This module holds what is
+# said about those resources whenever the saying needs grounds of its own: a
+# dating, an identification, an attribution, a link to an authority record or
+# to an external bibliography. Each assertion names the layer-A resource it is
+# about, the layer-A property it proposes, its producer, its evidence, its
+# status and, where nothing is known, the kind of not-knowing.
+#
+# Only an assertion whose status is confirmed (by a person) or confirmed by a
+# validated rule program (nla:validatedBy) is projected into layer A, by the
+# deterministic CONSTRUCT query in materialise-confirmed.rq. Confirmed date
+# ranges (nla:earliest, nla:latest) have no single layer-A value and stay here. Everything else stays here, visible as a proposal,
+# a doubt, a rejection or a gap. No OWL reasoning is required: the module is
+# validated with SHACL (nachlass-assertion-shapes.ttl).
+#
+# Status and gap kinds reuse the concept IRIs of the Findbuch core model
+# (https://chpollin.github.io/findbuch) as values, so that both models share
+# one vocabulary for status and not-knowing. No class or property of this
+# module is a subclass or subproperty of a Findbuch term, because a Findbuch
+# claim can only attach to a Findbuch catalogue record, while an assertion
+# here attaches to any layer-A resource.
+
+<https://w3id.org/nachlass/assertion>
+    a owl:Ontology ;
+    owl:versionInfo "0.1.0" ;
+    owl:versionIRI <https://w3id.org/nachlass/assertion/0.1.0> ;
+    dcterms:title "Aussageschicht der Nachlass-Ontologie"@de ,
+                  "Assertion layer of the Estate Ontology"@en ;
+    dcterms:description
+        "Assertions about estate resources with producer, evidence, status, certainty and kinds of not-knowing, on W3C PROV-O."@en ;
+    dcterms:creator "Christopher Pollin, Digital Humanities Craft OG" ;
+    dcterms:created "2026-12-11"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:seeAlso <https://www.w3.org/TR/prov-o/> ,
+                 <https://chpollin.github.io/findbuch> .
+
+
+# Classes
+
+nla:Assertion
+    a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Aussage"@de , "Assertion"@en ;
+    rdfs:comment "A statement about one layer-A resource (the data point) that a person, a rule program or an LLM agent produced and that is valid only as far as its grounds reach. It proposes one layer-A property value (nla:property with nla:object or nla:value) or, as an nla:Gap, records that the value is not known."@en .
+
+nla:Gap
+    a owl:Class ;
+    rdfs:subClassOf nla:Assertion ;
+    rdfs:label "Erhebungslücke"@de , "Gap"@en ;
+    rdfs:comment "An assertion that a layer-A property value of a resource is not known, qualified by one of three kinds of not-knowing (nla:gapKind): not checked, checked without result, or absence attested. A gap carries no nla:object or nla:value."@en .
+
+nla:Run
+    a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Lauf"@de , "Run"@en ;
+    rdfs:comment "The activity that generated assertions: a script run, an LLM run or a reading by a person. Its plan (code version, prompt, guideline) is recorded with prov:qualifiedAssociation and prov:hadPlan, its inputs with prov:used."@en .
+
+nla:Review
+    a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Prüfung"@de , "Review"@en ;
+    rdfs:comment "An assessment of one assertion by one agent, with a verdict, its grounds and the scope of the review. Only a review by a prov:Person can set an assertion's status to confirmed or rejected. A review by an LLM agent is recorded but leaves the status unchanged."@en .
+
+nla:Release
+    a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Freigabe"@de , "Release"@en ;
+    rdfs:comment "The release of a confirmed assertion for a stated use (nla:releasedFor) by a person who takes responsibility for it."@en .
+
+nla:RuleProgram
+    a owl:Class ;
+    rdfs:subClassOf prov:SoftwareAgent ;
+    rdfs:label "Regelprogramm"@de , "Rule program"@en ;
+    rdfs:comment "Deterministic software identified by repository, path and commit. Its output is reproducible from its inputs. Reproducible is not the same as correct: only a rule program a person has validated (nla:validatedBy) may confirm by rule."@en .
+
+nla:LLMAgent
+    a owl:Class ;
+    rdfs:subClassOf prov:SoftwareAgent ;
+    rdfs:label "LLM-Agent"@de , "LLM agent"@en ;
+    rdfs:comment "A Large Language Model or an agent driven by one, identified by model name and version. It may propose and review, but scholarly responsibility never rests with it."@en .
+
+
+# What an assertion is about and what it says
+
+nla:about
+    a owl:ObjectProperty ;
+    rdfs:label "betrifft"@de , "about"@en ;
+    rdfs:comment "The layer-A resource the assertion is about (letter, instantiation, record set, work, expression, person). Has no range axiom so that any layer-A resource can be the subject; the shapes check that it is not itself an assertion."@en ;
+    rdfs:domain nla:Assertion .
+
+nla:property
+    a owl:AnnotationProperty ;
+    rdfs:label "Eigenschaft"@de , "property"@en ;
+    rdfs:comment "The layer-A property whose value the assertion proposes or reports missing, for example szdo:when or nachlass:hasBibliographicRecord. Declared as annotation property because its value is a property IRI."@en .
+
+nla:object
+    a owl:ObjectProperty ;
+    rdfs:label "Wert (Ressource)"@de , "object"@en ;
+    rdfs:comment "The proposed value of nla:property when it is a resource."@en ;
+    rdfs:domain nla:Assertion .
+
+nla:value
+    a owl:DatatypeProperty ;
+    rdfs:label "Wert (Literal)"@de , "value"@en ;
+    rdfs:comment "The proposed value of nla:property when it is a literal, for example an ISO 8601 or EDTF date."@en ;
+    rdfs:domain nla:Assertion .
+
+nla:earliest
+    a owl:DatatypeProperty ;
+    rdfs:label "frühestens"@de , "earliest"@en ;
+    rdfs:comment "Lower bound of a dating assertion (ISO 8601 or EDTF, partial dates allowed). A bounded range is never collapsed into one exact value."@en ;
+    rdfs:domain nla:Assertion ;
+    rdfs:range rdfs:Literal .
+
+nla:latest
+    a owl:DatatypeProperty ;
+    rdfs:label "spätestens"@de , "latest"@en ;
+    rdfs:comment "Upper bound of a dating assertion (ISO 8601 or EDTF, partial dates allowed)."@en ;
+    rdfs:domain nla:Assertion ;
+    rdfs:range rdfs:Literal .
+
+nla:relationKind
+    a owl:ObjectProperty ;
+    rdfs:label "Beziehungsart"@de , "relation kind"@en ;
+    rdfs:comment "Qualifies how the object relates to the subject when nla:property alone does not say it, for example whether a bibliographic record describes a manifestation of the work, an adaptation or secondary literature about it."@en ;
+    rdfs:domain nla:Assertion ;
+    rdfs:range skos:Concept .
+
+nla:refersTo
+    a owl:DatatypeProperty ;
+    rdfs:label "bezieht sich auf"@de , "refers to"@en ;
+    rdfs:comment "Names the part of the subject the assertion concerns when the subject has no IRI for it, for example the postmark as against the writing date."@en ;
+    rdfs:domain nla:Assertion .
+
+
+# Grounds
+
+nla:taskKind
+    a owl:ObjectProperty ;
+    rdfs:label "Aufgabenart"@de , "task kind"@en ;
+    rdfs:comment "One of five task kinds: rendering, structuring, interpreting, linking, inferring. Errors apply where a fixed standard holds; in interpreting and inferring a rejected proposal stays recorded as a divergence."@en ;
+    rdfs:domain nla:Assertion ;
+    rdfs:range skos:Concept .
+
+nla:status
+    a owl:ObjectProperty ;
+    rdfs:label "Status"@de , "status"@en ;
+    rdfs:comment "Acceptance state, a value of findbuch:statusList: proposal, confirmedByRule, confirmed, doubted, rejected. Confirmed and rejected require a review by a person, confirmedByRule a run of a rule program."@en ;
+    rdfs:domain nla:Assertion ;
+    rdfs:range skos:Concept .
+
+nla:gapKind
+    a owl:ObjectProperty ;
+    rdfs:label "Art des Nichtwissens"@de , "gap kind"@en ;
+    rdfs:comment "Kind of not-knowing, a value of findbuch:gapKindList: notChecked (nobody looked), noResult (looked, found nothing), absenceStated (absence is attested by the source or by a person who read it). The three are never merged on export."@en ;
+    rdfs:domain nla:Gap ;
+    rdfs:range skos:Concept .
+
+nla:certainty
+    a owl:ObjectProperty ;
+    rdfs:label "Sicherheit"@de , "certainty"@en ;
+    rdfs:comment "How certain the reading is, as recorded in TEI @cert (high, medium, low, unknown). Successor of the deprecated object-level nachlass:certainty and szdo:certainty."@en ;
+    rdfs:domain nla:Assertion ;
+    rdfs:range skos:Concept .
+
+nla:uncertaintyCause
+    a owl:ObjectProperty ;
+    rdfs:label "Ursache der Unsicherheit"@de , "cause of uncertainty"@en ;
+    rdfs:comment "Why alternatives remain open: the source, the context or the instrument."@en ;
+    rdfs:domain nla:Assertion ;
+    rdfs:range skos:Concept .
+
+nla:evidence
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:wasInfluencedBy ;
+    rdfs:label "Beleg"@de , "evidence"@en ;
+    rdfs:comment "The place the assertion rests on: a facsimile region, an envelope, a catalogue entry, a bibliography record, a glossary concept such as szdg:AusDokument. Successor of the deprecated object-level nachlass:dateEvidence and szdo:dateEvidence."@en ;
+    rdfs:domain nla:Assertion .
+
+nla:quote
+    a owl:DatatypeProperty ;
+    rdfs:label "Zitat"@de , "quote"@en ;
+    rdfs:comment "The wording of the evidence the assertion rests on."@en ;
+    rdfs:domain nla:Assertion .
+
+nla:score
+    a owl:DatatypeProperty ;
+    rdfs:label "Rangwert"@de , "score"@en ;
+    rdfs:comment "A score the producer attached, for example a string-similarity ratio. It serves only for sorting. It is not a probability and never sets a status."@en ;
+    rdfs:domain nla:Assertion ;
+    rdfs:range xsd:decimal .
+
+nla:method
+    a owl:DatatypeProperty ;
+    rdfs:label "Verfahren"@de , "method"@en ;
+    rdfs:comment "The step of the producer that generated the assertion, for example exact_title or fuzzy_title in a matching script."@en ;
+    rdfs:domain nla:Assertion .
+
+nla:supersedes
+    a owl:ObjectProperty ;
+    rdfs:label "ersetzt"@de , "supersedes"@en ;
+    rdfs:comment "A later assertion that replaces an earlier one. The earlier one stays recorded."@en ;
+    rdfs:subPropertyOf prov:wasRevisionOf ;
+    rdfs:domain nla:Assertion ;
+    rdfs:range nla:Assertion .
+
+
+# Review and release
+
+nla:reviews
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:used ;
+    rdfs:label "prüft"@de , "reviews"@en ;
+    rdfs:domain nla:Review ;
+    rdfs:range nla:Assertion .
+
+nla:verdict
+    a owl:ObjectProperty ;
+    rdfs:label "Urteil"@de , "verdict"@en ;
+    rdfs:comment "supports, doubts or rejects the value the reviewed assertion proposes (nla:object or nla:value). A reviewer who accepts the value but not its qualification, for example its relation kind, supports it and records the correction with nla:suggestedRelationKind."@en ;
+    rdfs:domain nla:Review ;
+    rdfs:range skos:Concept .
+
+nla:grounds
+    a owl:DatatypeProperty ;
+    rdfs:label "Begründung"@de , "grounds"@en ;
+    rdfs:comment "The reviewer's reasons for the verdict."@en ;
+    rdfs:domain nla:Review .
+
+nla:reviewScope
+    a owl:ObjectProperty ;
+    rdfs:label "Prüfumfang"@de , "review scope"@en ;
+    rdfs:comment "How far the review went: full review against the source, spot check, or comparison of titles and descriptions only."@en ;
+    rdfs:domain nla:Review ;
+    rdfs:range skos:Concept .
+
+nla:suggestedRelationKind
+    a owl:ObjectProperty ;
+    rdfs:label "vorgeschlagene Beziehungsart"@de , "suggested relation kind"@en ;
+    rdfs:comment "The relation kind the reviewer considers correct when it differs from the reviewed assertion's."@en ;
+    rdfs:domain nla:Review ;
+    rdfs:range skos:Concept .
+
+nla:validatedBy
+    a owl:ObjectProperty ;
+    rdfs:label "validiert von"@de , "validated by"@en ;
+    rdfs:comment "A person who adopted the rule program after running it over the whole of the real data and checking that it fails where it should on known cases. Only the output of a validated rule program may take the status confirmedByRule."@en ;
+    rdfs:domain nla:RuleProgram ;
+    rdfs:range prov:Person .
+
+nla:releases
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:used ;
+    rdfs:label "gibt frei"@de , "releases"@en ;
+    rdfs:domain nla:Release ;
+    rdfs:range nla:Assertion .
+
+nla:releasedFor
+    a owl:ObjectProperty ;
+    rdfs:label "freigegeben für"@de , "released for"@en ;
+    rdfs:comment "The use the release covers: discovery, aggregation, quotation or reuse."@en ;
+    rdfs:domain nla:Release ;
+    rdfs:range skos:Concept .
+
+
+# Concept schemes. Status and gap kind reuse findbuch:statusList and
+# findbuch:gapKindList and are not redeclared here.
+
+nla:TaskKindScheme a skos:ConceptScheme ;
+    skos:prefLabel "Aufgabenarten"@de , "Task kinds"@en .
+nla:rendering a skos:Concept ; skos:inScheme nla:TaskKindScheme ;
+    skos:prefLabel "Wiedergabe"@de , "rendering"@en ;
+    skos:definition "Reproducing the source text."@en .
+nla:structuring a skos:Concept ; skos:inScheme nla:TaskKindScheme ;
+    skos:prefLabel "Strukturierung"@de , "structuring"@en ;
+    skos:definition "Encoding document units."@en .
+nla:interpreting a skos:Concept ; skos:inScheme nla:TaskKindScheme ;
+    skos:prefLabel "Deutung"@de , "interpreting"@en ;
+    skos:definition "Assigning senses, kinds of use or categories."@en .
+nla:linking a skos:Concept ; skos:inScheme nla:TaskKindScheme ;
+    skos:prefLabel "Verknüpfung"@de , "linking"@en ;
+    skos:definition "Connecting a resource or mention to an authority file or an external description."@en .
+nla:inferring a skos:Concept ; skos:inScheme nla:TaskKindScheme ;
+    skos:prefLabel "Erschließung"@de , "inferring"@en ;
+    skos:definition "Deriving unstated facts such as letter datings or bundle relations."@en .
+
+nla:CertaintyScheme a skos:ConceptScheme ;
+    skos:prefLabel "Sicherheitsgrade nach TEI @cert"@de , "Certainty after TEI @cert"@en .
+nla:certainty-high a skos:Concept ; skos:inScheme nla:CertaintyScheme ; skos:prefLabel "hoch"@de , "high"@en .
+nla:certainty-medium a skos:Concept ; skos:inScheme nla:CertaintyScheme ; skos:prefLabel "mittel"@de , "medium"@en .
+nla:certainty-low a skos:Concept ; skos:inScheme nla:CertaintyScheme ; skos:prefLabel "niedrig"@de , "low"@en .
+nla:certainty-unknown a skos:Concept ; skos:inScheme nla:CertaintyScheme ; skos:prefLabel "unbekannt"@de , "unknown"@en .
+
+nla:UncertaintyCauseScheme a skos:ConceptScheme ;
+    skos:prefLabel "Ursachen der Unsicherheit"@de , "Causes of uncertainty"@en .
+nla:cause-source a skos:Concept ; skos:inScheme nla:UncertaintyCauseScheme ;
+    skos:prefLabel "Quelle"@de , "source"@en ;
+    skos:definition "The source itself is damaged, vague or ambiguous."@en .
+nla:cause-context a skos:Concept ; skos:inScheme nla:UncertaintyCauseScheme ;
+    skos:prefLabel "Kontext"@de , "context"@en ;
+    skos:definition "The context needed to decide is missing or contested."@en .
+nla:cause-instrument a skos:Concept ; skos:inScheme nla:UncertaintyCauseScheme ;
+    skos:prefLabel "Instrument"@de , "instrument"@en ;
+    skos:definition "The producing method (OCR, matcher, LLM) cannot decide."@en .
+
+nla:VerdictScheme a skos:ConceptScheme ;
+    skos:prefLabel "Prüfurteile"@de , "Verdicts"@en .
+nla:supports a skos:Concept ; skos:inScheme nla:VerdictScheme ; skos:prefLabel "stützt"@de , "supports"@en .
+nla:doubts a skos:Concept ; skos:inScheme nla:VerdictScheme ; skos:prefLabel "bezweifelt"@de , "doubts"@en .
+nla:rejects a skos:Concept ; skos:inScheme nla:VerdictScheme ; skos:prefLabel "verwirft"@de , "rejects"@en .
+
+nla:ReviewScopeScheme a skos:ConceptScheme ;
+    skos:prefLabel "Prüfumfänge"@de , "Review scopes"@en .
+nla:scope-fullReview a skos:Concept ; skos:inScheme nla:ReviewScopeScheme ;
+    skos:prefLabel "Vollprüfung an der Quelle"@de , "full review against the source"@en .
+nla:scope-spotCheck a skos:Concept ; skos:inScheme nla:ReviewScopeScheme ;
+    skos:prefLabel "Stichprobe"@de , "spot check"@en .
+nla:scope-descriptionComparison a skos:Concept ; skos:inScheme nla:ReviewScopeScheme ;
+    skos:prefLabel "Abgleich von Titeln und Beschreibungen"@de , "comparison of titles and descriptions"@en ;
+    skos:definition "The reviewer compared titles, types and description text without consulting the source objects."@en .
+
+nla:UseScheme a skos:ConceptScheme ;
+    skos:prefLabel "Verwendungen"@de , "Uses"@en .
+nla:use-discovery a skos:Concept ; skos:inScheme nla:UseScheme ; skos:prefLabel "Suche"@de , "discovery"@en .
+nla:use-aggregation a skos:Concept ; skos:inScheme nla:UseScheme ; skos:prefLabel "Aggregation"@de , "aggregation"@en .
+nla:use-quotation a skos:Concept ; skos:inScheme nla:UseScheme ; skos:prefLabel "Zitation"@de , "quotation"@en .
+nla:use-reuse a skos:Concept ; skos:inScheme nla:UseScheme ; skos:prefLabel "Nachnutzung"@de , "reuse"@en .
+
+nla:RelationKindScheme a skos:ConceptScheme ;
+    skos:prefLabel "Beziehungsarten zu bibliographischen Beschreibungen"@de ,
+                   "Relation kinds to bibliographic descriptions"@en ;
+    skos:definition "How a work relates to what an external bibliographic record describes."@en .
+nla:relation-manifestation a skos:Concept ; skos:inScheme nla:RelationKindScheme ;
+    skos:prefLabel "Ausgabe des Werks"@de , "manifestation of the work"@en ;
+    skos:definition "The record describes one or more published editions of the work, in the original or in translation."@en .
+nla:relation-adaptation a skos:Concept ; skos:inScheme nla:RelationKindScheme ;
+    skos:prefLabel "Bearbeitung"@de , "adaptation"@en ;
+    skos:definition "The record describes a film, stage or other adaptation, which LRM treats as a new work derived from this one."@en .
+nla:relation-performance a skos:Concept ; skos:inScheme nla:RelationKindScheme ;
+    skos:prefLabel "Lesung oder Hörbuch"@de , "performance or audiobook"@en ;
+    skos:definition "The record describes a spoken realisation of the work."@en .
+nla:relation-partOf a skos:Concept ; skos:inScheme nla:RelationKindScheme ;
+    skos:prefLabel "enthalten in"@de , "contained in"@en ;
+    skos:definition "The record describes a larger publication that contains the work."@en .
+nla:relation-about a skos:Concept ; skos:inScheme nla:RelationKindScheme ;
+    skos:prefLabel "Sekundärliteratur"@de , "about the work"@en ;
+    skos:definition "The record describes a publication about the work."@en .
+nla:relation-reference a skos:Concept ; skos:inScheme nla:RelationKindScheme ;
+    skos:prefLabel "nur Verweis"@de , "cross-reference only"@en ;
+    skos:definition "The record carries only a cross-reference or no description."@en .
+nla:relation-none a skos:Concept ; skos:inScheme nla:RelationKindScheme ;
+    skos:prefLabel "keine Beziehung"@de , "unrelated"@en ;
+    skos:definition "The record describes a different work."@en .
