@@ -37,16 +37,17 @@ The [szd-zenodo-backup/](szd-zenodo-backup/) directory holds the archival pipeli
 
 The [scripts/](scripts/) directory contains the data processing, repair, import and reconciliation scripts, each folder with its own README, and the generator of the staging ingest package. The overview is in [knowledge/INDEX.md](knowledge/INDEX.md#scripts). `python -m pytest -q scripts` runs their tests.
 
-### Estate ontology (SZDO)
+### Estate ontology (SZDO) and RiC-O extension
 
-The [ontology/](ontology/) directory contains the Stefan Zweig Digital Estate Ontology (Nachlass-Ontologie), a formal OWL ontology for the digital estate based on Records in Contexts (RiC-O), IFLA LRM and CIDOC-CRM.
+The [ontology/](ontology/) directory contains the Stefan Zweig Digital Estate Ontology (SZDO), a formal OWL ontology for the digital estate based on Records in Contexts (RiC-O), IFLA LRM and CIDOC-CRM, and the generic *Nachlass Ontology: A RiC-O Extension for Literary and Personal Archives* it builds on.
 
 - Live documentation: https://chpollin.github.io/SZD/ontology/
 - Namespace: `https://gams.uni-graz.at/o:szd.ontology#`
-- Version 2.0.0 with English identifiers and two layers, the generic `nachlass:` in `nachlass-ontology.ttl` (`https://w3id.org/nachlass#`), reusable for any estate project, and the SZD-specific `szdo:`
+- Version 2.1.1 with English identifiers and three parts: the generic `nachlass:` 0.3.1 in `nachlass-ontology.ttl` (`https://w3id.org/nachlass#`), reusable for any estate project, the SZD-specific `szdo:`, and the assertion layer in `nachlass-assertion.ttl` for statements with producer, evidence, status and kind of not-knowing
 - The English v0.x terms used on GAMS are the canonical identifiers wherever the meaning is the same, so live GAMS data conforms without a mapping layer
-- Validation with `python ontology/validate.py` (syntax, SHACL, OWL, OntoClean, competency questions)
+- Validation with `python ontology/validate.py` (syntax, SHACL without inference, OWL, OntoClean, competency questions, assertion layer) and `python ontology/check_alignment_owlrl.py` (OWL-RL closure against RiC-O 1.1, LRMer and CIDOC CRM)
 - Design document: [knowledge/ONTOLOGY.md](knowledge/ONTOLOGY.md)
+- Proposal for extending RiC-O for literary and personal archives: [knowledge/RICO-EXTENSION-PROPOSAL.md](knowledge/RICO-EXTENSION-PROPOSAL.md)
 
 ### GitHub Pages
 
