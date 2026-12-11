@@ -34,8 +34,7 @@ if sys.platform == "win32":
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
     os.environ.setdefault("PYTHONIOENCODING", "utf-8")
 
-from rdflib import Graph, Namespace, RDF, RDFS, OWL, XSD, URIRef, Literal
-from rdflib.namespace import SKOS
+from rdflib import OWL, RDF, RDFS, Graph, Literal, Namespace, URIRef
 
 # ---------------------------------------------------------------------------
 # Namespaces
@@ -53,14 +52,16 @@ NLA = "https://w3id.org/nachlass/assertion#"
 ONTOLOGY_FILE  = Path(__file__).parent / "szd-ontology.ttl"
 NACHLASS_FILE  = Path(__file__).parent / "nachlass-ontology.ttl"
 SHAPES_FILE    = Path(__file__).parent / "szd-shapes.ttl"
-SAMPLE_FILE    = Path(__file__).parent / "sample-instances.ttl"
+SAMPLE_FILE           = Path(__file__).parent / "sample-instances.ttl"
+INSTANCE_NEG_FIXTURES = Path(__file__).parent / "instance-negative-fixtures.ttl"
 ASSERTION_FILE        = Path(__file__).parent / "nachlass-assertion.ttl"
 ASSERTION_SHAPES_FILE = Path(__file__).parent / "nachlass-assertion-shapes.ttl"
 ASSERTION_DATA_FILE   = Path(__file__).parent / "klawiter-assertions.ttl"
+ANCHOR_ASSERTIONS     = Path(__file__).parent / "szd-anchor-assertions.ttl"
 ASSERTION_FIXTURES    = Path(__file__).parent / "assertion-fixtures.ttl"
 MATERIALISE_QUERY     = Path(__file__).parent / "materialise-confirmed.rq"
-# Generated RDF that must use current identifiers.
-INSTANCE_FILES = [SAMPLE_FILE, ASSERTION_DATA_FILE]
+# Generated and curated RDF that must use current identifiers.
+INSTANCE_FILES = [SAMPLE_FILE, ASSERTION_DATA_FILE, ANCHOR_ASSERTIONS]
 MIGRATION_FILE = Path(__file__).parent / "migration-v2.csv"
 
 # ---------------------------------------------------------------------------
@@ -237,7 +238,7 @@ def stage_shacl(g, result, verbose=False):
         conforms, results_graph, results_text = validate(
             data_graph=data,
             shacl_graph=str(SHAPES_FILE),
-            inference="rdfs",
+            inference="none",
             abort_on_first=False,
         )
 
@@ -263,6 +264,31 @@ def stage_shacl(g, result, verbose=False):
             if verbose:
                 print(results_text[:2000])
 
+        # Stage 3b: negative instance fixtures proving RDFS-range masking is gone.
+        if INSTANCE_NEG_FIXTURES.exists():
+            neg_ns = "https://example.org/szd-instance-negative-fixture/"
+            neg_graph = Graph()
+            neg_graph += g
+            neg_graph.parse(str(INSTANCE_NEG_FIXTURES), format="turtle")
+            neg_violations = _shacl_violations(neg_graph, SHAPES_FILE)
+            expects = {s: str(o) for s, o in neg_graph.subject_objects(URIRef(neg_ns + "expects"))}
+            if not expects:
+                result.error("SHACL", f"{INSTANCE_NEG_FIXTURES.name} defines no expected violations")
+            for node, expected in sorted(expects.items()):
+                if not any(focus == node and expected in message for focus, message in neg_violations):
+                    got = [m for f, m in neg_violations if f == node] or ["no violation"]
+                    result.error("SHACL", f"Negative fixture {local_name(node)} expected '{expected}', got {got}")
+            for focus, message in neg_violations:
+                if focus not in expects:
+                    result.error("SHACL", f"Negative fixture {local_name(focus)} unexpectedly violates: {message}")
+            result.add_info(
+                "SHACL",
+                f"Negative instance fixtures ({INSTANCE_NEG_FIXTURES.name}): "
+                f"{len(expects)} mis-typed cases rejected under inference='none'",
+            )
+        else:
+            result.error("SHACL", f"Negative instance fixtures not found: {INSTANCE_NEG_FIXTURES.name}")
+
     except ImportError:
         result.warn("SHACL", "pyshacl not installed -- skipping SHACL validation.")
     except Exception as e:
@@ -282,7 +308,7 @@ def _check_labels(g, classes, result):
     """4a: rdfs:label in de and en; 4b: rdfs:comment present."""
     for cls in classes:
         labels = list(g.objects(cls, RDFS.label))
-        langs = {l.language for l in labels if hasattr(l, "language") and l.language}
+        langs = {lbl.language for lbl in labels if hasattr(lbl, "language") and lbl.language}
         name = local_name(cls)
         if "de" not in langs:
             result.error("OWL", f"Class '{name}' missing rdfs:label@de")
@@ -858,12 +884,16 @@ def stage_competency_questions(g, result, verbose=False):
 # Stage 7: Assertion layer
 # ---------------------------------------------------------------------------
 
-def _shacl_violations(data, shapes_file):
-    """Runs pyshacl and returns the violations as (focus node, message) pairs."""
+def _shacl_violations(data: Graph, shapes_file: Path) -> list[tuple[URIRef, str]]:
+    """Run pyshacl with inference='none' and return violations as (focus, message) pairs."""
     from pyshacl import validate
     SH = Namespace("http://www.w3.org/ns/shacl#")
-    _, report, _ = validate(data_graph=data, shacl_graph=str(shapes_file),
-                            inference="rdfs", abort_on_first=False)
+    _, report, _ = validate(
+        data_graph=data,
+        shacl_graph=str(shapes_file),
+        inference="none",
+        abort_on_first=False,
+    )
     found = []
     for node in report.subjects(RDF.type, SH.ValidationResult):
         if report.value(node, SH.resultSeverity) == SH.Violation:
@@ -871,10 +901,139 @@ def _shacl_violations(data, shapes_file):
     return found
 
 
+_EWA_NON_ASSERTION_TURTLE = """
+@prefix nla:      <https://w3id.org/nachlass/assertion#> .
+@prefix nachlass: <https://w3id.org/nachlass#> .
+@prefix szdo:     <https://gams.uni-graz.at/o:szd.ontology#> .
+@prefix findbuch: <https://chpollin.github.io/findbuch#> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ewa:      <https://example.org/ewa-non-assertion-test/> .
+
+ewa:ArchivalGap a owl:Class ;
+    rdfs:subClassOf nla:Gap .
+
+ewa:person a prov:Person ; rdfs:label "EWA reviewer" .
+ewa:llm a nla:LLMAgent ; rdfs:label "EWA LLM agent" .
+ewa:unvalidated-rule a nla:RuleProgram ; rdfs:label "EWA unvalidated matcher" .
+
+ewa:llm-run a nla:Run ; prov:wasAssociatedWith ewa:llm .
+ewa:rule-run a nla:Run ; prov:wasAssociatedWith ewa:unvalidated-rule .
+
+# 1. Object proposal
+ewa:prop-obj a nla:Assertion ;
+    nla:about ewa:rec-1 ; nla:property nachlass:hasBibliographicRecord ; nla:object ewa:bib-1 ;
+    nla:status findbuch:status-proposal ; prov:wasGeneratedBy ewa:llm-run .
+
+# 2. Literal proposal
+ewa:prop-lit a nla:Assertion ;
+    nla:about ewa:rec-1 ; nla:property szdo:when ; nla:value "1937-10-26" ;
+    nla:status findbuch:status-proposal ; prov:wasGeneratedBy ewa:llm-run .
+
+# 3. Doubted assertion (reviewed by person with doubts)
+ewa:doubted-1 a nla:Assertion ;
+    nla:about ewa:rec-2 ; nla:property szdo:when ; nla:value "1934-02-29" ;
+    nla:status findbuch:status-doubted ; prov:wasGeneratedBy ewa:llm-run .
+ewa:rev-doubted a nla:Review ; nla:reviews ewa:doubted-1 ; nla:verdict nla:doubts ;
+    prov:wasAssociatedWith ewa:person .
+
+# 4. Rejected assertion (reviewed by person with rejects)
+ewa:rejected-1 a nla:Assertion ;
+    nla:about ewa:rec-2 ; nla:property szdo:when ; nla:value "1934-03-01" ;
+    nla:status findbuch:status-rejected ; prov:wasGeneratedBy ewa:llm-run .
+ewa:rev-rejected a nla:Review ; nla:reviews ewa:rejected-1 ; nla:verdict nla:rejects ;
+    prov:wasAssociatedWith ewa:person .
+
+# 5. Gaps: notChecked, noResult, absenceStated (proposal + confirmed), plus Gap subclass
+ewa:gap-not-checked a nla:Gap ;
+    nla:about ewa:rec-3 ; nla:property szdo:previousOwner ;
+    nla:gapKind findbuch:gapKind-notChecked ;
+    nla:status findbuch:status-proposal ; prov:wasGeneratedBy ewa:rule-run .
+
+ewa:gap-no-result a nla:Gap ;
+    nla:about ewa:rec-3 ; nla:property szdo:when ;
+    nla:gapKind findbuch:gapKind-noResult ;
+    nla:status findbuch:status-proposal ; prov:wasGeneratedBy ewa:rule-run .
+
+ewa:gap-absence-proposal a nla:Gap ;
+    nla:about ewa:rec-3 ; nla:property szdo:enclosures ;
+    nla:gapKind findbuch:gapKind-absenceStated ;
+    nla:status findbuch:status-proposal ; prov:wasGeneratedBy ewa:llm-run .
+
+ewa:gap-absence-confirmed a nla:Gap ;
+    nla:about ewa:rec-4 ; nla:property szdo:enclosures ;
+    nla:gapKind findbuch:gapKind-absenceStated ;
+    nla:status findbuch:status-confirmed ; prov:wasGeneratedBy ewa:llm-run .
+ewa:rev-gap-confirmed a nla:Review ; nla:reviews ewa:gap-absence-confirmed ; nla:verdict nla:supports ;
+    prov:wasAssociatedWith ewa:person .
+
+ewa:gap-subclass-confirmed a ewa:ArchivalGap ;
+    nla:about ewa:rec-4 ; nla:property szdo:when ;
+    nla:gapKind findbuch:gapKind-absenceStated ;
+    nla:status findbuch:status-confirmed ; prov:wasGeneratedBy ewa:llm-run .
+ewa:rev-gap-sub-confirmed a nla:Review ; nla:reviews ewa:gap-subclass-confirmed ; nla:verdict nla:supports ;
+    prov:wasAssociatedWith ewa:person .
+
+# 6. Unvalidated RuleProgram proposal
+ewa:unvalidated-rule-prop a nla:Assertion ;
+    nla:about ewa:rec-5 ; nla:property nachlass:hasBibliographicRecord ; nla:object ewa:bib-2 ;
+    nla:status findbuch:status-proposal ; prov:wasGeneratedBy ewa:rule-run .
+
+# 7. LLM-reviewed-only proposals (supports, doubts, rejects)
+ewa:llm-sup a nla:Assertion ;
+    nla:about ewa:rec-6 ; nla:property szdo:when ; nla:value "1938-01" ;
+    nla:status findbuch:status-proposal ; prov:wasGeneratedBy ewa:llm-run .
+ewa:rev-llm-sup a nla:Review ; nla:reviews ewa:llm-sup ; nla:verdict nla:supports ;
+    prov:wasAssociatedWith ewa:llm .
+
+ewa:llm-dbt a nla:Assertion ;
+    nla:about ewa:rec-6 ; nla:property szdo:when ; nla:value "1938-02" ;
+    nla:status findbuch:status-proposal ; prov:wasGeneratedBy ewa:llm-run .
+ewa:rev-llm-dbt a nla:Review ; nla:reviews ewa:llm-dbt ; nla:verdict nla:doubts ;
+    prov:wasAssociatedWith ewa:llm .
+
+ewa:llm-rej a nla:Assertion ;
+    nla:about ewa:rec-6 ; nla:property szdo:when ; nla:value "1938-03" ;
+    nla:status findbuch:status-proposal ; prov:wasGeneratedBy ewa:llm-run .
+ewa:rev-llm-rej a nla:Review ; nla:reviews ewa:llm-rej ; nla:verdict nla:rejects ;
+    prov:wasAssociatedWith ewa:llm .
+
+# 8. Confirmed date range (earliest + latest)
+ewa:confirmed-range a nla:Assertion ;
+    nla:about ewa:rec-7 ; nla:property szdo:when ;
+    nla:earliest "1937-10-01" ; nla:latest "1937-10-31" ;
+    nla:status findbuch:status-confirmed ; prov:wasGeneratedBy ewa:llm-run .
+ewa:rev-range a nla:Review ; nla:reviews ewa:confirmed-range ; nla:verdict nla:supports ;
+    prov:wasAssociatedWith ewa:person .
+"""
+
+
+def _stage_non_assertion_regression(module: Graph, query: str, result: ValidationResult) -> None:
+    """7d: EWA/Conjectures zero-leak non-assertion regression test."""
+    ewa = Graph()
+    ewa += module
+    ewa.parse(data=_EWA_NON_ASSERTION_TURTLE, format="turtle")
+    violations = _shacl_violations(ewa, ASSERTION_SHAPES_FILE)
+    for focus, message in violations:
+        result.error("ASSERT", f"7d EWA regression SHACL violation on {local_name(focus)}: {message}")
+    projected = list(ewa.query(query))
+    if projected:
+        result.error(
+            "ASSERT",
+            f"7d EWA regression leak: expected 0 projected triples, got {len(projected)}: {projected[:3]}",
+        )
+    if not violations and not projected:
+        result.add_info(
+            "ASSERT",
+            "7d EWA/Conjectures non-assertion regression: 0 SHACL violations, 0 triples projected",
+        )
+
+
 def stage_assertions(g, result, verbose=False):
     print("[7/7] Assertion layer ...")
     for f in (ASSERTION_FILE, ASSERTION_SHAPES_FILE, ASSERTION_DATA_FILE,
-              ASSERTION_FIXTURES, MATERIALISE_QUERY):
+              ANCHOR_ASSERTIONS, ASSERTION_FIXTURES, MATERIALISE_QUERY):
         if not f.exists():
             result.error("ASSERT", f"File not found: {f.name}")
             return
@@ -888,7 +1047,8 @@ def stage_assertions(g, result, verbose=False):
     module += g
     query = MATERIALISE_QUERY.read_text(encoding="utf-8")
 
-    # 7a: the generated Klawiter assertions and the sample instances conform.
+    # 7a: the generated Klawiter assertions and the sample instances conform,
+    # and 0 triples project into layer A (none are confirmed).
     data = Graph()
     data += module
     data.parse(str(ASSERTION_DATA_FILE), format="turtle")
@@ -899,9 +1059,12 @@ def stage_assertions(g, result, verbose=False):
         result.error("ASSERT", f"{local_name(focus)}: {message}")
     n_assert = len(set(data.subjects(RDF.type, URIRef(NLA + "Assertion"))))
     n_gap = len(set(data.subjects(RDF.type, URIRef(NLA + "Gap"))))
+    n_projected = len(data.query(query))
+    if n_projected != 0:
+        result.error("ASSERT", f"{ASSERTION_DATA_FILE.name}: expected 0 projected triples, got {n_projected}")
     result.add_info("ASSERT", f"{ASSERTION_DATA_FILE.name}: {n_assert} assertions, {n_gap} gaps, "
                               f"{len(violations)} violations")
-    result.add_info("ASSERT", f"{ASSERTION_DATA_FILE.name}: {len(data.query(query))} triples projected into layer A")
+    result.add_info("ASSERT", f"{ASSERTION_DATA_FILE.name}: {n_projected} triples projected into layer A (asserted == 0)")
 
     # 7b: each fx:invalid-* raises the violation its fx:expects names, and
     # nothing else raises one.
@@ -931,9 +1094,30 @@ def stage_assertions(g, result, verbose=False):
     if projected != expected:
         result.error("ASSERT", f"Projection of fixtures: missing {sorted(expected - projected)}, "
                                f"unexpected {sorted(projected - expected)}")
-    elif verbose:
+    else:
         result.add_info("ASSERT", f"Fixtures: {len(expects)} invalid cases rejected as specified, "
                                   f"{len(expected)} triples projected")
+
+    # 7d: EWA/Conjectures zero-leak non-assertion regression test.
+    _stage_non_assertion_regression(module, query, result)
+
+    # 7e: real-data SZD anchor assertions conform and project 0 triples.
+    anchors = Graph()
+    anchors += module
+    anchors.parse(str(ANCHOR_ASSERTIONS), format="turtle")
+    anchor_violations = _shacl_violations(anchors, ASSERTION_SHAPES_FILE)
+    for focus, message in anchor_violations:
+        result.error("ASSERT", f"{ANCHOR_ASSERTIONS.name} {local_name(focus)}: {message}")
+    anchor_projected = len(anchors.query(query))
+    if anchor_projected != 0:
+        result.error("ASSERT", f"{ANCHOR_ASSERTIONS.name}: expected 0 projected triples, got {anchor_projected}")
+    n_anchor_a = len(set(anchors.subjects(RDF.type, URIRef(NLA + "Assertion"))))
+    n_anchor_g = len(set(anchors.subjects(RDF.type, URIRef(NLA + "Gap"))))
+    result.add_info(
+        "ASSERT",
+        f"{ANCHOR_ASSERTIONS.name}: {n_anchor_a} assertions, {n_anchor_g} gaps, "
+        f"{len(anchor_violations)} violations, {anchor_projected} triples projected (asserted == 0)",
+    )
 
 
 # ---------------------------------------------------------------------------

@@ -204,7 +204,7 @@
       "label_de": "Buch",
       "label_en": "Book",
       "comment_de": "Buch aus Stefan Zweigs rekonstruierter Privatbibliothek.",
-      "comment_en": "Book from Stefan Zweig's reconstructed personal library: an exemplar (LRM item) of a published manifestation that is at the same time a member of an archival record set.",
+      "comment_en": "Book from Stefan Zweig's reconstructed personal library: an exemplar (LRM-E5 Item) and physical carrier (nachlass:Book / rico:Instantiation) of a published manifestation. Keeps rdfs:subClassOf szdo:Record as a GAMS-level compatibility bridge for o:szd.bibliothek (where live entries use szdo:isPartOf and szdo:RecordInstanceShape); the generic RiC-O extension (nachlass:Book) separates carrier (rico:Instantiation + lrm:E5) from record content (rico:Record).",
       "layer": "archival",
       "color": "#1a6b47",
       "properties": 1
@@ -273,7 +273,7 @@
       "comment_en": "Abstract intellectual work, independent of physical carriers. Corresponds to SZDWRK entries in the work index.",
       "layer": "work",
       "color": "#2c5aa0",
-      "properties": 7
+      "properties": 8
     },
     {
       "id": "Expression",
@@ -284,7 +284,7 @@
       "comment_en": "Linguistic or medial realization of a work: original text, translation, film adaptation, musical setting (LRM-E3). A translation is an expression of the translated work, linked with szdo:isTranslationOf and szdo:translator; its category can be stated with lrm:E3A1 (has category of expression).",
       "layer": "work",
       "color": "#2c5aa0",
-      "properties": 4
+      "properties": 3
     },
     {
       "id": "Manifestation",
@@ -568,8 +568,8 @@
       "label_en": "Repository",
       "comment_de": "Archiv, Bibliothek, Museum oder Privatbesitz als Verwahrer von Nachlassobjekten. Entspricht den Einträgen der Standortliste SZDSTA.",
       "comment_en": "Archive, library, museum or private owner holding estate objects. Corresponds to the entries of the repository list SZDSTA. A holder in the sense of rico:hasOrHadHolder, hence an agent (rico:Agent) and not a place; its city is linked with rico:agentHasOrHadLocation to a szdo:GeographicalPlace.",
-      "layer": "place",
-      "color": "#6a5acd",
+      "layer": "agent",
+      "color": "#e67e22",
       "properties": 0
     },
     {
@@ -588,8 +588,8 @@
       "uri": "https://gams.uni-graz.at/o:szd.ontology#ProvenanceFeatureInstance",
       "label_de": "Provenienzmerkmalsinstanz",
       "label_en": "Provenance Feature Instance",
-      "comment_de": "Konkretes Provenienzmerkmal an einem Objekt (Stempel, Exlibris, Marginalie, etc.). Verknüpft mit szdg:ProvenanceFeature (SKOS).",
-      "comment_en": "Concrete provenance feature on an object (stamp, bookplate, marginalia, etc.). Linked to a narrower concept of szdg:ProvenanceFeature (SKOS). The observed feature belongs to layer A; its interpretation (who placed it, what it proves) belongs to the assertion layer (https://w3id.org/nachlass/assertion#).",
+      "comment_de": "Konkretes physisches Provenienzmerkmal an einem Objekt (Stempel, Exlibris, Marginalie, etc.; CIDOC CRM E25 Human-Made Feature / E37 Mark). Verknüpft mit szdg:ProvenanceFeature (SKOS).",
+      "comment_en": "Concrete physical provenance feature on an object (stamp, bookplate, marginalia, etc.), modelled as crm:E25_Human-Made_Feature (such as crm:E37_Mark) on layer A and linked to a narrower concept of szdg:ProvenanceFeature (SKOS). Attribution and interpretation acts (who placed it, what it proves) belong to the assertion layer (https://w3id.org/nachlass/assertion#).",
       "layer": "provenance",
       "color": "#9b3a4e",
       "properties": 1
@@ -942,7 +942,7 @@
       "color": "#2c5aa0"
     },
     {
-      "source": "Expression",
+      "source": "WorkIndexEntry",
       "target": "WorkIndexEntry",
       "type": "property",
       "label": "isAdaptationOf",
@@ -1090,7 +1090,7 @@
   },
   "meta": {
     "title": "Stefan Zweig Digital Nachlass-Ontologie",
-    "version": "2.1.0",
+    "version": "2.1.1",
     "nodeCount": 56,
     "edgeCount": 61
   }

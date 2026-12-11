@@ -73,3 +73,6 @@ reports/checkup-*/
 
 # Erzeugte Ableitungen, die ihr eigener Generator reproduziert
 data/derived/
+
+# Local cache of external standard ontologies fetched for OWL-RL verification
+ontology/.vocab-cache/

@@ -9,15 +9,14 @@ Usage:
     python ontology/generate_docs.py
 """
 
-import sys
-import os
 import shutil
-from pathlib import Path
-from collections import defaultdict
+import subprocess
+import sys
 from html import escape
+from pathlib import Path
 
-from rdflib import Graph, Namespace, RDF, RDFS, OWL, XSD, URIRef, Literal, BNode
-from rdflib.namespace import SKOS, DCTERMS
+from rdflib import OWL, RDF, RDFS, BNode, Graph, Namespace, URIRef
+from rdflib.namespace import DCTERMS, SKOS
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -155,11 +154,11 @@ SECTIONS = [
         "WorkIndexEntry", "Expression", "Manifestation", "Item",
         "FictionalWork", "EssayisticWork", "BiographicalWork",
         "HistoricalWork", "DramaticWork", "PoeticWork",
-        "CollectedWork", "TranslationWork", "ForewordAfterword",
+        "CollectedWork", "ForewordAfterword",
         "SecondaryLiterature",
     ]),
     ("agent", "Akteure", "Agents", [
-        "Agent", "Person", "Organisation",
+        "Agent", "Person", "Organisation", "Location",
     ]),
     ("biography", "Biographie & Ereignisse", "Biography & Events", [
         "BiographicalEvent", "Birth", "Death", "Journey",
@@ -167,7 +166,7 @@ SECTIONS = [
         "ExileEvent", "ScholarlyEvent",
     ]),
     ("place", "Orte", "Places", [
-        "Place", "GeographicalPlace", "Location", "PlaceOfOrigin",
+        "Place", "GeographicalPlace",
     ]),
     ("provenance", "Provenienz", "Provenance", [
         "ProvenanceEvent", "ProvenanceFeatureInstance",
@@ -268,7 +267,7 @@ def generate_property_card(g, prop_uri, prop_type="Object"):
         html += f'  <div class="entity-comment">{render_comments_html(comments)}</div>\n'
 
     rows = []
-    rows.append(("Type", f"{prop_type} Property" + (" · Symmetric" if is_symmetric else "") + (" · Transitive" if is_transitive else "")))
+    rows.append(("Type", f"{prop_type} Property" + (", Symmetric" if is_symmetric else "") + (", Transitive" if is_transitive else "")))
     if domains:
         rows.append(("Domain", " , ".join(domains)))
     if ranges:
@@ -340,11 +339,10 @@ def generate_prose_section():
     surrogates (METS objects, IIIF manifests, facsimiles).
     The <strong>Work Layer</strong> maps intellectual creations through the
     WEMI hierarchy (Work&ndash;Expression&ndash;Manifestation&ndash;Item).
-    The <strong>Agents Layer</strong> covers persons and organisations.
+    The <strong>Agents Layer</strong> covers persons, organisations, and holding repositories.
     The <strong>Biography &amp; Events Layer</strong> captures life-timeline
     events such as births, deaths, journeys, and encounters.
-    The <strong>Places Layer</strong> distinguishes geographic locations from
-    repositories and places of origin.
+    The <strong>Places Layer</strong> models geographic places.
     Finally, the <strong>Provenance Layer</strong> traces the ownership chain
     of archival objects. These layers are connected through shared properties
     so that, for example, a manuscript (Archival) can be linked to the work it
@@ -361,11 +359,10 @@ def generate_prose_section():
     digitale Surrogate (METS-Objekte, IIIF-Manifeste, Faksimiles).
     Die <strong>Werkschicht</strong> beschreibt intellektuelle Schöpfungen über
     die WEMI-Hierarchie (Werk&ndash;Expression&ndash;Manifestation&ndash;Exemplar).
-    Die <strong>Akteursschicht</strong> umfasst Personen und Organisationen.
+    Die <strong>Akteursschicht</strong> umfasst Personen, Organisationen und Aufbewahrungsorte als Verwahrer.
     Die <strong>Biographie- und Ereignisschicht</strong> erfasst Lebensereignisse
     wie Geburt, Tod, Reisen und Begegnungen.
-    Die <strong>Ortsschicht</strong> unterscheidet geographische Orte von
-    Aufbewahrungsorten und Entstehungsorten.
+    Die <strong>Ortsschicht</strong> modelliert geographische Orte.
     Die <strong>Provenienzschicht</strong> zeichnet die Besitzkette von
     Archivalien nach. Die Schichten sind über gemeinsame Properties verbunden.
   </p>
@@ -403,9 +400,9 @@ def _build_sidebar(g, all_classes, all_obj_props, all_dat_props):
 
     sidebar = '<nav class="onto-sidebar">\n'
     sidebar += '  <a href="#overview" style="font-weight:600;"><span class="de-only">Überblick</span><span class="en-only">Overview</span></a>\n'
-    for sec_id, sec_de, sec_en, _ in SECTIONS:
+    for _sec_id, sec_de, sec_en, cls_names in SECTIONS:
         sidebar += f'  <h3><span class="de-only">{escape(sec_de)}</span><span class="en-only">{escape(sec_en)}</span></h3>\n'
-        for cls_name in [c for _, _, _, classes in SECTIONS if _ == sec_id for c in classes]:
+        for cls_name in cls_names:
             if cls_name in class_map:
                 labels = get_labels(g, class_map[cls_name])
                 display = labels.get("de", cls_name)
@@ -438,8 +435,8 @@ def _build_content(g, all_classes, all_obj_props, all_dat_props, version):
     class_map = {local_name(c): c for c in all_classes}
 
     content = '<div class="onto-content">\n'
-    content += f'  <h1>Stefan Zweig Digital Nachlass-Ontologie</h1>\n'
-    content += f'  <div class="onto-version">Version {escape(version)} · Namespace: <code>https://gams.uni-graz.at/o:szd.ontology#</code></div>\n'
+    content += '  <h1>Stefan Zweig Digital Nachlass-Ontologie</h1>\n'
+    content += f'  <div class="onto-version">Version {escape(version)} | Namespace: <code>https://gams.uni-graz.at/o:szd.ontology#</code></div>\n'
     content += '  <p><a href="visualize.html">Interaktive Visualisierung</a></p>\n'
 
     # External vocabularies
@@ -533,7 +530,7 @@ def _build_page(sidebar, content, version):
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>&copy; 2026 Stefan Zweig Digital · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a> · Generated from <a href="szd-ontology.ttl">szd-ontology.ttl</a></p>
+      <p>&copy; 2026 Stefan Zweig Digital | <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a> | Generated from <a href="szd-ontology.ttl">szd-ontology.ttl</a></p>
     </div>
   </footer>
   <script>
@@ -598,7 +595,6 @@ def main():
 
     # 4. Generate graph data for D3.js visualization
     print("[4/5] Generating graph data ...")
-    import subprocess
     subprocess.run([sys.executable, str(Path(__file__).parent / "generate_graph.py")], check=True)
 
     # 5. Generate JSON-LD

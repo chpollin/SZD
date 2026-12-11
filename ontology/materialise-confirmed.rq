@@ -12,6 +12,8 @@
 
 PREFIX nla:      <https://w3id.org/nachlass/assertion#>
 PREFIX findbuch: <https://chpollin.github.io/findbuch#>
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
 
 CONSTRUCT { ?s ?p ?o }
 WHERE {
@@ -20,9 +22,9 @@ WHERE {
        nla:status ?status .
     { ?a nla:object ?o } UNION { ?a nla:value ?o }
     FILTER (?status IN (findbuch:status-confirmed, findbuch:status-confirmedByRule))
-    FILTER NOT EXISTS { ?a a nla:Gap }
+    FILTER NOT EXISTS { ?a rdf:type/rdfs:subClassOf* nla:Gap }
     FILTER NOT EXISTS {
-        ?later nla:supersedes ?a ; nla:status ?laterStatus .
+        ?later nla:supersedes+ ?a ; nla:status ?laterStatus .
         FILTER (?laterStatus IN (findbuch:status-confirmed, findbuch:status-confirmedByRule))
     }
 }

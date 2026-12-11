@@ -17,9 +17,13 @@
 # confirms or rejects, and not against another person's opposite verdict; only
 # a run of a rule program a person validated confirms by rule; only a
 # confirmed assertion is released, a gap names its kind of not-knowing and
-# carries no value. Run with RDFS inference so that subclasses of prov:Person
-# and of nla:Assertion are recognised. PROV-O itself is not loaded, so agent
-# classes are listed with sh:or instead of relying on prov:Agent subsumption.
+# carries no value, and nla:supersedes is acyclic. Run with inference="none"
+# so that rdfs:range axioms (for example on nla:validatedBy, nla:reviews or
+# nla:relationKind) never infer a required class onto a mis-typed resource and
+# mask an epistemic violation. SHACL Core sh:class already follows
+# rdfs:subClassOf*, and SPARQL rules traverse rdf:type/rdfs:subClassOf*
+# explicitly. PROV-O itself is not loaded, so agent classes are listed with
+# sh:or instead of relying on prov:Agent subsumption.
 
 nlash:prefixes
     a owl:Ontology ;
@@ -27,7 +31,8 @@ nlash:prefixes
         [ sh:prefix "nla" ;      sh:namespace "https://w3id.org/nachlass/assertion#"^^xsd:anyURI ] ,
         [ sh:prefix "findbuch" ; sh:namespace "https://chpollin.github.io/findbuch#"^^xsd:anyURI ] ,
         [ sh:prefix "prov" ;     sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ] ,
-        [ sh:prefix "rdf" ;      sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ] .
+        [ sh:prefix "rdf" ;      sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ] ,
+        [ sh:prefix "rdfs" ;     sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ] .
 
 
 nlash:AssertionShape
@@ -75,6 +80,7 @@ nlash:AssertionShape
         sh:path nla:relationKind ;
         sh:maxCount 1 ;
         sh:class skos:Concept ;
+        sh:message "A relation kind must be a single skos:Concept." ;
     ] ;
     sh:property [
         sh:path nla:score ;
@@ -100,7 +106,7 @@ nlash:AssertionShape
         sh:prefixes nlash:prefixes ;
         sh:select """
             SELECT $this WHERE {
-                FILTER NOT EXISTS { $this a nla:Gap }
+                FILTER NOT EXISTS { $this rdf:type/rdfs:subClassOf* nla:Gap }
                 FILTER NOT EXISTS { $this nla:object|nla:value|nla:earliest|nla:latest ?v }
             }""" ;
     ] ;
@@ -113,7 +119,7 @@ nlash:AssertionShape
                 $this nla:status findbuch:status-confirmed .
                 FILTER NOT EXISTS {
                     ?r nla:reviews $this ; nla:verdict nla:supports ;
-                       prov:wasAssociatedWith ?p . ?p a prov:Person .
+                       prov:wasAssociatedWith ?p . ?p rdf:type/rdfs:subClassOf* prov:Person .
                 }
             }""" ;
     ] ;
@@ -127,7 +133,7 @@ nlash:AssertionShape
                 UNION
                 { $this nla:status findbuch:status-rejected . BIND(nla:supports AS ?opposite) }
                 ?r nla:reviews $this ; nla:verdict ?opposite ;
-                   prov:wasAssociatedWith ?p . ?p a prov:Person .
+                   prov:wasAssociatedWith ?p . ?p rdf:type/rdfs:subClassOf* prov:Person .
             }""" ;
     ] ;
     sh:sparql [
@@ -139,7 +145,7 @@ nlash:AssertionShape
                 $this nla:status findbuch:status-rejected .
                 FILTER NOT EXISTS {
                     ?r nla:reviews $this ; nla:verdict nla:rejects ;
-                       prov:wasAssociatedWith ?p . ?p a prov:Person .
+                       prov:wasAssociatedWith ?p . ?p rdf:type/rdfs:subClassOf* prov:Person .
                 }
             }""" ;
     ] ;
@@ -154,16 +160,23 @@ nlash:AssertionShape
                     NOT EXISTS {
                         $this prov:wasGeneratedBy ?run .
                         ?run prov:wasAssociatedWith ?agent .
-                        ?agent a nla:RuleProgram ; nla:validatedBy ?person .
-                        ?person a prov:Person .
+                        ?agent rdf:type/rdfs:subClassOf* nla:RuleProgram ; nla:validatedBy ?person .
+                        ?person rdf:type/rdfs:subClassOf* prov:Person .
                     }
                     || EXISTS {
                         $this prov:wasGeneratedBy ?run2 .
                         ?run2 prov:wasAssociatedWith ?other .
-                        FILTER NOT EXISTS { ?other a nla:RuleProgram }
+                        FILTER NOT EXISTS { ?other rdf:type/rdfs:subClassOf* nla:RuleProgram }
                     }
                 )
             }""" ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "nla:supersedes must be acyclic: an assertion cannot supersede itself directly or transitively." ;
+        sh:prefixes nlash:prefixes ;
+        sh:select """
+            SELECT $this WHERE { $this nla:supersedes+ $this . }""" ;
     ] .
 
 

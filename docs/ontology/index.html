@@ -15,7 +15,7 @@
     "name": "Stefan Zweig Digital Nachlass-Ontologie",
     "description": "OWL ontology for the digital estate of Stefan Zweig",
     "url": "https://chpollin.github.io/SZD/ontology/",
-    "version": "2.1.0",
+    "version": "2.1.1",
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "creator": {
       "@type": "Organization",
@@ -49,11 +49,67 @@
     <nav class="onto-sidebar">
   <a href="#overview" style="font-weight:600;"><span class="de-only">Überblick</span><span class="en-only">Overview</span></a>
   <h3><span class="de-only">Archivschicht</span><span class="en-only">Archival Layer</span></h3>
+  <a href="#Estate">Nachlass</a>
+  <a href="#Collection">Sammlung</a>
+  <a href="#WorksCollection">Werksammlung</a>
+  <a href="#CorrespondenceCollection">Korrespondenzsammlung</a>
+  <a href="#AutographCollection">Autographensammlung</a>
+  <a href="#LibraryCollection">Bibliothekssammlung</a>
+  <a href="#PersonalDocumentsCollection">Lebensdokumentesammlung</a>
+  <a href="#EssayCollection">Aufsatzsammlung</a>
+  <a href="#ThematicCollection">Thematische Sammlung</a>
+  <a href="#Record">Nachlassobjekt</a>
+  <a href="#Manuscript">Manuskript</a>
+  <a href="#Typescript">Typoskript</a>
+  <a href="#CarbonCopyTypescript">Typoskriptdurchschlag</a>
+  <a href="#Notebook">Notizbuch</a>
+  <a href="#Ensemble">Konvolut</a>
+  <a href="#GalleyProof">Korrekturfahne</a>
+  <a href="#BundleOfCorrespondence">Korrespondenzkonvolut</a>
+  <a href="#Autograph">Autograph</a>
+  <a href="#Book">Buch</a>
+  <a href="#PersonalDocument">Lebensdokument</a>
+  <a href="#DigitalObject">Digitales Objekt</a>
+  <a href="#METSObject">METS-Objekt</a>
+  <a href="#IIIFManifest">IIIF-Manifest</a>
+  <a href="#Facsimile">Faksimile</a>
+  <a href="#Extent">Umfang</a>
+  <a href="#Enclosure">Beilage</a>
   <h3><span class="de-only">Werkschicht</span><span class="en-only">Work Layer</span></h3>
+  <a href="#WorkIndexEntry">Werk</a>
+  <a href="#Expression">Werkexpression</a>
+  <a href="#Manifestation">Manifestation</a>
+  <a href="#Item">Exemplar</a>
+  <a href="#FictionalWork">Belletristisches Werk</a>
+  <a href="#EssayisticWork">Essayistisches Werk</a>
+  <a href="#BiographicalWork">Biographisches Werk</a>
+  <a href="#HistoricalWork">Historisches Werk</a>
+  <a href="#DramaticWork">Dramatisches Werk</a>
+  <a href="#PoeticWork">Lyrisches Werk</a>
+  <a href="#CollectedWork">Sammelwerk</a>
+  <a href="#ForewordAfterword">Vorwort/Nachwort</a>
+  <a href="#SecondaryLiterature">Sekundärliteratur</a>
   <h3><span class="de-only">Akteure</span><span class="en-only">Agents</span></h3>
+  <a href="#Agent">Akteur</a>
+  <a href="#Person">Person</a>
+  <a href="#Organisation">Organisation</a>
+  <a href="#Location">Aufbewahrungsort</a>
   <h3><span class="de-only">Biographie &amp; Ereignisse</span><span class="en-only">Biography &amp; Events</span></h3>
+  <a href="#BiographicalEvent">Biographisches Ereignis</a>
+  <a href="#Birth">Geburt</a>
+  <a href="#Death">Tod</a>
+  <a href="#Journey">Reise</a>
+  <a href="#PublicationEvent">Publikationsereignis</a>
+  <a href="#Encounter">Begegnung</a>
+  <a href="#InstitutionalEvent">Institutionelles Ereignis</a>
+  <a href="#ExileEvent">Exilereignis</a>
+  <a href="#ScholarlyEvent">Wissenschaftliches Ereignis</a>
   <h3><span class="de-only">Orte</span><span class="en-only">Places</span></h3>
+  <a href="#Place">Ort</a>
+  <a href="#GeographicalPlace">Geographischer Ort</a>
   <h3><span class="de-only">Provenienz</span><span class="en-only">Provenance</span></h3>
+  <a href="#ProvenanceEvent">Provenienzereignis</a>
+  <a href="#ProvenanceFeatureInstance">Provenienzmerkmalsinstanz</a>
   <h3>Object Properties</h3>
   <a href="#affectedPerson">affectedPerson</a>
   <a href="#author">author</a>
@@ -85,7 +141,7 @@
 
     <div class="onto-content">
   <h1>Stefan Zweig Digital Nachlass-Ontologie</h1>
-  <div class="onto-version">Version 2.1.0 · Namespace: <code>https://gams.uni-graz.at/o:szd.ontology#</code></div>
+  <div class="onto-version">Version 2.1.1 | Namespace: <code>https://gams.uni-graz.at/o:szd.ontology#</code></div>
   <p><a href="visualize.html">Interaktive Visualisierung</a></p>
   <div class="badge-row">
     <span class="badge badge-rico">RiC-O</span>     <span class="badge badge-lrm">LRM</span>     <span class="badge badge-crm">CRM</span>     <span class="badge badge-skos">SKOS</span>     <span class="badge badge-foaf">FOAF</span>     <span class="badge badge-schema">Schema.org</span>     <span class="badge badge-dc">Dublin Core</span>
@@ -145,11 +201,10 @@
     surrogates (METS objects, IIIF manifests, facsimiles).
     The <strong>Work Layer</strong> maps intellectual creations through the
     WEMI hierarchy (Work&ndash;Expression&ndash;Manifestation&ndash;Item).
-    The <strong>Agents Layer</strong> covers persons and organisations.
+    The <strong>Agents Layer</strong> covers persons, organisations, and holding repositories.
     The <strong>Biography &amp; Events Layer</strong> captures life-timeline
     events such as births, deaths, journeys, and encounters.
-    The <strong>Places Layer</strong> distinguishes geographic locations from
-    repositories and places of origin.
+    The <strong>Places Layer</strong> models geographic places.
     Finally, the <strong>Provenance Layer</strong> traces the ownership chain
     of archival objects. These layers are connected through shared properties
     so that, for example, a manuscript (Archival) can be linked to the work it
@@ -166,11 +221,10 @@
     digitale Surrogate (METS-Objekte, IIIF-Manifeste, Faksimiles).
     Die <strong>Werkschicht</strong> beschreibt intellektuelle Schöpfungen über
     die WEMI-Hierarchie (Werk&ndash;Expression&ndash;Manifestation&ndash;Exemplar).
-    Die <strong>Akteursschicht</strong> umfasst Personen und Organisationen.
+    Die <strong>Akteursschicht</strong> umfasst Personen, Organisationen und Aufbewahrungsorte als Verwahrer.
     Die <strong>Biographie- und Ereignisschicht</strong> erfasst Lebensereignisse
     wie Geburt, Tod, Reisen und Begegnungen.
-    Die <strong>Ortsschicht</strong> unterscheidet geographische Orte von
-    Aufbewahrungsorten und Entstehungsorten.
+    Die <strong>Ortsschicht</strong> modelliert geographische Orte.
     Die <strong>Provenienzschicht</strong> zeichnet die Besitzkette von
     Archivalien nach. Die Schichten sind über gemeinsame Properties verbunden.
   </p>
@@ -372,7 +426,7 @@
   <div class="entity-name">szdo:Book</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#Book</div>
   <div class="entity-labels"><span class="label-de">DE: Buch</span> <span class="label-en">EN: Book</span></div>
-  <div class="entity-comment"><span class="de-only">Buch aus Stefan Zweigs rekonstruierter Privatbibliothek.</span> <span class="en-only comment-en">Book from Stefan Zweig&#x27;s reconstructed personal library: an exemplar (LRM item) of a published manifestation that is at the same time a member of an archival record set.</span></div>
+  <div class="entity-comment"><span class="de-only">Buch aus Stefan Zweigs rekonstruierter Privatbibliothek.</span> <span class="en-only comment-en">Book from Stefan Zweig&#x27;s reconstructed personal library: an exemplar (LRM-E5 Item) and physical carrier (nachlass:Book / rico:Instantiation) of a published manifestation. Keeps rdfs:subClassOf szdo:Record as a GAMS-level compatibility bridge for o:szd.bibliothek (where live entries use szdo:isPartOf and szdo:RecordInstanceShape); the generic RiC-O extension (nachlass:Book) separates carrier (rico:Instantiation + lrm:E5) from record content (rico:Record).</span></div>
   <table class="prop-table">
     <tr><th>Subclass of</th><td><a href="#Record"><code>szdo:Record</code></a> , <a href="#Item"><code>szdo:Item</code></a> , <a href="https://w3id.org/nachlass#Book" target="_blank"><code>Book</code></a></td></tr>
   </table>
@@ -469,6 +523,7 @@
     <tr><td><a href="#hasManifestation"><code>hasManifestation</code></a></td><td>hat Manifestation</td><td><a href="#Manifestation"><code>szdo:Manifestation</code></a></td></tr>
     <tr><td><a href="#hasManuscriptWitness"><code>hasManuscriptWitness</code></a></td><td>hat Manuskriptzeugen</td><td><code>RiC-O:RecordResource</code> <span class="badge badge-rico">RiC-O</span></td></tr>
     <tr><td><a href="#hasPart"><code>hasPart</code></a></td><td>hat Teil</td><td><a href="#WorkIndexEntry"><code>szdo:WorkIndexEntry</code></a></td></tr>
+    <tr><td><a href="#isAdaptationOf"><code>isAdaptationOf</code></a></td><td>ist Adaption von</td><td><a href="#WorkIndexEntry"><code>szdo:WorkIndexEntry</code></a></td></tr>
     <tr><td><a href="#isPartOfWork"><code>isPartOfWork</code></a></td><td>ist Teil von Werk</td><td><a href="#WorkIndexEntry"><code>szdo:WorkIndexEntry</code></a></td></tr>
     <tr><td><a href="#isSubjectOf"><code>isSubjectOf</code></a></td><td>wird behandelt in</td><td><a href="#SecondaryLiterature"><code>szdo:SecondaryLiterature</code></a></td></tr>
   </table>
@@ -485,7 +540,6 @@
   <table class="prop-table">
     <tr><th>Property</th><th>Label</th><th>Range</th></tr>
     <tr><td><a href="#composer"><code>composer</code></a></td><td>hat Komponist</td><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
-    <tr><td><a href="#isAdaptationOf"><code>isAdaptationOf</code></a></td><td>ist Adaption von</td><td><a href="#WorkIndexEntry"><code>szdo:WorkIndexEntry</code></a></td></tr>
     <tr><td><a href="#isTranslationOf"><code>isTranslationOf</code></a></td><td>ist Übersetzung von</td><td><a href="#Expression"><code>szdo:Expression</code></a></td></tr>
     <tr><td><a href="#translator"><code>translator</code></a></td><td>hat Übersetzer</td><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
   </table>
@@ -585,12 +639,6 @@
     <tr><th>Subclass of</th><td><a href="#WorkIndexEntry"><code>szdo:WorkIndexEntry</code></a></td></tr>
   </table>
 </div>
-<div class="entity-card" id="TranslationWork">
-  <div class="entity-name">szdo:TranslationWork</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#TranslationWork</div>
-  <div class="entity-labels"><span class="label-de">DE: Übersetzungswerk</span> <span class="label-en">EN: Translation Work</span></div>
-  <div class="entity-comment"><span class="de-only">Zweigs Übersetzungen von Werken anderer Autoren (Verlaine, Verhaeren, etc.).</span> <span class="en-only comment-en">Deprecated: a translation is not a work of its own but an expression of the translated work. Successor: szdo:Expression, linked to the original expression with szdo:isTranslationOf and to Zweig with szdo:translator. Zweig&#x27;s translations of works by other authors (Verlaine, Verhaeren, etc.).</span></div>
-</div>
 <div class="entity-card" id="ForewordAfterword">
   <div class="entity-name">szdo:ForewordAfterword</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#ForewordAfterword</div>
@@ -645,6 +693,15 @@
   <div class="entity-comment"><span class="de-only">Institution, Verlag, Archiv, Bibliothek. Entspricht den Einträgen des Organisationsindex SZDORG.</span> <span class="en-only comment-en">Institution, publisher, archive, library. Corresponds to the entries of the organisation index SZDORG.</span></div>
   <table class="prop-table">
     <tr><th>Subclass of</th><td><a href="#Agent"><code>szdo:Agent</code></a> , <code>RiC-O:CorporateBody</code> <span class="badge badge-rico">RiC-O</span> , <code>CRM:E74_Group</code> <span class="badge badge-crm">CRM</span> , <code>FOAF:Organization</code> <span class="badge badge-foaf">FOAF</span> , <a href="https://w3id.org/nachlass#Organisation" target="_blank"><code>Organisation</code></a></td></tr>
+  </table>
+</div>
+<div class="entity-card" id="Location">
+  <div class="entity-name">szdo:Location</div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#Location</div>
+  <div class="entity-labels"><span class="label-de">DE: Aufbewahrungsort</span> <span class="label-en">EN: Repository</span></div>
+  <div class="entity-comment"><span class="de-only">Archiv, Bibliothek, Museum oder Privatbesitz als Verwahrer von Nachlassobjekten. Entspricht den Einträgen der Standortliste SZDSTA.</span> <span class="en-only comment-en">Archive, library, museum or private owner holding estate objects. Corresponds to the entries of the repository list SZDSTA. A holder in the sense of rico:hasOrHadHolder, hence an agent (rico:Agent) and not a place; its city is linked with rico:agentHasOrHadLocation to a szdo:GeographicalPlace.</span></div>
+  <table class="prop-table">
+    <tr><th>Subclass of</th><td><a href="#Agent"><code>szdo:Agent</code></a> , <a href="https://w3id.org/nachlass#Repository" target="_blank"><code>Repository</code></a></td></tr>
   </table>
 </div>
   <h2 id="section-biography"><span class="de-only">Biographie &amp; Ereignisse</span><span class="en-only">Biography &amp; Events</span></h2>
@@ -754,24 +811,6 @@
     <tr><th>Subclass of</th><td><a href="#Place"><code>szdo:Place</code></a> , <a href="https://w3id.org/nachlass#GeographicalPlace" target="_blank"><code>GeographicalPlace</code></a></td></tr>
   </table>
 </div>
-<div class="entity-card" id="Location">
-  <div class="entity-name">szdo:Location</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#Location</div>
-  <div class="entity-labels"><span class="label-de">DE: Aufbewahrungsort</span> <span class="label-en">EN: Repository</span></div>
-  <div class="entity-comment"><span class="de-only">Archiv, Bibliothek, Museum oder Privatbesitz als Verwahrer von Nachlassobjekten. Entspricht den Einträgen der Standortliste SZDSTA.</span> <span class="en-only comment-en">Archive, library, museum or private owner holding estate objects. Corresponds to the entries of the repository list SZDSTA. A holder in the sense of rico:hasOrHadHolder, hence an agent (rico:Agent) and not a place; its city is linked with rico:agentHasOrHadLocation to a szdo:GeographicalPlace.</span></div>
-  <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#Agent"><code>szdo:Agent</code></a> , <a href="https://w3id.org/nachlass#Repository" target="_blank"><code>Repository</code></a></td></tr>
-  </table>
-</div>
-<div class="entity-card" id="PlaceOfOrigin">
-  <div class="entity-name">szdo:PlaceOfOrigin</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#PlaceOfOrigin</div>
-  <div class="entity-labels"><span class="label-de">DE: Entstehungsort</span> <span class="label-en">EN: Place of Origin</span></div>
-  <div class="entity-comment"><span class="de-only">Ort, an dem ein Objekt oder Werk geschaffen wurde.</span> <span class="en-only comment-en">Deprecated: being a place of origin is a role of a place, not a kind of place. Successor: szdo:hasPlaceOfOrigin with a szdo:Place.</span></div>
-  <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#Place"><code>szdo:Place</code></a> , <a href="https://w3id.org/nachlass#PlaceOfOrigin" target="_blank"><code>PlaceOfOrigin</code></a></td></tr>
-  </table>
-</div>
   <h2 id="section-provenance"><span class="de-only">Provenienz</span><span class="en-only">Provenance</span></h2>
 <div class="entity-card" id="ProvenanceEvent">
   <div class="entity-name">szdo:ProvenanceEvent</div>
@@ -792,9 +831,9 @@
   <div class="entity-name">szdo:ProvenanceFeatureInstance</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#ProvenanceFeatureInstance</div>
   <div class="entity-labels"><span class="label-de">DE: Provenienzmerkmalsinstanz</span> <span class="label-en">EN: Provenance Feature Instance</span></div>
-  <div class="entity-comment"><span class="de-only">Konkretes Provenienzmerkmal an einem Objekt (Stempel, Exlibris, Marginalie, etc.). Verknüpft mit szdg:ProvenanceFeature (SKOS).</span> <span class="en-only comment-en">Concrete provenance feature on an object (stamp, bookplate, marginalia, etc.). Linked to a narrower concept of szdg:ProvenanceFeature (SKOS). The observed feature belongs to layer A; its interpretation (who placed it, what it proves) belongs to the assertion layer (https://w3id.org/nachlass/assertion#).</span></div>
+  <div class="entity-comment"><span class="de-only">Konkretes physisches Provenienzmerkmal an einem Objekt (Stempel, Exlibris, Marginalie, etc.; CIDOC CRM E25 Human-Made Feature / E37 Mark). Verknüpft mit szdg:ProvenanceFeature (SKOS).</span> <span class="en-only comment-en">Concrete physical provenance feature on an object (stamp, bookplate, marginalia, etc.), modelled as crm:E25_Human-Made_Feature (such as crm:E37_Mark) on layer A and linked to a narrower concept of szdg:ProvenanceFeature (SKOS). Attribution and interpretation acts (who placed it, what it proves) belong to the assertion layer (https://w3id.org/nachlass/assertion#).</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><code>CRM:E13_Attribute_Assignment</code> <span class="badge badge-crm">CRM</span> , <a href="https://w3id.org/nachlass#ProvenanceFeatureInstance" target="_blank"><code>ProvenanceFeatureInstance</code></a></td></tr>
+    <tr><th>Subclass of</th><td><code>CRM:E25_Human-Made_Feature</code> <span class="badge badge-crm">CRM</span> , <a href="https://w3id.org/nachlass#ProvenanceFeatureInstance" target="_blank"><code>ProvenanceFeatureInstance</code></a></td></tr>
   </table>
   <h4 class="properties-heading">Properties</h4>
   <table class="prop-table">
@@ -1082,10 +1121,10 @@
   <div class="entity-name">szdo:isAdaptationOf</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#isAdaptationOf</div>
   <div class="entity-labels"><span class="label-de">DE: ist Adaption von</span> <span class="label-en">EN: is adaptation of</span></div>
-  <div class="entity-comment"><span class="de-only">Verfilmung, Vertonung, Dramatisierung eines Werks.</span> <span class="en-only comment-en">Links an adapting expression (film, setting, dramatisation) to the adapted work. Between the two works, LRM states this as lrm:R22 (is a transformation of).</span></div>
+  <div class="entity-comment"><span class="de-only">Verfilmung, Vertonung, Dramatisierung als abgeleitetes Werk eines Vorlagewerks.</span> <span class="en-only comment-en">Links an adapting work (film, setting, dramatisation) to the adapted work, aligned to lrm:R22 (is a transformation of).</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Object Property</td></tr>
-    <tr><th>Domain</th><td><a href="#Expression"><code>szdo:Expression</code></a></td></tr>
+    <tr><th>Domain</th><td><a href="#WorkIndexEntry"><code>szdo:WorkIndexEntry</code></a></td></tr>
     <tr><th>Range</th><td><a href="#WorkIndexEntry"><code>szdo:WorkIndexEntry</code></a></td></tr>
   </table>
 </div>
@@ -1226,9 +1265,10 @@
   <div class="entity-name">szdo:scribalHand</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#scribalHand</div>
   <div class="entity-labels"><span class="label-de">DE: hat Schreiberhand</span> <span class="label-en">EN: has scribal hand</span></div>
-  <div class="entity-comment"><span class="de-only">Person, deren Handschrift auf dem Dokument identifiziert wurde.</span> <span class="en-only comment-en">Person whose handwriting has been identified on the document, a contributor to the production of its instantiation in the sense of rico:hasCreator.</span></div>
+  <div class="entity-comment"><span class="de-only">Person, deren Handschrift auf dem Textzeugen identifiziert wurde.</span> <span class="en-only comment-en">Person whose handwriting has been identified on a physical or digital instantiation, a contributor to the production of its carrier in the sense of rico:hasCreator.</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Object Property</td></tr>
+    <tr><th>Domain</th><td><code>RiC-O:Instantiation</code> <span class="badge badge-rico">RiC-O</span></td></tr>
     <tr><th>Range</th><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
   </table>
 </div>
@@ -1238,7 +1278,7 @@
   <div class="entity-labels"><span class="label-de">DE: siehe auch</span> <span class="label-en">EN: see also</span></div>
   <div class="entity-comment"><span class="de-only">Allgemeine Querverknüpfung zwischen verwandten Ressourcen.</span> <span class="en-only comment-en">General cross-reference between related resources.</span></div>
   <table class="prop-table">
-    <tr><th>Type</th><td>Object Property · Symmetric</td></tr>
+    <tr><th>Type</th><td>Object Property, Symmetric</td></tr>
     <tr><th>Domain</th><td><code>rdfs:Resource</code></td></tr>
     <tr><th>Range</th><td><code>rdfs:Resource</code></td></tr>
   </table>
@@ -1367,9 +1407,10 @@
   <div class="entity-name">szdo:dateOfCreation</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#dateOfCreation</div>
   <div class="entity-labels"><span class="label-de">DE: Entstehungsdatum</span> <span class="label-en">EN: Date of Creation</span></div>
+  <div class="entity-comment"><span class="en-only comment-en">ISO 8601 or EDTF date string; partial dates allowed.</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Datatype Property</td></tr>
-    <tr><th>Range</th><td><code>xsd:string</code></td></tr>
+    <tr><th>Range</th><td><code>rdfs:Literal</code></td></tr>
   </table>
 </div>
 <div class="entity-card" id="dateOfPublication">
@@ -1836,7 +1877,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>&copy; 2026 Stefan Zweig Digital · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a> · Generated from <a href="szd-ontology.ttl">szd-ontology.ttl</a></p>
+      <p>&copy; 2026 Stefan Zweig Digital | <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a> | Generated from <a href="szd-ontology.ttl">szd-ontology.ttl</a></p>
     </div>
   </footer>
   <script>

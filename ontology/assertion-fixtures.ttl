@@ -18,12 +18,16 @@
 # dating case of the TEI specification; the values are illustrative.
 
 fx:person a prov:Person ; rdfs:label "fixture reviewer" .
+fx:org a prov:Organization ; rdfs:label "fixture organisation" .
+fx:not-a-concept a prov:Entity ; rdfs:label "fixture non-concept entity" .
 fx:llm a nla:LLMAgent ; rdfs:label "fixture LLM agent" .
 fx:rule a nla:RuleProgram ; rdfs:label "fixture exact identifier match" ; nla:validatedBy fx:person .
+fx:org-validated-rule a nla:RuleProgram ; rdfs:label "fixture rule validated by org" ; nla:validatedBy fx:org .
 fx:unvalidated-rule a nla:RuleProgram ; rdfs:label "fixture fuzzy title match" .
 
 fx:llm-run a nla:Run ; prov:wasAssociatedWith fx:llm .
 fx:rule-run a nla:Run ; prov:wasAssociatedWith fx:rule .
+fx:org-validated-run a nla:Run ; prov:wasAssociatedWith fx:org-validated-rule .
 fx:unvalidated-run a nla:Run ; prov:wasAssociatedWith fx:unvalidated-rule .
 fx:mixed-run a nla:Run ; prov:wasAssociatedWith fx:rule , fx:llm .
 
@@ -31,6 +35,7 @@ fx:projects
     rdfs:comment "https://example.org/nachlass-assertion-fixture/letter-B1.124 https://gams.uni-graz.at/o:szd.ontology#when 1931-03" ,
                  "https://example.org/nachlass-assertion-fixture/letter-X https://gams.uni-graz.at/o:szd.ontology#when 1929" ,
                  "https://example.org/nachlass-assertion-fixture/letter-Y https://gams.uni-graz.at/o:szd.ontology#when 1940" ,
+                 "https://example.org/nachlass-assertion-fixture/letter-T https://gams.uni-graz.at/o:szd.ontology#when 1932" ,
                  "https://example.org/nachlass-assertion-fixture/work-1 https://w3id.org/nachlass#hasBibliographicRecord https://example.org/nachlass-assertion-fixture/record-1" .
 
 
@@ -107,6 +112,37 @@ fx:valid-range a nla:Assertion ;
     nla:earliest "1934-01" ; nla:latest "1934-06" ;
     nla:status findbuch:status-confirmed ; prov:wasGeneratedBy fx:llm-run .
 fx:review-6 a nla:Review ; nla:reviews fx:valid-range ; nla:verdict nla:supports ;
+    prov:wasAssociatedWith fx:person .
+
+# Transitive superseding (confirmed <- proposal <- confirmed): only latest projects.
+fx:valid-trans-1 a nla:Assertion ;
+    nla:about fx:letter-T ; nla:property szdo:when ; nla:value "1930" ;
+    nla:status findbuch:status-confirmed ; prov:wasGeneratedBy fx:llm-run .
+fx:review-trans-1 a nla:Review ; nla:reviews fx:valid-trans-1 ; nla:verdict nla:supports ;
+    prov:wasAssociatedWith fx:person .
+fx:valid-trans-2 a nla:Assertion ;
+    nla:about fx:letter-T ; nla:property szdo:when ; nla:value "1931" ;
+    nla:supersedes fx:valid-trans-1 ;
+    nla:status findbuch:status-proposal ; prov:wasGeneratedBy fx:llm-run .
+fx:valid-trans-3 a nla:Assertion ;
+    nla:about fx:letter-T ; nla:property szdo:when ; nla:value "1932" ;
+    nla:supersedes fx:valid-trans-2 ;
+    nla:status findbuch:status-confirmed ; prov:wasGeneratedBy fx:llm-run .
+fx:review-trans-3 a nla:Review ; nla:reviews fx:valid-trans-3 ; nla:verdict nla:supports ;
+    prov:wasAssociatedWith fx:person .
+
+# Confirmed Gap retraction (confirmed <- confirmed Gap): 0 triples projected.
+fx:valid-retracted-orig a nla:Assertion ;
+    nla:about fx:letter-R ; nla:property szdo:when ; nla:value "1935" ;
+    nla:status findbuch:status-confirmed ; prov:wasGeneratedBy fx:llm-run .
+fx:review-retract-1 a nla:Review ; nla:reviews fx:valid-retracted-orig ; nla:verdict nla:supports ;
+    prov:wasAssociatedWith fx:person .
+fx:valid-retracted-gap a nla:Gap ;
+    nla:about fx:letter-R ; nla:property szdo:when ;
+    nla:gapKind findbuch:gapKind-absenceStated ;
+    nla:supersedes fx:valid-retracted-orig ;
+    nla:status findbuch:status-confirmed ; prov:wasGeneratedBy fx:llm-run .
+fx:review-retract-2 a nla:Review ; nla:reviews fx:valid-retracted-gap ; nla:verdict nla:supports ;
     prov:wasAssociatedWith fx:person .
 
 
@@ -251,3 +287,33 @@ fx:invalid-person-and-software a prov:Person , nla:LLMAgent ;
 fx:invalid-object-level a szdo:Record ;
     fx:expects "Deprecated" ;
     szdo:certainty "high" .
+
+# Regression guards against RDFS-inference masking (require inference="none")
+
+fx:invalid-rule-validated-by-org a nla:Assertion ;
+    fx:expects "Status confirmedByRule requires" ;
+    nla:about fx:work-1 ; nla:property nachlass:hasBibliographicRecord ; nla:object fx:record-4 ;
+    nla:status findbuch:status-confirmedByRule ; prov:wasGeneratedBy fx:org-validated-run .
+
+fx:invalid-relation-kind a nla:Assertion ;
+    fx:expects "skos:Concept" ;
+    nla:about fx:work-1 ; nla:property nachlass:hasBibliographicRecord ; nla:object fx:record-5 ;
+    nla:relationKind fx:not-a-concept ;
+    nla:status findbuch:status-proposal ; prov:wasGeneratedBy fx:llm-run .
+
+fx:invalid-review-of-layer-a a nla:Review ;
+    fx:expects "assesses exactly one assertion" ;
+    nla:reviews fx:letter-B1.124 ; nla:verdict nla:supports ;
+    prov:wasAssociatedWith fx:person .
+
+fx:invalid-supersedes-cycle a nla:Assertion ;
+    fx:expects "nla:supersedes must be acyclic" ;
+    nla:about fx:letter-C ; nla:property szdo:when ; nla:value "1931" ;
+    nla:supersedes fx:invalid-supersedes-cycle-b ;
+    nla:status findbuch:status-proposal ; prov:wasGeneratedBy fx:llm-run .
+
+fx:invalid-supersedes-cycle-b a nla:Assertion ;
+    fx:expects "nla:supersedes must be acyclic" ;
+    nla:about fx:letter-C ; nla:property szdo:when ; nla:value "1932" ;
+    nla:supersedes fx:invalid-supersedes-cycle ;
+    nla:status findbuch:status-proposal ; prov:wasGeneratedBy fx:llm-run .

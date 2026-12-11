@@ -1,0 +1,40 @@
+@prefix szdo: <https://gams.uni-graz.at/o:szd.ontology#> .
+@prefix fx:   <https://example.org/szd-instance-negative-fixture/> .
+
+# Negative instance fixtures for Stage 3 SHACL validation (szd-shapes.ttl).
+#
+# Each fx:invalid-* resource has one mis-typed object that RDFS inference
+# (rdfs:range) used to mask silently. Under inference="none", every case must
+# raise a sh:Violation matching its fx:expects substring, and no other resource
+# may raise a Violation.
+
+fx:good-collection a szdo:CorrespondenceCollection ;
+    szdo:title "Korrespondenzen"@de .
+
+fx:bad-person a szdo:Person ;
+    szdo:surname "Mustermann" .
+
+fx:bad-place a szdo:Place .
+
+fx:invalid-estate-contains-person a szdo:Estate ;
+    fx:expects "An Estate instance must contain at least one Collection." ;
+    szdo:contains fx:bad-person .
+
+fx:invalid-record-partof-person a szdo:Manuscript ;
+    fx:expects "Every Record, Ensemble and BundleOfCorrespondence must be part of a record set" ;
+    szdo:signature "TEST/1" ;
+    szdo:isPartOf fx:bad-person .
+
+fx:invalid-bundle-sender-place a szdo:BundleOfCorrespondence ;
+    fx:expects "Every BundleOfCorrespondence must have a sender." ;
+    szdo:signature "TEST/2" ;
+    szdo:isPartOf fx:good-collection ;
+    szdo:sender fx:bad-place ;
+    szdo:receiver fx:bad-person .
+
+fx:invalid-bundle-receiver-place a szdo:BundleOfCorrespondence ;
+    fx:expects "Every BundleOfCorrespondence must have a receiver." ;
+    szdo:signature "TEST/3" ;
+    szdo:isPartOf fx:good-collection ;
+    szdo:sender fx:bad-person ;
+    szdo:receiver fx:bad-place .

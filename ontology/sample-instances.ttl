@@ -52,6 +52,9 @@ gams:o:szd.werke a szdo:WorksCollection ;
 
 # --- Correspondence collection ---
 
+gams:o:szd.korrespondenzen a szdo:CorrespondenceCollection ;
+    szdo:title "Korrespondenzen"@de , "Correspondence"@en .
+
 # SZDKOR.1: 1 Korrespondenzstück AN Stefan Zweig
 <https://gams.uni-graz.at/o:szd.korrespondenzen#SZDKOR.1> a szdo:BundleOfCorrespondence ;
     szdo:title "1 Korrespondenzstück AN Stefan Zweig"@de ;
@@ -111,6 +114,9 @@ gams:o:szd.werke a szdo:WorksCollection ;
     szdo:surname "Albert-Lasard" .
 
 # --- Library collection ---
+
+gams:o:szd.bibliothek a szdo:LibraryCollection ;
+    szdo:title "Bibliothek"@de , "Library"@en .
 
 # SZDBIB.1: Der goldene Pfad : eine Botschaft der Liebe und Selbstentäuß
 <https://gams.uni-graz.at/o:szd.bibliothek#SZDBIB.1> a szdo:Book ;

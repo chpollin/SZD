@@ -33,9 +33,9 @@
 
 <https://gams.uni-graz.at/o:szd.ontology>
     a owl:Ontology ;
-    owl:versionInfo "2.1.0" ;
-    owl:versionIRI <https://gams.uni-graz.at/o:szd.ontology/2.1.0> ;
-    owl:priorVersion <https://gams.uni-graz.at/o:szd.ontology/2.0.0> ;
+    owl:versionInfo "2.1.1" ;
+    owl:versionIRI <https://gams.uni-graz.at/o:szd.ontology/2.1.1> ;
+    owl:priorVersion <https://gams.uni-graz.at/o:szd.ontology/2.1.0> ;
     owl:incompatibleWith <https://gams.uni-graz.at/o:szd.ontology/1.2.0> ;
     dcterms:title "Stefan Zweig Digital Nachlass-Ontologie"@de ,
                   "Stefan Zweig Digital Estate Ontology"@en ;
@@ -49,7 +49,8 @@
     owl:imports <https://www.ica.org/standards/RiC/ontology> ,
                <https://w3id.org/nachlass> ;
     owl:backwardCompatibleWith <https://gams.uni-graz.at/o:szd.ontology/0.x> ,
-               <https://gams.uni-graz.at/o:szd.ontology/2.0.0> ;
+               <https://gams.uni-graz.at/o:szd.ontology/2.0.0> ,
+               <https://gams.uni-graz.at/o:szd.ontology/2.1.0> ;
     rdfs:isDefinedBy <https://chpollin.github.io/SZD/ontology/> ;
     rdfs:seeAlso <https://stefanzweig.digital> ;
     rdfs:comment
@@ -68,7 +69,13 @@ szdo:WorkIndexEntry denotes the work, szdo:TranslationWork is deprecated in favo
 szdo:Book is also an LRM item.
 Agent, person, organisation and place classes are subclasses of their RiC-O counterparts instead of equivalents, szdo:PlaceOfOrigin is deprecated, previous and subsequent owners are aligned to crm:P23 and crm:P22, and METS and IIIF documents are digital surrogate documents instead of instantiations.
 Ranges that used SKOS concepts as classes now use skos:Concept, and szdo:certainty and szdo:dateEvidence are deprecated in favour of the assertion layer.
-szdo terms are linked to their nachlass: counterparts by subclass and subproperty axioms."""@en .
+szdo terms are linked to their nachlass: counterparts by subclass and subproperty axioms."""@en ,
+        """Version 2.1.1 mirrors nachlass-ontology v0.3.1 without renaming or removing any identifier:
+szdo:ProvenanceFeatureInstance is aligned to crm:E25_Human-Made_Feature (with szdo:hasProvenanceFeature subproperty of crm:P56_bears_feature and szdo:hasFeatureType subproperty of crm:P2_has_type).
+szdo:scribalHand restricts its domain to rico:Instantiation (via nachlass:Instantiation).
+IFLA LRMer alignments are added for isTranslationOf (lrm:R24), isReprintOf (lrm:R27i), hasPublisher (lrm:R7), isSubjectOf (lrm:R12i), and isAdaptationOf (lrm:R22, domain corrected to szdo:WorkIndexEntry).
+szdo:dateOfCreation uses range rdfs:Literal, consistent with all other date properties.
+szdo:Book retains szdo:Record as a documented GAMS compatibility bridge for o:szd.bibliothek alongside szdo:Item and nachlass:Book (which separates carrier from record in the generic RiC-O extension)."""@en .
 
 
 # =============================================================================
@@ -249,7 +256,7 @@ szdo:Book
     rdfs:label "Buch"@de , "Book"@en ;
     rdfs:comment
         "Buch aus Stefan Zweigs rekonstruierter Privatbibliothek."@de ,
-        "Book from Stefan Zweig's reconstructed personal library: an exemplar (LRM item) of a published manifestation that is at the same time a member of an archival record set."@en .
+        "Book from Stefan Zweig's reconstructed personal library: an exemplar (LRM-E5 Item) and physical carrier (nachlass:Book / rico:Instantiation) of a published manifestation. Keeps rdfs:subClassOf szdo:Record as a GAMS-level compatibility bridge for o:szd.bibliothek (where live entries use szdo:isPartOf and szdo:RecordInstanceShape); the generic RiC-O extension (nachlass:Book) separates carrier (rico:Instantiation + lrm:E5) from record content (rico:Record)."@en .
 
 szdo:PersonalDocument
     a owl:Class ;
@@ -613,11 +620,11 @@ szdo:ProvenanceEvent
 
 szdo:ProvenanceFeatureInstance
     a owl:Class ;
-    rdfs:subClassOf crm:E13_Attribute_Assignment , nachlass:ProvenanceFeatureInstance ;
+    rdfs:subClassOf crm:E25_Human-Made_Feature , nachlass:ProvenanceFeatureInstance ;
     rdfs:label "Provenienzmerkmalsinstanz"@de , "Provenance Feature Instance"@en ;
     rdfs:comment
-        "Konkretes Provenienzmerkmal an einem Objekt (Stempel, Exlibris, Marginalie, etc.). Verknüpft mit szdg:ProvenanceFeature (SKOS)."@de ,
-        "Concrete provenance feature on an object (stamp, bookplate, marginalia, etc.). Linked to a narrower concept of szdg:ProvenanceFeature (SKOS). The observed feature belongs to layer A; its interpretation (who placed it, what it proves) belongs to the assertion layer (https://w3id.org/nachlass/assertion#)."@en .
+        "Konkretes physisches Provenienzmerkmal an einem Objekt (Stempel, Exlibris, Marginalie, etc.; CIDOC CRM E25 Human-Made Feature / E37 Mark). Verknüpft mit szdg:ProvenanceFeature (SKOS)."@de ,
+        "Concrete physical provenance feature on an object (stamp, bookplate, marginalia, etc.), modelled as crm:E25_Human-Made_Feature (such as crm:E37_Mark) on layer A and linked to a narrower concept of szdg:ProvenanceFeature (SKOS). Attribution and interpretation acts (who placed it, what it proves) belong to the assertion layer (https://w3id.org/nachlass/assertion#)."@en .
 
 szdo:Extent
     a owl:Class ;
@@ -761,30 +768,30 @@ szdo:isSubjectOf
     rdfs:comment "Verknüpft ein Werk mit Sekundärliteratur darüber."@de ;
     rdfs:domain szdo:WorkIndexEntry ;
     rdfs:range szdo:SecondaryLiterature ;
-    rdfs:subPropertyOf nachlass:isSubjectOf .
+    rdfs:subPropertyOf lrm:R12i , nachlass:isSubjectOf .
 
 szdo:isTranslationOf
     a owl:ObjectProperty ;
     rdfs:label "ist Übersetzung von"@de , "is translation of"@en ;
     rdfs:domain szdo:Expression ;
     rdfs:range szdo:Expression ;
-    rdfs:subPropertyOf nachlass:isTranslationOf .
+    rdfs:subPropertyOf lrm:R24 , nachlass:isTranslationOf .
 
 szdo:isReprintOf
     a owl:ObjectProperty ;
     rdfs:label "ist Nachdruck von"@de , "is reprint of"@en ;
     rdfs:domain szdo:Manifestation ;
     rdfs:range szdo:Manifestation ;
-    rdfs:subPropertyOf nachlass:isReprintOf .
+    rdfs:subPropertyOf lrm:R27i , nachlass:isReprintOf .
 
 szdo:isAdaptationOf
     a owl:ObjectProperty ;
     rdfs:label "ist Adaption von"@de , "is adaptation of"@en ;
-    rdfs:comment "Verfilmung, Vertonung, Dramatisierung eines Werks."@de ,
-                 "Links an adapting expression (film, setting, dramatisation) to the adapted work. Between the two works, LRM states this as lrm:R22 (is a transformation of)."@en ;
-    rdfs:domain szdo:Expression ;
+    rdfs:comment "Verfilmung, Vertonung, Dramatisierung als abgeleitetes Werk eines Vorlagewerks."@de ,
+                 "Links an adapting work (film, setting, dramatisation) to the adapted work, aligned to lrm:R22 (is a transformation of)."@en ;
+    rdfs:domain szdo:WorkIndexEntry ;
     rdfs:range szdo:WorkIndexEntry ;
-    rdfs:subPropertyOf nachlass:isAdaptationOf .
+    rdfs:subPropertyOf lrm:R22 , nachlass:isAdaptationOf .
 
 szdo:seeAlso
     a owl:ObjectProperty , owl:SymmetricProperty ;
@@ -880,9 +887,9 @@ szdo:scribalHand
     a owl:ObjectProperty ;
     rdfs:subPropertyOf szdo:partyInvolved , rico:hasCreator , nachlass:scribalHand ;
     rdfs:label "hat Schreiberhand"@de , "has scribal hand"@en ;
-    rdfs:comment "Person, deren Handschrift auf dem Dokument identifiziert wurde."@de ,
-                 "Person whose handwriting has been identified on the document, a contributor to the production of its instantiation in the sense of rico:hasCreator."@en ;
-    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation ) ] ;
+    rdfs:comment "Person, deren Handschrift auf dem Textzeugen identifiziert wurde."@de ,
+                 "Person whose handwriting has been identified on a physical or digital instantiation, a contributor to the production of its carrier in the sense of rico:hasCreator."@en ;
+    rdfs:domain rico:Instantiation ;
     rdfs:range szdo:Person .
 
 szdo:affectedPerson
@@ -925,7 +932,7 @@ szdo:hasProvenanceFeature
     rdfs:comment "Verknüpft ein Objekt mit einer konkreten Provenienzmerkmalsinstanz."@de ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation ) ] ;
     rdfs:range szdo:ProvenanceFeatureInstance ;
-    rdfs:subPropertyOf nachlass:hasProvenanceFeature .
+    rdfs:subPropertyOf crm:P56_bears_feature , nachlass:hasProvenanceFeature .
 
 szdo:hasFeatureType
     a owl:ObjectProperty ;
@@ -934,7 +941,7 @@ szdo:hasFeatureType
                  "Links a provenance feature instance to a SKOS concept of the SZD glossary narrower than szdg:ProvenanceFeature. szdg:ProvenanceFeature is a concept, not a class, hence the range skos:Concept; szd-shapes.ttl checks the broader relation."@en ;
     rdfs:domain szdo:ProvenanceFeatureInstance ;
     rdfs:range skos:Concept ;
-    rdfs:subPropertyOf nachlass:hasFeatureType .
+    rdfs:subPropertyOf crm:P2_has_type , nachlass:hasFeatureType .
 
 # -----------------------------------------------------------------------------
 # 7.5 Place and holder relations
@@ -999,7 +1006,7 @@ szdo:hasPublisher
     rdfs:label "hat Verlag"@de , "has publisher"@en ;
     rdfs:domain szdo:Manifestation ;
     rdfs:range szdo:Organisation ;
-    rdfs:subPropertyOf nachlass:hasPublisher .
+    rdfs:subPropertyOf lrm:R7 , nachlass:hasPublisher .
 
 
 # =============================================================================
@@ -1251,8 +1258,9 @@ szdo:dateOfCreation
     a owl:DatatypeProperty ;
     rdfs:subPropertyOf nachlass:dateOfCreation ;
     rdfs:label "Entstehungsdatum"@de , "Date of Creation"@en ;
+    rdfs:comment "ISO 8601 or EDTF date string; partial dates allowed."@en ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation ) ] ;
-    rdfs:range xsd:string .
+    rdfs:range rdfs:Literal .
 
 # -----------------------------------------------------------------------------
 # 8.5 Content properties

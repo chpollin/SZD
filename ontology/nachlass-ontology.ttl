@@ -4,6 +4,7 @@
 @prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
 @prefix foaf:    <http://xmlns.com/foaf/0.1/> .
 @prefix schema:  <https://schema.org/> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
@@ -35,12 +36,15 @@
 
 <https://w3id.org/nachlass>
     a owl:Ontology ;
-    owl:versionInfo "0.3.0" ;
-    owl:versionIRI <https://w3id.org/nachlass/0.3.0> ;
-    owl:priorVersion <https://w3id.org/nachlass/0.2.0> ;
+    owl:versionInfo "0.3.1" ;
+    owl:versionIRI <https://w3id.org/nachlass/0.3.1> ;
+    owl:priorVersion <https://w3id.org/nachlass/0.3.0> ;
+    owl:backwardCompatibleWith <https://w3id.org/nachlass/0.3.0> ;
     owl:incompatibleWith <https://w3id.org/nachlass/0.1.0> ;
-    dcterms:title "Nachlass-Ontologie"@de ,
-                  "Estate Ontology"@en ;
+    dcterms:title "Nachlass-Ontologie: Erweiterung von Records in Contexts für literarische Nachlässe"@de ,
+                  "Nachlass Ontology: A RiC-O Extension for Literary and Personal Archives"@en ;
+    vann:preferredNamespacePrefix "nachlass" ;
+    vann:preferredNamespaceUri "https://w3id.org/nachlass#" ;
     dcterms:description
         "Generische Ontologie zur Beschreibung literarischer und kuenstlerischer Nachlaesse. Modelliert archivalische, bibliographische und biographische Entitaeten und deren Beziehungen. Abgeleitet aus der Stefan Zweig Digital Nachlass-Ontologie (SZDO), generalisiert fuer beliebige Nachlass-Projekte."@de ,
         "Generic ontology for describing literary and artistic estates. Models archival, bibliographic, and biographical entities and their relationships. Derived from the Stefan Zweig Digital Estate Ontology (SZDO), generalized for arbitrary estate projects."@en ;
@@ -62,7 +66,13 @@ nachlass:Extent is a rico:Extent and nachlass:Enclosure a rico:RecordPart instea
 nachlass:Ensemble and nachlass:BundleOfCorrespondence are record sets, the disjointness of record types is removed, and nachlass:RecordSetBasisScheme distinguishes transmitted order, archival arrangement and thematic views.
 nachlass:Book is also an LRM item.
 Agent, person, organisation and place classes are subclasses of their RiC-O counterparts instead of equivalents, nachlass:PlaceOfOrigin is deprecated, and METS and IIIF documents are nachlass:DigitalSurrogateDocument instead of instantiations.
-nachlass:certainty and nachlass:dateEvidence are deprecated in favour of the assertion layer, and nachlass:hasBibliographicRecord links a work, expression or manifestation to an external bibliographic description."""@en .
+nachlass:certainty and nachlass:dateEvidence are deprecated in favour of the assertion layer, and nachlass:hasBibliographicRecord links a work, expression or manifestation to an external bibliographic description."""@en ,
+        """Version 0.3.1 fixes verified external-ontology alignments and domain/range details without renaming or removing any identifier:
+nachlass:ProvenanceFeatureInstance is aligned to crm:E25_Human-Made_Feature (instead of crm:E13_Attribute_Assignment, as attribution acts live on the assertion layer), with nachlass:hasProvenanceFeature as a subproperty of crm:P56_bears_feature and nachlass:hasFeatureType as a subproperty of crm:P2_has_type.
+nachlass:scribalHand restricts its domain to nachlass:Instantiation.
+nachlass:Book subclasses nachlass:Instantiation and nachlass:Item (dropping nachlass:Record to preserve the RiC-O content/carrier split).
+IFLA LRMer alignments are added for isTranslationOf (lrm:R24), isReprintOf (lrm:R27i), hasPublisher (lrm:R7), isSubjectOf (lrm:R12i), and isAdaptationOf (lrm:R22, with domain corrected to nachlass:Work).
+nachlass:dateOfCreation uses range rdfs:Literal, consistent with all other date properties."""@en .
 
 
 # =============================================================================
@@ -196,10 +206,10 @@ nachlass:Autograph
 
 nachlass:Book
     a owl:Class ;
-    rdfs:subClassOf nachlass:Record , nachlass:Item ;
+    rdfs:subClassOf nachlass:Instantiation , nachlass:Item ;
     rdfs:label "Buch"@de , "Book"@en ;
-    rdfs:comment "Buch aus einer rekonstruierten Privatbibliothek."@de ,
-                 "Book from a reconstructed personal library: an exemplar (LRM item) of a published manifestation that is at the same time a member of an archival record set."@en .
+    rdfs:comment "Buch aus einer rekonstruierten Privatbibliothek als physischer Traeger (Instantiation) und Exemplar (LRM-E5)."@de ,
+                 "Book from a reconstructed personal library: a physical carrier (nachlass:Instantiation) and exemplar (LRM-E5 Item) of a published manifestation, respecting the RiC-O separation of information content (rico:Record) and carrier (rico:Instantiation)."@en .
 
 nachlass:PersonalDocument
     a owl:Class ;
@@ -515,11 +525,11 @@ nachlass:ProvenanceEvent
 
 nachlass:ProvenanceFeatureInstance
     a owl:Class ;
-    rdfs:subClassOf crm:E13_Attribute_Assignment ;
+    rdfs:subClassOf crm:E25_Human-Made_Feature ;
     rdfs:label "Provenienzmerkmalsinstanz"@de , "Provenance Feature Instance"@en ;
     rdfs:comment
-        "Konkretes Provenienzmerkmal an einem Objekt (Stempel, Exlibris, Marginalie, etc.)."@de ,
-        "Concrete provenance feature on an object (stamp, bookplate, marginalia, etc.). The observed feature belongs to layer A; its interpretation (who placed it, what it proves) belongs to the assertion layer (https://w3id.org/nachlass/assertion#)."@en .
+        "Konkretes physisches Provenienzmerkmal an einem Objekt (Stempel, Exlibris, Marginalie, etc.; CIDOC CRM E25 Human-Made Feature / E37 Mark)."@de ,
+        "Concrete physical provenance feature on an object (stamp, bookplate, marginalia, etc.), modelled as crm:E25_Human-Made_Feature (such as crm:E37_Mark) on layer A; attribution and interpretation acts (who placed it, what it proves) belong to the assertion layer (https://w3id.org/nachlass/assertion#)."@en .
 
 nachlass:Extent
     a owl:Class ;
@@ -639,26 +649,30 @@ nachlass:isSubjectOf
     a owl:ObjectProperty ;
     rdfs:label "wird behandelt in"@de , "is subject of"@en ;
     rdfs:domain nachlass:Work ;
-    rdfs:range nachlass:SecondaryLiterature .
+    rdfs:range nachlass:SecondaryLiterature ;
+    rdfs:subPropertyOf lrm:R12i .
 
 nachlass:isTranslationOf
     a owl:ObjectProperty ;
     rdfs:label "ist Uebersetzung von"@de , "is translation of"@en ;
     rdfs:domain nachlass:Expression ;
-    rdfs:range nachlass:Expression .
+    rdfs:range nachlass:Expression ;
+    rdfs:subPropertyOf lrm:R24 .
 
 nachlass:isReprintOf
     a owl:ObjectProperty ;
     rdfs:label "ist Nachdruck von"@de , "is reprint of"@en ;
     rdfs:domain nachlass:Manifestation ;
-    rdfs:range nachlass:Manifestation .
+    rdfs:range nachlass:Manifestation ;
+    rdfs:subPropertyOf lrm:R27i .
 
 nachlass:isAdaptationOf
     a owl:ObjectProperty ;
     rdfs:label "ist Adaption von"@de , "is adaptation of"@en ;
-    rdfs:comment "Links an adapting expression (film, setting, dramatisation) to the adapted work. Between the two works, LRM states this as lrm:R22 (is a transformation of)."@en ;
-    rdfs:domain nachlass:Expression ;
-    rdfs:range nachlass:Work .
+    rdfs:comment "Links an adapting work (film, setting, dramatisation) to the adapted work, aligned to lrm:R22 (is a transformation of)."@en ;
+    rdfs:domain nachlass:Work ;
+    rdfs:range nachlass:Work ;
+    rdfs:subPropertyOf lrm:R22 .
 
 nachlass:hasBibliographicRecord
     a owl:ObjectProperty ;
@@ -738,8 +752,8 @@ nachlass:scribalHand
     a owl:ObjectProperty ;
     rdfs:subPropertyOf nachlass:partyInvolved , rico:hasCreator ;
     rdfs:label "hat Schreiberhand"@de , "has scribal hand"@en ;
-    rdfs:comment "Person whose hand wrote the document, a contributor to the production of its instantiation in the sense of rico:hasCreator."@en ;
-    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation ) ] ;
+    rdfs:comment "Person whose hand wrote the instantiation, a contributor to the production of its carrier in the sense of rico:hasCreator."@en ;
+    rdfs:domain nachlass:Instantiation ;
     rdfs:range nachlass:Person .
 
 nachlass:affectedPerson
@@ -776,13 +790,15 @@ nachlass:hasProvenanceFeature
     a owl:ObjectProperty ;
     rdfs:label "hat Provenienzmerkmal"@de , "has provenance feature"@en ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation ) ] ;
-    rdfs:range nachlass:ProvenanceFeatureInstance .
+    rdfs:range nachlass:ProvenanceFeatureInstance ;
+    rdfs:subPropertyOf crm:P56_bears_feature .
 
 nachlass:hasFeatureType
     a owl:ObjectProperty ;
     rdfs:label "hat Merkmaltyp"@de , "has feature type"@en ;
     rdfs:domain nachlass:ProvenanceFeatureInstance ;
-    rdfs:range skos:Concept .
+    rdfs:range skos:Concept ;
+    rdfs:subPropertyOf crm:P2_has_type .
 
 # --- 7.5 Place and holder relations ---
 
@@ -810,7 +826,8 @@ nachlass:hasPublisher
     a owl:ObjectProperty ;
     rdfs:label "hat Verlag"@de , "has publisher"@en ;
     rdfs:domain nachlass:Manifestation ;
-    rdfs:range nachlass:Organisation .
+    rdfs:range nachlass:Organisation ;
+    rdfs:subPropertyOf lrm:R7 .
 
 # --- 7.6 Biographical relations ---
 
@@ -1036,8 +1053,9 @@ nachlass:dateOfPublication
 nachlass:dateOfCreation
     a owl:DatatypeProperty ;
     rdfs:label "Entstehungsdatum"@de , "Date of Creation"@en ;
+    rdfs:comment "ISO 8601 or EDTF date string; partial dates allowed."@en ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation ) ] ;
-    rdfs:range xsd:string .
+    rdfs:range rdfs:Literal .
 
 # --- 8.5 Content properties ---
 
