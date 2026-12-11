@@ -8,12 +8,20 @@ method:
   url: https://dhcraft.org/Promptotyping/
 status: active
 created: 2026-09-18
-updated: 2026-10-13
+updated: 2026-12-11
 ---
 
 # Journal
 
 Work diary of the data repository, one short entry per substantive session, newest first. It records what changed, what was decided and what stayed open at the time. Durable findings stand in the documents listed in the [index](INDEX.md), current open work in the [plan](plan.md). The entries up to the organisation places of 2026-09-24 were written in German and translated on 2026-09-24, and Git keeps their wording.
+
+## 2026-12-11, ontology 2.1.0 and assertion layer
+
+Changed. The object layer (`szdo:` 2.1.0, `nachlass:` 0.3.0) showed no clash in a one-off OWL RL closure over the full RiC-O 1.1, LRMer and CIDOC CRM 7.1.3 vocabularies, whose script is not in the repository. On 2.0.0 the same check had shown collections and works inferred as records, repositories as places and an organisation sender as person and group. Equivalences became subproperties, repositories became agents, Konvolute and correspondence bundles record sets, carriers instantiations, date ranges literals, and LRM alignments use the LRMer element IRIs. The new assertion module `nla:` 0.1.0 holds statements about estate resources with producer, evidence, status and kind of not-knowing, reusing the Findbuch status and gap concepts, and replaces the object-level certainty and date evidence. Its SHACL shapes let only a person confirm, reject or release, and only a rule program a person validated confirm by rule. `validate.py` has a seventh stage with one-fault fixtures and the projection `materialise-confirmed.rq`. An independent review found that the first version let a proposal remove a confirmed fact and any deterministic script confirm by rule; both are fixed and covered by fixtures.
+
+Changed. The 119 Klawiter links of the title matcher stood in `ontology/reconciliation.ttl` as facts. An LLM agent compared titles and descriptions on 2026-12-11 and judged 61 of the 109 manifestation links plausible, 28 doubtful and 20 wrong. Of the 10 secondary-literature links it found 8 to be editions of Zweig's own books, which the matcher had typed as historical studies, one wrong and one doubtful. The links are now proposals in `ontology/klawiter-assertions.ttl` with that review attached and no status change, the unmatched works gaps of kind `noResult`, also as proposals, and `reconciliation.ttl` is retired. Klawiter entries are addressed by the klawiter-rescue IRIs `id/wiki-N` and linked with `nachlass:hasBibliographicRecord`.
+
+Open. Whether future link proposals come only from the klawiter-rescue reconciliation, the namespace of the assertion instances, and confirmation of any link by a person. Four script tests (`lebenskalender_lanes`, `test_check_data`) fail on this branch independently of the change.
 
 ## 2026-10-13, second batch of live-site audit findings
 

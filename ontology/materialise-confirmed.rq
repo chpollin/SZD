@@ -1,0 +1,28 @@
+# Projects the assertion layer (layer B) into layer A.
+#
+# Only an assertion that a person confirmed, or that a validated rule program
+# confirmed, becomes a plain triple <about> <property> <object|value>. Gaps,
+# proposals, doubted and rejected assertions stay in layer B, and so do
+# confirmed date ranges, which have no single value. A confirmed assertion
+# leaves layer A only when a later assertion that is itself confirmed
+# supersedes it; a proposal cannot remove a confirmed fact. The query trusts
+# the status, so it runs only over data that conforms to
+# nachlass-assertion-shapes.ttl. Run over the union of the assertion
+# files; the result is regenerated, never edited by hand.
+
+PREFIX nla:      <https://w3id.org/nachlass/assertion#>
+PREFIX findbuch: <https://chpollin.github.io/findbuch#>
+
+CONSTRUCT { ?s ?p ?o }
+WHERE {
+    ?a nla:about ?s ;
+       nla:property ?p ;
+       nla:status ?status .
+    { ?a nla:object ?o } UNION { ?a nla:value ?o }
+    FILTER (?status IN (findbuch:status-confirmed, findbuch:status-confirmedByRule))
+    FILTER NOT EXISTS { ?a a nla:Gap }
+    FILTER NOT EXISTS {
+        ?later nla:supersedes ?a ; nla:status ?laterStatus .
+        FILTER (?laterStatus IN (findbuch:status-confirmed, findbuch:status-confirmedByRule))
+    }
+}

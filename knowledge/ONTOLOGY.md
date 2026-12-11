@@ -23,8 +23,11 @@ Since v1.2.0 the SZDO builds on a generic estate ontology that other estate proj
 |-------|----------------------|------|---------|
 | Generic | `https://w3id.org/nachlass#` (`nachlass:`) | `nachlass-ontology.ttl` | Reusable core for any estate project |
 | SZD | `https://gams.uni-graz.at/o:szd.ontology#` (`szdo:`) | `szd-ontology.ttl` | GAMS PIDs, Klawiter integration, work types, legacy GAMS terms |
+| Assertions | `https://w3id.org/nachlass/assertion#` (`nla:`) | `nachlass-assertion.ttl` | Statements about estate resources with producer, evidence, status and kind of not-knowing |
 
 The SZDO imports `nachlass:` via `owl:imports` and specialises its core classes.
+
+The two object layers describe what the estate holds. The assertion module `nla:` (0.1.0, on W3C PROV-O) holds what is said about it whenever the saying needs grounds of its own, such as a dating, an identification or a link to an external bibliography. An `nla:Assertion` names the resource it is about (`nla:about`), the object-layer property it proposes (`nla:property`) with its value, the run that produced it, its evidence and its status. Status and the three kinds of not-knowing (`notChecked`, `noResult`, `absenceStated`) reuse the concept IRIs of the Findbuch core model (`https://chpollin.github.io/findbuch#`). Only a person confirms, rejects or releases, and not against another person's opposite verdict. A rule program confirms by rule only when a person has validated it (`nla:validatedBy`), meaning it was run over the real data and checked against known cases; deterministic alone is not enough. An LLM agent may propose and review, and its review leaves the status unchanged. A review's verdict concerns the proposed value; a correction of its qualification, such as the relation kind, goes into `nla:suggestedRelationKind`. `nachlass-assertion-shapes.ttl` enforces these rules in SHACL. `materialise-confirmed.rq` projects confirmed and validly rule-confirmed assertions into the object layer as plain triples, except confirmed date ranges, which have no single value; a confirmed assertion leaves the object layer only when a confirmed later assertion supersedes it. No OWL reasoning is needed.
 
 ```
 nachlass:Estate            <--- szdo:Estate
@@ -91,46 +94,48 @@ szdo:Estate                          ⊂ rico:RecordSet (fonds)
 │   ├── szdo:EssayCollection
 │   └── szdo:ThematicCollection      # curated theme pages
 │
+├── szdo:Ensemble                    ⊂ rico:RecordSet (Konvolut, RiC record set type File)
+├── szdo:BundleOfCorrespondence      ⊂ rico:RecordSet
+│
 ├── szdo:Record                      ⊂ rico:Record
 │   ├── szdo:Manuscript
 │   ├── szdo:Typescript
 │   ├── szdo:CarbonCopyTypescript
 │   ├── szdo:Notebook
-│   ├── szdo:Ensemble                # Konvolut
 │   ├── szdo:GalleyProof
-│   ├── szdo:BundleOfCorrespondence
 │   ├── szdo:Autograph
-│   ├── szdo:Book
+│   ├── szdo:Book                    ⊂ szdo:Item as well
 │   └── szdo:PersonalDocument
 │
-└── szdo:DigitalObject               ⊂ rico:Instantiation
-    ├── szdo:METSObject
-    ├── szdo:IIIFManifest
+└── szdo:DigitalObject               ⊂ rico:Instantiation, nachlass:DigitalObject ⊂ nachlass:Instantiation
     └── szdo:Facsimile
 ```
 
-`szdo:Extent` and `szdo:Enclosure` are modelled as subclasses of `szdo:Record`, as in v1.2.0.
+A record is the content, an instantiation one of its carriers (draft, carbon copy, fair copy, typescript, facsimile, digital surrogate, `nachlass:InstantiationKindScheme`). Physical description, shelfmark, extent and provenance properties take a record resource or an instantiation as subject, so a bundle or ensemble is not inferred to be a record. The legacy GAMS class `szd:Work`, with which GAMS types every SZDMSK entry including Konvolute, implies only `rico:RecordResource` for the same reason. `nachlass:recordSetBasis` states whether a record set is a transmitted order, an archival arrangement or a thematic view (`nachlass:RecordSetBasisScheme`). `szdo:METSObject` and `szdo:IIIFManifest` describe digital surrogates (`schema:DigitalDocument`) and are not instantiations. `szdo:Extent` is a subclass of `rico:Extent`, `szdo:Enclosure` of `rico:RecordPart`.
 
 ### 5.2 Work layer
 
 ```
-szdo:WorkIndexEntry                  ⊂ lrm:Work, nachlass:Work
+szdo:WorkIndexEntry                  ⊂ lrm:E2 (Work), nachlass:Work
 │  # abstract work, one entry of the work index SZDWRK
-├── szdo:Expression                  ⊂ lrm:Expression (original text, translation, adaptation)
-├── szdo:Manifestation               ⊂ lrm:Manifestation (published edition, Klawiter)
-└── szdo:Item                        ⊂ lrm:Item (physical copy)
+├── szdo:Expression                  ⊂ lrm:E3 (original text, translation, adaptation)
+├── szdo:Manifestation               ⊂ lrm:E4 (published edition)
+└── szdo:Item                        ⊂ lrm:E5 (physical copy)
 ```
 
-The work types by content are `FictionalWork`, `EssayisticWork`, `BiographicalWork`, `HistoricalWork`, `DramaticWork`, `PoeticWork`, `CollectedWork` (with `szdo:hasPart`), `TranslationWork` (Zweig's translations of other authors) and `ForewordAfterword`. They are subclasses of `szdo:WorkIndexEntry` and pairwise disjoint. `szdo:SecondaryLiterature` (⊂ `schema:ScholarlyArticle`) covers research about Zweig that is not part of the estate.
+The LRMer classes are addressed by their element numbers (`http://iflastandards.info/ns/lrm/lrmer/E2`), because LRMer declares no `lrm:Work`. `szdo:hasExpression` is a subproperty of R2, `szdo:hasItem` of R4, `szdo:hasPart` of R18.
+
+The work types by content are `FictionalWork`, `EssayisticWork`, `BiographicalWork`, `HistoricalWork`, `DramaticWork`, `PoeticWork`, `CollectedWork` (with `szdo:hasPart`) and `ForewordAfterword`. They are subclasses of `szdo:WorkIndexEntry` and not disjoint, because a collected volume of essays is both. `szdo:TranslationWork` is deprecated: a translation is an expression of the translated work (`szdo:Expression`). `szdo:SecondaryLiterature` (⊂ `schema:CreativeWork`) covers research about Zweig that is not part of the estate.
 
 The abstract work is named `WorkIndexEntry` because GAMS types the SZDWRK entries with that class. The GAMS class `szd:Work` denotes the physical items of the works collection and therefore stays a legacy term under `szdo:Record` (section 11.3).
 
 ### 5.3 Agent layer
 
 ```
-szdo:Agent                           ≡ rico:Agent, ⊂ crm:E39_Actor
-├── szdo:Person                      ≡ rico:Person, ⊂ crm:E21_Person (SZDPER)
-└── szdo:Organisation                ≡ rico:CorporateBody, ⊂ crm:E74_Group (SZDORG)
+szdo:Agent                           ⊂ rico:Agent, crm:E39_Actor
+├── szdo:Person                      ⊂ rico:Person, crm:E21_Person (SZDPER)
+├── szdo:Organisation                ⊂ rico:CorporateBody, crm:E74_Group (SZDORG)
+└── szdo:Location                    ⊂ nachlass:Repository, holder of records (SZDSTA)
 ```
 
 GAMS types the SZDPER entries as `szd:Agent` and the SZDORG entries as `szd:Organisation`.
@@ -146,13 +151,13 @@ Agent roles are properties.
 | `szdo:illustrator` | Manifestation | Person | Illustrator |
 | `szdo:writerForeword` | Manifestation | Person | Author of a foreword |
 | `szdo:writerAfterword` | Manifestation | Person | Author of an afterword |
-| `szdo:sender` | BundleOfCorrespondence | Person | Sender |
-| `szdo:receiver` | BundleOfCorrespondence | Person | Receiver |
-| `szdo:scribalHand` | Record | Person | Person whose hand is identified on the document |
-| `szdo:partyInvolved` | Record | Agent | Superproperty of all active roles |
-| `szdo:affectedPerson` | Record | Person | Person the object is about, not an active participant |
+| `szdo:sender` | BundleOfCorrespondence | Agent | Sender |
+| `szdo:receiver` | BundleOfCorrespondence | Agent | Receiver |
+| `szdo:scribalHand` | RecordResource or Instantiation | Person | Person whose hand is identified on the document |
+| `szdo:partyInvolved` | RecordResource, Instantiation, LRM work, expression or manifestation | Agent | Superproperty of all active roles |
+| `szdo:affectedPerson` | RecordResource | Person | Person the object is about, not an active participant |
 
-`szdo:partyInvolved` is a subproperty of `rico:hasOrHadContributor`, and the ten active roles above it are its subproperties. `szdo:affectedPerson` is a subproperty of `rico:hasOrHadSubject` and not of `szdo:partyInvolved`.
+The ten active roles are subproperties of `szdo:partyInvolved`, whose domain covers record resources, instantiations and the LRM entities, so that a role on a work does not make the work a record. RiC-O declares no `hasOrHadContributor`; the roles align individually instead: `sender` with `rico:hasSender`, `receiver` with `rico:hasAddressee`, `scribalHand` with `rico:hasCreator`, `author` with LRM R5, `translator` and `composer` with LRM R6. `szdo:affectedPerson` is a subproperty of `rico:hasOrHadSubject` and not of `szdo:partyInvolved`.
 
 ### 5.4 Biographical and event layer
 
@@ -171,13 +176,12 @@ szdo:BiographicalEvent               ⊂ crm:E5_Event (SZDBIO)
 ### 5.5 Place layer
 
 ```
-szdo:Place                           ≡ rico:Place, ⊂ crm:E53_Place
+szdo:Place                           ⊂ rico:Place, crm:E53_Place
 ├── szdo:GeographicalPlace           # GeoNames-linked
-├── szdo:Location                    # repository, one entry of SZDSTA
-└── szdo:PlaceOfOrigin
+└── szdo:PlaceOfOrigin               # deprecated
 ```
 
-`szdo:Location` keeps the GAMS class name for the repositories of SZDSTA. Its English label is "Repository", and the generic layer calls the class `nachlass:Repository`.
+`szdo:Location` keeps the GAMS class name for the repositories of SZDSTA. Its English label is "Repository", and the generic layer calls the class `nachlass:Repository`. Since v2.1.0 it is an agent and no longer a place, because RiC-O requires the holder of a record to be an agent. SZDSTA includes private owners, so the class is `szdo:Agent` rather than `szdo:Organisation`. The city of a repository belongs to `rico:agentHasOrHadLocation`.
 
 ### 5.6 Provenance layer
 
@@ -244,14 +248,17 @@ The patterns use the prefix `gams:` for `https://gams.uni-graz.at/` as shorthand
 ### 7.1 Estate hierarchy
 
 ```turtle
-szdo:contains          rdfs:domain szdo:Estate ;  rdfs:range szdo:Collection ;
-                       owl:equivalentProperty rico:includesOrIncluded .
-szdo:isPartOf          rdfs:domain szdo:Record ;  rdfs:range szdo:Collection ;
+szdo:contains          rdfs:domain rico:RecordSet ;  rdfs:range szdo:Collection ;
+                       rdfs:subPropertyOf rico:includesOrIncluded .
+szdo:isPartOf          rdfs:domain [ owl:unionOf ( rico:Record rico:RecordSet ) ] ;
+                       rdfs:range rico:RecordSet ;
                        owl:inverseOf szdo:containsRecord ;
-                       owl:equivalentProperty rico:isOrWasIncludedIn .
-szdo:hasDigitalObject  rdfs:domain szdo:Record ;  rdfs:range szdo:DigitalObject ;
-                       owl:equivalentProperty rico:hasInstantiation .
+                       rdfs:subPropertyOf rico:isOrWasIncludedIn .
+szdo:hasDigitalObject  rdfs:domain rico:RecordResource ;  rdfs:range szdo:DigitalObject ;
+                       rdfs:subPropertyOf rico:hasOrHadDigitalInstantiation .
 ```
+
+Until v2.0.0 these were equivalences, which made every estate, collection and bundle a record under the RiC-O axioms. Subproperties keep the alignment without that inference.
 
 ### 7.2 Records and works
 
@@ -283,13 +290,15 @@ szdo:Book (SZDBIB.42)
 
 A `szdo:BiographicalEvent` carries `szdo:when`, `szdo:hasPlace`, `szdo:concernsPerson` and `szdo:description`.
 
-### 7.5 Date evidence
+### 7.5 Dates and date evidence
 
-`szdo:certainty` records how certain a date is (TEI `@cert`). `szdo:dateEvidence` records where the date comes from and points to a concept of `szdg:DatumEvidenz`, which distinguishes a date from the document itself (`szdg:AusDokument`), inferred from context (`szdg:AusKontext`), from an external source (`szdg:AusExternerQuelle`) or unknown (`szdg:Unbekannt`). `szdo:notBefore` and `szdo:notAfter` take TEI `@notBefore` and `@notAfter`. The pattern follows the metadata model of the M³GIM project.
+`szdo:when`, `szdo:notBefore` and `szdo:notAfter` take TEI `@when`, `@notBefore` and `@notAfter` as ISO 8601 or EDTF literals, partial dates allowed (range `rdfs:Literal`, because `xsd:gYear` is not an OWL 2 datatype).
+
+How certain a date is and where it comes from is a statement about the date, so it lives in the assertion layer: an `nla:Assertion` with `nla:property szdo:when`, `nla:certainty` (TEI `@cert`) and `nla:evidence`, which may point to a concept of `szdg:DatumEvidenz` (`szdg:AusDokument`, `szdg:AusKontext`, `szdg:AusExternerQuelle`, `szdg:Unbekannt`). `nla:refersTo` keeps writing date and postmark apart. The object-level `szdo:certainty` and `szdo:dateEvidence` are deprecated, and the assertion shapes reject them on data.
 
 ### 7.6 Holdings
 
-`szdo:location` links a record to its `szdo:Location` and is equivalent to `rico:hasOrHadHolder`. `szdo:signature` holds the shelfmark.
+`szdo:location` links a record resource or instantiation to its `szdo:Location` and is a subproperty of `rico:hasOrHadHolder`. `szdo:signature` holds the shelfmark.
 
 ## 8. Klawiter integration
 
@@ -324,7 +333,9 @@ The Klawiter bibliography adds the reception and publication history and connect
 | `klawiter:contentItems` | `szdo:hasPart` | `schema:hasPart` |
 | `klawiter:categories` | `szdo:category` | |
 
-`scripts/reconcile_klawiter.py` matches Klawiter entries to SZDWRK through GND identifiers and title matching and writes the links to `ontology/reconciliation.ttl` (`szdo:hasManifestation` for primary works, `szdo:isSubjectOf` for secondary literature). The match report is `scripts/reconciliation_report.md`.
+A Klawiter entry is a wiki page that describes one or more editions, not the edition itself. Its stable IRI is `https://chpollin.github.io/klawiter-rescue/id/wiki-N` (prefix `klawiter:` in `szd-ontology.ttl`), and a work links to it with `nachlass:hasBibliographicRecord` (⊂ `dcterms:isReferencedBy`). The earlier namespace `https://klawiter-rescue.github.io/vocab/` does not resolve.
+
+`scripts/reconcile_klawiter.py` matches Klawiter entries to SZDWRK by title only (exact, normalised, fuzzy) and writes `scripts/reconciliation_results.json` and `scripts/reconciliation_report.md`; it does not use GND identifiers. Its normaliser strips parentheses and cuts titles at a colon or dash, which produces false matches. The links are therefore proposals, not facts. `scripts/build_klawiter_assertions.py` restates them in `ontology/klawiter-assertions.ttl`: one `nla:Assertion` per link with status proposal, generated by the matcher run of 2026-03-29 (`333484e3`), with the score as sorting value and a review by an LLM agent of 2026-12-11 from `ontology/klawiter-link-review-2026-12-11.csv` (verdict on the link, grounds, suggested relation kind, scope limited to titles and descriptions). The matcher typed Klawiter's historical studies as secondary literature, so editions of Zweig's own biographies and of the Sternstunden carry the relation kind `about`; the review supports these links and suggests `manifestation`. A work the matcher searched without a match is an `nla:Gap` of kind `noResult`, a work added to the index later one of kind `notChecked`. Links and gaps stay proposals, because the matcher has not been validated and no link is confirmed by a person, so nothing reaches the object layer. The bare triples of the former `ontology/reconciliation.ttl` are retired.
 
 ## 9. Data sources
 
@@ -374,7 +385,7 @@ Linking
 14. Which GND entity connects a Klawiter author with an SZD person?
 15. Are there SZD manuscript witnesses for first editions recorded by Klawiter?
 16. Can active participants be told apart from persons an object is about? (`szdo:partyInvolved` against `szdo:affectedPerson`)
-17. Can the evidence of a date be qualified? (`szdo:dateEvidence`, `szdo:when`, `szdo:certainty`)
+17. Are date evidence and certainty moved from the object to the assertion layer? (`szdo:dateEvidence` and `szdo:certainty` deprecated)
 
 Further checks cover the complete WEMI stack, the RiC-O alignment and the import and alignment of `nachlass:` (CQ-WEMI, CQ-RiC, CQ-G1 to CQ-G3 in `validate.py`).
 
@@ -389,13 +400,15 @@ Further checks cover the complete WEMI stack, the RiC-O alignment and the import
 | v1.1.0 | GitHub Pages | Date evidence (SKOS), agent role hierarchy, RiC-O alignments, SHACL shape for date evidence, Klawiter corrections |
 | v1.2.0 | GitHub Pages | Two layers, generic `nachlass:` ontology extracted and imported, generalisation competency questions |
 | v2.0.0 | GitHub Pages | English identifiers only, GAMS terms canonical where the meaning is the same, compatibility layer reduced to legacy GAMS terms, `nachlass:` 0.2.0 with English identifiers |
+| v2.1.0 | GitHub Pages | Consistent with RiC-O 1.1, LRMer and CIDOC CRM 7.1.3: subproperties instead of equivalences, repositories as agents, record sets and instantiations, LRMer element IRIs, literal date ranges, object-level certainty deprecated in favour of the assertion module `nla:` 0.1.0, `nachlass:hasBibliographicRecord`, Klawiter IRIs of klawiter-rescue. `nachlass:` 0.3.0 |
 
 ```turtle
-owl:versionInfo "2.0.0" ;
-owl:versionIRI <https://gams.uni-graz.at/o:szd.ontology/2.0.0> ;
-owl:priorVersion <https://gams.uni-graz.at/o:szd.ontology/1.2.0> ;
+owl:versionInfo "2.1.0" ;
+owl:versionIRI <https://gams.uni-graz.at/o:szd.ontology/2.1.0> ;
+owl:priorVersion <https://gams.uni-graz.at/o:szd.ontology/2.0.0> ;
 owl:incompatibleWith <https://gams.uni-graz.at/o:szd.ontology/1.2.0> ;
-owl:backwardCompatibleWith <https://gams.uni-graz.at/o:szd.ontology/0.x> ;
+owl:backwardCompatibleWith <https://gams.uni-graz.at/o:szd.ontology/0.x> ,
+                           <https://gams.uni-graz.at/o:szd.ontology/2.0.0> ;
 owl:imports <https://w3id.org/nachlass> ;
 ```
 
@@ -420,9 +433,9 @@ These GAMS terms stay in live data and are `owl:deprecated` for new modelling.
 |-----------|--------------------|
 | `szd:Work` | `rdfs:subClassOf szdo:Record` |
 | `szd:Enclosur` | `owl:equivalentClass szdo:Enclosure` |
-| `szd:PublicationStmt` | `rdfs:subClassOf szdo:Manifestation` |
+| `szd:PublicationStmt` | `rdfs:seeAlso szdo:Manifestation` (a publication statement describes a manifestation and is not one) |
 | `szd:ProvenanceCharacteristic` | `rdfs:seeAlso szdo:ProvenanceFeatureInstance` |
-| `szd:OriginalShelfmark` | `rdfs:subClassOf szdo:Record` |
+| `szd:OriginalShelfmark` | `rdfs:seeAlso szdo:signature` (a shelfmark is not a record) |
 | `szd:objecttyp` | `owl:equivalentProperty szdo:objectType` |
 | `szd:content`, `szd:desc` | `owl:equivalentProperty szdo:description` |
 | `szd:pubDate` | `owl:equivalentProperty szdo:dateOfPublication` |
@@ -454,9 +467,12 @@ The generic layer uses the same names except where the SZD name follows a GAMS p
 | Address structure is not modelled | `schema:PostalAddress` |
 | Name variants and pseudonyms beyond `szdo:nameVariant` | `skos:altLabel` |
 | Work relations of compilations are only schema-level (`szdo:hasPart`, `szdo:isPartOfWork`) | instance data from SZDWRK |
-| Klawiter reconciliation covers part of SZDWRK | GND matching and fuzzy title matching, state in `scripts/reconciliation_report.md` |
+| Klawiter links are unconfirmed proposals of a title matcher | candidate review in the klawiter-rescue reconciliation, confirmation by a person in the assertion layer |
+| `isTranslationOf`, `isReprintOf`, editor, illustrator and foreword roles have no LRM alignment | settle the direction of R24 and R27 and the fit of R7 |
+| `szdo:Book` is both a record and an LRM item, although a record is now the content and its carrier an instantiation | model the library copy as instantiation and item |
+| `szdo:scribalHand` is a subproperty of `rico:hasCreator`, so a secretary becomes creator of the record's content | align with the instantiation or with a participation role |
+| Under the RDFS inference of the SHACL stages, range axioms type every object, so `sh:class` constraints on `szdo:isPartOf`, `szdo:sender` and `szdo:receiver` cannot fail | check types without range inference or with SPARQL |
 | GAMS classes `szd:Essay`, `szd:Correspondence`, `szd:PhysicalDescription`, `szd:Binding` have no SZDO counterpart | model them or map them to `szdo:Record` subclasses |
-| `szdo:Extent` and `szdo:Enclosure` are subclasses of `szdo:Record`, although an extent statement is not a record | revisit in a modelling release |
 | `szd:gnd` and `szd:wikidata` are emitted with `rdf:resource`, while `szdo:gndIdentifier` and `szdo:wikidataIdentifier` are datatype properties | align datatype or emission |
 
 ## 13. Serialisation
@@ -467,18 +483,19 @@ The generic layer uses the same names except where the SZD name follows a GAMS p
 
 ## 14. Validation
 
-`python ontology/validate.py` runs six stages.
+`python ontology/validate.py` runs seven stages.
 
 | Stage | Method | Checks |
 |-------|--------|--------|
 | 1. Syntax | rdflib Turtle parser | valid Turtle for both layers |
 | 2. Metrics | class and property counts | structural overview |
 | 3. SHACL | pySHACL with `szd-shapes.ttl` on the ontology together with `sample-instances.ttl` | bilingual labels, comments, property domains, instance constraints, ASCII naming convention, date evidence targets |
-| 4. OWL checks | rdflib | orphans, multiple domains, circular subclassing, inverse consistency, disjointness, no retired v1.2.0 identifier in the ontology, `sample-instances.ttl` or `reconciliation.ttl` |
+| 4. OWL checks | rdflib | orphans, multiple domains, circular subclassing, inverse consistency, disjointness, no retired v1.2.0 identifier in the ontology, `sample-instances.ttl` or `klawiter-assertions.ttl` |
 | 5. OntoClean | rigidity analysis | taxonomic correctness |
 | 6. Competency questions | SPARQL ASK | section 10 |
+| 7. Assertion layer | pySHACL with `nachlass-assertion-shapes.ttl`, SPARQL CONSTRUCT | `klawiter-assertions.ttl` and `sample-instances.ttl` conform; each `fx:invalid-*` case of `assertion-fixtures.ttl` has one fault and raises the violation its `fx:expects` names, and no other resource raises one; `materialise-confirmed.rq` yields exactly the triples `fx:projects` lists |
 
-Deprecated legacy terms are excluded from the label, domain and hierarchy checks, but not from the naming convention. A missing shelfmark on a record is a SHACL warning, not a violation, because books in private ownership carry inventory numbers but no shelfmark. `reconciliation.ttl` is a link set without entity descriptions and is not SHACL-validated.
+Deprecated legacy terms are excluded from the label, domain and hierarchy checks, but not from the naming convention. A missing shelfmark on a record is a SHACL warning, not a violation, because books in private ownership carry inventory numbers but no shelfmark. The validation does not load the RiC-O, LRMer and CRM sources. For v2.1.0 consistency against them was checked once, on 2026-12-11, with an OWL RL closure over the full vocabularies, the ontology, the sample instances and probe triples; the script of that check is not part of the repository. OWL RL is incomplete for OWL DL, so the result is evidence, not proof.
 
 ## 15. Documentation site
 

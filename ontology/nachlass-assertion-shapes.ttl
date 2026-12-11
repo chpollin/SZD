@@ -1,0 +1,275 @@
+@prefix sh:       <http://www.w3.org/ns/shacl#> .
+@prefix nlash:    <https://w3id.org/nachlass/assertion/shapes#> .
+@prefix nla:      <https://w3id.org/nachlass/assertion#> .
+@prefix nachlass: <https://w3id.org/nachlass#> .
+@prefix szdo:     <https://gams.uni-graz.at/o:szd.ontology#> .
+@prefix findbuch: <https://chpollin.github.io/findbuch#> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+
+# SHACL shapes for the assertion layer (nachlass-assertion.ttl).
+#
+# The shapes enforce the acceptance rules deterministically: only a person
+# confirms or rejects, and not against another person's opposite verdict; only
+# a run of a rule program a person validated confirms by rule; only a
+# confirmed assertion is released, a gap names its kind of not-knowing and
+# carries no value. Run with RDFS inference so that subclasses of prov:Person
+# and of nla:Assertion are recognised. PROV-O itself is not loaded, so agent
+# classes are listed with sh:or instead of relying on prov:Agent subsumption.
+
+nlash:prefixes
+    a owl:Ontology ;
+    sh:declare
+        [ sh:prefix "nla" ;      sh:namespace "https://w3id.org/nachlass/assertion#"^^xsd:anyURI ] ,
+        [ sh:prefix "findbuch" ; sh:namespace "https://chpollin.github.io/findbuch#"^^xsd:anyURI ] ,
+        [ sh:prefix "prov" ;     sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ] ,
+        [ sh:prefix "rdf" ;      sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ] .
+
+
+nlash:AssertionShape
+    a sh:NodeShape ;
+    sh:targetClass nla:Assertion ;
+    sh:property [
+        sh:path nla:about ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:not [ sh:class nla:Assertion ] ;
+        sh:message "An assertion is about exactly one layer-A resource (an IRI that is not itself an assertion)." ;
+    ] ;
+    sh:property [
+        sh:path nla:property ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "An assertion names exactly one layer-A property." ;
+    ] ;
+    sh:property [
+        sh:path nla:status ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( findbuch:status-proposal findbuch:status-confirmedByRule findbuch:status-confirmed
+                findbuch:status-doubted findbuch:status-rejected ) ;
+        sh:message "An assertion has exactly one status from findbuch:statusList." ;
+    ] ;
+    sh:property [ sh:path nla:object ;   sh:maxCount 1 ; sh:message "An assertion proposes one value." ] ;
+    sh:property [ sh:path nla:value ;    sh:maxCount 1 ; sh:message "An assertion proposes one value." ] ;
+    sh:property [ sh:path nla:earliest ; sh:maxCount 1 ] ;
+    sh:property [ sh:path nla:latest ;   sh:maxCount 1 ] ;
+    sh:property [
+        sh:path nla:taskKind ;
+        sh:maxCount 1 ;
+        sh:in ( nla:rendering nla:structuring nla:interpreting nla:linking nla:inferring ) ;
+    ] ;
+    sh:property [
+        sh:path nla:certainty ;
+        sh:maxCount 1 ;
+        sh:in ( nla:certainty-high nla:certainty-medium nla:certainty-low nla:certainty-unknown ) ;
+    ] ;
+    sh:property [
+        sh:path nla:uncertaintyCause ;
+        sh:in ( nla:cause-source nla:cause-context nla:cause-instrument ) ;
+    ] ;
+    sh:property [
+        sh:path nla:relationKind ;
+        sh:maxCount 1 ;
+        sh:class skos:Concept ;
+    ] ;
+    sh:property [
+        sh:path nla:score ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:message "A score is one xsd:decimal and serves only for sorting." ;
+    ] ;
+    sh:property [
+        sh:path prov:wasGeneratedBy ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "An assertion names the one activity that produced it." ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An assertion proposes either a resource (nla:object) or a literal (nla:value), not both." ;
+        sh:prefixes nlash:prefixes ;
+        sh:select """
+            SELECT $this WHERE { $this nla:object ?o ; nla:value ?v . }""" ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An assertion that is not a gap proposes a value: nla:object, nla:value, nla:earliest or nla:latest." ;
+        sh:prefixes nlash:prefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                FILTER NOT EXISTS { $this a nla:Gap }
+                FILTER NOT EXISTS { $this nla:object|nla:value|nla:earliest|nla:latest ?v }
+            }""" ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Status confirmed requires a review by a person with verdict supports." ;
+        sh:prefixes nlash:prefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this nla:status findbuch:status-confirmed .
+                FILTER NOT EXISTS {
+                    ?r nla:reviews $this ; nla:verdict nla:supports ;
+                       prov:wasAssociatedWith ?p . ?p a prov:Person .
+                }
+            }""" ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Status confirmed or rejected contradicts a review by a person with the opposite verdict." ;
+        sh:prefixes nlash:prefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                { $this nla:status findbuch:status-confirmed . BIND(nla:rejects AS ?opposite) }
+                UNION
+                { $this nla:status findbuch:status-rejected . BIND(nla:supports AS ?opposite) }
+                ?r nla:reviews $this ; nla:verdict ?opposite ;
+                   prov:wasAssociatedWith ?p . ?p a prov:Person .
+            }""" ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Status rejected requires a review by a person with verdict rejects." ;
+        sh:prefixes nlash:prefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this nla:status findbuch:status-rejected .
+                FILTER NOT EXISTS {
+                    ?r nla:reviews $this ; nla:verdict nla:rejects ;
+                       prov:wasAssociatedWith ?p . ?p a prov:Person .
+                }
+            }""" ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Status confirmedByRule requires generation by a run of a rule program that a person validated, and of no other agent." ;
+        sh:prefixes nlash:prefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this nla:status findbuch:status-confirmedByRule .
+                FILTER (
+                    NOT EXISTS {
+                        $this prov:wasGeneratedBy ?run .
+                        ?run prov:wasAssociatedWith ?agent .
+                        ?agent a nla:RuleProgram ; nla:validatedBy ?person .
+                        ?person a prov:Person .
+                    }
+                    || EXISTS {
+                        $this prov:wasGeneratedBy ?run2 .
+                        ?run2 prov:wasAssociatedWith ?other .
+                        FILTER NOT EXISTS { ?other a nla:RuleProgram }
+                    }
+                )
+            }""" ;
+    ] .
+
+
+nlash:GapShape
+    a sh:NodeShape ;
+    sh:targetClass nla:Gap ;
+    sh:property [
+        sh:path nla:gapKind ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( findbuch:gapKind-notChecked findbuch:gapKind-noResult findbuch:gapKind-absenceStated ) ;
+        sh:message "A gap has exactly one kind of not-knowing from findbuch:gapKindList." ;
+    ] ;
+    sh:property [ sh:path nla:object ;   sh:maxCount 0 ; sh:message "A gap carries no value." ] ;
+    sh:property [ sh:path nla:value ;    sh:maxCount 0 ; sh:message "A gap carries no value." ] ;
+    sh:property [ sh:path nla:earliest ; sh:maxCount 0 ; sh:message "A gap carries no value." ] ;
+    sh:property [ sh:path nla:latest ;   sh:maxCount 0 ; sh:message "A gap carries no value." ] .
+
+
+nlash:ReviewShape
+    a sh:NodeShape ;
+    sh:targetClass nla:Review ;
+    sh:property [
+        sh:path nla:reviews ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class nla:Assertion ;
+        sh:message "A review assesses exactly one assertion." ;
+    ] ;
+    sh:property [
+        sh:path nla:verdict ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( nla:supports nla:doubts nla:rejects ) ;
+        sh:message "A review has exactly one verdict: supports, doubts or rejects." ;
+    ] ;
+    sh:property [
+        sh:path nla:reviewScope ;
+        sh:maxCount 1 ;
+        sh:in ( nla:scope-fullReview nla:scope-spotCheck nla:scope-descriptionComparison ) ;
+    ] ;
+    sh:property [
+        sh:path prov:wasAssociatedWith ;
+        sh:minCount 1 ;
+        sh:or ( [ sh:class prov:Person ] [ sh:class prov:SoftwareAgent ]
+                [ sh:class prov:Organization ] [ sh:class prov:Agent ] ) ;
+        sh:message "A review names its reviewer." ;
+    ] .
+
+
+nlash:ReleaseShape
+    a sh:NodeShape ;
+    sh:targetClass nla:Release ;
+    sh:property [
+        sh:path nla:releasedFor ;
+        sh:minCount 1 ;
+        sh:in ( nla:use-discovery nla:use-aggregation nla:use-quotation nla:use-reuse ) ;
+        sh:message "A release names the use it covers." ;
+    ] ;
+    sh:property [
+        sh:path prov:wasAssociatedWith ;
+        sh:minCount 1 ;
+        sh:class prov:Person ;
+        sh:message "Only a person releases an assertion." ;
+    ] ;
+    sh:property [
+        sh:path nla:releases ;
+        sh:minCount 1 ;
+        sh:class nla:Assertion ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Only a confirmed assertion is released." ;
+        sh:prefixes nlash:prefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this nla:releases ?a .
+                FILTER NOT EXISTS { ?a nla:status findbuch:status-confirmed }
+            }""" ;
+    ] .
+
+
+nlash:RunShape
+    a sh:NodeShape ;
+    sh:targetClass nla:Run ;
+    sh:property [
+        sh:path prov:wasAssociatedWith ;
+        sh:minCount 1 ;
+        sh:or ( [ sh:class prov:Person ] [ sh:class prov:SoftwareAgent ]
+                [ sh:class prov:Organization ] [ sh:class prov:Agent ] ) ;
+        sh:message "A run names the agent that carried it out." ;
+    ] .
+
+
+# Persons and software are kept apart, so that an LLM agent cannot confirm by
+# being typed a person as well.
+nlash:PersonShape
+    a sh:NodeShape ;
+    sh:targetClass prov:Person ;
+    sh:not [ sh:class prov:SoftwareAgent ] ;
+    sh:message "A person is not also a software agent." .
+
+
+# The object-level certainty and date-evidence properties are deprecated in
+# favour of nla:certainty and nla:evidence and must not be used on data.
+nlash:DeprecatedObjectLevelShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf nachlass:certainty , szdo:certainty , nachlass:dateEvidence , szdo:dateEvidence ;
+    sh:property [ sh:path nachlass:certainty ;    sh:maxCount 0 ; sh:message "Deprecated: use an nla:Assertion with nla:certainty." ] ;
+    sh:property [ sh:path szdo:certainty ;        sh:maxCount 0 ; sh:message "Deprecated: use an nla:Assertion with nla:certainty." ] ;
+    sh:property [ sh:path nachlass:dateEvidence ; sh:maxCount 0 ; sh:message "Deprecated: use an nla:Assertion with nla:evidence." ] ;
+    sh:property [ sh:path szdo:dateEvidence ;     sh:maxCount 0 ; sh:message "Deprecated: use an nla:Assertion with nla:evidence." ] .

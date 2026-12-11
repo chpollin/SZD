@@ -11,6 +11,9 @@ Runs a multi-stage validation of szd-ontology.ttl:
      guard against the retired v1.2.0 identifiers of migration-v2.csv
   5. OntoClean taxonomy checks
   6. Competency question SPARQL tests
+  7. Assertion layer: SHACL validation of klawiter-assertions.ttl against
+     nachlass-assertion-shapes.ttl, the positive and negative cases of
+     assertion-fixtures.ttl, and the projection materialise-confirmed.rq
 
 Usage:
     python validate.py
@@ -45,14 +48,19 @@ LRM  = Namespace("http://iflastandards.info/ns/lrm/lrmer/")
 CRM  = Namespace("http://www.cidoc-crm.org/cidoc-crm/")
 GAMS = Namespace("https://gams.uni-graz.at/o:gams-ontology#")
 DCTERMS = Namespace("http://purl.org/dc/terms/")
+NLA = "https://w3id.org/nachlass/assertion#"
 
 ONTOLOGY_FILE  = Path(__file__).parent / "szd-ontology.ttl"
 NACHLASS_FILE  = Path(__file__).parent / "nachlass-ontology.ttl"
 SHAPES_FILE    = Path(__file__).parent / "szd-shapes.ttl"
 SAMPLE_FILE    = Path(__file__).parent / "sample-instances.ttl"
-# Generated RDF that must use current identifiers. reconciliation.ttl is a
-# link set without entity descriptions and is therefore not SHACL-validated.
-INSTANCE_FILES = [SAMPLE_FILE, Path(__file__).parent / "reconciliation.ttl"]
+ASSERTION_FILE        = Path(__file__).parent / "nachlass-assertion.ttl"
+ASSERTION_SHAPES_FILE = Path(__file__).parent / "nachlass-assertion-shapes.ttl"
+ASSERTION_DATA_FILE   = Path(__file__).parent / "klawiter-assertions.ttl"
+ASSERTION_FIXTURES    = Path(__file__).parent / "assertion-fixtures.ttl"
+MATERIALISE_QUERY     = Path(__file__).parent / "materialise-confirmed.rq"
+# Generated RDF that must use current identifiers.
+INSTANCE_FILES = [SAMPLE_FILE, ASSERTION_DATA_FILE]
 MIGRATION_FILE = Path(__file__).parent / "migration-v2.csv"
 
 # ---------------------------------------------------------------------------
@@ -140,7 +148,7 @@ def is_szdo(uri):
 # ---------------------------------------------------------------------------
 
 def stage_syntax(result, verbose=False):
-    print("\n[1/6] Syntax Check ...")
+    print("\n[1/7] Syntax Check ...")
     g = Graph()
     try:
         g.parse(str(ONTOLOGY_FILE), format="turtle")
@@ -165,7 +173,7 @@ def stage_syntax(result, verbose=False):
 # ---------------------------------------------------------------------------
 
 def stage_metrics(g, result, verbose=False):
-    print("[2/6] Structural Metrics ...")
+    print("[2/7] Structural Metrics ...")
 
     classes = set(g.subjects(RDF.type, OWL.Class))
     obj_props = set(g.subjects(RDF.type, OWL.ObjectProperty))
@@ -208,7 +216,7 @@ def stage_metrics(g, result, verbose=False):
 # ---------------------------------------------------------------------------
 
 def stage_shacl(g, result, verbose=False):
-    print("[3/6] SHACL Validation ...")
+    print("[3/7] SHACL Validation ...")
 
     if not SHAPES_FILE.exists():
         result.warn("SHACL", f"Shapes file not found: {SHAPES_FILE}")
@@ -424,7 +432,7 @@ def _check_retired_identifiers(g, result):
 
 
 def stage_owl_checks(g, result, verbose=False):
-    print("[4/6] OWL Consistency Checks ...")
+    print("[4/7] OWL Consistency Checks ...")
 
     classes = set(g.subjects(RDF.type, OWL.Class))
     obj_props = set(g.subjects(RDF.type, OWL.ObjectProperty))
@@ -453,7 +461,7 @@ def stage_owl_checks(g, result, verbose=False):
 # ---------------------------------------------------------------------------
 
 def stage_ontoclean(g, result, verbose=False):
-    print("[5/6] OntoClean Taxonomy Checks ...")
+    print("[5/7] OntoClean Taxonomy Checks ...")
 
     # OntoClean meta-properties for key classes
     # +R = rigid (essential to instances), ~R = anti-rigid, -R = non-rigid
@@ -513,7 +521,7 @@ def stage_ontoclean(g, result, verbose=False):
 # ---------------------------------------------------------------------------
 
 def stage_competency_questions(g, result, verbose=False):
-    print("[6/6] Competency Question Tests ...")
+    print("[6/7] Competency Question Tests ...")
 
     # These test that the ontology SCHEMA can support answering the questions,
     # i.e., the required classes and properties exist.
@@ -753,8 +761,9 @@ def stage_competency_questions(g, result, verbose=False):
             "query": """
                 ASK {
                     szdo:partyInvolved a owl:ObjectProperty .
-                    szdo:partyInvolved rdfs:subPropertyOf rico:hasOrHadContributor .
                     szdo:author rdfs:subPropertyOf szdo:partyInvolved .
+                    szdo:author rdfs:subPropertyOf lrm:R5 .
+                    szdo:sender rdfs:subPropertyOf rico:hasSender .
                     szdo:affectedPerson a owl:ObjectProperty .
                     szdo:affectedPerson rdfs:subPropertyOf rico:hasOrHadSubject .
                     FILTER NOT EXISTS { szdo:affectedPerson rdfs:subPropertyOf szdo:partyInvolved }
@@ -762,15 +771,17 @@ def stage_competency_questions(g, result, verbose=False):
             """,
             "expected": True,
         },
-        # CQ17: Date evidence qualification
+        # CQ17: Date evidence qualification moved to the assertion layer
         {
             "id": "CQ17",
-            "question": "Kann die Evidenz einer Datierung qualifiziert werden?",
+            "question": "Sind Datierungsevidenz und Sicherheit am Objekt abgeloest und auf die Aussageschicht verwiesen?",
             "query": """
                 ASK {
-                    szdo:dateEvidence a owl:ObjectProperty .
                     szdo:when a owl:DatatypeProperty .
-                    szdo:certainty a owl:DatatypeProperty .
+                    szdo:dateEvidence owl:deprecated true .
+                    szdo:certainty owl:deprecated true .
+                    nachlass:dateEvidence owl:deprecated true .
+                    nachlass:certainty owl:deprecated true .
                 }
             """,
             "expected": True,
@@ -844,6 +855,88 @@ def stage_competency_questions(g, result, verbose=False):
 
 
 # ---------------------------------------------------------------------------
+# Stage 7: Assertion layer
+# ---------------------------------------------------------------------------
+
+def _shacl_violations(data, shapes_file):
+    """Runs pyshacl and returns the violations as (focus node, message) pairs."""
+    from pyshacl import validate
+    SH = Namespace("http://www.w3.org/ns/shacl#")
+    _, report, _ = validate(data_graph=data, shacl_graph=str(shapes_file),
+                            inference="rdfs", abort_on_first=False)
+    found = []
+    for node in report.subjects(RDF.type, SH.ValidationResult):
+        if report.value(node, SH.resultSeverity) == SH.Violation:
+            found.append((report.value(node, SH.focusNode), str(report.value(node, SH.resultMessage))))
+    return found
+
+
+def stage_assertions(g, result, verbose=False):
+    print("[7/7] Assertion layer ...")
+    for f in (ASSERTION_FILE, ASSERTION_SHAPES_FILE, ASSERTION_DATA_FILE,
+              ASSERTION_FIXTURES, MATERIALISE_QUERY):
+        if not f.exists():
+            result.error("ASSERT", f"File not found: {f.name}")
+            return
+    try:
+        import pyshacl  # noqa: F401
+    except ImportError:
+        result.warn("ASSERT", "pyshacl not installed, assertion layer not checked. Install: pip install pyshacl")
+        return
+    module = Graph()
+    module.parse(str(ASSERTION_FILE), format="turtle")
+    module += g
+    query = MATERIALISE_QUERY.read_text(encoding="utf-8")
+
+    # 7a: the generated Klawiter assertions and the sample instances conform.
+    data = Graph()
+    data += module
+    data.parse(str(ASSERTION_DATA_FILE), format="turtle")
+    if SAMPLE_FILE.exists():
+        data.parse(str(SAMPLE_FILE), format="turtle")
+    violations = _shacl_violations(data, ASSERTION_SHAPES_FILE)
+    for focus, message in violations:
+        result.error("ASSERT", f"{local_name(focus)}: {message}")
+    n_assert = len(set(data.subjects(RDF.type, URIRef(NLA + "Assertion"))))
+    n_gap = len(set(data.subjects(RDF.type, URIRef(NLA + "Gap"))))
+    result.add_info("ASSERT", f"{ASSERTION_DATA_FILE.name}: {n_assert} assertions, {n_gap} gaps, "
+                              f"{len(violations)} violations")
+    result.add_info("ASSERT", f"{ASSERTION_DATA_FILE.name}: {len(data.query(query))} triples projected into layer A")
+
+    # 7b: each fx:invalid-* raises the violation its fx:expects names, and
+    # nothing else raises one.
+    fx_ns = "https://example.org/nachlass-assertion-fixture/"
+    fx = Graph()
+    fx += module
+    fx.parse(str(ASSERTION_FIXTURES), format="turtle")
+    violations = _shacl_violations(fx, ASSERTION_SHAPES_FILE)
+    expects = {s: str(o) for s, o in fx.subject_objects(URIRef(fx_ns + "expects"))}
+    if not expects:
+        result.error("ASSERT", "Fixtures define no expected violations")
+    for node, expected in sorted(expects.items()):
+        if not any(focus == node and expected in message for focus, message in violations):
+            got = [m for f, m in violations if f == node] or ["no violation"]
+            result.error("ASSERT", f"Fixture {local_name(node)} expected '{expected}', got {got}")
+    for focus, message in violations:
+        if focus not in expects:
+            result.error("ASSERT", f"Fixture {local_name(focus)} unexpectedly violates: {message}")
+
+    # 7c: projection over the conforming fixtures, compared with full IRIs.
+    valid = Graph()
+    for t in fx:
+        if t[0] not in expects:
+            valid.add(t)
+    projected = {f"{s} {p} {o}" for s, p, o in valid.query(query)}
+    expected = {str(o) for o in fx.objects(URIRef(fx_ns + "projects"), RDFS.comment)}
+    if projected != expected:
+        result.error("ASSERT", f"Projection of fixtures: missing {sorted(expected - projected)}, "
+                               f"unexpected {sorted(projected - expected)}")
+    elif verbose:
+        result.add_info("ASSERT", f"Fixtures: {len(expects)} invalid cases rejected as specified, "
+                                  f"{len(expected)} triples projected")
+
+
+# ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
 
@@ -874,6 +967,9 @@ def main():
 
     # Stage 6
     stage_competency_questions(g, result, args.verbose)
+
+    # Stage 7
+    stage_assertions(g, result, args.verbose)
 
     # Report
     ok = result.print_report()

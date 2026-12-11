@@ -81,7 +81,7 @@ The lanes are generated from the complete Konvolute, and the corpus tests pin th
 
 - A reconciliation script adds Wikidata identifiers through the GND (Wikidata property P227) and writes only unambiguous hits, each with its provenance. It checks the existing GND numbers against the German National Library (DNB) or lobid for existence and redirects and reports contradictions to Wikidata. Persons without GND receive only a suggestion list. Corporate bodies carry no Wikidata identifier yet, and `szd-TORDF.xsl` has no `szd:wikidata` output for them (presentation layer).
 - A place list with GeoNames identifiers as the first step of a places index, starting with the autographs (proposed 2026-09-18, not begun).
-- The Klawiter links in `ontology/reconciliation.ttl` rest on title matching with a percentage score. A reconciliation of the works by authority numbers is open.
+- The Klawiter links in `ontology/klawiter-assertions.ttl` are proposals of a title matcher, reviewed only by an LLM agent. Open are a decision whether future proposals come only from the klawiter-rescue reconciliation, and confirmation by a person.
 
 ## Operator questions
 
@@ -96,7 +96,7 @@ The lanes are generated from the complete Konvolute, and the corpus tests pin th
 
 ## Scripts and documentation
 
-- `reconcile_klawiter.py` and `generate_instances.py` with `reconciliation_report.md` and `reconciliation_results.json` stay at the top level of `scripts/`. They belong with the ontology, and a move changes the generator comments of `ontology/reconciliation.ttl` and `ontology/sample-instances.ttl`, `ontology/README.md` and [ONTOLOGY](ONTOLOGY.md), so it goes together with the next ontology regeneration.
+- `reconcile_klawiter.py` and `generate_instances.py` with `reconciliation_report.md` and `reconciliation_results.json` stay at the top level of `scripts/`. They belong with the ontology, and a move changes the generator comments of `ontology/klawiter-assertions.ttl` and `ontology/sample-instances.ttl`, `ontology/README.md` and [ONTOLOGY](ONTOLOGY.md), so it goes together with the next ontology regeneration.
 - `scripts/check_data.py` runs before every staging package. Its checks for NFC, for correspondence dates after 1950 and for whitespace in `@ref` only warn until the operator decides NFC normalisation, the century corrections and the trimming. A decided check then moves into the enforced set with its remaining findings as known exceptions. The known exceptions of the enforced checks are the open findings listed in this plan.
 - `scripts/checkup_2026_09_konvolute/fix_konvolut_defects.py --verify` finds, for several of its entries, neither the old nor the new value any more. Which later change replaced them is not yet traced.
 - The Python tooling of the repository (`pyproject.toml`, `uv`, `ruff` configuration, pre-commit) is an operator decision. Until then the scripts touched in September 2026 are checked with the `ruff` rule set of the house style from the command line, and the formatter has not been run over the holdings.

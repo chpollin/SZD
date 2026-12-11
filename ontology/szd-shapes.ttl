@@ -19,18 +19,28 @@
 # Shape 1: Every OWL Class must have bilingual labels and a comment
 # -----------------------------------------------------------------------------
 
+# Union class expressions are typed owl:Class as the OWL 2 RDF mapping
+# requires, so the checks apply to named classes only.
 szdo:ClassShape
     a sh:NodeShape ;
     sh:targetClass owl:Class ;
-    sh:property [
-        sh:path rdfs:label ;
-        sh:minCount 1 ;
+    sh:sparql [
         sh:message "Every class must have at least one rdfs:label."@en ;
+        sh:select """
+            SELECT $this WHERE {
+                FILTER(isIRI($this))
+                FILTER NOT EXISTS { $this rdfs:label ?l }
+            }
+        """ ;
     ] ;
-    sh:property [
-        sh:path rdfs:comment ;
-        sh:minCount 1 ;
+    sh:sparql [
         sh:message "Every class must have at least one rdfs:comment."@en ;
+        sh:select """
+            SELECT $this WHERE {
+                FILTER(isIRI($this))
+                FILTER NOT EXISTS { $this rdfs:comment ?c }
+            }
+        """ ;
     ] .
 
 # Check that labels exist in both languages (via SPARQL constraint)
@@ -129,18 +139,19 @@ szdo:EstateInstanceShape
     ] .
 
 # -----------------------------------------------------------------------------
-# Shape 6: A record must belong to a collection
-# (for instance data validation)
+# Shape 6: A record, ensemble or bundle must belong to a record set
+# (for instance data validation). The record set may be a collection, an
+# ensemble or a bundle of correspondence; a record may belong to several.
 # -----------------------------------------------------------------------------
 
 szdo:RecordInstanceShape
     a sh:NodeShape ;
-    sh:targetClass szdo:Record ;
+    sh:targetClass szdo:Record , szdo:Ensemble , szdo:BundleOfCorrespondence ;
     sh:property [
         sh:path szdo:isPartOf ;
         sh:minCount 1 ;
-        sh:class szdo:Collection ;
-        sh:message "Every Record must be part of a Collection."@en ;
+        sh:class rico:RecordSet ;
+        sh:message "Every Record, Ensemble and BundleOfCorrespondence must be part of a record set (Collection, Ensemble or BundleOfCorrespondence)."@en ;
     ] ;
     # A warning, not a violation: books in private ownership (SZDBIB, holder
     # SZDSTA.12) carry inventory numbers but no shelfmark.
@@ -168,7 +179,8 @@ szdo:PersonInstanceShape
 
 # -----------------------------------------------------------------------------
 # Shape 8: A bundle of correspondence must have sender and receiver
-# (for instance data validation)
+# (for instance data validation). Senders and receivers can be persons or
+# organisations.
 # -----------------------------------------------------------------------------
 
 szdo:BundleOfCorrespondenceInstanceShape
@@ -177,13 +189,13 @@ szdo:BundleOfCorrespondenceInstanceShape
     sh:property [
         sh:path szdo:sender ;
         sh:minCount 1 ;
-        sh:class szdo:Person ;
+        sh:class szdo:Agent ;
         sh:message "Every BundleOfCorrespondence must have a sender."@en ;
     ] ;
     sh:property [
         sh:path szdo:receiver ;
         sh:minCount 1 ;
-        sh:class szdo:Person ;
+        sh:class szdo:Agent ;
         sh:message "Every BundleOfCorrespondence must have a receiver."@en ;
     ] .
 
@@ -277,11 +289,27 @@ szdo:OrphanClassShape
     ] .
 
 # -----------------------------------------------------------------------------
-# Shape 14: dateEvidence must reference a SKOS concept
+# Shape 14: retired. szdo:dateEvidence is deprecated since v2.1.0; date
+# evidence is an nla:evidence of an assertion, and nachlass-assertion-shapes.ttl
+# rejects the object-level property on data.
 # -----------------------------------------------------------------------------
 
-szdo:DateEvidenceShape
+# -----------------------------------------------------------------------------
+# Shape 15: hasFeatureType must reference a provenance feature concept
+# -----------------------------------------------------------------------------
+
+szdo:FeatureTypeShape
     a sh:NodeShape ;
-    sh:targetObjectsOf szdo:dateEvidence ;
+    sh:targetObjectsOf szdo:hasFeatureType ;
     sh:nodeKind sh:IRI ;
-    sh:message "dateEvidence must reference an IRI (expected a concept of szdg:DatumEvidenz)."@en .
+    sh:message "hasFeatureType must reference an IRI (expected a concept narrower than szdg:ProvenanceFeature)."@en .
+
+szdo:FeatureTypeConceptShape
+    a sh:NodeShape ;
+    sh:targetObjectsOf szdo:hasFeatureType ;
+    sh:severity sh:Warning ;
+    sh:property [
+        sh:path [ sh:oneOrMorePath skos:broader ] ;
+        sh:hasValue <https://gams.uni-graz.at/o:szd.glossar#ProvenanceFeature> ;
+    ] ;
+    sh:message "hasFeatureType should reference a SKOS concept narrower than szdg:ProvenanceFeature (load the SZD glossary with the data)."@en .

@@ -9,7 +9,7 @@
       "comment_en": "The complete estate as an archival fonds. Corresponds to the top-level description unit.",
       "layer": "archival",
       "color": "#1a6b47",
-      "properties": 1
+      "properties": 0
     },
     {
       "id": "Collection",
@@ -17,10 +17,10 @@
       "label_de": "Sammlung",
       "label_en": "Collection",
       "comment_de": "Teilbestand des Nachlasses, organisiert nach Materialtyp oder Provenienz.",
-      "comment_en": "Sub-collection of the estate, organized by material type or provenance.",
+      "comment_en": "Sub-collection of the estate, organized by material type or provenance. Its basis (transmitted order, archival arrangement, thematic view) is stated with nachlass:recordSetBasis.",
       "layer": "archival",
       "color": "#1a6b47",
-      "properties": 1
+      "properties": 0
     },
     {
       "id": "WorksCollection",
@@ -94,7 +94,7 @@
       "label_de": "Thematische Sammlung",
       "label_en": "Thematic Collection",
       "comment_de": "Kuratierte, themenbasierte Zusammenstellung aus verschiedenen Beständen.",
-      "comment_en": "Curated, theme-based compilation from various holdings.",
+      "comment_en": "Curated, theme-based compilation from various holdings: a thematic view (nachlass:thematicView). Its records keep their membership in the provenance-based collections.",
       "layer": "archival",
       "color": "#1a6b47",
       "properties": 0
@@ -104,11 +104,11 @@
       "uri": "https://gams.uni-graz.at/o:szd.ontology#Record",
       "label_de": "Nachlassobjekt",
       "label_en": "Estate Object",
-      "comment_de": "Einzelnes physisches Objekt im Nachlass.",
-      "comment_en": "Individual physical object in the estate.",
+      "comment_de": "Einzelne Verzeichnungseinheit des Nachlasses: der Record als Informationsinhalt. Seine physischen oder digitalen Textzeugen sind nachlass:Instantiation.",
+      "comment_en": "Single described unit of the estate: the record as information content (rico:Record). Its physical or digital witnesses are nachlass:Instantiation. Physical-description properties stated on the record are a documented shortcut and describe its carrier.",
       "layer": "archival",
       "color": "#1a6b47",
-      "properties": 19
+      "properties": 0
     },
     {
       "id": "Manuscript",
@@ -160,7 +160,7 @@
       "label_de": "Konvolut",
       "label_en": "Ensemble",
       "comment_de": "Zusammengestelltes Ensemble aus mehreren Dokumententypen (z.B. Typoskript + Durchschlag + Umschlag).",
-      "comment_en": "Assembled ensemble of multiple document types (e.g., typescript + carbon copy + wrapper).",
+      "comment_en": "Assembled ensemble of multiple document types (e.g., typescript + carbon copy + wrapper). An aggregation, therefore a record set at file level (RiC record set type https://www.ica.org/standards/RiC/vocabularies/recordSetTypes#File), not a single record.",
       "layer": "archival",
       "color": "#1a6b47",
       "properties": 0
@@ -182,7 +182,7 @@
       "label_de": "Korrespondenzkonvolut",
       "label_en": "Bundle of Correspondence",
       "comment_de": "Bündel von Korrespondenzstücken zwischen Stefan Zweig und einem Korrespondenzpartner.",
-      "comment_en": "Bundle of correspondence pieces between Stefan Zweig and a correspondence partner.",
+      "comment_en": "Bundle of correspondence pieces between Stefan Zweig and a correspondence partner. An aggregation of letters, therefore a record set at file level (RiC record set type https://www.ica.org/standards/RiC/vocabularies/recordSetTypes#File), not a single record.",
       "layer": "archival",
       "color": "#1a6b47",
       "properties": 2
@@ -204,7 +204,7 @@
       "label_de": "Buch",
       "label_en": "Book",
       "comment_de": "Buch aus Stefan Zweigs rekonstruierter Privatbibliothek.",
-      "comment_en": "Book from Stefan Zweig's reconstructed personal library.",
+      "comment_en": "Book from Stefan Zweig's reconstructed personal library: an exemplar (LRM item) of a published manifestation that is at the same time a member of an archival record set.",
       "layer": "archival",
       "color": "#1a6b47",
       "properties": 1
@@ -226,10 +226,10 @@
       "label_de": "Digitales Objekt",
       "label_en": "Digital Object",
       "comment_de": "Digitale Repräsentation eines physischen Nachlassobjekts.",
-      "comment_en": "Digital representation of a physical estate object.",
+      "comment_en": "Digital instantiation of an estate record.",
       "layer": "digital",
       "color": "#2c7da0",
-      "properties": 1
+      "properties": 0
     },
     {
       "id": "METSObject",
@@ -237,7 +237,7 @@
       "label_de": "METS-Objekt",
       "label_en": "METS Object",
       "comment_de": "METS-Container mit strukturellen Metadaten und Seitenverweisen (DFG-METS).",
-      "comment_en": "METS container with structural metadata and page references (DFG-METS).",
+      "comment_en": "METS container with structural metadata and page references (DFG-METS). A digital surrogate document that packages the facsimiles of a record, not itself an instantiation of the record.",
       "layer": "digital",
       "color": "#2c7da0",
       "properties": 0
@@ -248,7 +248,7 @@
       "label_de": "IIIF-Manifest",
       "label_en": "IIIF Manifest",
       "comment_de": "IIIF Presentation API Manifest für die Darstellung in Viewern (z.B. Mirador).",
-      "comment_en": "IIIF Presentation API manifest for rendering in viewers (e.g., Mirador).",
+      "comment_en": "IIIF Presentation API manifest for rendering in viewers (e.g., Mirador). A digital surrogate document, not itself an instantiation of the record.",
       "layer": "digital",
       "color": "#2c7da0",
       "properties": 0
@@ -273,7 +273,7 @@
       "comment_en": "Abstract intellectual work, independent of physical carriers. Corresponds to SZDWRK entries in the work index.",
       "layer": "work",
       "color": "#2c5aa0",
-      "properties": 6
+      "properties": 7
     },
     {
       "id": "Expression",
@@ -281,7 +281,7 @@
       "label_de": "Werkexpression",
       "label_en": "Work Expression",
       "comment_de": "Sprachliche oder mediale Realisierung eines Werks: Originaltext, Übersetzung, Verfilmung, Vertonung.",
-      "comment_en": "Linguistic or medial realization of a work: original text, translation, film adaptation, musical setting.",
+      "comment_en": "Linguistic or medial realization of a work: original text, translation, film adaptation, musical setting (LRM-E3). A translation is an expression of the translated work, linked with szdo:isTranslationOf and szdo:translator; its category can be stated with lrm:E3A1 (has category of expression).",
       "layer": "work",
       "color": "#2c5aa0",
       "properties": 4
@@ -291,8 +291,8 @@
       "uri": "https://gams.uni-graz.at/o:szd.ontology#Manifestation",
       "label_de": "Manifestation",
       "label_en": "Manifestation",
-      "comment_de": "Publizierte Ausgabe eines Werks: Erstausgabe, Neuauflage, Übersetzungsausgabe. Brücke zu Klawiter-Einträgen.",
-      "comment_en": "Published edition of a work: first edition, reprint, translation edition. Bridge to Klawiter entries.",
+      "comment_de": "Publizierte Ausgabe eines Werks: Erstausgabe, Neuauflage, Übersetzungsausgabe.",
+      "comment_en": "Published edition of a work: first edition, reprint, translation edition (LRM-E4). Klawiter bibliography records are descriptions of manifestations, expressions or works, not the manifestations themselves; they are linked with nachlass:hasBibliographicRecord. Their identifiers use the namespace https://chpollin.github.io/klawiter-rescue/id/ (prefix klawiter:), which replaces the non-resolving https://klawiter-rescue.github.io/vocab/.",
       "layer": "work",
       "color": "#2c5aa0",
       "properties": 10
@@ -303,7 +303,7 @@
       "label_de": "Exemplar",
       "label_en": "Item",
       "comment_de": "Konkretes physisches Exemplar einer Manifestation. Brücke zu szdo:Record (z.B. ein bestimmtes Buch in Zweigs Bibliothek).",
-      "comment_en": "Concrete physical copy of a manifestation. Bridge to szdo:Record (e.g., a specific book in Zweig's library).",
+      "comment_en": "Concrete physical copy of a manifestation (LRM-E5). Bridge to szdo:Record: szdo:Book is both (e.g., a specific book in Zweig's library).",
       "layer": "work",
       "color": "#2c5aa0",
       "properties": 0
@@ -381,17 +381,6 @@
       "label_en": "Collected Works",
       "comment_de": "Kompilationen, gesammelte Werke, Anthologien.",
       "comment_en": "Compilations, collected works, anthologies.",
-      "layer": "work",
-      "color": "#2c5aa0",
-      "properties": 1
-    },
-    {
-      "id": "TranslationWork",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#TranslationWork",
-      "label_de": "Übersetzungswerk",
-      "label_en": "Translation Work",
-      "comment_de": "Zweigs Übersetzungen von Werken anderer Autoren (Verlaine, Verhaeren, etc.).",
-      "comment_en": "Zweig's translations of works by other authors (Verlaine, Verhaeren, etc.).",
       "layer": "work",
       "color": "#2c5aa0",
       "properties": 0
@@ -555,8 +544,8 @@
       "uri": "https://gams.uni-graz.at/o:szd.ontology#Place",
       "label_de": "Ort",
       "label_en": "Place",
-      "comment_de": "Geographischer oder institutioneller Ort.",
-      "comment_en": "Geographical or institutional place.",
+      "comment_de": "Geographischer Ort.",
+      "comment_en": "Geographical place. Repositories (szdo:Location) are agents, not places.",
       "layer": "place",
       "color": "#6a5acd",
       "properties": 0
@@ -577,19 +566,8 @@
       "uri": "https://gams.uni-graz.at/o:szd.ontology#Location",
       "label_de": "Aufbewahrungsort",
       "label_en": "Repository",
-      "comment_de": "Archiv, Bibliothek oder Museum als Aufbewahrungsort von Nachlassobjekten. Entspricht den Einträgen der Standortliste SZDSTA.",
-      "comment_en": "Archive, library, or museum as repository for estate objects. Corresponds to the entries of the repository list SZDSTA.",
-      "layer": "place",
-      "color": "#6a5acd",
-      "properties": 0
-    },
-    {
-      "id": "PlaceOfOrigin",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#PlaceOfOrigin",
-      "label_de": "Entstehungsort",
-      "label_en": "Place of Origin",
-      "comment_de": "Ort, an dem ein Objekt oder Werk geschaffen wurde.",
-      "comment_en": "Place where an object or work was created.",
+      "comment_de": "Archiv, Bibliothek, Museum oder Privatbesitz als Verwahrer von Nachlassobjekten. Entspricht den Einträgen der Standortliste SZDSTA.",
+      "comment_en": "Archive, library, museum or private owner holding estate objects. Corresponds to the entries of the repository list SZDSTA. A holder in the sense of rico:hasOrHadHolder, hence an agent (rico:Agent) and not a place; its city is linked with rico:agentHasOrHadLocation to a szdo:GeographicalPlace.",
       "layer": "place",
       "color": "#6a5acd",
       "properties": 0
@@ -600,7 +578,7 @@
       "label_de": "Provenienzereignis",
       "label_en": "Provenance Event",
       "comment_de": "Einzelnes Erwerbungs- oder Besitzwechsel-Ereignis in der Geschichte eines Objekts.",
-      "comment_en": "Single acquisition or ownership-change event in the history of an object.",
+      "comment_en": "Single change of ownership in the history of an object (crm:E8 Acquisition, transfer of legal title), with szdo:previousOwner and szdo:subsequentOwner aligned to crm:P23 and crm:P22. A change of custody without change of ownership (deposit, loan) is a crm:E10 Transfer of Custody and is not covered by this class.",
       "layer": "provenance",
       "color": "#9b3a4e",
       "properties": 2
@@ -611,7 +589,7 @@
       "label_de": "Provenienzmerkmalsinstanz",
       "label_en": "Provenance Feature Instance",
       "comment_de": "Konkretes Provenienzmerkmal an einem Objekt (Stempel, Exlibris, Marginalie, etc.). Verknüpft mit szdg:ProvenanceFeature (SKOS).",
-      "comment_en": "Concrete provenance feature on an object (stamp, bookplate, marginalia, etc.). Linked to szdg:ProvenanceFeature (SKOS).",
+      "comment_en": "Concrete provenance feature on an object (stamp, bookplate, marginalia, etc.). Linked to a narrower concept of szdg:ProvenanceFeature (SKOS). The observed feature belongs to layer A; its interpretation (who placed it, what it proves) belongs to the assertion layer (https://w3id.org/nachlass/assertion#).",
       "layer": "provenance",
       "color": "#9b3a4e",
       "properties": 1
@@ -622,7 +600,7 @@
       "label_de": "Umfang",
       "label_en": "Extent",
       "comment_de": "Umfangsangabe eines Nachlassobjekts (Blatt, Seiten, Stücke).",
-      "comment_en": "Extent information of an estate object (leaves, pages, pieces).",
+      "comment_en": "Extent information of an estate object (leaves, pages, pieces), a rico:Extent and not a record.",
       "layer": "archival",
       "color": "#1a6b47",
       "properties": 3
@@ -633,7 +611,7 @@
       "label_de": "Beilage",
       "label_en": "Enclosure",
       "comment_de": "Beilage oder Zusatzmaterial zu einem Nachlassobjekt (Kuvert, Deckblatt, Flügelmappe).",
-      "comment_en": "Enclosure or supplementary material of an estate object (envelope, cover sheet, flap binder).",
+      "comment_en": "Enclosure or supplementary material of an estate object (envelope, cover sheet, flap binder), modelled as a rico:RecordPart of the record it accompanies.",
       "layer": "archival",
       "color": "#1a6b47",
       "properties": 0
@@ -718,21 +696,7 @@
       "color": "#999"
     },
     {
-      "source": "Ensemble",
-      "target": "Record",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
       "source": "GalleyProof",
-      "target": "Record",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "BundleOfCorrespondence",
       "target": "Record",
       "type": "subClassOf",
       "label": "subClassOf",
@@ -753,22 +717,15 @@
       "color": "#999"
     },
     {
+      "source": "Book",
+      "target": "Item",
+      "type": "subClassOf",
+      "label": "subClassOf",
+      "color": "#999"
+    },
+    {
       "source": "PersonalDocument",
       "target": "Record",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "METSObject",
-      "target": "DigitalObject",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "IIIFManifest",
-      "target": "DigitalObject",
       "type": "subClassOf",
       "label": "subClassOf",
       "color": "#999"
@@ -824,13 +781,6 @@
     },
     {
       "source": "CollectedWork",
-      "target": "WorkIndexEntry",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "TranslationWork",
       "target": "WorkIndexEntry",
       "type": "subClassOf",
       "label": "subClassOf",
@@ -922,87 +872,10 @@
     },
     {
       "source": "Location",
-      "target": "Place",
+      "target": "Agent",
       "type": "subClassOf",
       "label": "subClassOf",
       "color": "#999"
-    },
-    {
-      "source": "PlaceOfOrigin",
-      "target": "Place",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "Extent",
-      "target": "Record",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "Enclosure",
-      "target": "Record",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "Estate",
-      "target": "Collection",
-      "type": "property",
-      "label": "contains",
-      "label_de": "enthält",
-      "color": "#1a6b47"
-    },
-    {
-      "source": "Record",
-      "target": "Collection",
-      "type": "property",
-      "label": "isPartOf",
-      "label_de": "ist Teil von",
-      "color": "#1a6b47"
-    },
-    {
-      "source": "Collection",
-      "target": "Record",
-      "type": "property",
-      "label": "containsRecord",
-      "label_de": "enthält Objekt",
-      "color": "#1a6b47"
-    },
-    {
-      "source": "Record",
-      "target": "DigitalObject",
-      "type": "property",
-      "label": "hasDigitalObject",
-      "label_de": "hat digitales Objekt",
-      "color": "#1a6b47"
-    },
-    {
-      "source": "DigitalObject",
-      "target": "Facsimile",
-      "type": "property",
-      "label": "hasFacsimile",
-      "label_de": "hat Faksimile",
-      "color": "#2c7da0"
-    },
-    {
-      "source": "Record",
-      "target": "WorkIndexEntry",
-      "type": "property",
-      "label": "relationToWork",
-      "label_de": "ist Manifestation von",
-      "color": "#1a6b47"
-    },
-    {
-      "source": "WorkIndexEntry",
-      "target": "Record",
-      "type": "property",
-      "label": "hasManuscriptWitness",
-      "label_de": "hat Manuskriptzeugen",
-      "color": "#2c5aa0"
     },
     {
       "source": "WorkIndexEntry",
@@ -1029,7 +902,7 @@
       "color": "#2c5aa0"
     },
     {
-      "source": "CollectedWork",
+      "source": "WorkIndexEntry",
       "target": "WorkIndexEntry",
       "type": "property",
       "label": "hasPart",
@@ -1038,7 +911,7 @@
     },
     {
       "source": "WorkIndexEntry",
-      "target": "CollectedWork",
+      "target": "WorkIndexEntry",
       "type": "property",
       "label": "isPartOfWork",
       "label_de": "ist Teil von Werk",
@@ -1075,14 +948,6 @@
       "label": "isAdaptationOf",
       "label_de": "ist Adaption von",
       "color": "#2c5aa0"
-    },
-    {
-      "source": "Record",
-      "target": "Agent",
-      "type": "property",
-      "label": "partyInvolved",
-      "label_de": "hat beteiligten Akteur",
-      "color": "#1a6b47"
     },
     {
       "source": "WorkIndexEntry",
@@ -1142,7 +1007,7 @@
     },
     {
       "source": "BundleOfCorrespondence",
-      "target": "Person",
+      "target": "Agent",
       "type": "property",
       "label": "sender",
       "label_de": "hat Absender",
@@ -1150,34 +1015,10 @@
     },
     {
       "source": "BundleOfCorrespondence",
-      "target": "Person",
+      "target": "Agent",
       "type": "property",
       "label": "receiver",
       "label_de": "hat Empfänger",
-      "color": "#1a6b47"
-    },
-    {
-      "source": "Record",
-      "target": "Person",
-      "type": "property",
-      "label": "scribalHand",
-      "label_de": "hat Schreiberhand",
-      "color": "#1a6b47"
-    },
-    {
-      "source": "Record",
-      "target": "Person",
-      "type": "property",
-      "label": "affectedPerson",
-      "label_de": "hat betroffene Person",
-      "color": "#1a6b47"
-    },
-    {
-      "source": "Record",
-      "target": "ProvenanceEvent",
-      "type": "property",
-      "label": "hasProvenance",
-      "label_de": "hat Provenienz",
       "color": "#1a6b47"
     },
     {
@@ -1195,30 +1036,6 @@
       "label": "subsequentOwner",
       "label_de": "hat Nachbesitzer",
       "color": "#9b3a4e"
-    },
-    {
-      "source": "Record",
-      "target": "ProvenanceFeatureInstance",
-      "type": "property",
-      "label": "hasProvenanceFeature",
-      "label_de": "hat Provenienzmerkmal",
-      "color": "#1a6b47"
-    },
-    {
-      "source": "Record",
-      "target": "Location",
-      "type": "property",
-      "label": "location",
-      "label_de": "wird aufbewahrt in",
-      "color": "#1a6b47"
-    },
-    {
-      "source": "Record",
-      "target": "Place",
-      "type": "property",
-      "label": "hasPlaceOfOrigin",
-      "label_de": "hat Entstehungsort",
-      "color": "#1a6b47"
     },
     {
       "source": "Manifestation",
@@ -1243,22 +1060,6 @@
       "label": "concernsPerson",
       "label_de": "betrifft Person",
       "color": "#8b5e3c"
-    },
-    {
-      "source": "Record",
-      "target": "Enclosure",
-      "type": "property",
-      "label": "enclosures",
-      "label_de": "hat Beilage",
-      "color": "#1a6b47"
-    },
-    {
-      "source": "Record",
-      "target": "Extent",
-      "type": "property",
-      "label": "extent",
-      "label_de": "hat Umfang",
-      "color": "#1a6b47"
     },
     {
       "source": "Manifestation",
@@ -1289,8 +1090,8 @@
   },
   "meta": {
     "title": "Stefan Zweig Digital Nachlass-Ontologie",
-    "version": "2.0.0",
-    "nodeCount": 58,
-    "edgeCount": 84
+    "version": "2.1.0",
+    "nodeCount": 56,
+    "edgeCount": 61
   }
 }

@@ -1,0 +1,253 @@
+@prefix nla:      <https://w3id.org/nachlass/assertion#> .
+@prefix nachlass: <https://w3id.org/nachlass#> .
+@prefix szdo:     <https://gams.uni-graz.at/o:szd.ontology#> .
+@prefix findbuch: <https://chpollin.github.io/findbuch#> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix fx:       <https://example.org/nachlass-assertion-fixture/> .
+
+# Test fixtures for nachlass-assertion-shapes.ttl and materialise-confirmed.rq,
+# run by stage 7 of validate.py.
+#
+# Every fx:invalid-* resource has exactly one fault and names, with
+# fx:expects, a substring of the violation message it must raise. No other
+# resource may raise a violation. fx:projects lists the layer-A triples the
+# projection must yield from the conforming resources, as
+# "subject property value" with full IRIs. The letter SZ-AAL/B1.124 is the
+# dating case of the TEI specification; the values are illustrative.
+
+fx:person a prov:Person ; rdfs:label "fixture reviewer" .
+fx:llm a nla:LLMAgent ; rdfs:label "fixture LLM agent" .
+fx:rule a nla:RuleProgram ; rdfs:label "fixture exact identifier match" ; nla:validatedBy fx:person .
+fx:unvalidated-rule a nla:RuleProgram ; rdfs:label "fixture fuzzy title match" .
+
+fx:llm-run a nla:Run ; prov:wasAssociatedWith fx:llm .
+fx:rule-run a nla:Run ; prov:wasAssociatedWith fx:rule .
+fx:unvalidated-run a nla:Run ; prov:wasAssociatedWith fx:unvalidated-rule .
+fx:mixed-run a nla:Run ; prov:wasAssociatedWith fx:rule , fx:llm .
+
+fx:projects
+    rdfs:comment "https://example.org/nachlass-assertion-fixture/letter-B1.124 https://gams.uni-graz.at/o:szd.ontology#when 1931-03" ,
+                 "https://example.org/nachlass-assertion-fixture/letter-X https://gams.uni-graz.at/o:szd.ontology#when 1929" ,
+                 "https://example.org/nachlass-assertion-fixture/letter-Y https://gams.uni-graz.at/o:szd.ontology#when 1940" ,
+                 "https://example.org/nachlass-assertion-fixture/work-1 https://w3id.org/nachlass#hasBibliographicRecord https://example.org/nachlass-assertion-fixture/record-1" .
+
+
+# Conforming data
+
+# Proposed by an LLM, confirmed by a person, released: projects.
+fx:valid-confirmed a nla:Assertion ;
+    nla:about fx:letter-B1.124 ;
+    nla:property szdo:when ;
+    nla:value "1931-03" ;
+    nla:refersTo "writing date" ;
+    nla:taskKind nla:inferring ;
+    nla:certainty nla:certainty-medium ;
+    nla:uncertaintyCause nla:cause-source ;
+    nla:status findbuch:status-confirmed ;
+    prov:wasGeneratedBy fx:llm-run .
+fx:review-1 a nla:Review ; nla:reviews fx:valid-confirmed ; nla:verdict nla:supports ;
+    nla:reviewScope nla:scope-fullReview ; prov:wasAssociatedWith fx:person .
+fx:release-1 a nla:Release ; nla:releases fx:valid-confirmed ;
+    nla:releasedFor nla:use-discovery ; prov:wasAssociatedWith fx:person .
+
+# A gap found by an unvalidated program stays a proposal.
+fx:valid-gap a nla:Gap ;
+    nla:about fx:letter-B1.124 ;
+    nla:property szdo:notBefore ;
+    nla:gapKind findbuch:gapKind-noResult ;
+    nla:status findbuch:status-proposal ;
+    prov:wasGeneratedBy fx:unvalidated-run .
+
+# A proposal reviewed only by an LLM: no projection.
+fx:valid-proposal a nla:Assertion ;
+    nla:about fx:letter-B1.124 ;
+    nla:property szdo:when ;
+    nla:value "1932-03" ;
+    nla:score "0.4"^^xsd:decimal ;
+    nla:status findbuch:status-proposal ;
+    prov:wasGeneratedBy fx:llm-run .
+fx:review-2 a nla:Review ; nla:reviews fx:valid-proposal ; nla:verdict nla:doubts ;
+    prov:wasAssociatedWith fx:llm .
+
+# A confirmed fact that a mere proposal supersedes: still projects.
+fx:valid-confirmed-kept a nla:Assertion ;
+    nla:about fx:letter-X ; nla:property szdo:when ; nla:value "1929" ;
+    nla:status findbuch:status-confirmed ; prov:wasGeneratedBy fx:llm-run .
+fx:review-3 a nla:Review ; nla:reviews fx:valid-confirmed-kept ; nla:verdict nla:supports ;
+    prov:wasAssociatedWith fx:person .
+fx:valid-superseding-proposal a nla:Assertion ;
+    nla:about fx:letter-X ; nla:property szdo:when ; nla:value "1928" ;
+    nla:supersedes fx:valid-confirmed-kept ;
+    nla:status findbuch:status-proposal ; prov:wasGeneratedBy fx:llm-run .
+
+# A confirmed fact replaced by a later confirmed one: only the later projects.
+fx:valid-confirmed-replaced a nla:Assertion ;
+    nla:about fx:letter-Y ; nla:property szdo:when ; nla:value "1939" ;
+    nla:status findbuch:status-confirmed ; prov:wasGeneratedBy fx:llm-run .
+fx:review-4 a nla:Review ; nla:reviews fx:valid-confirmed-replaced ; nla:verdict nla:supports ;
+    prov:wasAssociatedWith fx:person .
+fx:valid-confirmed-replacing a nla:Assertion ;
+    nla:about fx:letter-Y ; nla:property szdo:when ; nla:value "1940" ;
+    nla:supersedes fx:valid-confirmed-replaced ;
+    nla:status findbuch:status-confirmed ; prov:wasGeneratedBy fx:llm-run .
+fx:review-5 a nla:Review ; nla:reviews fx:valid-confirmed-replacing ; nla:verdict nla:supports ;
+    prov:wasAssociatedWith fx:person .
+
+# Confirmed by a validated rule program: projects.
+fx:valid-by-rule a nla:Assertion ;
+    nla:about fx:work-1 ; nla:property nachlass:hasBibliographicRecord ; nla:object fx:record-1 ;
+    nla:relationKind nla:relation-manifestation ; nla:taskKind nla:linking ;
+    nla:status findbuch:status-confirmedByRule ; prov:wasGeneratedBy fx:rule-run .
+
+# A confirmed date range: conforms, has no single value, stays in layer B.
+fx:valid-range a nla:Assertion ;
+    nla:about fx:letter-Z ; nla:property szdo:when ;
+    nla:earliest "1934-01" ; nla:latest "1934-06" ;
+    nla:status findbuch:status-confirmed ; prov:wasGeneratedBy fx:llm-run .
+fx:review-6 a nla:Review ; nla:reviews fx:valid-range ; nla:verdict nla:supports ;
+    prov:wasAssociatedWith fx:person .
+
+
+# Data with exactly one fault each
+
+fx:invalid-confirmed-by-llm a nla:Assertion ;
+    fx:expects "Status confirmed requires a review by a person" ;
+    nla:about fx:letter-B1.124 ; nla:property szdo:when ; nla:value "1933" ;
+    nla:status findbuch:status-confirmed ; prov:wasGeneratedBy fx:llm-run .
+fx:review-7 a nla:Review ; nla:reviews fx:invalid-confirmed-by-llm ; nla:verdict nla:supports ;
+    prov:wasAssociatedWith fx:llm .
+
+fx:invalid-rejected-unreviewed a nla:Assertion ;
+    fx:expects "Status rejected requires a review by a person" ;
+    nla:about fx:letter-B1.124 ; nla:property szdo:when ; nla:value "1934" ;
+    nla:status findbuch:status-rejected ; prov:wasGeneratedBy fx:llm-run .
+
+fx:invalid-confirmed-contested a nla:Assertion ;
+    fx:expects "contradicts a review by a person" ;
+    nla:about fx:letter-B1.124 ; nla:property szdo:when ; nla:value "1938" ;
+    nla:status findbuch:status-confirmed ; prov:wasGeneratedBy fx:llm-run .
+fx:review-8 a nla:Review ; nla:reviews fx:invalid-confirmed-contested ; nla:verdict nla:supports ;
+    prov:wasAssociatedWith fx:person .
+fx:review-9 a nla:Review ; nla:reviews fx:invalid-confirmed-contested ; nla:verdict nla:rejects ;
+    prov:wasAssociatedWith fx:person .
+
+fx:invalid-rule-by-llm a nla:Assertion ;
+    fx:expects "Status confirmedByRule requires" ;
+    nla:about fx:letter-B1.124 ; nla:property szdo:when ; nla:value "1935" ;
+    nla:status findbuch:status-confirmedByRule ; prov:wasGeneratedBy fx:llm-run .
+
+fx:invalid-rule-unvalidated a nla:Assertion ;
+    fx:expects "Status confirmedByRule requires" ;
+    nla:about fx:work-1 ; nla:property nachlass:hasBibliographicRecord ; nla:object fx:record-2 ;
+    nla:status findbuch:status-confirmedByRule ; prov:wasGeneratedBy fx:unvalidated-run .
+
+fx:invalid-rule-mixed a nla:Assertion ;
+    fx:expects "Status confirmedByRule requires" ;
+    nla:about fx:work-1 ; nla:property nachlass:hasBibliographicRecord ; nla:object fx:record-3 ;
+    nla:status findbuch:status-confirmedByRule ; prov:wasGeneratedBy fx:mixed-run .
+
+fx:invalid-two-runs a nla:Assertion ;
+    fx:expects "the one activity that produced it" ;
+    nla:about fx:letter-B1.124 ; nla:property szdo:when ; nla:value "1936" ;
+    nla:status findbuch:status-proposal ; prov:wasGeneratedBy fx:llm-run , fx:rule-run .
+
+fx:invalid-no-run a nla:Assertion ;
+    fx:expects "the one activity that produced it" ;
+    nla:about fx:letter-B1.124 ; nla:property szdo:when ; nla:value "1936" ;
+    nla:status findbuch:status-proposal .
+
+fx:invalid-gap-without-kind a nla:Gap ;
+    fx:expects "exactly one kind of not-knowing" ;
+    nla:about fx:letter-B1.124 ; nla:property szdo:notAfter ;
+    nla:status findbuch:status-proposal ; prov:wasGeneratedBy fx:unvalidated-run .
+
+fx:invalid-gap-with-value a nla:Gap ;
+    fx:expects "A gap carries no value" ;
+    nla:about fx:letter-B1.124 ; nla:property szdo:notAfter ; nla:value "1936" ;
+    nla:gapKind findbuch:gapKind-noResult ;
+    nla:status findbuch:status-proposal ; prov:wasGeneratedBy fx:unvalidated-run .
+
+fx:invalid-gap-with-range a nla:Gap ;
+    fx:expects "A gap carries no value" ;
+    nla:about fx:letter-B1.124 ; nla:property szdo:notAfter ; nla:earliest "1936" ;
+    nla:gapKind findbuch:gapKind-noResult ;
+    nla:status findbuch:status-proposal ; prov:wasGeneratedBy fx:unvalidated-run .
+
+fx:invalid-about-assertion a nla:Assertion ;
+    fx:expects "exactly one layer-A resource" ;
+    nla:about fx:valid-proposal ; nla:property szdo:when ; nla:value "1937" ;
+    nla:status findbuch:status-proposal ; prov:wasGeneratedBy fx:llm-run .
+
+fx:invalid-no-about a nla:Assertion ;
+    fx:expects "exactly one layer-A resource" ;
+    nla:property szdo:when ; nla:value "1937" ;
+    nla:status findbuch:status-proposal ; prov:wasGeneratedBy fx:llm-run .
+
+fx:invalid-no-property a nla:Assertion ;
+    fx:expects "exactly one layer-A property" ;
+    nla:about fx:letter-B1.124 ; nla:value "1937" ;
+    nla:status findbuch:status-proposal ; prov:wasGeneratedBy fx:llm-run .
+
+fx:invalid-no-status a nla:Assertion ;
+    fx:expects "exactly one status" ;
+    nla:about fx:letter-B1.124 ; nla:property szdo:when ; nla:value "1937" ;
+    prov:wasGeneratedBy fx:llm-run .
+
+fx:invalid-foreign-status a nla:Assertion ;
+    fx:expects "exactly one status" ;
+    nla:about fx:letter-B1.124 ; nla:property szdo:when ; nla:value "1937" ;
+    nla:status nla:supports ; prov:wasGeneratedBy fx:llm-run .
+
+fx:invalid-no-value a nla:Assertion ;
+    fx:expects "proposes a value" ;
+    nla:about fx:letter-B1.124 ; nla:property szdo:when ;
+    nla:status findbuch:status-proposal ; prov:wasGeneratedBy fx:llm-run .
+
+fx:invalid-two-values a nla:Assertion ;
+    fx:expects "An assertion proposes one value" ;
+    nla:about fx:letter-B1.124 ; nla:property szdo:when ; nla:value "1937" , "1938" ;
+    nla:status findbuch:status-proposal ; prov:wasGeneratedBy fx:llm-run .
+
+fx:invalid-object-and-value a nla:Assertion ;
+    fx:expects "not both" ;
+    nla:about fx:letter-B1.124 ; nla:property szdo:when ; nla:value "1937" ; nla:object fx:record-1 ;
+    nla:status findbuch:status-proposal ; prov:wasGeneratedBy fx:llm-run .
+
+fx:invalid-score a nla:Assertion ;
+    fx:expects "xsd:decimal" ;
+    nla:about fx:letter-B1.124 ; nla:property szdo:when ; nla:value "1937" ; nla:score "high" ;
+    nla:status findbuch:status-proposal ; prov:wasGeneratedBy fx:llm-run .
+
+fx:invalid-review-without-reviewer a nla:Review ;
+    fx:expects "names its reviewer" ;
+    nla:reviews fx:valid-proposal ; nla:verdict nla:doubts .
+
+fx:invalid-review-without-verdict a nla:Review ;
+    fx:expects "exactly one verdict" ;
+    nla:reviews fx:valid-proposal ; prov:wasAssociatedWith fx:llm .
+
+fx:invalid-run-without-agent a nla:Run ;
+    fx:expects "names the agent" .
+
+fx:invalid-release-of-proposal a nla:Release ;
+    fx:expects "Only a confirmed assertion is released" ;
+    nla:releases fx:valid-proposal ; nla:releasedFor nla:use-quotation ;
+    prov:wasAssociatedWith fx:person .
+
+fx:invalid-release-by-llm a nla:Release ;
+    fx:expects "Only a person releases" ;
+    nla:releases fx:valid-confirmed ; nla:releasedFor nla:use-quotation ;
+    prov:wasAssociatedWith fx:llm .
+
+fx:invalid-release-without-use a nla:Release ;
+    fx:expects "names the use it covers" ;
+    nla:releases fx:valid-confirmed ; prov:wasAssociatedWith fx:person .
+
+fx:invalid-person-and-software a prov:Person , nla:LLMAgent ;
+    fx:expects "not also a software agent" .
+
+fx:invalid-object-level a szdo:Record ;
+    fx:expects "Deprecated" ;
+    szdo:certainty "high" .

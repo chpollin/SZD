@@ -59,7 +59,8 @@ Every script folder has a README with procedure, options and log format. Scripts
 | [szaal_lebensdokumente/](../scripts/szaal_lebensdokumente/README.md) | SZ-AAL personal documents CSV to `SZDLEB.xml` |
 | [Mets Import QA Pipeline/](../scripts/Mets%20Import%20QA%20Pipeline/README.md) | Pre-ingest validation of book sources |
 | [Processing Pipeline/](../scripts/Processing%20Pipeline/README.md) | Scan exports to METS viewer XML for GAMS |
-| [reconcile_klawiter.py](../scripts/reconcile_klawiter.py) | Klawiter links in `ontology/reconciliation.ttl` by title matching, with [reconciliation_report.md](../scripts/reconciliation_report.md) and `reconciliation_results.json` |
+| [reconcile_klawiter.py](../scripts/reconcile_klawiter.py) | Klawiter link proposals by title matching, in [reconciliation_report.md](../scripts/reconciliation_report.md) and `reconciliation_results.json` |
+| [build_klawiter_assertions.py](../scripts/build_klawiter_assertions.py) | Restates the matcher links with their LLM review as assertion-layer data in `ontology/klawiter-assertions.ttl` |
 | [generate_instances.py](../scripts/generate_instances.py) | Sample instances `ontology/sample-instances.ttl` from the TEI for the SHACL validation |
 
 `python -m pytest -q scripts` runs the tests of the script folders and of the shared file helpers.
