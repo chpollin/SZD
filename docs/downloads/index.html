@@ -3,20 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Downloads — Stefan Zweig Digital</title>
+  <title>Downloads | Stefan Zweig Digital</title>
   <meta name="description" content="Research data and ontology for download: TEI-XML, RDF, JSON-LD, SKOS.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
   <link rel="stylesheet" href="../css/szd-ontology.css">
 </head>
 <body>
   <nav class="verbund-bar" aria-label="Zweig Digital Research Network">
     <span class="verbund-mark">&rsaquo;</span>
     <a href="https://stefanzweig.digital" target="_blank" rel="noopener">Stefan Zweig Digital</a>
-    <span class="verbund-sep">&middot;</span>
+    <span class="verbund-sep">/</span>
     <a href="https://chpollin.github.io/klawiter-rescue/">Klawiter Bibliography</a>
-    <span class="verbund-sep">&middot;</span>
+    <span class="verbund-sep">/</span>
     <span class="verbund-active">Ontology &amp; Data</span>
   </nav>
 
@@ -26,11 +23,11 @@
         <img src="../img/SZlogo.png" alt="SZD Logo" class="header-logo">
         <span class="header-title">Stefan Zweig Digital</span>
       </a>
-      <nav class="header-nav">
+      <nav class="header-nav" aria-label="Site">
         <a href="../project/">Project</a>
         <a href="../ontology/">Ontology</a>
         <a href="../ontology/visualize.html">Visualize</a>
-        <a href=".">Downloads</a>
+        <a href="." aria-current="page">Downloads</a>
         <a href="../lebenskalender/">Lebenskalender</a>
         <a href="https://stefanzweig.digital" target="_blank" rel="noopener">Website</a>
         <a href="https://github.com/chpollin/SZD" target="_blank" rel="noopener">GitHub</a>
@@ -41,29 +38,37 @@
   <main class="landing">
     <section class="landing-hero">
       <h1>Downloads</h1>
-      <p class="landing-subtitle">Research data, ontology, and vocabularies</p>
+      <p class="landing-subtitle">Research data, ontology and vocabularies</p>
     </section>
 
     <!-- Ontology -->
     <section class="landing-about">
-      <h2>Nachlass Ontology (SZDO v1.2.0)</h2>
-      <p>Formal OWL ontology for the digital estate of Stefan Zweig. 72 classes, 130 properties, alignments to RiC-O, IFLA LRM, and CIDOC-CRM.</p>
+      <h2>Estate Ontology (SZDO)</h2>
+      <p>Formal OWL ontology for the digital estate of Stefan Zweig, which imports the generic Nachlass ontology, with alignments to RiC-O, IFLA LRM and CIDOC CRM. The ontology files below are the Turtle and JSON-LD serialisations published with the documentation. The generic layer and the assertion layer are offered as Turtle as well. The SHACL shapes are in the ontology folder of the GitHub repository.</p>
       <table class="prop-table">
-        <tr><th>Format</th><th>File</th><th>Size</th><th>Description</th></tr>
+        <tr><th scope="col">Format</th><th scope="col">File</th><th scope="col">Description</th></tr>
         <tr>
           <td><span class="badge badge-rico">Turtle</span></td>
           <td><a href="../ontology/szd-ontology.ttl">szd-ontology.ttl</a></td>
-          <td>~47 KB</td>
-          <td>Primary format, human-readable (1,243 triples)</td>
+          <td>Primary format, human-readable</td>
         </tr>
         <tr>
           <td><span class="badge badge-schema">JSON-LD</span></td>
           <td><a href="../ontology/szd-ontology.jsonld">szd-ontology.jsonld</a></td>
-          <td>~160 KB</td>
           <td>JSON-LD serialization for web APIs</td>
         </tr>
+        <tr>
+          <td><span class="badge badge-rico">Turtle</span></td>
+          <td><a href="../ontology/nachlass-ontology.ttl">nachlass-ontology.ttl</a></td>
+          <td>Generic layer, a RiC-O extension for literary and personal archives</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-rico">Turtle</span></td>
+          <td><a href="../ontology/nachlass-assertion.ttl">nachlass-assertion.ttl</a></td>
+          <td>Assertion layer for statements with producer, evidence, status and kind of not-knowing</td>
+        </tr>
       </table>
-      <p class="link-row"><a href="../ontology/">→ Ontology documentation</a> · <a href="https://github.com/chpollin/SZD/tree/master/ontology">→ Source code on GitHub</a></p>
+      <p class="link-row"><a href="../ontology/">→ Ontology documentation</a> | <a href="https://github.com/chpollin/SZD/tree/master/ontology">→ Source code on GitHub</a></p>
     </section>
 
     <!-- TEI-XML Collections -->
@@ -71,7 +76,7 @@
       <h2>TEI-XML Collections (via GAMS)</h2>
       <p>The TEI-XML source data is accessible via the GAMS repository and the GitHub repository.</p>
       <table class="prop-table">
-        <tr><th>Collection</th><th>TEI Source</th><th>RDF</th><th>GitHub</th></tr>
+        <tr><th scope="col">Collection</th><th scope="col">TEI Source</th><th scope="col">RDF</th><th scope="col">GitHub</th></tr>
         <tr>
           <td><strong>Works</strong> (SZDMSK)</td>
           <td><a href="https://stefanzweig.digital/o:szd.werke/TEI_SOURCE" target="_blank" rel="noopener">TEI</a></td>
@@ -110,8 +115,8 @@
         </tr>
         <tr>
           <td><strong>Essays</strong> (SZDESS)</td>
-          <td><a href="https://stefanzweig.digital/o:szd.essays/TEI_SOURCE" target="_blank" rel="noopener">TEI</a></td>
-          <td><a href="https://stefanzweig.digital/o:szd.essays/RDF" target="_blank" rel="noopener">RDF</a></td>
+          <td><a href="https://stefanzweig.digital/o:szd.aufsatzablage/TEI_SOURCE" target="_blank" rel="noopener">TEI</a></td>
+          <td><a href="https://stefanzweig.digital/o:szd.aufsatzablage/RDF" target="_blank" rel="noopener">RDF</a></td>
           <td><a href="https://github.com/chpollin/SZD/tree/master/data/Aufsatzablage" target="_blank" rel="noopener">data/Aufsatzablage</a></td>
         </tr>
       </table>
@@ -121,7 +126,7 @@
     <section class="landing-about">
       <h2>Indexes and Vocabularies</h2>
       <table class="prop-table">
-        <tr><th>Resource</th><th>TEI Source</th><th>RDF</th><th>GitHub</th></tr>
+        <tr><th scope="col">Resource</th><th scope="col">TEI Source</th><th scope="col">RDF</th><th scope="col">GitHub</th></tr>
         <tr>
           <td><strong>Person Index</strong> (SZDPER)</td>
           <td><a href="https://stefanzweig.digital/o:szd.personen/TEI_SOURCE" target="_blank" rel="noopener">TEI</a></td>
@@ -136,7 +141,7 @@
         </tr>
         <tr>
           <td><strong>Glossary</strong> (SKOS)</td>
-          <td colspan="2"><a href="https://stefanzweig.digital/o:szd.glossar/RDF" target="_blank" rel="noopener">RDF/SKOS</a></td>
+          <td colspan="2"><a href="https://stefanzweig.digital/o:szd.glossar/sdef:SKOS/get" target="_blank" rel="noopener">SKOS</a></td>
           <td><a href="https://github.com/chpollin/SZD/tree/master/data/Glossary" target="_blank" rel="noopener">data/Glossary</a></td>
         </tr>
       </table>
@@ -147,11 +152,11 @@
       <h2>Zenodo Archive (Long-Term Preservation)</h2>
       <p>Complete backup of all digitized objects including high-resolution facsimiles and METS metadata.</p>
       <table class="prop-table">
-        <tr><th>Content</th><th>Scope</th></tr>
-        <tr><td>Content</td><td>Complete digitized objects with high-resolution facsimiles (JPEG)</td></tr>
+        <tr><th scope="col">Content</th><th scope="col">Scope</th></tr>
+        <tr><td>Objects</td><td>Complete digitized objects with high-resolution facsimiles (JPEG)</td></tr>
         <tr><td>Metadata</td><td>METS/MODS containers, FAIR-compliant</td></tr>
       </table>
-      <p class="link-row"><a href="https://zenodo.org/uploads/17421555" target="_blank" rel="noopener">→ Open Zenodo archive</a> · <a href="https://github.com/chpollin/SZD/tree/master/szd-zenodo-backup">→ Backup documentation on GitHub</a></p>
+      <p class="link-row"><a href="https://zenodo.org/records/17421555" target="_blank" rel="noopener">→ Open Zenodo archive</a> | <a href="https://github.com/chpollin/SZD/tree/master/szd-zenodo-backup">→ Backup documentation on GitHub</a></p>
     </section>
 
     <!-- Klawiter -->
@@ -159,7 +164,7 @@
       <h2>Klawiter Bibliography</h2>
       <p>Complete Stefan Zweig bibliography by Dr. Randolph J. Klawiter, available in JSON-LD.</p>
       <table class="prop-table">
-        <tr><th>Format</th><th>Link</th><th>Description</th></tr>
+        <tr><th scope="col">Format</th><th scope="col">Link</th><th scope="col">Description</th></tr>
         <tr>
           <td><span class="badge badge-schema">JSON-LD</span></td>
           <td><a href="https://github.com/chpollin/klawiter-rescue/blob/main/data/output/klawiter.jsonld" target="_blank" rel="noopener">klawiter.jsonld</a></td>
@@ -171,14 +176,14 @@
           <td>Frontend-optimized subset (JSON)</td>
         </tr>
       </table>
-      <p class="link-row"><a href="https://chpollin.github.io/klawiter-rescue/" target="_blank" rel="noopener">→ Klawiter frontend</a> · <a href="https://github.com/chpollin/klawiter-rescue" target="_blank" rel="noopener">→ GitHub</a></p>
+      <p class="link-row"><a href="https://chpollin.github.io/klawiter-rescue/" target="_blank" rel="noopener">→ Klawiter frontend</a> | <a href="https://github.com/chpollin/klawiter-rescue" target="_blank" rel="noopener">→ GitHub</a></p>
     </section>
 
     <!-- Licensing -->
     <section class="landing-about">
       <h2>Licensing</h2>
       <table class="prop-table">
-        <tr><th>Data</th><th>License</th></tr>
+        <tr><th scope="col">Data</th><th scope="col">License</th></tr>
         <tr><td>TEI-XML source data</td><td>CC-BY 4.0</td></tr>
         <tr><td>Ontology (SZDO)</td><td>CC-BY 4.0</td></tr>
         <tr><td>Zenodo archive</td><td>CC-BY 4.0</td></tr>
@@ -189,7 +194,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>&copy; 2026 Stefan Zweig Digital · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a> · <a href="mailto:info@stefanzweig.digital">Contact</a></p>
+      <p>&copy; 2026 Stefan Zweig Digital | <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a> | <a href="mailto:info@stefanzweig.digital">Contact</a></p>
     </div>
   </footer>
 </body>
