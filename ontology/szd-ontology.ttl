@@ -895,8 +895,8 @@ szdo:scribalHand
 szdo:affectedPerson
     a owl:ObjectProperty ;
     rdfs:label "hat betroffene Person"@de , "has affected person"@en ;
-    rdfs:comment "Person, die im Objekt thematisch erwähnt oder behandelt wird — kein aktiver Beteiligter."@de ,
-                 "Person mentioned or discussed in the object — not an active participant."@en ;
+    rdfs:comment "Person, die im Objekt thematisch erwähnt oder behandelt wird, kein aktiver Beteiligter."@de ,
+                 "Person mentioned or discussed in the object, not an active participant."@en ;
     rdfs:domain rico:RecordResource ;
     rdfs:range szdo:Person ;
     rdfs:subPropertyOf rico:hasOrHadSubject , nachlass:affectedPerson .

@@ -35,7 +35,7 @@ CRM = Namespace("http://www.cidoc-crm.org/cidoc-crm/")
 
 def load_config() -> dict:
     """Return graph-config.json: layers (label, label_en, color), classToLayer, defaultColor."""
-    with open(CONFIG_FILE, encoding="utf-8") as f:
+    with CONFIG_FILE.open(encoding="utf-8") as f:
         return json.load(f)
 
 

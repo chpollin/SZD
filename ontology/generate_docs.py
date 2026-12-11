@@ -88,9 +88,10 @@ WELLKNOWN_NS = {
 # Short names of LRMer elements as the extension proposal gives them.
 LRM_GLOSS = {
     "E2": "Work", "E3": "Expression", "E4": "Manifestation", "E5": "Item",
-    "R2": "is realised through", "R4": "is exemplified by", "R12i": "is subject of",
-    "R18": "has part", "R22": "is transformation of", "R24": "is derivation of",
-    "R27i": "is reproduction of",
+    "R2": "is realised through", "R4": "is exemplified by",
+    "R5": "was created by", "R6": "was created by", "R7": "was created by",
+    "R12i": "is subject of", "R18": "has part", "R22": "is transformation of",
+    "R24": "is derivation of", "R27i": "is reproduction of",
 }
 
 DECLARED_TYPES = (
@@ -789,7 +790,7 @@ PILLARS = (
 
 AUDIT_FINDINGS = (
     ("Book", "Conflates rico:Record (intellectual content) with lrm:E5 (physical library copy).",
-     "Library exemplars as rico:Instantiation and lrm:E5; rico:Record stays the intellectual content."),
+     "Library exemplars as rico:Instantiation and lrm:E5; rico:Record stays the intellectual content. Corrected in nachlass: 0.3.1; szdo:Book retains szdo:Record as a documented GAMS compatibility bridge."),
     ("Manuscript, Typescript, CarbonCopyTypescript, Notebook, GalleyProof, Autograph, PersonalDocument",
      "Production technique, carrier type, editorial state and documentary form are fused into rigid subclasses of Record.",
      "Orthogonal SKOS concepts in nachlass-vocab.ttl populating the RiC-O type classes."),
@@ -800,7 +801,7 @@ AUDIT_FINDINGS = (
     ("ProvenanceFeatureInstance", "Typed under crm:E13_Attribute_Assignment, an assertion act, instead of a physical feature.",
      "Realigned under crm:E25_Human-Made_Feature; attribution acts belong to layer B. Corrected in 0.3.1."),
     ("scribalHand", "Accepted rico:RecordResource in its domain and sat under rico:hasCreator, so a copyist could be inferred to be the intellectual creator.",
-     "Scoped exclusively to rico:Instantiation; the proposal also removes the rico:hasCreator superproperty. The domain is scoped in 0.3.1."),
+     "Scoped exclusively to rico:Instantiation (corrected in 0.3.1); rico:hasCreator stays because RiC-O 1.1 defines it on an instantiation as a contribution to production."),
     ("sender, receiver", "Domain restricted to BundleOfCorrespondence, which blocks attachment to single letters.",
      "Domain widened to rico:RecordResource, matching rico:hasSender and rico:hasAddressee."),
     ("hasManifestation", "Links lrm:E2 directly to lrm:E4 and skips lrm:E3.",
@@ -809,15 +810,17 @@ AUDIT_FINDINGS = (
      "Scoped to lrm:E2 as a subproperty of lrm:R22. Corrected in 0.3.1."),
     ("editor, illustrator, writerForeword, writerAfterword", "Scoped to Manifestation with intended alignment to lrm:R7, which denotes physical production.",
      "hasPublisher aligned with lrm:R7; editorial, illustrative and prefatory contributions on lrm:E3 via lrm:R6 or lrm:R25."),
-    ("writingMaterial, writingInstrument, format, binding, identifyingInscription, extent", "Attached to RecordResource instead of Instantiation.",
+    ("writingMaterial, writingInstrument, format, binding, identifyingInscription, hasExtent", "Attached to RecordResource instead of Instantiation.",
      "Physical carrier properties scoped solely to rico:Instantiation in the clean extension."),
 )
-AUDIT_TERMS = frozenset(
-    "Book Manuscript Typescript CarbonCopyTypescript Notebook GalleyProof Autograph PersonalDocument "
-    "SecondaryLiterature PlaceOfOrigin PublicationEvent ProvenanceFeatureInstance scribalHand sender receiver "
-    "hasManifestation isAdaptationOf editor illustrator writerForeword writerAfterword writingMaterial "
-    "writingInstrument format binding identifyingInscription extent".split()
-)
+AUDIT_TERMS = frozenset({
+    "Book", "Manuscript", "Typescript", "CarbonCopyTypescript", "Notebook", "GalleyProof",
+    "Autograph", "PersonalDocument", "SecondaryLiterature", "PlaceOfOrigin", "PublicationEvent",
+    "ProvenanceFeatureInstance", "scribalHand", "sender", "receiver", "hasManifestation",
+    "isAdaptationOf", "editor", "illustrator", "writerForeword", "writerAfterword",
+    "writingMaterial", "writingInstrument", "format", "binding", "identifyingInscription",
+    "hasExtent",
+})
 PILLAR_OF_TERM = {
     name: num for num, _de, _en, _gde, _gen, names in PILLARS if num in (1, 2, 3) for name in names
 }

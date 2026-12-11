@@ -4,6 +4,7 @@ TEI-XML collections for SHACL validation.  Usage: python scripts/generate_instan
 """
 import sys
 from pathlib import Path
+
 from lxml import etree
 
 if sys.platform == "win32":

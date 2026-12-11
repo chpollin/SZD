@@ -438,7 +438,7 @@
       svg = d3.select('#graph')
         .attr('viewBox', [0, 0, width, height]);
 
-      // Zoom — fill the space
+      // Zoom: fill the space
       zoomBehavior = d3.zoom()
         .scaleExtent([0.15, 6])
         .on('zoom', (event) => g.attr('transform', event.transform));
@@ -464,7 +464,7 @@
         .attr('orient', 'auto')
         .append('path').attr('d', 'M0,-5L10,0L0,5').attr('fill', '#631a34');
 
-      // Force simulation — spread wider
+      // Force simulation: spread wider
       simulation = d3.forceSimulation(graphData.nodes)
         .force('link', d3.forceLink(graphData.edges).id(d => d.id)
           .distance(d => d.type === 'subClassOf' ? 80 : 150))
@@ -491,7 +491,7 @@
         .attr('dy', -4)
         .text(d => d.type === 'subClassOf' ? '' : d.label);
 
-      // Nodes — use English labels
+      // Nodes: use English labels
       nodeEls = g.append('g').attr('class', 'nodes')
         .selectAll('g')
         .data(graphData.nodes)

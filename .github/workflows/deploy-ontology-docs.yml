@@ -28,7 +28,6 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
         with:
           python-version: '3.11'
-          cache: 'pip'
 
       - name: Install dependencies
         run: pip install rdflib pyshacl
@@ -38,6 +37,9 @@ jobs:
 
       - name: Generate documentation
         run: python ontology/generate_docs.py
+
+      - name: Generate graph data
+        run: python ontology/generate_graph.py
 
       - name: Commit generated docs
         run: |

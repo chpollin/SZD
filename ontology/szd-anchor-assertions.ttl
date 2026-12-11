@@ -55,14 +55,14 @@ a:run-calendar-validator-2026-12-11 a nla:Run ;
 a:anchor-A1-duplicate-B10-12 a nla:Assertion ;
     nla:about <https://gams.uni-graz.at/o:szd.1134> ;
     nla:property szdo:seeAlso ;
-    nla:object <https://gams.uni-graz.at/o:szd.korrespondenzen#SZDKOR.zweig-lotte.8> ;
+    nla:object <https://gams.uni-graz.at/o:szd.korrespondenzen.zweig-lotte#SZDKOR.zweig-lotte.8> ;
     nla:refersTo "cross-Konvolut duplicate identification for shelfmark SZ-SAM/B10.12" ;
     nla:taskKind nla:linking ;
     nla:certainty nla:certainty-high ;
     nla:uncertaintyCause nla:cause-source ;
     nla:quote "SZ-SAM/B10.12: SZDKOR.meingast-anna.B.120 ('Lotte Altmann an Anna Meingast', 26. Oktober 1937., o:szd.1134) duplicates SZDKOR.zweig-lotte.8 ('Stefan Zweig an Zweig Lotte, [Date Unknown]', missing @when, identical correspDesc Lotte Zweig -> Anna Meingast)" ;
-    nla:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen#SZDKOR.meingast-anna.B.120> ,
-                 <https://gams.uni-graz.at/o:szd.korrespondenzen#SZDKOR.zweig-lotte.8> ;
+    nla:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen.meingast-anna#SZDKOR.meingast-anna.B.120> ,
+                 <https://gams.uni-graz.at/o:szd.korrespondenzen.zweig-lotte#SZDKOR.zweig-lotte.8> ;
     nla:status findbuch:status-proposal ;
     prov:wasGeneratedBy a:run-anchor-audit-2026-12-11 .
 
@@ -76,7 +76,7 @@ a:anchor-A2-place-B1-111 a nla:Assertion ;
     nla:certainty nla:certainty-medium ;
     nla:uncertaintyCause nla:cause-context ;
     nla:quote "<placeName ana='deduced'>London</placeName> (SZ-AAP/B1.111, Brief an Herbert Reichner vom 26. Oktober 1937)" ;
-    nla:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen#SZDKOR.reichner-herbert.B.111> ;
+    nla:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen.reichner-herbert#SZDKOR.reichner-herbert.B.111> ;
     nla:status findbuch:status-proposal ;
     prov:wasGeneratedBy a:run-anchor-audit-2026-12-11 .
 
@@ -90,7 +90,7 @@ a:anchor-A3-worklink-B1-111 a nla:Assertion ;
     nla:certainty nla:certainty-medium ;
     nla:uncertaintyCause nla:cause-context ;
     nla:quote "Abschrift eines Briefes von E. P. Tal & Co. Verlag an Stefan Zweig, 21. Juni 1919" ;
-    nla:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen#SZDKOR.reichner-herbert.B.111> ,
+    nla:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen.reichner-herbert#SZDKOR.reichner-herbert.B.111> ,
                  klawiter:wiki-152 ;
     nla:status findbuch:status-proposal ;
     prov:wasGeneratedBy a:run-anchor-audit-2026-12-11 .
@@ -105,7 +105,7 @@ a:anchor-A4-reply-B1-115 a nla:Assertion ;
     nla:certainty nla:certainty-high ;
     nla:uncertaintyCause nla:cause-context ;
     nla:quote "Brief an Stefan Zweig vom 28. Oktober 1937; Beilage: Durchschlag eines Briefes an E. P. Tal & Co. Verlag" ;
-    nla:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen#SZDKOR.reichner-herbert.B.115> ;
+    nla:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen.reichner-herbert#SZDKOR.reichner-herbert.B.115> ;
     nla:status findbuch:status-proposal ;
     prov:wasGeneratedBy a:run-anchor-audit-2026-12-11 .
 
@@ -124,7 +124,7 @@ a:anchor-B1-date-B1-124 a nla:Assertion ;
     nla:certainty nla:certainty-medium ;
     nla:uncertaintyCause nla:cause-source ;
     nla:quote "6. May (title: Brief von Stefan Zweig an Hannah Altmann [6. Mai 1941])" ;
-    nla:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen#SZDKOR.altmann-hannah.116> ;
+    nla:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen.altmann-hannah#SZDKOR.altmann-hannah.116> ;
     nla:status findbuch:status-proposal ;
     prov:wasGeneratedBy a:run-anchor-audit-2026-12-11 .
 
@@ -136,7 +136,7 @@ a:anchor-B2-gap-enclosure-B1-124 a nla:Gap ;
     nla:refersTo "missing power-of-attorney enclosure" ;
     nla:taskKind nla:structuring ;
     nla:quote "Vollmacht, fehlt / Power of attorney, missing" ;
-    nla:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen#SZDKOR.altmann-hannah.116> ;
+    nla:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen.altmann-hannah#SZDKOR.altmann-hannah.116> ;
     nla:status findbuch:status-proposal ;
     prov:wasGeneratedBy a:run-anchor-audit-2026-12-11 .
 
@@ -150,7 +150,7 @@ a:anchor-B3-impossible-date-AK-157 a nla:Assertion ;
     nla:certainty nla:certainty-low ;
     nla:uncertaintyCause nla:cause-source ;
     nla:quote "<date when='1934-02-29'>29. II. 34</date> vs. <title>Eugenie Reitter an Stefan Zweig, 1934-02-28</title>" ;
-    nla:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen#SZDKOR.reitter-eugenie.65> ;
+    nla:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen.reitter-eugenie#SZDKOR.reitter-eugenie.65> ;
     nla:status findbuch:status-doubted ;
     prov:wasGeneratedBy a:run-calendar-validator-2026-12-11 .
 
@@ -171,7 +171,7 @@ a:anchor-B4-writing-date-AK-61 a nla:Assertion ;
     nla:certainty nla:certainty-medium ;
     nla:uncertaintyCause nla:cause-source ;
     nla:quote "<date when='1918-06-18'>18. 6. 18</date> (written date on picture postcard SZ-SAM/AK.61)" ;
-    nla:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen#SZDKOR.fontana-oskar-maurus.252> ;
+    nla:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen.fontana-oskar-maurus#SZDKOR.fontana-oskar-maurus.252> ;
     nla:status findbuch:status-proposal ;
     prov:wasGeneratedBy a:run-anchor-audit-2026-12-11 .
 
@@ -184,7 +184,7 @@ a:anchor-B5-postmark-AK-61 a nla:Assertion ;
     nla:certainty nla:certainty-medium ;
     nla:uncertaintyCause nla:cause-source ;
     nla:quote "<note type='postalStamp'>16. JUN 18</note> (postmark two days earlier than written date 18. 6. 18 on SZ-SAM/AK.61)" ;
-    nla:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen#SZDKOR.fontana-oskar-maurus.252> ;
+    nla:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen.fontana-oskar-maurus#SZDKOR.fontana-oskar-maurus.252> ;
     nla:status findbuch:status-proposal ;
     prov:wasGeneratedBy a:run-anchor-audit-2026-12-11 .
 

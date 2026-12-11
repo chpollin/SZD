@@ -199,14 +199,14 @@ Since v2.1.1 (`nachlass:` 0.3.1), `ProvenanceFeatureInstance` is aligned under `
 
 | Property | Domain | Range | Glossary concept |
 |----------|--------|-------|------------------|
-| `szdo:writingMaterial` | Record | langString | `szdg:WritingMaterial` |
-| `szdo:writingInstrument` | Record | langString | `szdg:WritingInstrument` |
-| `szdo:extent` | Record | Extent | |
-| `szdo:format` | Record | string | `szdg:PhysicalDescription` |
+| `szdo:writingMaterial` | `rico:RecordResource` or `rico:Instantiation` | langString | `szdg:WritingMaterial` |
+| `szdo:writingInstrument` | `rico:RecordResource` or `rico:Instantiation` | langString | `szdg:WritingInstrument` |
+| `szdo:extent` | `rico:RecordResource` or `rico:Instantiation` | Extent | |
+| `szdo:format` | `rico:RecordResource` or `rico:Instantiation` | string | `szdg:PhysicalDescription` |
 | `szdo:binding` | Book | langString | |
-| `szdo:identifyingInscription` | Record | langString | `szdg:IdentifyingInscription` |
+| `szdo:identifyingInscription` | `rico:RecordResource` or `rico:Instantiation` | langString | `szdg:IdentifyingInscription` |
 | `szdo:incipit` | | string | `szdg:Incipit` |
-| `szdo:enclosures` | Record | Enclosure | `szdg:Enclosures` |
+| `szdo:enclosures` | `rico:RecordResource` | Enclosure | `szdg:Enclosures` |
 | `szdo:language` | | string (ISO 639-3) | |
 
 `szdo:Extent` carries `szdo:leafCount`, `szdo:page` and `szdo:piecesOfCorrespondence`.
@@ -273,7 +273,8 @@ szdo:WorkIndexEntry (SZDWRK.4 "Montaigne")
     │       └── szdo:hasFacsimile → szdo:Facsimile
     ├── szdo:hasManuscriptWitness → szdo:Manuscript (SZDMSK.7, SZ-AAP/W4.2)
     └── szdo:hasManuscriptWitness → szdo:Ensemble (SZDMSK.8, SZ-AAP/W4.3)
-        └── szdo:scribalHand → Stefan Zweig, Lotte Zweig, Richard Friedenthal
+        └── rico:hasOrHadInstantiation → rico:Instantiation (flap binder / typescript carrier)
+            └── szdo:scribalHand → Stefan Zweig, Lotte Zweig, Richard Friedenthal
 ```
 
 ### 7.3 Provenance
@@ -472,7 +473,7 @@ The generic layer uses the same names except where the SZD name follows a GAMS p
 | Name variants and pseudonyms beyond `szdo:nameVariant` | `skos:altLabel` |
 | Work relations of compilations are only schema-level (`szdo:hasPart`, `szdo:isPartOfWork`) | instance data from SZDWRK |
 | Klawiter links are unconfirmed proposals of a title matcher | candidate review in the klawiter-rescue reconciliation, confirmation by a person in the assertion layer |
-| `szdo:Book` is both a record and an LRM item, although a record is now the content and its carrier an instantiation | model the library copy as `rico:Instantiation` and `lrm:E5` ([RICO-EXTENSION-PROPOSAL.md](RICO-EXTENSION-PROPOSAL.md)) |
+| `szdo:Book` retains `szdo:Record` alongside `szdo:Item` as a documented GAMS compatibility bridge (`nachlass:Book` and `nachlass:isAdaptationOf` are already corrected in `nachlass:` 0.3.1) | keep `szdo:Record` only for GAMS compatibility; model library copies in the generic layer as `rico:Instantiation` and `lrm:E5` ([RICO-EXTENSION-PROPOSAL.md](RICO-EXTENSION-PROPOSAL.md)) |
 | GAMS classes `szd:Essay`, `szd:Correspondence`, `szd:PhysicalDescription`, `szd:Binding` have no SZDO counterpart | model them or map them to RiC-O SKOS types |
 | `szd:gnd` and `szd:wikidata` are emitted with `rdf:resource`, while `szdo:gndIdentifier` and `szdo:wikidataIdentifier` are datatype properties | align datatype or emission |
 | `nachlass:` 0.3.1 retains redundant RiC-O wrapper classes, `Manifestation`-scoped editorial roles, and the `nla:` assertion namespace coupled to `findbuch:` | operator decision on Variant 1b (`https://w3id.org/grounds#`) and clean RiC-O-first `nachlass:` 0.4.0 with `nachlass-vocab.ttl` ([RICO-EXTENSION-PROPOSAL.md](RICO-EXTENSION-PROPOSAL.md)) |
@@ -501,7 +502,7 @@ Deprecated legacy terms are excluded from the label, domain and hierarchy checks
 
 ## 15. Documentation site
 
-`ontology/generate_docs.py` builds https://chpollin.github.io/SZD/ontology/ with rdflib, including a German and English toggle, anchors per class and property (`#Manuscript`, `#scribalHand`), Turtle and JSON-LD downloads and the interactive graph `visualize.html`. The workflow `.github/workflows/deploy-ontology-docs.yml` validates and regenerates the site when the ontology changes. The canonical namespace stays `https://gams.uni-graz.at/o:szd.ontology#`, and the site is linked through `rdfs:isDefinedBy`.
+`ontology/generate_docs.py` builds the three reference pages at https://chpollin.github.io/SZD/ontology/ with rdflib (`index.html` for `szdo:`, `nachlass-ontology.html` for `nachlass:` and `nachlass-assertion.html` for `nla:`), including a German and English toggle, anchors per class and property (`#Manuscript`, `#scribalHand`), Turtle, JSON-LD and `materialise-confirmed.rq` downloads, alongside the interactive graph `visualize.html` (fed by `generate_graph.py`). The workflow `.github/workflows/deploy-ontology-docs.yml` validates and regenerates the documentation pages and graph data when the ontology changes. The canonical namespace stays `https://gams.uni-graz.at/o:szd.ontology#`, and the site is linked through `rdfs:isDefinedBy`.
 
 ## References
 

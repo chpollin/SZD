@@ -336,17 +336,17 @@
   </p>
   <div class="table-scroll"><table class="prop-table grid" lang="en">
     <tr><th>Terms</th><th>Conceptual defect</th><th>Target resolution</th></tr>
-    <tr><td>Book</td><td>Conflates rico:Record (intellectual content) with lrm:E5 (physical library copy).</td><td>Library exemplars as rico:Instantiation and lrm:E5; rico:Record stays the intellectual content.</td></tr>
+    <tr><td>Book</td><td>Conflates rico:Record (intellectual content) with lrm:E5 (physical library copy).</td><td>Library exemplars as rico:Instantiation and lrm:E5; rico:Record stays the intellectual content. Corrected in nachlass: 0.3.1; szdo:Book retains szdo:Record as a documented GAMS compatibility bridge.</td></tr>
     <tr><td>Manuscript, Typescript, CarbonCopyTypescript, Notebook, GalleyProof, Autograph, PersonalDocument</td><td>Production technique, carrier type, editorial state and documentary form are fused into rigid subclasses of Record.</td><td>Orthogonal SKOS concepts in nachlass-vocab.ttl populating the RiC-O type classes.</td></tr>
     <tr><td>SecondaryLiterature, PlaceOfOrigin</td><td>Relational roles modelled as standalone classes.</td><td>Typed bibliographic relations (lrm:R12i) and place relations (rico:hasOrHadLocation).</td></tr>
     <tr><td>PublicationEvent</td><td>Subclass of BiographicalEvent, which merges bibliographic publication history with personal life events.</td><td>Publication as a bibliographic production activity, separate from biographical events.</td></tr>
     <tr><td>ProvenanceFeatureInstance</td><td>Typed under crm:E13_Attribute_Assignment, an assertion act, instead of a physical feature.</td><td>Realigned under crm:E25_Human-Made_Feature; attribution acts belong to layer B. Corrected in 0.3.1.</td></tr>
-    <tr><td>scribalHand</td><td>Accepted rico:RecordResource in its domain and sat under rico:hasCreator, so a copyist could be inferred to be the intellectual creator.</td><td>Scoped exclusively to rico:Instantiation; the proposal also removes the rico:hasCreator superproperty. The domain is scoped in 0.3.1.</td></tr>
+    <tr><td>scribalHand</td><td>Accepted rico:RecordResource in its domain and sat under rico:hasCreator, so a copyist could be inferred to be the intellectual creator.</td><td>Scoped exclusively to rico:Instantiation (corrected in 0.3.1); rico:hasCreator stays because RiC-O 1.1 defines it on an instantiation as a contribution to production.</td></tr>
     <tr><td>sender, receiver</td><td>Domain restricted to BundleOfCorrespondence, which blocks attachment to single letters.</td><td>Domain widened to rico:RecordResource, matching rico:hasSender and rico:hasAddressee.</td></tr>
     <tr><td>hasManifestation</td><td>Links lrm:E2 directly to lrm:E4 and skips lrm:E3.</td><td>Full WEMI chain (lrm:R2, R3, R4) in the generic core; shortcuts only as project-level convenience.</td></tr>
     <tr><td>isAdaptationOf</td><td>Scoped to lrm:E3, whereas lrm:R22 relates two works.</td><td>Scoped to lrm:E2 as a subproperty of lrm:R22. Corrected in 0.3.1.</td></tr>
     <tr><td>editor, illustrator, writerForeword, writerAfterword</td><td>Scoped to Manifestation with intended alignment to lrm:R7, which denotes physical production.</td><td>hasPublisher aligned with lrm:R7; editorial, illustrative and prefatory contributions on lrm:E3 via lrm:R6 or lrm:R25.</td></tr>
-    <tr><td>writingMaterial, writingInstrument, format, binding, identifyingInscription, extent</td><td>Attached to RecordResource instead of Instantiation.</td><td>Physical carrier properties scoped solely to rico:Instantiation in the clean extension.</td></tr>
+    <tr><td>writingMaterial, writingInstrument, format, binding, identifyingInscription, hasExtent</td><td>Attached to RecordResource instead of Instantiation.</td><td>Physical carrier properties scoped solely to rico:Instantiation in the clean extension.</td></tr>
   </table></div>
   <p class="note"><span class="de-only" lang="de">Quelle: RICO-EXTENSION-PROPOSAL.md, Abschnitte 2 und 3.</span><span class="en-only" lang="en">Source: RICO-EXTENSION-PROPOSAL.md, sections 2 and 3.</span></p>
 </section>
@@ -894,7 +894,7 @@
     <tr><th><span class="de-only" lang="de">Typ</span><span class="en-only" lang="en">Type</span></th><td>Object Property</td></tr>
     <tr><th><span class="de-only" lang="de">Definitionsbereich</span><span class="en-only" lang="en">Domain</span></th><td><a href="#Work"><code>nachlass:Work</code></a></td></tr>
     <tr><th><span class="de-only" lang="de">Wertebereich</span><span class="en-only" lang="en">Range</span></th><td><a href="#Person"><code>nachlass:Person</code></a></td></tr>
-    <tr><th><span class="de-only" lang="de">Unterproperty von</span><span class="en-only" lang="en">Subproperty of</span></th><td><a href="#partyInvolved"><code>nachlass:partyInvolved</code></a>, <a href="http://iflastandards.info/ns/lrm/lrmer/R5" target="_blank" rel="noopener"><code>lrm:R5</code></a> <span class="badge badge-lrm">LRM</span></td></tr>
+    <tr><th><span class="de-only" lang="de">Unterproperty von</span><span class="en-only" lang="en">Subproperty of</span></th><td><a href="#partyInvolved"><code>nachlass:partyInvolved</code></a>, <a href="http://iflastandards.info/ns/lrm/lrmer/R5" target="_blank" rel="noopener"><code>lrm:R5</code></a> <span class="gloss">(was created by)</span> <span class="badge badge-lrm">LRM</span></td></tr>
     <tr><th><span class="de-only" lang="de">Spezialisiert durch</span><span class="en-only" lang="en">Specialised by</span></th><td><a href="index.html#author"><code>szdo:author</code></a></td></tr>
   </table>
 </div>
@@ -906,7 +906,7 @@
     <tr><th><span class="de-only" lang="de">Typ</span><span class="en-only" lang="en">Type</span></th><td>Object Property</td></tr>
     <tr><th><span class="de-only" lang="de">Definitionsbereich</span><span class="en-only" lang="en">Domain</span></th><td><a href="#Expression"><code>nachlass:Expression</code></a></td></tr>
     <tr><th><span class="de-only" lang="de">Wertebereich</span><span class="en-only" lang="en">Range</span></th><td><a href="#Person"><code>nachlass:Person</code></a></td></tr>
-    <tr><th><span class="de-only" lang="de">Unterproperty von</span><span class="en-only" lang="en">Subproperty of</span></th><td><a href="#partyInvolved"><code>nachlass:partyInvolved</code></a>, <a href="http://iflastandards.info/ns/lrm/lrmer/R6" target="_blank" rel="noopener"><code>lrm:R6</code></a> <span class="badge badge-lrm">LRM</span></td></tr>
+    <tr><th><span class="de-only" lang="de">Unterproperty von</span><span class="en-only" lang="en">Subproperty of</span></th><td><a href="#partyInvolved"><code>nachlass:partyInvolved</code></a>, <a href="http://iflastandards.info/ns/lrm/lrmer/R6" target="_blank" rel="noopener"><code>lrm:R6</code></a> <span class="gloss">(was created by)</span> <span class="badge badge-lrm">LRM</span></td></tr>
     <tr><th><span class="de-only" lang="de">Spezialisiert durch</span><span class="en-only" lang="en">Specialised by</span></th><td><a href="index.html#composer"><code>szdo:composer</code></a></td></tr>
   </table>
 </div>
@@ -1007,7 +1007,7 @@
   </table>
 </div>
 <div class="entity-card" id="hasExtent">
-  <div class="entity-name">nachlass:hasExtent</div>
+  <div class="entity-name">nachlass:hasExtent <a class="badge badge-audit" href="#audit-findings"><span class="de-only" lang="de">Befund 0.3.0</span><span class="en-only" lang="en">audit finding 0.3.0</span></a></div>
   <div class="entity-uri">https://w3id.org/nachlass#hasExtent</div>
   <div class="entity-labels"><span class="label-de">DE: hat Umfang</span> <span class="label-en">EN: has extent</span></div>
   <table class="prop-table">
@@ -1167,7 +1167,7 @@
     <tr><th><span class="de-only" lang="de">Typ</span><span class="en-only" lang="en">Type</span></th><td>Object Property</td></tr>
     <tr><th><span class="de-only" lang="de">Definitionsbereich</span><span class="en-only" lang="en">Domain</span></th><td><a href="#Manifestation"><code>nachlass:Manifestation</code></a></td></tr>
     <tr><th><span class="de-only" lang="de">Wertebereich</span><span class="en-only" lang="en">Range</span></th><td><a href="#Organisation"><code>nachlass:Organisation</code></a></td></tr>
-    <tr><th><span class="de-only" lang="de">Unterproperty von</span><span class="en-only" lang="en">Subproperty of</span></th><td><a href="http://iflastandards.info/ns/lrm/lrmer/R7" target="_blank" rel="noopener"><code>lrm:R7</code></a> <span class="badge badge-lrm">LRM</span></td></tr>
+    <tr><th><span class="de-only" lang="de">Unterproperty von</span><span class="en-only" lang="en">Subproperty of</span></th><td><a href="http://iflastandards.info/ns/lrm/lrmer/R7" target="_blank" rel="noopener"><code>lrm:R7</code></a> <span class="gloss">(was created by)</span> <span class="badge badge-lrm">LRM</span></td></tr>
     <tr><th><span class="de-only" lang="de">Spezialisiert durch</span><span class="en-only" lang="en">Specialised by</span></th><td><a href="index.html#hasPublisher"><code>szdo:hasPublisher</code></a></td></tr>
   </table>
 </div>
@@ -1403,7 +1403,7 @@
     <tr><th><span class="de-only" lang="de">Typ</span><span class="en-only" lang="en">Type</span></th><td>Object Property</td></tr>
     <tr><th><span class="de-only" lang="de">Definitionsbereich</span><span class="en-only" lang="en">Domain</span></th><td><a href="#Expression"><code>nachlass:Expression</code></a></td></tr>
     <tr><th><span class="de-only" lang="de">Wertebereich</span><span class="en-only" lang="en">Range</span></th><td><a href="#Person"><code>nachlass:Person</code></a></td></tr>
-    <tr><th><span class="de-only" lang="de">Unterproperty von</span><span class="en-only" lang="en">Subproperty of</span></th><td><a href="#partyInvolved"><code>nachlass:partyInvolved</code></a>, <a href="http://iflastandards.info/ns/lrm/lrmer/R6" target="_blank" rel="noopener"><code>lrm:R6</code></a> <span class="badge badge-lrm">LRM</span></td></tr>
+    <tr><th><span class="de-only" lang="de">Unterproperty von</span><span class="en-only" lang="en">Subproperty of</span></th><td><a href="#partyInvolved"><code>nachlass:partyInvolved</code></a>, <a href="http://iflastandards.info/ns/lrm/lrmer/R6" target="_blank" rel="noopener"><code>lrm:R6</code></a> <span class="gloss">(was created by)</span> <span class="badge badge-lrm">LRM</span></td></tr>
     <tr><th><span class="de-only" lang="de">Spezialisiert durch</span><span class="en-only" lang="en">Specialised by</span></th><td><a href="index.html#translator"><code>szdo:translator</code></a></td></tr>
   </table>
 </div>

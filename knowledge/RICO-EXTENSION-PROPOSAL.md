@@ -13,7 +13,7 @@ updated: 2026-12-11
 
 # Nachlass Ontology: A RiC-O Extension for Literary and Personal Archives
 
-The Nachlass Ontology specifies a modular domain extension of the International Council on Archives (ICA) Records in Contexts Ontology (RiC-O 1.1) for literary, scholarly and personal archives. Designed as a Work Package 2 and Research Question 2 (WP2 / RQ2) research output and community extension proposal for the International Council on Archives Expert Group on Archival Description (ICA EGAD), it follows the extension rules of the Records in Contexts Application Guidelines (RiC-AG) in sections 4, 6b, 6c, 6f, 6g, 8.8 and 8.10. Empirical validation rests on Stefan Zweig Digital (SZD), a dispersed exile estate held across Literaturarchiv Salzburg, the Reed Library at State University of New York at Fredonia and the National Library of Israel in Jerusalem, joined with the Randolph J. Klawiter bibliography. Its modular separation is structured for cross-domain validation against performing-arts archives in M3GIM.
+The Nachlass Ontology specifies a modular domain extension of the International Council on Archives (ICA) Records in Contexts Ontology (RiC-O 1.1) for literary, scholarly and personal archives. Designed as a Work Package 3 and Research Question 2 (WP3 / RQ2) research output and community extension proposal for the International Council on Archives Expert Group on Archival Description (ICA EGAD), it follows the extension rules of the Records in Contexts Application Guidelines (RiC-AG) in sections 4, 6b, 6c, 6f, 6g, 8.8 and 8.10. Empirical validation rests on Stefan Zweig Digital (SZD), a dispersed exile estate held across Literaturarchiv Salzburg, the Reed Library at State University of New York at Fredonia and the National Library of Israel in Jerusalem, joined with the Randolph J. Klawiter bibliography. Its modular separation is structured for cross-domain validation against performing-arts archives in M3GIM.
 
 ## 1. Architecture and RiC-O 1.1 baseline
 
@@ -87,9 +87,9 @@ The eleven conceptual defect clusters identified in `nachlass:` 0.3.0 and their 
 | `hasManifestation` | Links `lrm:E2` (Work) directly to `lrm:E4` (Manifestation), skipping `lrm:E3` (Expression) | Preserve full WEMI chaining (`lrm:R2`, `lrm:R3`, `lrm:R4`) in the generic core and treat direct work-to-manifestation shortcuts as project-level convenience properties |
 | `isAdaptationOf` | Scoped to `lrm:E3` (Expression), whereas LRMer `lrm:R22` relates two works (`lrm:E2`) | Scope `isAdaptationOf` to `lrm:E2` as a subproperty of `lrm:R22` |
 | `editor`, `illustrator`, `writerForeword`, `writerAfterword` | Scoped to `Manifestation` with intended alignment to `lrm:R7`, whereas `lrm:R7` denotes physical production (publisher, printer) | Align `hasPublisher` with `lrm:R7` and model editorial, illustrative and prefatory intellectual contributions on `lrm:E3` via `lrm:R6` or `lrm:R25` |
-| Physical description properties (`writingMaterial`, `writingInstrument`, `format`, `binding`, `identifyingInscription`, `extent`) | Attached to `RecordResource` instead of `Instantiation`, blurring intellectual record and carrier | Scope physical carrier properties solely to `rico:Instantiation` in the clean extension |
+| Physical description properties (`writingMaterial`, `writingInstrument`, `format`, `binding`, `identifyingInscription`, `hasExtent`) | Attached to `RecordResource` instead of `Instantiation`, blurring intellectual record and carrier | Scope physical carrier properties solely to `rico:Instantiation` in the clean extension |
 
-Immediate defects that preserve backwards compatibility with GAMS production data (`ProvenanceFeatureInstance`, `scribalHand`, LRMer alignments and SHACL inference) are already corrected in `szdo:` v2.1.1 and `nachlass:` 0.3.1. Structural deprecations that retire redundant RiC-O wrappers and extract `nachlass-vocab.ttl` belong to the clean `nachlass:` 0.4.0 profile.
+Immediate defects that preserve backwards compatibility with GAMS production data (`ProvenanceFeatureInstance`, `scribalHand`, `isAdaptationOf`, verified LRMer alignments and SHACL inference) are already corrected in `szdo:` v2.1.1 and `nachlass:` 0.3.1, and `nachlass:Book` already drops `nachlass:Record` in `nachlass:` 0.3.1 while `szdo:Book` retains `szdo:Record` as a documented GAMS compatibility bridge. Structural deprecations that retire redundant RiC-O wrappers and extract `nachlass-vocab.ttl` belong to the clean `nachlass:` 0.4.0 profile.
 
 ## 3. Five RiC-O 1.1 extension pillars
 
@@ -180,7 +180,7 @@ During the 2026-12-11 review, two naming and dependency problems surfaced in the
 To resolve both issues without disrupting `findbuch-template` 0.9.1, this proposal specifies Variant 1b for operator decision:
 
 - Elevate the assertion module out of the estate namespace into a domain-neutral permanent namespace `https://w3id.org/grounds#` with prefix `grounds:`, reflecting its applicability to literary estates, performing-arts archives, bibliographies and prosopographies alike.
-- Define `grounds:statusList` (with `proposal`, `confirmed`, `confirmedByRule`, `rejected`, `released`, `superseded`) and `grounds:gapKindList` (with `notChecked`, `noResult`, `absenceStated`) natively inside `grounds:`.
+- Define `grounds:statusList` (with the five actual statuses `proposal`, `confirmedByRule`, `confirmed`, `doubted`, `rejected`; `Release` is a `prov:Activity` and `supersedes` is an object property rather than status values) and `grounds:gapKindList` (with `notChecked`, `noResult`, `absenceStated`) natively inside `grounds:`.
 - Align every `grounds:` status and gap concept to its `findbuch:` counterpart via `skos:exactMatch`, preserving full interoperability with existing Findbuch instances.
 - Leave `findbuch-template` 0.9.1 untouched until its planned v1.0 release, when Findbuch can adopt `grounds:` directly or retain its alignment.
 
@@ -202,15 +202,15 @@ Following BoDi 1.0.1 and M3GIM 0.2 directly confirms the architectural rule of a
 
 ## 6. Empirical validation on Stefan Zweig Digital
 
-The five extension pillars are tested against four empirical cases extracted directly from the live SZD TEI XML corpus and encoded as executable SHACL-validated anchor assertions in `ontology/szd-anchor-assertions.ttl`.
+The five extension pillars are tested against four empirical cases extracted directly from the live SZD TEI XML corpus and encoded as executable SHACL-validated assertions: Cases A to C (11 assertions, 2 gaps) in `ontology/szd-anchor-assertions.ttl` and Case D (Klawiter `SZDWRK.111` and `SZDWRK.140`) in `ontology/klawiter-assertions.ttl`.
 
 ### 6.1 Publishing-rights dispute of 26 October 1937 (Case A)
 
 In October 1937, Stefan Zweig exchanged correspondence regarding publishing rights for *Fahrten, Landschaften und Städte* (`SZDWRK.196`), linked bibliographically to the 1919 E. P. Tal edition recorded in Klawiter (`SZDKLA.152.1`, `klawiter:wiki-152`). The live TEI exhibits four interlocking archival conditions:
 
 - The main letter `SZ-SAM/B10.12` (`o:szd.1134`, `SZDKOR.meingast-anna.B.120`) is duplicated in a second *Konvolut* as `SZDKOR.zweig-lotte.8` without a GAMS Persistent Identifier (PID) and with an erroneous display title `[Date Unknown]` that contradicts its own `correspDesc`.
-- Enclosure `SZ-AAP/B1.111` (`o:szd.701`), a copy of the 21 June 1919 letter from E. P. Tal, carries `<placeName ana="deduced">London</placeName>` and is mislabelled in direction as `toZweig`.
-- Enclosure `SZ-AAP/B1.115` (`o:szd.1754`) transmits a carbon copy addressed to E. P. Tal.
+- `SZ-AAP/B1.111` (`o:szd.701`), Stefan Zweig's 26 October 1937 letter to Herbert Reichner carrying a copy of the 21 June 1919 letter from E. P. Tal as an enclosure, carries `<placeName ana="deduced">London</placeName>` and is mislabelled in direction as `toZweig`.
+- `SZ-AAP/B1.115` (`o:szd.1754`), Herbert Reichner's 28 October 1937 reply letter to Stefan Zweig, carries a carbon copy addressed to E. P. Tal as an enclosure.
 - The records span separate physical holdings (`SZ-SAM` and `SZ-AAP`) while forming a single thematic and textual dispute dossier.
 
 This case exercises Pillar 1 (`witnessesWork` to `SZDWRK.196`, `hasBibliographicRecord` to `klawiter:wiki-152`), Pillar 2 (`recordSetBasis` distinguishing `archivalArrangement` of the physical holdings from a `thematicView` reuniting the letter and its enclosures), Pillar 3 (`rico:RecordPart` enclosures and carbon-copy `ProductionTechniqueType`) and Pillar 5 (recording the deduced London place, the duplicate-record conflict and the `toZweig` mislabelling as Layer-B assertions rather than overwriting the source TEI).
@@ -259,7 +259,7 @@ The extension design maps explicitly to the Records in Contexts Application Guid
 
 The implementation and community standardisation path proceeds in four phases:
 
-1. In `szdo:` v2.1.1 and `nachlass:` 0.3.1, realign `ProvenanceFeatureInstance` under `crm:E25_Human-Made_Feature`, scope `scribalHand` to `rico:Instantiation`, complete verified LRMer alignments (`R24`, `R27i`, `R7`, `R22`, `R12i`), switch SHACL Stage 3 to `inference="none"`, add Stage 7d EWA non-assertion verification, encode Cases A to D in `ontology/szd-anchor-assertions.ttl` and commit the reproducible OWL RL closure check (`check_alignment_owlrl.py`).
+1. In `szdo:` v2.1.1 and `nachlass:` 0.3.1, realign `ProvenanceFeatureInstance` under `crm:E25_Human-Made_Feature`, scope `scribalHand` to `rico:Instantiation`, complete verified LRMer alignments (`R24`, `R27i`, `R7`, `R22`, `R12i`), switch SHACL Stage 3 to `inference="none"`, add Stage 7d EWA non-assertion verification, encode Cases A to C (11 assertions, 2 gaps) in `ontology/szd-anchor-assertions.ttl` alongside Case D (`SZDWRK.111` and `SZDWRK.140`) in `ontology/klawiter-assertions.ttl`, and commit the reproducible OWL RL closure check (`check_alignment_owlrl.py`).
 2. After operator approval of Variant 1b (`https://w3id.org/grounds#`), extract `nachlass-vocab.ttl` for editorial SKOS profiles and retire redundant RiC-O wrapper classes in `nachlass:` 0.4.0 while preserving GAMS live-data compatibility in `szdo:`.
 3. Validate the five pillars and `grounds:` jointly on SZD and M3GIM 0.2, and verify OWL RL consistency when co-importing BoDi 1.0.1 alongside `nachlass:` over RiC-O 1.1.
 4. Activate persistent w3id redirects for `nachlass:` and `grounds:`, publish the SHACL shapes, SPARQL projection query and four empirical test cases, and submit the specification to ICA EGAD as a community extension profile for literary and personal archives.

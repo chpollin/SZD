@@ -8,7 +8,7 @@ method:
   url: https://dhcraft.org/Promptotyping/
 status: complete
 created: 2025-10-23
-updated: 2026-09-24
+updated: 2026-12-11
 ---
 
 # Architecture
@@ -64,7 +64,7 @@ The pipeline in [szd-zenodo-backup/](../szd-zenodo-backup/README.md) downloads t
 
 ## GitHub Pages
 
-The `docs/` folder is served from the `master` branch at https://chpollin.github.io/SZD/ without a build step. The only workflow, `.github/workflows/deploy-ontology-docs.yml`, regenerates the ontology documentation from `ontology/szd-ontology.ttl`. The site holds the ontology reference, the project page, downloads and the Lebenskalender prototype.
+The `docs/` folder is served from the `master` branch at https://chpollin.github.io/SZD/ without a build step. The only workflow, `.github/workflows/deploy-ontology-docs.yml`, regenerates the three ontology documentation pages (`index.html`, `nachlass-ontology.html`, `nachlass-assertion.html`) from `ontology/szd-ontology.ttl`, `ontology/nachlass-ontology.ttl`, `ontology/nachlass-assertion.ttl` and `ontology/materialise-confirmed.rq`, and regenerates `docs/ontology/szd-graph.json`. The site holds the ontology reference, the project page, downloads and the Lebenskalender prototype.
 
 The design is aligned to the Stefan Zweig Digital GAMS site as one visual family with the Klawiter Bibliography.
 
@@ -72,8 +72,8 @@ The design is aligned to the Stefan Zweig Digital GAMS site as one visual family
 - Typography Source Serif 4 for headings and body, Source Sans 3 for UI elements and navigation, JetBrains Mono for URIs and code.
 - The landing page is an ontology dashboard with a stats row, three primary cards (reference, visualisation, downloads) and a row of secondary links. All pages are in English.
 - A slim bar above the header connects Stefan Zweig Digital (GAMS), the Klawiter Bibliography and this site.
-- `ontology/visualize.html` is a fullscreen force-directed D3.js graph with layer toggles and hover highlighting.
-- `docs/css/szd-ontology.css` is the stylesheet for all pages except `visualize.html`, which carries inline styles for its fullscreen layout.
+- `docs/ontology/visualize.html` is a fullscreen force-directed D3.js graph with layer toggles and hover highlighting.
+- `docs/css/szd-ontology.css` is the base stylesheet for all pages except `visualize.html`, which carries inline styles for its fullscreen layout; the three generated ontology pages also load `docs/ontology/ontology-pages.css`.
 
 ## Related
 

@@ -275,7 +275,7 @@ szdo:OrphanClassShape
     a sh:NodeShape ;
     sh:targetClass owl:Class ;
     sh:sparql [
-        sh:message "Class {$this} has no rdfs:subClassOf or owl:equivalentClass — it is orphaned in the hierarchy." ;
+        sh:message "Class {$this} has no rdfs:subClassOf or owl:equivalentClass; it is orphaned in the hierarchy." ;
         sh:select """
             SELECT $this WHERE {
                 $this a owl:Class .

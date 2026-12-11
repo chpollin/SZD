@@ -21,12 +21,12 @@ Usage:
     python validate.py --fix  (apply auto-fixes where possible)
 """
 
-import sys
-import os
-import csv
 import argparse
-from pathlib import Path
+import csv
+import os
+import sys
 from collections import defaultdict
+from pathlib import Path
 
 # Fix Windows console encoding for Unicode output
 if sys.platform == "win32":
@@ -420,7 +420,7 @@ def _check_disjointness(g, classes, result):
                 parent_children[parent].append(cls)
 
     disjoint_missing = 0
-    for parent, children in parent_children.items():
+    for _parent, children in parent_children.items():
         if len(children) > 1:
             has_disjoint = False
             for i, c1 in enumerate(children):
