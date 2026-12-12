@@ -8,7 +8,7 @@ method:
   url: https://dhcraft.org/Promptotyping/
 status: active
 created: 2026-09-18
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # Journal
@@ -24,6 +24,10 @@ Work diary of the data repository, one short entry per substantive session, newe
 - Planned implementation next steps (after operator decisions): build `ontology/nachlass-vocab.ttl` (Pillar 3 SKOS profiles), run a measured TEI/RDF/CMIF loss test on the anchor cases, review the new German prose on `docs/ontology/nachlass-ontology.html` and `nachlass-assertion.html`, and vendor local fonts if custom typography is desired after removing Google Fonts.
 - Companion Paper Grounded Vaults instantiated locally (no remotes): `C:\Users\Chrisi\Documents\GitHub\szd-rico-evaluation` (`5d81d0c`, Paper A: *Representing Evidence and Uncertainty in Literary Estates: An Evaluation of a RiC-O Extension*) and `C:\Users\Chrisi\Documents\GitHub\szd-publishing-exile` (`e765a11`, Paper B: *Publishing Stefan Zweig in Exile: Reconstructing Relationships across Correspondence, Contracts and Bibliographic Records*). Both share Step 1 (full quantitative SZD inventory).
 - Data findings recorded in [plan](plan.md) awaiting editorial/operator decision: duplicate `SZ-SAM/B10.12` in `szd.korrespondenzen.zweig-lotte.xml`, `correspDesc type="toZweig"` on non-incoming letters, date strings inside `<placeName type="postmark">`, and whether the 47 `SZ-LAS` entries carrying `Ankauf Christie's London 2014` belong to the same 2014 purchase as `SZ-AAP`.
+
+## 2026-12-12, Klawiter identifiers and review scope
+
+Aligned the identifier tables in [ONTOLOGY](ONTOLOGY.md#8-klawiter-integration) with the Turtle namespace. Checked the interview proposal against the matcher, stored result and description review. Clarified PID reuse in the README after checking the references to `o:szd.1733` in two Konvolute.
 
 ## 2026-12-11, curate review, three-page ontology frontend and session handoff
 

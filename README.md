@@ -25,6 +25,8 @@ The [data/](data/) directory contains the TEI-XML sources of the catalogue.
 
 Files, PIDs and encoding are described in [knowledge/COLLECTIONS.md](knowledge/COLLECTIONS.md). The presentation layer (XSLT, JavaScript, CSS) that GAMS applies to these sources lives in the separate repository `ZIMLAB/szd`.
 
+A GAMS PID identifies one object. Several catalogue records can refer to the same facsimile, so counting references can overstate the number of objects. For correspondence, distinguish the facsimile, the catalogue description and the act of sending.
+
 ### Web Content
 
 The [webpage/](webpage/) directory contains static page content and assets, including about pages, imprint, landing page content, audio files and images. [webpage/README.md](webpage/README.md) explains image linking and reference types.
@@ -47,6 +49,7 @@ The [ontology/](ontology/) directory contains the Stefan Zweig Digital Estate On
 - The English v0.x terms used on GAMS are the canonical identifiers wherever the meaning is the same, so live GAMS data conforms without a mapping layer
 - Validation with `python ontology/validate.py` (syntax, SHACL without inference, OWL, OntoClean, competency questions, assertion layer) and `python ontology/check_alignment_owlrl.py` (OWL-RL closure against RiC-O 1.1, LRMer and CIDOC CRM)
 - Design document: [knowledge/ONTOLOGY.md](knowledge/ONTOLOGY.md)
+- [Worked example of a Klawiter title match](knowledge/ONTOLOGY.md#8-klawiter-integration) and its [machine-readable proposal and review](ontology/klawiter-assertions.ttl)
 - Proposal for extending RiC-O for literary and personal archives: [knowledge/RICO-EXTENSION-PROPOSAL.md](knowledge/RICO-EXTENSION-PROPOSAL.md)
 
 ### GitHub Pages
