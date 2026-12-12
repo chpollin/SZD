@@ -25,6 +25,10 @@ Work diary of the data repository, one short entry per substantive session, newe
 - Companion Paper Grounded Vaults instantiated locally (no remotes): `C:\Users\Chrisi\Documents\GitHub\szd-rico-evaluation` (`5d81d0c`, Paper A: *Representing Evidence and Uncertainty in Literary Estates: An Evaluation of a RiC-O Extension*) and `C:\Users\Chrisi\Documents\GitHub\szd-publishing-exile` (`e765a11`, Paper B: *Publishing Stefan Zweig in Exile: Reconstructing Relationships across Correspondence, Contracts and Bibliographic Records*). Both share Step 1 (full quantitative SZD inventory).
 - Data findings recorded in [plan](plan.md) awaiting editorial/operator decision: duplicate `SZ-SAM/B10.12` in `szd.korrespondenzen.zweig-lotte.xml`, `correspDesc type="toZweig"` on non-incoming letters, date strings inside `<placeName type="postmark">`, and whether the 47 `SZ-LAS` entries carrying `Ankauf Christie's London 2014` belong to the same 2014 purchase as `SZ-AAP`.
 
+## 2026-12-12 Selection by bibliographic relation
+
+An agent reproduced the [candidate comparison](ONTOLOGY.md#comparing-candidate-sets-for-publication-history) at `f2aaaf4a` with a one-to-one join of 119 work and page pairs. Of 14 pairs dated 1934–1942, each of the first two criteria selected 13, with 12 in common. The retrospective type rule selected exactly the same pairs as the LLM review in that interval. Across all years the rule retained 105 pairs, including all 69 supported by the LLM agent and 36 others. The review recorded 29 doubts and 21 rejections across the full set. These are selection differences among proposals. No human adjudication or independent test of the retrospective rule took place.
+
 ## 2026-12-12, Klawiter identifiers and review scope
 
 Aligned the identifier tables in [ONTOLOGY](ONTOLOGY.md#8-klawiter-integration) with the Turtle namespace. Checked the interview proposal against the matcher, stored result and description review. Clarified PID reuse in the README after checking the references to `o:szd.1733` in two Konvolute.
