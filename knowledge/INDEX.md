@@ -8,7 +8,7 @@ method:
   url: https://dhcraft.org/Promptotyping/
 status: complete
 created: 2025-10-23
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # Index
@@ -25,8 +25,8 @@ Entry point to the project knowledge of the Stefan Zweig Digital data repository
 | [DATA](DATA.md) | How are entries counted, how far do machine-readable dates reach, which data gaps are documented and what did the archive checkups of September 2026 find and correct? |
 | [MAPPING](MAPPING.md) | How does each column of the correspondence catalogue CSV map to the TEI of the Konvolut files? |
 | [ARCHITECTURE](ARCHITECTURE.md) | How do the two repositories, the staging and production ingest, the derived timeline assets, Zenodo and GitHub Pages fit together? |
-| [ONTOLOGY](ONTOLOGY.md) | How is SZDO built, with its two layers, alignments, validation and competency questions? |
-| [RICO-EXTENSION-PROPOSAL](RICO-EXTENSION-PROPOSAL.md) | Which RiC-O 1.1 gaps justify the Nachlass Ontology extension, how is `nachlass:` disposed across the five pillars, how does it position against BoDi and M3GIM, and what does the Variant 1b proposal for `grounds:` cover? |
+| [ONTOLOGY](ONTOLOGY.md) | How is SZDO built and how does schema validation differ from the [source recovery experiment](journal.md#2026-12-12-source-recovery-experiment)? |
+| [RICO-EXTENSION-PROPOSAL](RICO-EXTENSION-PROPOSAL.md) | Which possible RiC-O 1.1 gaps does the proposal identify, how is `nachlass:` disposed across the five pillars, how does it position against BoDi and M3GIM, and what does the Variant 1b proposal for `grounds:` cover? |
 | [Lebenskalender-Lanes](Lebenskalender-Lanes.md) | How are the timeline lanes derived from the TEI, with which event schema and dating rules, and where are they delivered? |
 | [plan](plan.md) | Which technical work and which operator and archive questions are open on the data side? |
 | [journal](journal.md) | What changed and was decided in which session? |
