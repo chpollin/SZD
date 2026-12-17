@@ -534,6 +534,7 @@ def _build_page(sidebar, content, version):
   <footer class="site-footer">
     <div class="footer-inner">
       <p>&copy; 2026 Stefan Zweig Digital · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a> · Generated from <a href="szd-ontology.ttl">szd-ontology.ttl</a></p>
+      <p>Technical implementation by Digital Humanities Craft, <a href="https://dhcraft.org/imprint/" target="_blank" rel="noopener">Imprint</a></p>
     </div>
   </footer>
   <script>
