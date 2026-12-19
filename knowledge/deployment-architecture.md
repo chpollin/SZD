@@ -115,6 +115,7 @@ Every TEI, context and query object carries in its datastream `STYLESHEET` an ex
 | `o:szd.korrespondenzen` | `szd-Korrespondenzen.xsl` |
 | `o:szd.korrespondenzen.<person>`, every Personen-Konvolut | `szd-Konvolut.xsl` |
 | `o:szd.aufsatzablage` | `szd-Essays.xsl` |
+| `o:szd.klawiter` | `szd-klawiter.xsl` |
 | `o:szd.thema.<n>`, every theme page | `szd-Thema.xsl` |
 | `o:szd.SZDBRI.1`, prototype of the letter edition | `szd-Briefedition.xsl` |
 | `context:szd` | `szd-context.xsl` |

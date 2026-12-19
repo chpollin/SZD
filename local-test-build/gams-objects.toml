@@ -72,6 +72,11 @@ STYLESHEET = "szd-Essays.xsl"
 TORDF = "szd-TORDF.xsl"
 
 [[objects]]
+pids = ["o:szd.klawiter"]
+STYLESHEET = "szd-klawiter.xsl"
+TORDF = "szd-TORDF.xsl"
+
+[[objects]]
 pids = ["o:szd.thema.1", "o:szd.thema.2", "o:szd.thema.3", "o:szd.thema.4", "o:szd.thema.5", "o:szd.thema.6", "o:szd.thema.7", "o:szd.thema.8"]
 STYLESHEET = "szd-Thema.xsl"
 TORDF = "szd-TORDF.xsl"

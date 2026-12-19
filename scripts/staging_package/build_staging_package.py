@@ -79,6 +79,7 @@ HOLDINGS = [
     ("o:szd.aufsatzablage", "Aufsatzablage/SZDESS.xml", "szd-Essays.xsl"),
     ("o:szd.autographen", "Autograph/SZDAUT.xml", "szd-Autographen.xsl"),
     ("o:szd.lebenskalender", "Biography/SZDBIO.xml", "szd-Lebenskalender.xsl"),
+    ("o:szd.klawiter", "Klawiter/SZDKLA.xml", "szd-klawiter.xsl"),
 ]
 
 Group = tuple[str, str, list[tuple[str, str, str]]]  # (title, folder, [(PID, repo path, stylesheet)])
