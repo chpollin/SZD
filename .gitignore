@@ -73,3 +73,6 @@ reports/checkup-*/
 
 # Erzeugte Ableitungen, die ihr eigener Generator reproduziert
 data/derived/
+
+# Klawiter print volumes stay out of the public repository while their rights are unresolved
+klawiter/*.pdf
