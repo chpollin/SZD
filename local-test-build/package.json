@@ -18,7 +18,7 @@
     "test:rdf-fallback": "node test/tordf-org-fallback.smoke.mjs",
     "test:rdf-staging": "node test/rdf-staging.mjs",
     "test:hygiene": "node test/page-hygiene.smoke.mjs",
-    "test:pages": "node test/konvolut.smoke.mjs && node test/list-views.smoke.mjs && node test/stack-link.smoke.mjs && node test/konvolut-datum.smoke.mjs && node test/lebenskalender-timeline.smoke.mjs && node test/search-results.smoke.mjs",
+    "test:pages": "node test/konvolut.smoke.mjs && node test/list-views.smoke.mjs && node test/stack-link.smoke.mjs && node test/konvolut-datum.smoke.mjs && node test/databasket-entries.smoke.mjs && node test/lebenskalender-timeline.smoke.mjs && node test/search-results.smoke.mjs",
     "test:proto": "node proto/proto.smoke.mjs && node proto/lebenskalender.smoke.mjs && node proto/zeitleiste-lanes.smoke.mjs",
     "snapshot": "node snapshot.mjs",
     "check:production": "python check-instance.py --instance production --data",

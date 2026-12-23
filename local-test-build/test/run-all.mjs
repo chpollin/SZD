@@ -31,7 +31,7 @@ const suites = {
   proto: ['proto/proto.smoke.mjs', 'proto/lebenskalender.smoke.mjs', 'proto/zeitleiste-lanes.smoke.mjs'],
   pages: ['test/asset-version.smoke.mjs', 'test/extended-list-views.smoke.mjs', 'test/list-views.smoke.mjs', 'test/register-index.smoke.mjs',
     'test/register-index.golden.mjs', 'test/konvolut.smoke.mjs', 'test/stack-link.smoke.mjs',
-    'test/konvolut-datum.smoke.mjs', 'test/lebenskalender-timeline.smoke.mjs', ['test/full-pages.smoke.mjs', ...fullPages],
+    'test/konvolut-datum.smoke.mjs', 'test/databasket-entries.smoke.mjs', 'test/lebenskalender-timeline.smoke.mjs', ['test/full-pages.smoke.mjs', ...fullPages],
     'test/search-results.smoke.mjs', 'test/page-hygiene.smoke.mjs'],
   rdf: ['test/tordf.golden.mjs', 'test/tordf.smoke.mjs', 'test/tordf-org-fallback.smoke.mjs', 'test/tordf-thema.smoke.mjs', 'test/tordf.strict.mjs']
 };

@@ -7,8 +7,9 @@ import { buildDir } from './paths.mjs';
 // 2026-10-13 found across the site: page links that drop the locale, jump links without a
 // target, duplicate ids, non-void elements the XML serialiser self-closed (an HTML parser
 // keeps them open and swallows what follows), placeholder or inverted alt texts, metadata
-// rows with an empty value, links to retired or staging hosts, and entries that one language
-// renders and the other drops. It reports counts per page and fails on any violation.
+// rows with an empty value, links to retired or staging hosts, search links that name no index
+// entry or several, and entries that one language renders and the other drops. It reports
+// counts per page and fails on any violation.
 //   node test/page-hygiene.smoke.mjs [<page>.html ...]   (default: every page of the snapshot)
 const argv = process.argv.slice(2);
 const files = argv.length ? argv : readdirSync(buildDir).filter((f) => f.endsWith('.html')).sort();
@@ -32,6 +33,14 @@ function deadAnchors(document) {
   const ids = new Set([...document.querySelectorAll('[id]')].map((e) => e.id));
   return [...document.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute('href'))
     .filter((h) => h.length > 1 && !ids.has(decodeURIComponent(h.slice(1))));
+}
+
+// A search link names its index entry as $1|<https://gams.uni-graz.at/o:szd.personen#SZDPER.n>.
+// Without an identifier, or with two in one URI, the query finds nothing.
+function searchesWithoutEntry(document) {
+  return [...document.querySelectorAll('a[href*="/query:"]')]
+    .filter((a) => /#(\s*|[^>]*\s[^>]*)>/.test(decodeURIComponent(a.getAttribute('href'))))
+    .map((a) => a.textContent.replace(/\s+/g, ' ').trim());
 }
 
 function duplicateIds(document) {
@@ -83,6 +92,7 @@ for (const file of files) {
   const findings = {
     'links without locale': pageLinksWithoutLocale(document),
     'dead anchors': deadAnchors(document),
+    'searches without entry': searchesWithoutEntry(document),
     'duplicate ids': duplicateIds(document),
     'self-closed elements': selfClosedNonVoid(html),
     'bad alt texts': badAltTexts(document),
