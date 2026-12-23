@@ -17,6 +17,17 @@ def corpus() -> tuple[list[dict[str, object]], list[dict[str, object]]]:
     return lanes.correspondence_sources(by_gnd, names, lanes.Report())
 
 
+@pytest.fixture(scope="module")
+def fresh(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """A complete run into a temporary folder. It leaves the committed copy below docs/ alone,
+    so that the copy can be compared with what the sources give now."""
+    out_dir = tmp_path_factory.mktemp("lanes")
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr("sys.argv", ["build_lanes.py", "--out-dir", str(out_dir), "--no-docs"])
+        assert lanes.main() == 0
+    return out_dir
+
+
 # Facsimile groups of the complete holdings whose records disagree on signature, date or
 # place. Read from the run of 2026-09-24; each needs an editorial look, not a merge.
 CONFLICTING_FACSIMILES = frozenset({
@@ -61,11 +72,11 @@ def test_every_source_record_and_its_metadata_survive(corpus) -> None:
     )
 
 
-def test_ids_are_unique_across_all_lanes() -> None:
+def test_ids_are_unique_across_all_lanes(fresh: Path) -> None:
     event_ids: list[str] = []
     record_ids: list[str] = []
     for lane in lanes.LANES:
-        events = json.loads((lanes.DEFAULT_OUT_DIR / f"{lane}.json").read_text(encoding="utf-8"))
+        events = json.loads((fresh / f"{lane}.json").read_text(encoding="utf-8"))
         event_ids.extend(event["id"] for event in events)
         # A merged event repeats its own id as the first of its sources.
         record_ids.extend(
@@ -100,9 +111,9 @@ def test_konvolut_hrefs_use_the_pid_of_the_file_name(corpus) -> None:
         assert event["href"].endswith("#" + event["id"].split("~")[0])
 
 
-def test_href_pids_are_plain() -> None:
+def test_href_pids_are_plain(fresh: Path) -> None:
     for lane in lanes.LANES:
-        events = json.loads((lanes.DEFAULT_OUT_DIR / f"{lane}.json").read_text(encoding="utf-8"))
+        events = json.loads((fresh / f"{lane}.json").read_text(encoding="utf-8"))
         for event in events:
             for record in event.get("sources", [event]):
                 assert re.fullmatch(r"/o:[A-Za-z0-9._-]+/sdef:TEI/get#.+", record["href"])
@@ -232,22 +243,40 @@ def test_post_1950_dates_are_preserved_from_tei(corpus) -> None:
     assert actual == expected
 
 
-def test_generated_payload_matches_corpus_and_docs_copy(corpus) -> None:
+def test_generated_payload_matches_corpus(corpus, fresh: Path) -> None:
     index, pieces = corpus
     report = lanes.Report()
     expected = sorted(lanes.merge_on_facsimile(index + pieces, report), key=lanes.sort_key)
-    output = lanes.DEFAULT_OUT_DIR
-    actual = json.loads((output / "correspondence.json").read_text(encoding="utf-8"))
+    actual = json.loads((fresh / "correspondence.json").read_text(encoding="utf-8"))
     assert actual == [lanes.slim(event) for event in expected]
-    manifest = json.loads((output / "index.json").read_text(encoding="utf-8"))
+    manifest = json.loads((fresh / "index.json").read_text(encoding="utf-8"))
     assert manifest["suppressedIndexEntries"] == 0
     assert manifest["mergedDuplicates"] == 330
     assert manifest["mergedRecords"] == 424
     lane = next(lane for lane in manifest["lanes"] if lane["lane"] == "correspondence")
     assert lane["events"] == len(actual)
     assert lane["datePrecision"] == dict(Counter(event["datePrecision"] for event in actual))
-    for name in [f"{lane}.json" for lane in lanes.LANES] + ["index.json"]:
-        assert (output / name).read_bytes() == (lanes.DEFAULT_DOCS_DIR / name).read_bytes()
+
+
+def test_committed_docs_copy_is_current(fresh: Path) -> None:
+    # Read as text, because Git may check the copy out with CRLF. The first message names the
+    # events, a comparison of whole files would print several hundred kilobytes.
+    for name in [f"{lane}.json" for lane in lanes.LANES]:
+        expected, committed = (
+            (folder / name).read_text(encoding="utf-8") for folder in (fresh, lanes.DEFAULT_DOCS_DIR)
+        )
+        new, old = ({event["id"]: event for event in json.loads(text)} for text in (expected, committed))
+        stale = sorted(key for key in new.keys() | old.keys() if new.get(key) != old.get(key))
+        assert not stale, f"{name} does not match its sources, run build_lanes.py: {stale}"
+        same = expected == committed
+        assert same, f"{name} differs in order or serialisation, run build_lanes.py"
+    manifests = [
+        json.loads((folder / "index.json").read_text(encoding="utf-8"))
+        for folder in (fresh, lanes.DEFAULT_DOCS_DIR)
+    ]
+    for manifest in manifests:
+        del manifest["generated"]
+    assert manifests[0] == manifests[1]
 
 
 def test_lane_output_is_deterministic(corpus, tmp_path: Path) -> None:
