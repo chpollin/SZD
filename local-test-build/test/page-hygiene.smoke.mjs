@@ -2,14 +2,15 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { JSDOM } from 'jsdom';
 import { buildDir } from './paths.mjs';
+import { dataRoot } from '../harness.mjs';
 
 // Checks every built page of the snapshot for the defect classes the live audit of
 // 2026-10-13 found across the site: page links that drop the locale, jump links without a
 // target, duplicate ids, non-void elements the XML serialiser self-closed (an HTML parser
 // keeps them open and swallows what follows), placeholder or inverted alt texts, metadata
-// rows with an empty value, links to retired or staging hosts, search links that name no index
-// entry or several, and entries that one language renders and the other drops. It reports
-// counts per page and fails on any violation.
+// rows with an empty value, links to retired or staging hosts, search links that name no existing
+// index entry, person names run together, and entries that one language renders and the other
+// drops. It reports counts per page and fails on any violation.
 //   node test/page-hygiene.smoke.mjs [<page>.html ...]   (default: every page of the snapshot)
 const argv = process.argv.slice(2);
 const files = argv.length ? argv : readdirSync(buildDir).filter((f) => f.endsWith('.html')).sort();
@@ -35,12 +36,28 @@ function deadAnchors(document) {
     .filter((h) => h.length > 1 && !ids.has(decodeURIComponent(h.slice(1))));
 }
 
+const indexIds = Object.fromEntries(Object.entries({
+  'o:szd.personen': 'Person/SZDPER.xml', 'o:szd.standorte': 'Location/SZDSTA.xml',
+  'o:szd.organisation': 'Organisation/SZDORG.xml', 'o:szd.werkindex': 'Werke/SZDWRK.xml'
+}).map(([pid, file]) => [pid, new Set([...readFileSync(resolve(dataRoot, 'data/Index', file), 'utf8').matchAll(/xml:id="([^"]+)"/g)].map((m) => m[1]))]));
+
 // A search link names its index entry as $1|<https://gams.uni-graz.at/o:szd.personen#SZDPER.n>.
-// Without an identifier, or with two in one URI, the query finds nothing.
+// The query finds nothing without an identifier, with two in one URI or with one the index lacks.
+// The glossary is no TEI index of this repository, there only the form is checked.
 function searchesWithoutEntry(document) {
   return [...document.querySelectorAll('a[href*="/query:"]')]
-    .filter((a) => /#(\s*|[^>]*\s[^>]*)>/.test(decodeURIComponent(a.getAttribute('href'))))
+    .filter((a) => {
+      const [, pid, id] = decodeURIComponent(a.getAttribute('href')).match(/<https:\/\/gams\.uni-graz\.at\/([^#>]+)#([^>]*)>/) || [];
+      return pid && !(indexIds[pid] ? indexIds[pid].has(id) : /^\S+$/.test(id));
+    })
     .map((a) => a.textContent.replace(/\s+/g, ' ').trim());
+}
+
+// The icon of a linked name keeps it apart from the next one, a plain name has no such mark.
+function namesRunTogether(document) {
+  return [...document.querySelectorAll('dd a[href*="szd.person_search"]')]
+    .filter((a) => a.previousSibling?.nodeType === 3 && /[^\s(;]$/.test(a.previousSibling.data))
+    .map((a) => (a.previousSibling.data.trim().slice(-20) + a.textContent).replace(/\s+/g, ' ').trim());
 }
 
 function duplicateIds(document) {
@@ -93,6 +110,7 @@ for (const file of files) {
     'links without locale': pageLinksWithoutLocale(document),
     'dead anchors': deadAnchors(document),
     'searches without entry': searchesWithoutEntry(document),
+    'names run together': namesRunTogether(document),
     'duplicate ids': duplicateIds(document),
     'self-closed elements': selfClosedNonVoid(html),
     'bad alt texts': badAltTexts(document),

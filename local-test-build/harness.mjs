@@ -19,7 +19,9 @@ const dataSources = {
   // szd-Thema.xsl; o:szd.bibliothek is loaded without a datastream name, its TEI is SZDBIB
   "document('/o:szd.bibliothek')": 'data/Library/SZDBIB.xml',
   "document('/o:szd.werke/TEI_SOURCE')": 'data/Work/SZDMSK.xml',
-  "document('/o:szd.lebensdokumente/TEI_SOURCE')": 'data/PersonalDocument/SZDLEB.xml'
+  "document('/o:szd.lebensdokumente/TEI_SOURCE')": 'data/PersonalDocument/SZDLEB.xml',
+  // szd-Suche.xsl, for the data basket fields of a hit of the correspondence index
+  "document('/o:szd.korrespondenzen/TEI_SOURCE')": 'data/Correspondence/SZDKOR.xml'
 };
 // datastreams of context:szd, read by szd-context.xsl and szd-Suche.xsl
 const contextStreams = ['STARTSEITE', 'ABOUT', 'IMPRINT', 'MISCELLANEOUS', 'SEARCH_HELP'];

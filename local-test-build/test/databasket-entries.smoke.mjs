@@ -1,6 +1,7 @@
 // The data attributes the data basket stores, on the correspondence index and one Konvolut in
 // both languages, checked against the TEI each page was built from. The basket shows an entry
-// without the heading of the page, so the entry itself has to name both correspondents.
+// without the heading of the page, so the entry itself has to name both correspondents. A hit on
+// a search page stores the titles of its catalogue page, a hit of the correspondence index all fields.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { JSDOM } from 'jsdom';
@@ -43,4 +44,35 @@ for (const page of ['szd-Korrespondenzen', 'szd-Konvolut']) {
 		if (page === 'szd-Korrespondenzen') { assert.ok(bundlesToOthers > 0, 'the index holds bundles Zweig wrote'); }
 		console.log(`OK ${file}: ${records.length} entries`);
 	}
+}
+
+const catalogues = { SZDKOR: 'szd-Korrespondenzen', SZDMSK: 'szd-Werke', SZDLEB: 'szd-Lebensdokumente', SZDAUT: 'szd-Autographen', SZDBIB: 'szd-Bibliothek' };
+const datasets = new Map();
+const catalogueEntry = (page, id) => {
+	if (!datasets.has(page)) {
+		const { document } = new JSDOM(readFileSync(resolve(buildDir, page + '.html'), 'utf8')).window;
+		datasets.set(page, new Map([...document.querySelectorAll('.db_entry')].map((e) => [e.id, { ...e.dataset }])));
+	}
+	return datasets.get(page).get(id);
+};
+for (const file of ['szd-Suche.html', 'szd-Suche.en.html', 'szd-Suche-Volltext.html', 'szd-Suche-Volltext.en.html']) {
+	const { document } = new JSDOM(readFileSync(resolve(buildDir, file), 'utf8')).window;
+	const hits = readFileSync(resolve(buildDir, file.replace(/(\.en)?\.html$/, '.input.xml')), 'utf8');
+	let bundles = 0;
+	for (const entry of document.querySelectorAll('.db_entry')) {
+		const catalogue = catalogues[entry.id.split('.')[0]];
+		const stored = { ...entry.dataset };
+		if (catalogue === 'szd-Korrespondenzen') {
+			bundles++;
+			assert.deepEqual(stored, catalogueEntry(catalogue, entry.id), `${file} ${entry.id}`);
+		} else if (catalogue && !file.endsWith('.en.html')) {
+			// both hit lists were queried in German, so only the German pages mark the right
+			// title, and they are older than some English titles of the TEI
+			const { title, titleEn } = catalogueEntry(catalogue, entry.id);
+			const expected = titleEn && hits.includes(`>${titleEn}</t>`) ? titleEn : undefined;
+			assert.deepEqual([stored.title, stored.titleEn], [title, expected], `${file} ${entry.id}: titles`);
+		}
+	}
+	assert.ok(bundles > 0, file + ': the hit list holds a hit of the correspondence index');
+	console.log(`OK ${file}: ${document.querySelectorAll('.db_entry').length} hits`);
 }

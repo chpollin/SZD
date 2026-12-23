@@ -49,8 +49,8 @@ The tests under `local-test-build/test/` run with jsdom against the built HTML, 
 | `npm run test:rdf-fallback` | RDF of correspondence and library unchanged while production lacks the organisation index |
 | `npm run test:rdf-thema` | every person a theme page marks with `name/@ref` on `SZDPER` stands as `szd:connectedWithPerson` |
 | `npm run test:rdf-staging` | triples of the local RDF against the `RDF` datastreams on staging, read-only and outside `npm test` |
-| `npm run test:pages` | gallery, Konvolut mode, list switch, stack links, Konvolut dates, the data basket fields of the correspondence, the timeline, whose test counts as skipped while the timeline is switched off, and the full-text result page with an organisation hit |
-| `npm run test:hygiene` | every snapshot page: page links without locale, dead jump links, search links without an index entry, duplicate ids, self-closed non-void elements, placeholder alt texts, empty metadata values, retired hosts, entries missing in one language; part of `npm test` |
+| `npm run test:pages` | gallery, Konvolut mode, list switch, stack links, Konvolut dates, the data basket fields of the correspondence and of the search hits, the timeline, whose test counts as skipped while the timeline is switched off, and the full-text result page with an organisation hit |
+| `npm run test:hygiene` | every snapshot page: page links without locale, dead jump links, search links without an existing index entry, person names run together, duplicate ids, self-closed non-void elements, placeholder alt texts, empty metadata values, retired hosts, entries missing in one language; part of `npm test` |
 | `npm run check:production`, `npm run check:staging` | the Cirilo settings of an instance against `gams-objects.toml` and the `TEI_SOURCE` of every object against the data repository, read-only and outside `npm test` |
 | `npm run test:proto` | the prototypes under `proto/` |
 
