@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2026-10-09
-updated: 2026-10-30
+updated: 2026-12-23
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [rdf-mapping, rendering-architecture, deployment-architecture, specification]
@@ -48,7 +48,7 @@ The files in [gams/query/](../gams/query/README.md) of this repository, formerly
 
 The table `SearchCollections` at the top of the file lists the holdings, one row per holding in the order of the filter buttons. `@match` is the PID fragment by which a hit is recognised, `@id` the target of the filter button, `@radio` the `id` of the button, and the label comes from `@i18n` or from `@de` and `@en`. `list="no"` marks holdings with their own block above the result lists, namely themes, persons and biography. The filter bar tests `@match` against all collection URIs of the result, a result list tests `/` plus `@match` against its own collection URI, and the first matching row wins, which is why `o:szd.korrespondenzen.` for the pieces precedes `o:szd.korrespondenzen` for the Konvolute. The result lists follow the descending order of the collection URIs. A new holding needs only a new row.
 
-Each object gets one card, even when the query returns it in several rows, one per language or per person. `SearchListGroup` reduces the rows by the fragment of the hit URI, preferring a row with `s:a='T'` that names an author, and the header counts the objects that receive a card or a block entry. A result without hits gets a neutral heading, because the query type cannot be read from an empty result. A full-text result at the `LIMIT` of its query (10000 rows, 20000 for the person search) carries a notice that the list is truncated.
+Each object gets one card, even when the query returns it in several rows, one per language or per person. `SearchListGroup` reduces the rows by the fragment of the hit URI, preferring a row with `s:a='T'` that names an author, and the header counts the objects that receive a card or a block entry. For the data basket a card stores the titles in both languages, which the rows of one hit give without a language tag. The title of the row with `s:a='T'` is in the language of the page, and a single other title is taken as the one in the other language. A hit of the correspondence index takes all its basket fields from `TEI_SOURCE` of `o:szd.korrespondenzen`, because the queries return neither the recipient nor a sender whose GND the person index lacks. The file is loaded only when the result holds such a hit. A result without hits gets a neutral heading, because the query type cannot be read from an empty result. A full-text result at the `LIMIT` of its query (10000 rows, 20000 for the person search) carries a notice that the list is truncated.
 
 The filter buttons are visibility switches in the browser, radio buttons with the inline function `filter()`, and trigger no new query. On the server only the language tag `$2` narrows the result.
 
