@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2025-10-23
-updated: 2026-10-28
+updated: 2026-12-23
 version: 1.0.0
 tags: [data, zweig, tei, statistics]
 ---
@@ -36,7 +36,7 @@ On 29 March 2026 machine-readable date attributes were added systematically to t
 | `SZDBIB.xml` | `@when` for years, `s.d.` skipped |
 | `SZDAUT.xml` | `@when` for years, `@notBefore`/`@notAfter` for ranges, mojibake dashes repaired |
 
-Since then the collections carry machine-readable dates almost throughout. The remaining gaps are the `n. d.` entries of `SZDKOR.xml`, the `s.d.` entries (sine dato) of `SZDBIB.xml` and one autograph dated `24. April` without a year. The Works, Essays and Personal Documents date their entries in `history/origin/origDate`, where machine-readable attributes are only partly set and many dates stand as display text alone.
+Since then the collections carry machine-readable dates almost throughout. The remaining gaps are the `n. d.` entries of `SZDKOR.xml`, the `s.d.` entries (sine dato) and a few multi-year datings of `SZDBIB.xml`, one autograph dated `24. April` without a year (`SZDAUT.769`) and one with an empty `date` (`SZDAUT.411`). The Works, Essays and Personal Documents date their entries in `history/origin/origDate`. Most of the Works have no `origDate`. Where the element exists, the Personal Documents mostly carry a machine-readable attribute, while in the Works and Essays many dates stand as display text alone.
 
 ## Correspondence
 
@@ -44,7 +44,7 @@ A correspondence partner can have several signatures, for instance a bundle and 
 
 ### Century error in two-digit years
 
-For the picture postcards of the signature group `SZ-SAM/AK` in the konvolut objects, an earlier import expanded the two-digit year of the source (`20. 2. 21`) into the 2000s and set `when="2021-02-20"` instead of `1921-02-20`. The display text of the `date` element and, where present, the date in the former title carry the right value. Where the title proved the year, `@when` has been corrected from it ([scripts/korrespondenz_titel/](../scripts/korrespondenz_titel/README.md)). Where the title carried no date, the error stands and needs an editorial decision. A `@when` after 1942 on a piece with Zweig as sender or recipient is impossible and serves as the search criterion, while the family correspondence of the konvolute reaches beyond 1942. Since the import of all production Konvolute on 24 September 2026 the criterion also finds entries outside `SZ-SAM/AK`, listed in the [plan](plan.md#konvolute).
+For the picture postcards of the signature group `SZ-SAM/AK` in the konvolut objects, an earlier import expanded the two-digit year of the source (`20. 2. 21`) into the 2000s and set `when="2021-02-20"` instead of `1921-02-20`. The display text of the `date` element and, where present, the date in the former title carry the right value. Where the title proved the year, `@when` has been corrected from it ([scripts/korrespondenz_titel/](../scripts/korrespondenz_titel/README.md)). On 2026-10-13 the values from 2027 on were corrected from their display text ([scripts/audit_2026_10_13_teil2/](../scripts/audit_2026_10_13_teil2/README.md)). Where the title carried no date and the value lies before 2027, the error stands and needs an editorial decision. A `@when` after 1942 on a piece with Zweig as sender or recipient is impossible and serves as the search criterion, while the family correspondence of the konvolute reaches beyond 1942. Since the import of all production Konvolute on 24 September 2026 the criterion also finds entries outside `SZ-SAM/AK`, listed in the [plan](plan.md#konvolute).
 
 Related but independent, single entries carry a `date` without `@when`, one with a different granularity between the German and the English version, and some `correspAction` elements name no person. These cases are in the residual list of the title script and are not changed automatically.
 
@@ -123,7 +123,7 @@ Corrected in the working tree, each with a script that logs every change and ver
 - further prepared IIIF label repairs ([scripts/iiif_structure_labels/](../scripts/iiif_structure_labels/README.md)),
 - the evidenced defects of the Konvolut files, once all of them were in the repository ([scripts/checkup_2026_09_konvolute/](../scripts/checkup_2026_09_konvolute/README.md)).
 
-The corporate bodies left the person index for the organisation index ([collections.md](collections.md#organisation-index-szdorg)). The presentation-layer causes were fixed in `ZIMLAB/szd` (frontend commit `8ec067b` and later). None of the data corrections reaches production before the affected index objects, the konvolut files and the prepared book sources are re-ingested. The ingest steps are in the [plan](plan.md#staging-ingest).
+The corporate bodies left the person index for the organisation index ([collections.md](collections.md#organisation-index-szdorg)). The presentation-layer causes were fixed in gams-www (commit `8ec067b` and later). None of the data corrections reaches production before the affected index objects, the konvolut files and the prepared book sources are re-ingested. The ingest steps are in the [plan](plan.md#staging-ingest).
 
 ### Colour-coded person index list
 

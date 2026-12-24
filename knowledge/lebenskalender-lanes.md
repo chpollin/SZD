@@ -16,13 +16,13 @@ tags: [data, lebenskalender, timeline, derived]
 
 # Lebenskalender Lanes
 
-The timeline view of the Lebenskalender shows several collections side by side as lanes that users switch on and off individually. So that the view can treat all collections alike, each lane is backed by its own JSON file in one shared event schema. The files are derived from the TEI sources of this repository by [`scripts/lebenskalender_lanes/build_lanes.py`](../scripts/lebenskalender_lanes/README.md). The view is integrated in the presentation layer in the repository `ZIMLAB/szd` under `mode=timeline`, and `mode=fancy` stays as a compatible alias. Its implementation is described there in `knowledge/Rendering-and-Search.md` (section Multi-holding timeline), its local testing in `knowledge/Testing.md`.
+The timeline view of the Lebenskalender shows several collections side by side as lanes that users switch on and off individually. So that the view can treat all collections alike, each lane is backed by its own JSON file in one shared event schema. The files are derived from the TEI sources of this repository by [`scripts/lebenskalender_lanes/build_lanes.py`](../scripts/lebenskalender_lanes/README.md). The view is implemented in gams-www and has been switched off since 2026-10-09 ([specification](specification.md#lebenskalender)). Its implementation is described in [rendering-architecture](rendering-architecture.md#lebenskalender), its local testing in [testing](testing.md).
 
 ## Lanes and Sources
 
 | Lane | Source | Object |
 |------|--------|--------|
-| `biography` | `docs/lebenskalender/SZDBIO.xml` | `o:szd.lebenskalender` |
+| `biography` | `docs/lebenskalender/SZDBIO.xml`, a copy of `data/Biography/SZDBIO.xml` | `o:szd.lebenskalender` |
 | `correspondence` | `data/Correspondence/SZDKOR.xml` and `data/Correspondence/konvolute/` | `o:szd.korrespondenzen` and `o:szd.korrespondenzen.<person>` |
 | `personal-documents` | `data/PersonalDocument/SZDLEB.xml` | `o:szd.lebensdokumente` |
 | `autographs` | `data/Autograph/SZDAUT.xml` | `o:szd.autographen` |
@@ -137,11 +137,11 @@ The lane files and `index.json` land in `data/derived/lebenskalender/`, a folder
 
 The lane files are byte-identical across two runs. The generation time lives only in the field `generated` of `index.json`, so that a comparison can leave it out. The corpus tests of the generator check the preservation of all source records, conflict handling and deterministic output. They generate the lanes into a temporary folder and fail when the committed copy below `docs/` no longer matches the sources.
 
-The GAMS presentation layer holds a further copy of all lane files and `index.json` under `ZIMLAB/szd/data/lebenskalender/`. This copy is refreshed explicitly when the data changes, and the generator does not write it. `szd-Lebenskalender.xsl` passes the asset base from `$server` and `$gamsdev` to the client, so lane files and frontend follow the same staging and production path. The deferred Cirilo assignments are documented in the README of the frontend repository.
+The GAMS presentation layer holds a further copy of all lane files and `index.json` under `data/lebenskalender/` in gams-www. This copy is refreshed explicitly when the data changes, and the generator does not write it. `szd-Lebenskalender.xsl` passes the asset base from `$server` and `$gamsdev` to the client, so lane files and frontend follow the same staging and production path. The Cirilo references are described in [deployment-architecture](deployment-architecture.md#cirilo-references).
 
 ## Delivery State
 
-Frontend commit `b616496` with the timeline and the lane copies was pushed to `ZIMLAB/szd` on 11 September 2026, and the following commit `3cb6596` fixes the filter links for GAMS. Filters live in the URL fragment, because GAMS rejects additional query parameters with HTTP 404. Both states are on staging, and the frontend copy was regenerated from the data state of 23 September 2026 (`ZIMLAB/szd` `f70882d`). A server mirror comparison, HTTP checks of scripts, stylesheets and JSON files against the local content and a browser check of the previously shared Fancy URL in German and English confirmed the delivery. On 24 September 2026 the lane files from the complete Konvolute, with the fields `konvolut`, `repository` and `extent`, were copied into `ZIMLAB/szd/data/lebenskalender/`. Both copies were regenerated on 23 December 2026 after the data corrections of 13 October 2026.
+Frontend commit `b616496` with the timeline and the lane copies was pushed to `ZIMLAB/szd` on 11 September 2026, and the following commit `3cb6596` fixes the filter links for GAMS. Filters live in the URL fragment, because GAMS rejects additional query parameters with HTTP 404. Both states are on staging, and the frontend copy was regenerated from the data state of 23 September 2026 (`ZIMLAB/szd` `f70882d`). A server mirror comparison, HTTP checks of scripts, stylesheets and JSON files against the local content and a browser check of the previously shared Fancy URL in German and English confirmed the delivery. On 24 September 2026 the lane files from the complete Konvolute, with the fields `konvolut`, `repository` and `extent`, were copied into `ZIMLAB/szd/data/lebenskalender/`. Both copies were regenerated on 23 December 2026 after the data corrections of 13 October and of the same day. The view has been switched off since 9 October 2026, so no page loads the files.
 
 The message about the new view went to the Literaturarchiv Salzburg on 11 September 2026, as confirmed by the operator. Partner review, acceptance and production publication are pending.
 

@@ -9,16 +9,16 @@ method:
 status: complete
 language: en
 created: 2025-10-23
-updated: 2026-10-28
+updated: 2026-12-23
 ---
 
 # Data Model
 
-The TEI P5 encoding patterns that all SZD files share, covering the header, the bilingual encoding, authority references, identifiers and dates. The collection-specific structures, with entry examples taken from the data, are in [collections.md](collections.md), the formal ontology in [ontology.md](ontology.md).
+The TEI P5 encoding patterns that the SZD files share, covering the header, the bilingual encoding, authority references, identifiers and dates. The collection-specific structures, with entry examples taken from the data, are in [collections.md](collections.md), the formal ontology in [ontology.md](ontology.md).
 
 ## TEI Header
 
-Every file is a TEI document in the namespace `http://www.tei-c.org/ns/1.0` with a `teiHeader` and a `text` whose `body` holds the collection list. The header of the correspondence index shows the common parts, with bilingual titles in `titleStmt`, publisher, authority and distributor in `publicationStmt`, the licence and the object PID.
+Every file except the glossary, which is SKOS in RDF/XML, is a TEI document in the namespace `http://www.tei-c.org/ns/1.0` with a `teiHeader` and a `text` whose `body` holds the collection list. The header of the correspondence index shows the common parts, with bilingual titles in `titleStmt`, publisher, authority and distributor in `publicationStmt`, the licence and the object PID.
 
 ```xml
 <titleStmt>
@@ -43,7 +43,7 @@ Every file is a TEI document in the namespace `http://www.tei-c.org/ns/1.0` with
 </publicationStmt>
 ```
 
-`seriesStmt` names the project and the responsibilities (`respStmt` with `resp` Datenerfassung and Datenmodellierung), and `encodingDesc/projectDesc` carries the German project description. The `idno[@type="PID"]` in `publicationStmt` is the object PID that scripts such as the timeline generator read.
+`seriesStmt` names the project and the responsibilities (`respStmt` with `resp` such as Datenerfassung and Datenmodellierung), and `encodingDesc/projectDesc` carries the German project description. The work index, the Klawiter bibliography and some Konvolut files have no `projectDesc`. The `idno[@type="PID"]` in `publicationStmt` is the object PID. A few Konvolut files name another PID there than their file name, see the [plan](plan.md#konvolute), so the timeline generator takes the PID of a Konvolut from the file name.
 
 ## Bilingual Encoding
 
@@ -51,7 +51,7 @@ User-facing content is encoded in German and English with `xml:lang`, either as 
 
 ## Authority References
 
-- `@ref` carries the primary authority identifier, for persons and corporate bodies the GND (`http://d-nb.info/gnd/<id>`), for places a GeoNames URI where present.
+- `@ref` carries the primary authority identifier, for persons and corporate bodies the GND (`http://d-nb.info/gnd/<id>`), for places a GeoNames URI, which only the autographs carry.
 - `@corresp` carries additional links, the Wikipedia article on `person` and institutional websites on `org` and `orgName`.
 - `idno[@type="wikidata"]` in the person index carries the Wikidata entity (`http://www.wikidata.org/entity/<Q-id>`).
 
@@ -62,7 +62,7 @@ The spelling of the GND prefix is not uniform across the files. Headers carry `d
 ## Identifiers
 
 - Object PIDs follow `o:szd.<name>` for collections and indices (`o:szd.werke`, `o:szd.personen`), `o:szd.korrespondenzen.<person>` for konvolut objects and `o:szd.<number>` for facsimile objects. The full list is the overview table in [collections.md](collections.md#collection-overview).
-- Entries carry `xml:id` values after the pattern `{COLLECTION_CODE}.{NUMBER}` (`SZDKOR.1`, `SZDPER.1`, `SZDBIO.1`), letters in konvolut objects `SZDKOR.<person>.<n>` (`SZDKOR.altmann-hannah.1`).
+- Entries carry `xml:id` values after the pattern `{COLLECTION_CODE}.{NUMBER}`. The codes are `SZDMSK` (works), `SZDLEB` (personal documents), `SZDAUT` (autographs), `SZDESS` (Aufsatzablage), `SZDBIB` (library), `SZDKOR` (correspondence), `SZDBIO` (biography), `SZDPER`, `SZDORG`, `SZDSTA` and `SZDWRK` (indices). Letters in konvolut objects `SZDKOR.<person>.<n>` (`SZDKOR.altmann-hannah.1`).
 - Index identifiers are part of the RDF URIs and are never renumbered. A new entry receives the next free number, and the identifier of a removed or merged entry is never assigned again. Removed persons are kept in `scripts/checkup_2026_09_index/removed_persons.xml`, superseded persons that became corporate bodies stay visible as `idno[@type="SZDPER"][@subtype="superseded"]` in the organisation index.
 
 ## Date Encoding
@@ -98,7 +98,7 @@ The coverage of machine-readable dates and the remaining gaps are in [data-quali
 
 All files are UTF-8, and special characters are written as characters rather than XML entities where possible.
 
-The repository holds no TEI schema or ODD. The processing scripts check well-formedness and the invariants of their own changes with `--verify`. The ontology is validated separately with `python ontology/validate.py`.
+The repository holds no TEI schema or ODD. [scripts/check_data.py](../scripts/check_data.py) checks all files for well-formedness, encoding, references, GND form and dates, and the correction scripts check the invariants of their own changes with `--verify`. The ontology is validated separately with `python ontology/validate.py`.
 
 ## Related
 

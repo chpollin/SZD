@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2025-10-23
-updated: 2026-10-28
+updated: 2026-12-23
 ---
 
 # Collections
@@ -28,6 +28,7 @@ The collections and indices of Stefan Zweig Digital, their files and PIDs, their
 | Personal Documents | `data/PersonalDocument/SZDLEB.xml` | `o:szd.lebensdokumente` | Diaries, contracts, official documents and ephemera |
 | Biography | `data/Biography/SZDBIO.xml` | `o:szd.lebenskalender` | Biographical timeline 1881–1942 |
 | Themes | `data/Issue/*/szd-thema*.xml` | `o:szd.thema.<n>` | Curated thematic pages |
+| Klawiter bibliography | `data/Klawiter/SZDKLA.xml` | `o:szd.klawiter` | Publications by and about Zweig, one `biblStruct` per publication, mapping in [rdf-mapping](rdf-mapping.md#klawiter-bibliography) |
 
 | Index | File | PID | Content |
 |-------|------|-----|---------|
@@ -129,7 +130,7 @@ The SZ-AAL/B correspondence was catalogued in June 2026 as person konvolute gene
 
 ### Entry title and date convention (konvolut objects)
 
-The title of a single-letter entry is derived from `correspDesc/correspAction` and the physical extent, in both languages.
+Many entries still carry older title forms such as `Margot Alberts an Stefan Zweig, 1930-09-19`. Under the convention the title of a single-letter entry is derived from `correspDesc/correspAction` and the physical extent, in both languages.
 
 ```
 de: <Dokumenttyp> von <Sender> an <Empfänger> [<Tag>. <Monat> <Jahr>]
@@ -142,7 +143,7 @@ The document type is the leading noun of the German `extent/span`, mapped to a G
 
 Two deviations are editorial and stay. Entries addressed to Lotte Altmann before the 1939 marriage keep the maiden name although `correspAction` records `Zweig, Lotte`, and the aggregate titles of the index describe bundles (`N Korrespondenzstücke AN/VON Stefan Zweig`).
 
-[scripts/korrespondenz_titel/](../scripts/korrespondenz_titel/README.md) regenerates deviating titles from this rule and verifies that the rule reproduces the existing corpus.
+[scripts/korrespondenz_titel/](../scripts/korrespondenz_titel/README.md) regenerates titles in two of the deviating forms from this rule.
 
 ## Person Index (SZDPER)
 
@@ -188,9 +189,9 @@ Country and settlement of a repository come from the location index. For the oth
 
 `o:szd.standorte` remains the curated view of the repositories. The location entries that hold material without naming a corporate body, the private-ownership entries and the heirs, stay out of the organisation index, and references to them keep pointing to `o:szd.standorte`.
 
-Holdings reference a body by `orgName/@ref` with its GND, and without a GND by `https://gams.uni-graz.at/o:szd.organisation#SZDORG.<n>`, built like the location reference `https://gams.uni-graz.at/o:szd.standorte#SZDSTA.<n>`. The `@ref` of an enclosing `author` or `editor` carries the same value, because `szd-Bibliothek.xsl` groups and sorts the library list by that attribute.
+Holdings reference a body by `orgName/@ref` with its GND, and without a GND by `https://gams.uni-graz.at/o:szd.organisation#SZDORG.<n>`, built like the location reference `https://gams.uni-graz.at/o:szd.standorte#SZDSTA.<n>`. The `@ref` of an enclosing `author` or `editor` names the same body, in the library as `SZDORG` URI also where the `orgName` carries the GND, because `szd-Bibliothek.xsl` groups and sorts the library list by that attribute.
 
-`szd-TORDF.xsl` loads the object into `$OrganisationList` and resolves `t:org[t:orgName[@ref = …]]` to the internal `SZDORG` identifier, so the `@ref` spelling of index and holdings must match character for character. The `document()` call sits in a global variable, and a missing object on an instance therefore breaks the whole transformation. The holdings call the template `GetOrglist` since frontend commit `ef9a4ce`. The index carries no Wikidata identifiers yet. At ingest, `o:szd.personen` and `o:szd.organisation` precede the holdings, because the RDF transformation resolves the references against them at ingest time.
+The template `GetOrglist` in `szd-TORDF.xsl` resolves these references to the `SZDORG` identifier. It compares the bare GND number, so `http` and `https` spellings match, and reads the index from the first host that serves it, see [rdf-mapping](rdf-mapping.md#reference-resolution). The index carries no Wikidata identifiers yet. At ingest, `o:szd.personen` and `o:szd.organisation` precede the holdings, because the RDF transformation resolves the references against them at ingest time.
 
 Since the migration the index is maintained by hand. A new body receives the next free `SZDORG` number, because the identifiers are part of the RDF URIs. The procedure, the decision table and the open source findings are in [scripts/organisationen_index/](../scripts/organisationen_index/README.md).
 
@@ -206,7 +207,7 @@ Since the migration the index is maintained by hand. A new body receives the nex
 </org>
 ```
 
-The entries carry no `geo` elements, see [data-quality.md](data-quality.md#archive-checkup-september-2026).
+The entries carry no `geo` elements, see the [plan](plan.md#organisation-and-location-index).
 
 ## Biography (SZDBIO)
 
@@ -225,7 +226,7 @@ The entries carry no `geo` elements, see [data-quality.md](data-quality.md#archi
 
 ## Essays (SZDESS)
 
-SZDESS is rendered by the same `szd-Werke.xsl` as the Works and the Personal Documents, so the [rendering contract](#rendering-contract-grouped-lists) applies. Every entry carries `term[@type="classification"]` in German and in English. The outer `for-each-group` keys on the term of the current locale, so an entry classified in one language only vanishes from the other language's output while it is still ingested. Spelling matters as much as presence, because a value that differs from the established one only in capitalisation opens a second, near-identical navbar category holding a single entry.
+SZDESS is rendered by `szd-Essays.xsl`, and the [rendering contract](#rendering-contract-grouped-lists) applies in the form described there. Every entry carries `term[@type="classification"]` in German and in English, the key of the category view. Spelling matters as much as presence, because a value that differs from the established one only in capitalisation opens a second, near-identical category holding a single entry.
 
 The vocabulary is closed. The classification places the item in the navigation, and the object type (`extent/span/term[@type="objecttyp"]`) describes the piece itself. Where an entry needs a category, it takes the pair that the entries with the same object type already use. The German categories Druckfahnen and Korrekturfahnen share the English term Galley proofs, so the English navigation has one category where the German has two. This is an editorial decision on record.
 
@@ -243,23 +244,26 @@ The collection-level dissemination `https://stefanzweig.digital/{PID}/sdef:TEI/g
 
 ## Rendering contract (grouped lists)
 
-The Personal Documents, the Works list and the Essays share one renderer, `szd-Werke.xsl` in the gams-www repository (`ZIMLAB/szd`). It builds the page with a two-level `xsl:for-each-group`. The outer group is `term[@type="classification"]` (the h2 navbar category), the inner group is `title[@type="Einheitssachtitel"]` (the h3 document-type heading). An entry missing either grouping key is dropped silently, present in the TEI and ingested, yet rendered nowhere.
+The Personal Documents and the Works list share the renderer `szd-Werke.xsl` in gams-www, and the Essays have their own, `szd-Essays.xsl`. Both build the page with a two-level `xsl:for-each-group` whose keys come from the TEI.
+
+- `szd-Werke.xsl` groups by `term[@type="classification"]` (the h2 navbar category) and within it by `title[@type="Einheitssachtitel"]` (the h3 document-type heading). An entry without a classification in the language of the page is dropped silently, present in the TEI and ingested, yet rendered nowhere. An entry without Einheitssachtitel lands under an empty heading.
+- `szd-Essays.xsl` groups by the register key derived from the Einheitssachtitel and within it by the Einheitssachtitel. An entry without an Einheitssachtitel in the language of the page or without `@xml:lang` is dropped silently. The classification is the key of the category view, which the [view switch](rendering-architecture.md#view-switch) builds in the browser, and falls back to the other language.
 
 Every `biblFull` in a grouped list therefore carries, beyond its content fields:
 
-- `profileDesc/textClass/keywords/term[@type="classification"]` in German and English, the navbar category. It is keyed on the locale alone and has no language fallback.
-- `titleStmt/title[@type="Einheitssachtitel"]`, the document-type sub-heading. The inner `group-by` selects the title of the current locale or one without `@xml:lang`, so a language-less Einheitssachtitel groups correctly in both languages and only a completely absent one drops the entry.
+- `profileDesc/textClass/keywords/term[@type="classification"]` in German and English, the category. In `szd-Werke.xsl` it is keyed on the locale alone and has no language fallback.
+- `titleStmt/title[@type="Einheitssachtitel"]`, the document-type sub-heading. A title without `@xml:lang` groups correctly in both languages. `szd-Werke.xsl` also falls back to the title of the other language, `szd-Essays.xsl` does not.
 - the PID as `msIdentifier/altIdentifier/idno[@type="PID"]`, because a bare `idno` produces no IIIF or Mirador facsimile link.
 
-Navbar categories are a closed set. A new classification is added only for something fundamental and permanent. Existing `Einheitssachtitel` values are reused verbatim in both languages, so the entry joins the existing heading group. The renderer side is documented in [rendering-architecture](rendering-architecture.md), which came from the former gams-www document `Rendering-and-Search.md`.
+Navbar categories are a closed set. A new classification is added only for something fundamental and permanent. Existing `Einheitssachtitel` values are reused verbatim in both languages, so the entry joins the existing heading group. The renderer side is documented in [rendering-architecture](rendering-architecture.md).
 
 In June 2026 the thirteen SZ-AAL/L documents were ingested with valid PIDs and appeared nowhere in the frontend until each received an `Einheitssachtitel` and its PID was wrapped in `altIdentifier`.
 
 ## Rendering contract (correspondence facsimile gallery)
 
-A second, independent grouping contract governs the correspondence facsimile gallery `context:szd.facsimiles.korrespondenzen`, rendered by `szd-Facsimiles.xsl` (gams-www). The person view groups every letter by its correspondent with `group-by="creator[not(. = 'Zweig, Stefan')] | contributor[@bound != 'false']"`. The key is `dc:creator` unless it is exactly `Zweig, Stefan`, otherwise a bound `dc:contributor`. A letter authored by Zweig with no `dc:contributor` has an empty key and falls out of the grouping. Only a catch-all branch (Ohne Korrespondenzpartner, Without correspondent) can render it, and only where that XSL is deployed.
+A second, independent grouping contract governs the correspondence facsimile gallery `context:szd.facsimiles.korrespondenzen`, rendered by `szd-Facsimiles.xsl` (gams-www). The person view groups every letter by `dc:creator` unless it is exactly `Zweig, Stefan`, and by every bound `dc:contributor`, so a letter can appear under sender and receiver. A letter authored by Zweig with no `dc:contributor` has no key and lands in the catch-all group "Ohne Korrespondenzpartner" ("Without correspondent"), see [correspondence-gallery-architecture](correspondence-gallery-architecture.md#person-view).
 
-The correspondence facsimiles are `cm:dfgMETS` book objects. In their GAMS `<book>` source format, `<author>` becomes `dc:creator` and `<contributor>` becomes `dc:contributor`. Every letter authored by Zweig therefore carries a `<contributor>` element with the recipient (`Lastname, Firstname`, several recipients as several elements), or it never appears in the gallery. The legacy `enrichXML-briefe.py` matched only the older title pattern with ' an ' and ' vom ' and skipped titles with bracketed dates, which is why the SZ-AAL letters authored by Zweig stayed without contributor after their ingest in June 2026 and were absent from the gallery until the recipient was derived from the title. The renderer side is documented in gams-www `knowledge/Facsimiles-Korrespondenzen.md`.
+The correspondence facsimiles are `cm:dfgMETS` book objects. In their GAMS `<book>` source format, `<author>` becomes `dc:creator` and `<contributor>` becomes `dc:contributor`. Every letter authored by Zweig therefore carries a `<contributor>` element with the recipient (`Lastname, Firstname`, several recipients as several elements), or it does not appear under its recipient. The legacy `enrichXML-briefe.py` matched only the older title pattern with ' an ' and ' vom ' and skipped titles with bracketed dates, which is why the SZ-AAL letters authored by Zweig stayed without contributor after their ingest in June 2026 and were absent from the gallery until the recipient was derived from the title.
 
 The rendered `…/sdef:Context/get` page is cached. Context membership (the `QUERY` datastream, queryable live via `risearch`) updates immediately, while the rendered gallery reflects metadata and membership changes only after GAMS rebuilds it.
 

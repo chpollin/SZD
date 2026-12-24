@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2026-03-29
-updated: 2026-10-28
+updated: 2026-12-23
 ---
 
 # Stefan Zweig Digital Estate Ontology (SZDO)
@@ -66,7 +66,8 @@ nachlass:Place             <--- szdo:Place (+ SZDSTA)
 | `lrm:` | `http://iflastandards.info/ns/lrm/lrmer/` | Work, expression, manifestation, item |
 | `crm:` | `http://www.cidoc-crm.org/cidoc-crm/` | Events, provenance, actors |
 | `skos:` | `http://www.w3.org/2004/02/skos/core#` | Controlled vocabularies (glossary) |
-| `dc:` / `dcterms:` | `http://purl.org/dc/terms/` | Dublin Core metadata |
+| `dc:` | `http://purl.org/dc/elements/1.1/` | Dublin Core elements |
+| `dcterms:` | `http://purl.org/dc/terms/` | Dublin Core terms |
 | `foaf:` | `http://xmlns.com/foaf/0.1/` | Basic person data |
 | `schema:` | `https://schema.org/` | Schema.org bridge, mainly for Klawiter |
 | `gams:` | `https://gams.uni-graz.at/o:gams-ontology#` | GAMS platform ontology |
@@ -325,7 +326,7 @@ The Klawiter bibliography adds the reception and publication history and connect
 | `klawiter:contentItems` | `szdo:hasPart` | `schema:hasPart` |
 | `klawiter:categories` | `szdo:category` | |
 
-`scripts/reconcile_klawiter.py` matches Klawiter entries to SZDWRK through GND identifiers and title matching and writes the links to `ontology/reconciliation.ttl` (`szdo:hasManifestation` for primary works, `szdo:isSubjectOf` for secondary literature). The match report is `scripts/reconciliation_report.md`.
+`scripts/reconcile_klawiter.py` matches Klawiter entries to SZDWRK by exact, normalised and fuzzy title matching and writes the links to `ontology/reconciliation.ttl` (`szdo:hasManifestation` for primary works, `szdo:isSubjectOf` for secondary literature). The match report is `scripts/reconciliation_report.md`.
 
 ## 9. Data sources
 
@@ -343,6 +344,7 @@ The Klawiter bibliography adds the reception and publication history and connect
 | `Index/Location/SZDSTA.xml` | `o:szd.standorte` | `szdo:Location` | `szd:Location` |
 | `Index/Werke/SZDWRK.xml` | `o:szd.werkindex` | `szdo:WorkIndexEntry` | `szd:WorkIndexEntry` |
 | `Glossary/szd-Glossary.xml` | `o:szd.glossar` | `skos:ConceptScheme` (`szdg:`) | |
+| `Klawiter/SZDKLA.xml` | `o:szd.klawiter` | `szdo:Manifestation` | `szd:Manifestation` |
 | theme files | `o:szd.thema.*` | `szdo:ThematicCollection` | `szd:Collection` |
 | METS files | `o:szd.{N}` | `szdo:METSObject` | |
 
@@ -350,7 +352,7 @@ The organisation index SZDORG is its own GAMS object. The template `Organisation
 
 ## 10. Competency questions
 
-The validation runs one SPARQL ASK query per question against the schema.
+The validation runs one SPARQL ASK query per question against the schema. The query `CQ15` in `validate.py` tests a different question than number 15 below, whether provenance features can be linked to SKOS concepts, so number 15 has no query of its own.
 
 Archive
 1. Which collections does the estate comprise?

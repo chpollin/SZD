@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2026-06-15
-updated: 2026-10-28
+updated: 2026-12-23
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [project, rdf-mapping, architecture, search-architecture]
@@ -25,7 +25,7 @@ The curated TEI sources are maintained in this data repository [chpollin/SZD](ht
 
 ## Objects
 
-Primary data are TEI `listBibl` files, one object per holding.
+Primary data are TEI `listBibl` files, one object per holding. Their files and encoding are in [collections](collections.md#collection-overview).
 
 | Object | Content |
 |---|---|
@@ -34,7 +34,7 @@ Primary data are TEI `listBibl` files, one object per holding.
 | `o:szd.autographen` | autographs |
 | `o:szd.aufsatzablage` | Aufsatzablage, Zweig's essay files |
 | `o:szd.bibliothek` | Zweig's library |
-| `o:szd.nli` | holdings of the National Library of Israel, rendered like the works |
+| `o:szd.nli` | holdings of the National Library of Israel, rendered like the works, without a source file in this repository |
 | `o:szd.korrespondenzen` | correspondence index |
 | `o:szd.korrespondenzen.<person>` | one Personen-Konvolut per correspondence partner |
 | `o:szd.<number>` | METS object of one digital facsimile |
@@ -48,6 +48,7 @@ Secondary data are the indexes and the curated context.
 | `o:szd.organisation` | organisation index, `listOrg` |
 | `o:szd.werkindex` | work index, `listBibl` with `bibl` entries |
 | `o:szd.lebenskalender` | Lebenskalender, `listEvent` |
+| `o:szd.klawiter` | Klawiter bibliography of publications by and about Zweig, `listBibl` with `biblStruct` entries |
 | `o:szd.glossar` | glossary as SKOS, the controlled vocabulary `szdg:` |
 | `o:szd.thema.<n>` | theme pages, TEI |
 | `o:szd.ontology` | the `szd:` ontology |
@@ -56,7 +57,7 @@ Secondary data are the indexes and the curated context.
 | `context:szd.facsimiles.*` | the facsimile galleries |
 | `query:szd.*` | the five search objects, see [search-architecture](search-architecture.md) |
 
-Every catalogue entry carries an `xml:id` with a holding prefix, `SZDMSK` (works), `SZDLEB` (personal documents), `SZDAUT` (autographs), `SZDESS` (Aufsatzablage), `SZDBIB` (library) and `SZDKOR` (correspondence), and index entries carry `SZDPER`, `SZDSTA`, `SZDORG` and `SZDWRK`. The shelfmark of a correspondence piece consists of the holding prefix before `/`, the B shelfmark `B<nr>` and the piece number, for instance `SZ-SAM/B7.3`. [correspondence-gallery-architecture](correspondence-gallery-architecture.md#three-konvolut-levels) explains the levels.
+The `xml:id` prefixes of the entries are listed in [data-model](data-model.md#identifiers), the parts of a correspondence shelfmark in [correspondence-gallery-architecture](correspondence-gallery-architecture.md#three-konvolut-levels).
 
 ## Derived datastreams
 
@@ -93,16 +94,14 @@ A catalogue entry reaches its facsimile through `szd:facsimile` in the RDF or th
 
 ## Timeline lane files
 
-`data/lebenskalender/` in gams-www holds the derived data of the multi-holding timeline, four lane files (`biography.json`, `correspondence.json`, `personal-documents.json`, `autographs.json`) and `index.json` with the generator state. The generator [scripts/lebenskalender_lanes/build_lanes.py](../scripts/lebenskalender_lanes/README.md) of this repository derives them from the Lebenskalender, the correspondence including every Konvolut, the personal documents and the acquisition data of the autographs, and [lebenskalender-lanes](lebenskalender-lanes.md) describes schema and selection rules. An update copies the matching generator state as a whole, so the timeline shows later TEI changes only after the files have been generated and copied again. The files carry relative links such as `/o:szd.korrespondenzen/sdef:TEI/get#SZDKOR.n`, so that staging links stay on staging.
-
-The generator merges facsimile duplicates only when they share a non-empty shelfmark and carry no contradicting concrete date or place. An event of the correspondence index carries `konvolut` (the relative URL of the Konvolut object that lists its pieces), `repository` (only for holdings outside the Literaturarchiv Salzburg) and `extent`.
+`data/lebenskalender/` in gams-www holds the derived data of the multi-holding timeline, four lane files (`biography.json`, `correspondence.json`, `personal-documents.json`, `autographs.json`) and `index.json` with the generator state. The generator [scripts/lebenskalender_lanes/build_lanes.py](../scripts/lebenskalender_lanes/README.md) of this repository derives them from the TEI, and [lebenskalender-lanes](lebenskalender-lanes.md) describes sources, schema, dating and the merging of duplicates. An update copies the matching generator state as a whole, so the timeline shows later TEI changes only after the files have been generated and copied again.
 
 The timeline view is switched off since 2026-10-09, see [specification](specification.md#lebenskalender), and no page loads these files while the switch is off.
 
 ## Known data issues
 
-- The person index, the library, the works, the Lebenskalender and the glossary write part of their names in decomposed Unicode (NFD) beside precomposed forms. The index sort compensates through `fn:filing-key`, other string comparisons do not. Normalising the sources to NFC is a decision for the data repository.
-- Some Konvolut letters carry dates after 1950, mostly two-digit years that `@when` places in the twenty-first century. The timeline holds them back, and the correction belongs in the TEI sources.
+- The person index, the library, the works, the Lebenskalender, the glossary and theme page 5 write part of their names in decomposed Unicode (NFD) beside precomposed forms. The index sort compensates through `fn:filing-key`, other string comparisons do not. Normalising the sources to NFC is a decision for the data repository.
+- Some Konvolut letters carry a `@when` in the twenty-first century, see [data-quality](data-quality.md#century-error-in-two-digit-years).
 - The data gaps and checkup results recorded on the data side are in [data-quality](data-quality.md), the open corrections in the [plan](plan.md#data-side).
 - The `dc:title` values of the Konvolut objects follow several patterns, see [correspondence-gallery-architecture](correspondence-gallery-architecture.md#metadata-quirks).
 - The Lebenskalender entry `SZDBIO.5` lacks its German `<date>` element and is therefore missing from the vertical view, which groups by the machine-readable date of the leading head line, while the lane derivation includes it.
