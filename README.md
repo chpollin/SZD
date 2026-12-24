@@ -48,13 +48,13 @@ The [scripts/](scripts/) directory contains the data processing, repair, import 
 
 ### Estate ontology (SZDO)
 
-The [ontology/](ontology/) directory contains the Stefan Zweig Digital Estate Ontology (Nachlass-Ontologie), a formal OWL ontology for the digital estate based on Records in Contexts (RiC-O), IFLA LRM and CIDOC-CRM.
+The [ontology/](ontology/) directory contains the Stefan Zweig Digital Estate Ontology (Nachlass-Ontologie), a formal OWL 2 DL ontology for the digital estate based on Records in Contexts (RiC-O 1.0), IFLA LRM-ER and CIDOC-CRM.
 
 - Live documentation: https://chpollin.github.io/SZD/ontology/
 - Namespace: `https://gams.uni-graz.at/o:szd.ontology#`
-- Version 2.0.0 with English identifiers and two layers, the generic `nachlass:` in `nachlass-ontology.ttl` (`https://w3id.org/nachlass#`), reusable for any estate project, and the SZD-specific `szdo:`
-- The English v0.x terms used on GAMS are the canonical identifiers wherever the meaning is the same, so live GAMS data conforms without a mapping layer
-- Validation with `python ontology/validate.py` (syntax, SHACL, OWL, OntoClean, competency questions)
+- Version 2.1.0 with English identifiers and two aligned layers, the generic `nachlass:` v0.3.0 in `nachlass-ontology.ttl` (`https://w3id.org/nachlass#`), reusable for any estate project, and the SZD-specific `szdo:`
+- Shared canonical names coincide with the production GAMS vocabulary wherever the meaning is the same, while live GAMS RDF (`szd-TORDF.xsl`) remains a legacy v0.x search projection
+- Validation with `python ontology/validate.py` (7 stages: syntax, metrics and two-layer alignment, SHACL, OWL 2 DL profile + OWL 2 RL closure, OntoClean, TBox/ABox competency questions, glossary diagnostics)
 - Design document: [knowledge/ontology.md](knowledge/ontology.md)
 
 ### GitHub Pages

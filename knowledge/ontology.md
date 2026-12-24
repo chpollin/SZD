@@ -202,6 +202,7 @@ szdo:ProvenanceFeatureInstance       ⊂ crm:E26_Physical_Feature (seeAlso crm:E
 | `szdo:extent` | Record | Extent | |
 | `szdo:format` | Record | xsd:string | `szdg:PhysicalDescription` |
 | `szdo:binding` | Book | rdfs:Literal | |
+| `szdo:objectType` | Record | rdfs:Literal | |
 | `szdo:identifyingInscription` | Record | rdfs:Literal | `szdg:IdentifyingInscription` |
 | `szdo:incipit` | | xsd:string | `szdg:Incipit` |
 | `szdo:enclosures` | Record | Enclosure | `szdg:Enclosures` |
@@ -322,8 +323,8 @@ The Klawiter bibliography adds the reception and publication history and connect
 |-------------------|------|------------|
 | `klawiter:title` | `szdo:title` | `schema:name` |
 | `klawiter:year` | `szdo:dateOfPublication` | `schema:datePublished` |
-| `klawiter:publisher` | `szdo:hasPublisher` | `schema:publisher` |
-| `klawiter:location` | `szdo:hasPublicationPlace` | `schema:locationCreated` |
+| `klawiter:publisher` | `szdo:hasPublisher` (live `o:szd.klawiter` emits literal `szd:publisher` while authority links remain unconfirmed) | `schema:publisher` |
+| `klawiter:location` | `szdo:hasPublicationPlace` (live `o:szd.klawiter` emits literal `szd:pubPlace` while authority links remain unconfirmed) | `schema:locationCreated` |
 | `klawiter:pageCount` | `szdo:extent` → `szdo:Extent` / `szdo:page` (on records; `schema:numberOfPages` on manifestations) | `schema:numberOfPages` |
 | `klawiter:translator` | `szdo:translator` | `schema:translator` |
 | `klawiter:timePeriod` | `szdo:timePeriod` | |
@@ -347,6 +348,7 @@ Three conditions apply to a full semantic integration of the bibliography. They 
 |----------|-----|------------|-------------------|
 | `Work/SZDMSK.xml` | `o:szd.werke` | `szdo:Manuscript`, `szdo:Typescript`, `szdo:Notebook`, `szdo:Ensemble`, `szdo:GalleyProof` | `szd:Work` |
 | `Correspondence/SZDKOR.xml` | `o:szd.korrespondenzen` | `szdo:BundleOfCorrespondence` | `szd:BundleOfCorrespondence` |
+| `Correspondence/konvolute/*.xml` | `o:szd.korrespondenzen.*` | `szdo:CorrespondenceItem` | `szd:Correspondence` |
 | `Autograph/SZDAUT.xml` | `o:szd.autographen` | `szdo:Autograph` | `szd:Autograph` |
 | `Library/SZDBIB.xml` | `o:szd.bibliothek` | `szdo:Book` | `szd:Book` |
 | `PersonalDocument/SZDLEB.xml` | `o:szd.lebensdokumente` | `szdo:PersonalDocument` | `szd:PersonalDocument` |
@@ -361,11 +363,11 @@ Three conditions apply to a full semantic integration of the bibliography. They 
 | theme files | `o:szd.thema.*` | `szdo:ThematicCollection` | `szd:Collection` |
 | METS files | `o:szd.{N}` | `szdo:METSObject` | |
 
-The organisation index SZDORG is its own GAMS object. The template `Organisationen` in `szd-TORDF.xsl` selects it by PID and types its entries as `szd:Organisation`, because the repository list SZDSTA is also a `listOrg`. Collection details are in [collections.md](collections.md). GAMS classes without an SZDO counterpart (`szd:Essay`, `szd:Correspondence`, `szd:PhysicalDescription`, `szd:Binding`) are not yet modelled.
+The organisation index SZDORG is its own GAMS object. The template `Organisationen` in `szd-TORDF.xsl` selects it by PID and types its entries as `szd:Organisation`, because the repository list SZDSTA is also a `listOrg`. Collection details are in [collections.md](collections.md). GAMS v0.x classes without a dedicated SZDO counterpart (`szd:Essay`, `szd:PhysicalDescription`, `szd:Binding`, `szd:pubDateStmt`, `szd:creationStmt`) are not modelled in the formal ontology (`szd:Correspondence` corresponds conceptually to `szdo:CorrespondenceItem` since v2.1.0, without a deprecated alias in Part 10).
 
 ## 10. Competency questions
 
-`ontology/validate.py` executes 21 SPARQL ASK queries: 6 TBox checks against the merged ontology and 15 ABox queries against the OWL 2 RL deductive closure of `sample-instances.ttl` (which exercises estate collections, `owl:inverseOf`-inferred manuscript witnesses via generic `nachlass:`, full WEMI traversal through `lrm:R2`/`R3`/`R4` and `isEmbodiedIn`, translation expressions via `isTranslationOf`, multi-genre works, provenance chains and physical provenance features, scribal hands and shelfmarks, Klawiter manifestations with language URIs, uncoded `languageLabel` fallbacks and typed `szdo:Person` blank nodes via `szdo:name`, corporate senders and publishers, active `partyInvolved` superproperty inference vs thematic `affectedPerson`, SKOS date evidence, `Extent` and `Enclosure` non-`Record` typing, overlapping `GeographicalPlace`/`PlaceOfOrigin`, non-biographical `ScholarlyEvent`, and `SecondaryLiterature`).
+`ontology/validate.py` executes 21 SPARQL ASK queries: 6 TBox checks against the merged ontology and 15 ABox queries against the OWL 2 RL deductive closure of `sample-instances.ttl` (which exercises estate collections, `owl:inverseOf`-inferred manuscript witnesses via generic `nachlass:`, full WEMI traversal through `lrm:R2`/`R3`/`R4` and `isEmbodiedIn`, translation expressions via `isTranslationOf`, multi-genre works, provenance chains and physical provenance features, scribal hands and shelfmarks, Klawiter manifestations with language URIs, uncoded `languageLabel` fallbacks and typed `szdo:Person` blank nodes via `szdo:name`, corporate senders and publishers, active `partyInvolved` superproperty inference vs thematic `affectedPerson`, SKOS date evidence, `Extent` and `Enclosure` non-`Record` typing, overlapping `GeographicalPlace`/`PlaceOfOrigin`, non-biographical `ScholarlyEvent`, and `SecondaryLiterature`). Of the 17 narrative design questions below, numbers 8, 10, 11, 12, 14 and 15 do not yet have dedicated SPARQL queries in `validate.py` (numbers 8, 14 and 15 are not yet modelled as executable paths in `sample-instances.ttl`).
 
 Archive
 1. Which collections does the estate comprise?
@@ -430,7 +432,7 @@ owl:imports <https://w3id.org/nachlass> ;
 
 These GAMS terms stay in live data and are `owl:deprecated` for new modelling.
 
-| GAMS term | Relation to v2.0.0 |
+| GAMS term | Relation to v2.1.0 |
 |-----------|--------------------|
 | `szd:Work` | `rdfs:subClassOf szdo:Record` |
 | `szd:Enclosur` | `owl:equivalentClass szdo:Enclosure` |
@@ -459,7 +461,7 @@ These GAMS terms stay in live data and are `owl:deprecated` for new modelling.
 
 One retired name needs care. v1.2.0 `szdo:Werk` (the abstract work) becomes `szdo:WorkIndexEntry`, while `szdo:Work` is the deprecated GAMS class for the physical items of the works collection.
 
-The generic layer uses the same names except where the SZD name follows a GAMS peculiarity. There `nachlass:` 0.2.0 uses plain English names, which are `Work` (SZD `WorkIndexEntry`), `Repository` (`Location`), `isManifestationOf` (`relationToWork`), `isHeldAt` (`location`), `hasEnclosure` (`enclosures`), `hasExtent` (`extent`), `shelfmark` (`signature`), `originalTitle` (`originaltitle`), `pageCount` (`page`), `pieceCount` (`piecesOfCorrespondence`), `date` (`when`), `dateOfBirth` (`birth`), `dateOfDeath` (`death`). Unchanged identifiers are `Autograph`, `IIIFManifest`, `Manifestation`, `Organisation`, `Person`, `format`, `incipit`, the external identifier properties and `gamsIdentifier`.
+The generic layer uses the same names except where the SZD name follows a GAMS peculiarity. There `nachlass:` 0.3.0 uses plain English names, which are `Work` (SZD `WorkIndexEntry`), `Repository` (`Location`), `isManifestationOf` (`relationToWork`), `isHeldAt` (`location`), `hasEnclosure` (`enclosures`), `hasExtent` (`extent`), `shelfmark` (`signature`), `originalTitle` (`originaltitle`), `pageCount` (`page`), `pieceCount` (`piecesOfCorrespondence`), `date` (`when`), `dateOfBirth` (`birth`), `dateOfDeath` (`death`). Unchanged identifiers are `Autograph`, `IIIFManifest`, `Manifestation`, `Organisation`, `Person`, `format`, `incipit`, the external identifier properties and `gamsIdentifier`.
 
 ## 12. Known gaps
 
@@ -469,9 +471,13 @@ The generic layer uses the same names except where the SZD name follows a GAMS p
 | Name variants and pseudonyms beyond `szdo:nameVariant` | `skos:altLabel` |
 | Work relations of compilations are only schema-level (`szdo:hasPart`, `szdo:isPartOfWork`) | instance data from SZDWRK |
 | `ontology/reconciliation.ttl` holds unconfirmed title-only draft links (including `historical-study` under `SecondaryLiterature` and stale `klawiter:` namespace) | operator decision to retire or rebuild from `klawiter-rescue` work decisions ([plan](plan.md#reconciliation)) |
-| Live GAMS RDF (`szd-TORDF.xsl`) remains a legacy v0.x search projection with 6 undeclared classes (`Essay`, `Correspondence`, `PhysicalDescription`, `Binding`, `pubDateStmt`, `creationStmt`), 16 undeclared predicates (including `publicationStmt`) and 25 deprecated Part 10 predicates required by live SPARQL queries | coordinated future GAMS relaunch migrating `szd-TORDF.xsl` and SPARQL queries together |
+| Live GAMS RDF (`szd-TORDF.xsl`) remains a legacy v0.x search projection with 6 undeclared classes (`Essay`, `Correspondence`, `PhysicalDescription`, `Binding`, `pubDateStmt`, `creationStmt`), 16 undeclared predicates (including `publicationStmt`) and 25 deprecated Part 10 predicates required by live SPARQL queries; `szd-TORDF.xsl` for Klawiter (`041254c`) also emits literal `szd:language` for `sh` and `xsd:gYear` on `szd:dateOfPublication` | coordinated future GAMS relaunch migrating `szd-TORDF.xsl` and SPARQL queries together |
+| Latent WEMI `Item` vs `Manifestation` disjointness tension on `szdo:Book`: `szdo:Item` describes itself as a bridge to `szdo:Record`, while `editor`, `illustrator`, `writerForeword`, `writerAfterword` and `dateOfPublication` carry domain `Manifestation`, so dual-typing a library `Book` as `Item` with those properties triggers an OWL disjointness clash (`curate review`, 2026-12-24) | operator modelling choice: widen those domains to `owl:Thing` or link `Book`/`Record` to `Manifestation`/`Item` via an explicit property instead of dual typing |
+| Legacy Part 10.1 classes `szdo:OriginalShelfmark` and `szdo:PublicationStmt` retain `rdfs:subClassOf` (`Record`, `Manifestation`) rather than `rdfs:seeAlso` | replace with `rdfs:seeAlso` in the next ontology edit |
+| `scripts/generate_instances.py` is outdated (emits `xsd:date` and only 5 collections) and would overwrite the hand-curated `ontology/sample-instances.ttl` and break `validate.py` | retire or rewrite to emit multi-layer v2.1.0 sample instances |
+| Documentation site drift: `generate_docs.py` omits the 5 deprecated Part 10.1 classes and `owl:AllDisjointClasses` and leaves German labels in the EN sidebar; `generate_graph.py` drops `owl:Thing`-domain and `skos:Concept`-range edges; static `docs/{index,project,downloads}` pages still cite `v1.2.0` and `o:szd.essays` | align generators and static `docs/` pages in a documentation pass |
 | `data/Glossary/szd-Glossary.xml` uses non-standard `skos:Schema` (required while `szd-static.xsl` matches `//skos:Schema[1]/@rdf:about`), has a dangling `skos:hasTopConcept` `#Standorte` and crossed DE/EN definitions for `Enclosures` / `AdditionalMaterial` | operator decision on glossary wording ([plan](plan.md#data-questions)) and coordinated `szd-static.xsl` update |
-| `klawiter-rescue` maintains multiple experimental SHACL/RDF profiles beside the production `o:szd.klawiter` mapping | consolidate in a dedicated `klawiter-rescue` pass |
+| `klawiter-rescue` maintains four frozen local research SHACL pilots beside its three active production contracts (now registered in `klawiter-rescue/data/schema/README.md`) | operator lifecycle decision on retaining or archiving the frozen pilots |
 
 ## 13. Serialisation
 
@@ -488,7 +494,7 @@ The generic layer uses the same names except where the SZD name follows a GAMS p
 | 1. Syntax | rdflib Turtle parser | valid Turtle for both ontology layers, SHACL shapes and sample instances |
 | 2. Metrics & alignment | structural inspection | active class/property counts and strict check that every active `szdo:` class and shared property aligns to `nachlass:` |
 | 3. SHACL | pySHACL (`inference="rdfs"`) with 16 shapes in `szd-shapes.ttl` | bilingual labels, comments, property domains and ranges, instance constraints (including `Person` `surname|name`, `Manifestation`, `ProvenanceFeatureInstance`, ISO dates), ASCII naming convention across all property types, plus non-vacuous check that every instance shape executes on >=1 node |
-| 4. OWL 2 DL & OWL 2 RL | profile checks + `owlrl` deductive closure | strict W3C OWL 2 DL checks (property punning, object/datatype axiom crossings, W3C OWL 2 Datatype Map across ranges and sample literals, §5.8.1 external entity declarations, cycles, inverse symmetry, retired v1.2.0 IRI guard) plus `owlrl` OWL 2 RL ABox closure over `sample-instances.ttl` with embedded RiC-O 1.0, IFLA LRM-ER and CIDOC-CRM axioms and a planted-clash self-test |
+| 4. OWL 2 DL & OWL 2 RL | profile checks + `owlrl` deductive closure | strict W3C OWL 2 DL checks (property punning, object/datatype axiom crossings, W3C OWL 2 Datatype Map across ranges and sample literals, §5.8.1 external entity declarations, cycles, inverse symmetry, retired v1.2.0 IRI guard) plus `owlrl` OWL 2 RL ABox closure over `sample-instances.ttl` with embedded RiC-O 1.0, IFLA LRM-ER and CIDOC-CRM axioms and a planted-clash self-test (checks instantiated sample nodes only; uninstantiated TBox classes are not tableau-checked, and `nachlass-ontology.ttl` is not validated standalone) |
 | 5. OntoClean | transitive graph check | rigidity propagation across the class hierarchy and category boundaries (`Extent`/`Enclosure` not under `Record`, `ProvenanceFeatureInstance` not under `Event`) |
 | 6. Competency questions | SPARQL ASK (21 queries) | 6 TBox checks and 15 ABox queries executed against the OWL-RL-expanded `sample-instances.ttl` |
 | 7. Glossary diagnostics | XML/RDFLib check | non-blocking warnings for `data/Glossary/szd-Glossary.xml` (`skos:Schema`, dangling `hasTopConcept`) and explicit validation scope statement |

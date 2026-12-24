@@ -93,7 +93,7 @@ Every script folder has a README with procedure, options and log format, except 
 | [Processing Pipeline/](../scripts/Processing%20Pipeline/README.md) | Scan exports to METS viewer XML for GAMS |
 | [SZ-AAL-Pipeline/](../scripts/SZ-AAL-Pipeline/) | Second, diverging version of the pipeline for the SZ-AAL holding, whose future is open in the [plan](plan.md#scripts-and-documentation) |
 | [reconcile_klawiter.py](../scripts/reconcile_klawiter.py) | Klawiter links in `ontology/reconciliation.ttl` by title matching, with [reconciliation_report.md](../scripts/reconciliation_report.md) and `reconciliation_results.json` |
-| [generate_instances.py](../scripts/generate_instances.py) | Sample instances `ontology/sample-instances.ttl` from the TEI for the SHACL validation |
+| [generate_instances.py](../scripts/generate_instances.py) | Legacy pre-v2.1.0 sample generator (do not run against the hand-curated `ontology/sample-instances.ttl`, see [plan](plan.md#scripts-and-documentation)) |
 
 `python -m pytest -q scripts` runs the tests of the script folders and of the shared file helpers. The tests of the presentation layer run in [local-test-build/](../local-test-build/README.md), see [testing](testing.md).
 
