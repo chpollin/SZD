@@ -90,6 +90,8 @@ These requirements were derived from the corrections of December 2026 (proposal,
 - A reader sees every person the data name. A person without exactly one index entry appears as plain text without a link. Acceptance: a library entry whose editor has no index entry shows the name, and no link leads to an empty search.
 - An organisation that wrote or received a letter appears in the correspondence index as a person does. Acceptance: a firm that only received letters has a heading of its own.
 - An entry stored in the data basket names sender, recipient, repository and shelfmark as its page does, whichever page it was stored from. Acceptance: the same piece stored from the search and from its catalogue page shows the same repository.
+- A letter page names the sender and the recipient the record names, whatever `correspDesc/@type` says or lacks. Acceptance: `SZDKOR.david-h.1`, a record without `@type`, shows its sender and not "unbekannt".
+- A reader sees whether a letter is by Zweig, to him or between third parties, and no page presents a letter between others as one to Zweig. Acceptance: the arrow of a letter between third parties reads "zwischen Dritten", in English likewise, once the data carry `thirdParty` ([plan](plan.md#konvolute)).
 - Identifications that rest on name and period only are not marked on the pages. Whether readers should see this uncertainty is open in the [plan](plan.md#presentation-questions).
 
 ### Theme pages and search

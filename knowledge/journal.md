@@ -24,6 +24,16 @@ The entries come in two forms, kept in one chronological order since the merge o
 - Entries of the presentation layer, written in gams-www until 2026-10-28, follow the Promptotyping convention. Their heading carries the entry type, `integriert` for integrated knowledge, `verworfen` for a rejected point, `korrigiert` for a correction and `verdichtet` for a compaction of this journal, and their body names source, target and result. The Git history of gams-www keeps every earlier wording of these entries and of the presentation-layer knowledge up to the merge.
 - Entries of the data repository are work-diary entries, one per substantive session, whose heading carries the date after a comma and whose body is labelled Changed, Decided, Checked, Found, Integrated and Open. The entries up to the organisation places of 2026-09-24 were written in German and translated on 2026-09-24, and Git keeps their wording.
 
+## 2026-12-24 verdichtet direction of the letters as requirements (`curate` and `distill`)
+
+- Source: operator invocation of `/promptotyping curate and distill`. The documents on letters were compared with all Konvolut files, the scripts and `frontend-final`, the kind of curation being against the project. The ontology was handled by another session in the two entries around this one.
+- Purpose: whoever changes letter data or letter pages knows what a reader has to see, and which signs of an error prove one.
+- Target: [specification](specification.md#persons-and-organisations-on-the-pages) with two proposals on sender and direction, [data-quality](data-quality.md#century-error-in-two-digit-years), [collections](collections.md#entry-title-and-date-convention-konvolut-objects), [plan](plan.md#konvolute), [testing](testing.md#data-repository-and-ontology-checks).
+- Corrected: data-quality called a date after 1942 on a piece with Zweig as recipient impossible. The facsimile of `SZDKOR.cohen-betty.1` carries 27 June 1944. The writer had read "The World of Yesterday" and seems not to have known of his death (reading of an agent). The rule now holds for pieces by Zweig alone.
+- Changed: `set_direction.py` finds Zweig in every form of reference, does not treat a record that names him without number as one between third parties, and writes files in one step. The gap was found by the review of the other session. On the present data the result is the same as before.
+- Evidence: `test_set_direction.py`, `pytest scripts`, `ruff` and `set_direction.py --verify` pass, and the link check finds no dead link.
+- Open: adoption of the proposals by the operator. The complete harness run on `9352e81` was still running when this entry was written. Not grounded against outside sources.
+
 ## 2026-12-24 verdichtet estate ontology boundary and RDF projection requirements (`distill`)
 
 - Source: operator invocation of `/promptotyping curate and distill`, synthesizing the 2026-12-24 ontology remediation (`5213f05a`), the three-subagent ontology/RDF audit and the fresh-context `curate review` (`7fbff183`).
