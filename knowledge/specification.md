@@ -86,7 +86,7 @@ These principles of the frontend overhaul of September 2026 apply to every chang
 ### Theme pages and search
 
 - A person on a theme page counts for the person search with or without `@type="person"` on its `name` (operator decision of 2026-09-23).
-- The SPARQL queries of the search stay unchanged, because no SPARQL endpoint exists against which a change could be tested (operator decision of 2026-09-23). Which version this decision covers is an open question in the [plan](plan.md#operator-questions).
+- The SPARQL query structure of the search stays unchanged, because no SPARQL endpoint exists against which a rewrite could be tested (operator decision of 2026-09-23), apart from adding `FROM` graphs and extending `?d` with `szd:dateOfPublication` in `fulltext_search.sparql`. Which version this decision covers is an open question in the [plan](plan.md#operator-questions).
 
 ### Lebenskalender
 

@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2026-06-15
-updated: 2026-12-23
+updated: 2026-12-24
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [data, search-architecture, testing, deployment-architecture]
@@ -129,14 +129,14 @@ The template `Klawiter` maps every `biblStruct` of `o:szd.klawiter` to one `szd:
 | Property | Source | Remark |
 |---|---|---|
 | `szd:title` | `analytic/title` of a contribution, otherwise `monogr/title` | one literal without language tag, because the titles are transliterated; an empty title gives no triple. The container title of a contribution reaches only the full text |
-| `szd:translator`, `szd:editor`, `szd:illustrator`, `szd:partyInvolved` | `persName` and `orgName` in `respStmt` of `analytic` and `monogr`, by `@role`, every other role to `szd:partyInvolved` | a blank node with `szd:name`, the name as the source gives it |
+| `szd:translator`, `szd:editor`, `szd:illustrator`, `szd:partyInvolved` | `persName` and `orgName` in `respStmt` of `analytic` and `monogr`, by `@role`, every other role to `szd:partyInvolved` | a typed blank node (`szd:Person` for `persName`, `szd:Organisation` for `orgName`) with `szd:name`, the name as the source gives it (typing added in `gams-www` `develop` `041254c`) |
 | `szd:dateOfPublication` | `imprint/date/@when` | `xsd:gYear` when castable, a date without `@when` gives no triple |
 | `szd:pubPlace`, `szd:publisher` | `imprint/pubPlace`, `imprint/publisher` | literals |
-| `szd:language` | `textLang/@mainLang` of `analytic` and `monogr` | ISO 639-1 mapped to the Library of Congress ISO 639-2 URI through the language catalogue of `context:szd`; a code without ISO 639-2 form (`sh`) keeps the language name of `textLang` as a literal |
+| `szd:language` | `textLang/@mainLang` of `analytic` and `monogr` | `cmn` maps to ISO 639-2 `chi` (`gams-www` `develop` `041254c`); ISO 639-1 maps to ISO 639-2 and ISO 639-2 matches directly through the language catalogue of `context:szd`; a code without an ISO 639-2 form (`sh`) keeps the language name of `textLang` as a literal |
 | `gams:textualContent` | `FulltextSearchData` | all text of the `biblStruct` and its identifier |
 | `gams:isMemberOfCollection` | fixed | `https://gams.uni-graz.at/o:szd.klawiter` |
 
-No triple asserts an identity. The TEI carries authority links on places, publishers and contributors, but none of them is marked as confirmed, so places and publishers stay literals instead of the object properties `szd:hasPublicationPlace` and `szd:hasPublisher` of the ontology, and a contributor is a blank node instead of a person URI, which also avoids a new identifier scheme. The person search therefore never finds a Klawiter entry, while the full-text query shows an editor through `szd:name`. Producer (`@resp`), passage (`@source`) and statement state (`@ana`) of every value stay in the TEI, because the RDF has no property for them and `szd:certainty` stands for TEI `@cert`, which the bibliography does not use. Every value reaches the RDF whatever its state, as the page shows it, after the operator decision of 2026-10-30 that the page in SZD shows no provenance. The object went to production on 2026-12-19 without a staging ingest, see [plan](plan.md#staging-ingest). Its identifiers `SZDKLA.<page>.<n>` were recorded here as provisional until the identifier scheme of the bibliography is decided, while the commit that delivered the file (`46d3b15`) calls them frozen. The decision lies with the bibliography.
+No triple asserts an identity. The TEI carries authority links on places, publishers and contributors, but none of them is marked as confirmed, so places and publishers stay literals instead of the object properties `szd:hasPublicationPlace` and `szd:hasPublisher` of the ontology, and a contributor is a typed blank node (`szd:Person` or `szd:Organisation` in `gams-www` `develop` `041254c`) instead of an authority URI, which also avoids a new identifier scheme. Note that `szd-ontology.ttl` still marks `szdo:name` `owl:deprecated` and `szd-shapes.ttl` Shape 7 requires `szdo:surname` on `szdo:Person`, so aligning that contract is an open operator decision before rolling `041254c` out ([ontology](ontology.md#12-known-gaps), [plan](plan.md#staging-ingest)). The person search therefore never finds a Klawiter entry, while the full-text query shows an editor through `szd:name`. Producer (`@resp`), passage (`@source`) and statement state (`@ana`) of every value stay in the TEI, because the RDF has no property for them and `szd:certainty` stands for TEI `@cert`, which the bibliography does not use. Every value reaches the RDF whatever its state, as the page shows it, after the operator decision of 2026-10-30 that the page in SZD shows no provenance. The object went to production on 2026-12-19 without a staging ingest, see [plan](plan.md#staging-ingest). Its identifiers `SZDKLA.<page>.<n>` were recorded here as provisional until the identifier scheme of the bibliography is decided, while the commit that delivered the file (`46d3b15`) calls them frozen. The decision lies with the bibliography.
 
 ## Search basis
 

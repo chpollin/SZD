@@ -40,7 +40,7 @@ On staging after the ingest:
 - Theme page 6, English: "Maylan egiving it" (comma or "and"), "Neue Freien Presse" and "Münchener Neuesten Nachrichten" in English sentences, and in the German column the missing space in "in den<ref" before the Münchener Neueste Nachrichten link. Editorial.
 - Theme page 2 links the notebook image `SZ_AAP_W45_081` (H1/2 of example 1, German and English) to the Beilage `o:szd.234`, as its pre-2022 PID did, while the other notebook images link `o:szd.233`. Whether the link should go to the notebook, editorial.
 
-The Klawiter bibliography `o:szd.klawiter` (`data/Klawiter/SZDKLA.xml`) went to production directly on 2026-12-19, without a staging ingest. The file of 2026-12-23 waits for its ingest. The operator's steps, with the RDF and the line `FROM <o:szd.klawiter>` in the production datastream `QUERY` of `query:szd.fulltext`, stand in the plan of [klawiter-rescue](https://github.com/chpollin/klawiter-rescue/blob/main/knowledge/plan.md) under D4.
+The Klawiter bibliography `o:szd.klawiter` (`data/Klawiter/SZDKLA.xml`) went to production directly on 2026-12-19, without a staging ingest. The updated file of 2026-12-24 (`65befa5f`, LF SHA-256 `8f8b95f63ed933576ccaad0b837af5fba417fa524066a06638b2470e78540d0e`) waits for its ingest. Deploying the local `gams-www` `develop` commit `041254c` (`szd-TORDF.xsl`: typed `szd:Person`/`szd:Organisation` blank nodes and `cmn` to ISO 639-2 `chi`) before re-ingesting adds those RDF improvements, though the live `e2b13a5` stylesheet already transforms the file cleanly; before deploying `041254c`, decide the `szdo:name` / `szdo:PersonInstanceShape` tension recorded in [ontology](ontology.md#12-known-gaps). The operator's steps, with the RDF and the updated `gams/query/fulltext_search.sparql` (`FROM <o:szd.klawiter>` and `szd:dateOfPublication`) in the production datastream `QUERY` of `query:szd.fulltext`, stand in the plan of [klawiter-rescue](https://github.com/chpollin/klawiter-rescue/blob/main/knowledge/plan.md) under D4.
 
 Staging is not reachable for development since 2026-10-13, as the presentation side records.
 
@@ -106,7 +106,7 @@ The lanes are generated from the complete Konvolute, and the corpus tests pin th
 
 - A reconciliation script adds Wikidata identifiers through the GND (Wikidata property P227) and writes only unambiguous hits, each with its provenance. It checks the existing GND numbers against the German National Library (DNB) or lobid for existence and redirects and reports contradictions to Wikidata. Persons without GND receive only a suggestion list. Corporate bodies carry no Wikidata identifier yet, and `szd-TORDF.xsl` has no `szd:wikidata` output for them (presentation layer).
 - A place list with GeoNames identifiers as the first step of a places index, starting with the autographs (proposed 2026-09-18, not begun).
-- The Klawiter links in `ontology/reconciliation.ttl` rest on title matching with a percentage score. A reconciliation of the works by authority numbers is open.
+- The Klawiter links in `ontology/reconciliation.ttl` rest on unreviewed title-only matching (`scripts/reconcile_klawiter.py`, no GND matching), contain false positives, use the wrong namespace `https://klawiter-rescue.github.io/vocab/` and still classify `historical-study` as `szdo:SecondaryLiterature` against the 2026-11-29 operator decision. Decide whether to retire `reconciliation.ttl` in favour of `klawiter-rescue`'s work-decision outputs, and clean up the stale `szd-ontology.ttl` metadata (`o:szd.essays` -> `o:szd.aufsatzablage`, `klawiter:` namespace, `historical-study` comment, `dcterms:modified`) and `szd-shapes.ttl` Shape 12 ([ontology](ontology.md#12-known-gaps)).
 
 ### Scripts and documentation
 
@@ -137,6 +137,7 @@ These items need the operator, because they are Cirilo settings or ingests, see 
 - `o:szd.korrespondenzen.berger-gisela`, `o:szd.korrespondenzen.ferencak-mirko-m.`, `o:szd.korrespondenzen.oppeln-bronikowski-friedrich` and `o:szd.collection.1` exist only in production and are superseded. The operator deletes them. `o:szd.korrespondenzen.warren-p.-munsell` has no entry and no RDF.
 - `o:szd.nli` exists only on staging and has no source in the data repository, although [data](data.md) and the object manifest list it.
 - A refresh of a TEI file whose graphic is referenced with `file:///img/…` uploads the image as a datastream and rewrites the reference. For theme page 8 on 2026-10-09 this step failed with "Invalid byte 2 of 3-byte UTF-8 sequence" while it succeeded for theme pages 2 to 7 on 2026-10-13, so the cause is not the encoding of the file. Referencing the existing datastream (`info:fedora/<PID>`) avoided it.
+- In `gams-www`, local `develop` commit `041254c` (`szd-TORDF.xsl`, Klawiter contributor blank-node typing and `cmn` to `chi` language mapping) awaits the `szdo:name` / `szdo:PersonInstanceShape` decision ([ontology](ontology.md#12-known-gaps)), push to ZimLab over Uni-VPN and release to `main`/production. In production, `query:szd.fulltext` awaits copying of the updated `gams/query/fulltext_search.sparql` (`FROM <o:szd.klawiter>` and `szd:dateOfPublication`).
 
 #### Staging, reading of 2026-09-24
 
@@ -147,7 +148,7 @@ Staging is not reachable for development since 2026-10-13. This reading is kept 
 - The `TORDF` reference of `o:szd.werkindex`, `o:szd.nli` and `o:szd.autographen` points to the dead path `trunk/www`.
 - Konvolute created by the ingest reference the generic `tei.xsl` inherited from `cirilo:TEI.szd` instead of `szd-Konvolut.xsl`.
 - `o:szd.publikation` and `o:szd.korrespondenzen.ferencak-mirko-m` exist only on staging and are to be deleted.
-- The `QUERY` datastreams of `query:szd.standort_search` and `query:szd.category_search` lack `FROM <o:szd.organisation>`, that of `query:szd.work_search` lacks `FROM <o:szd.aufsatzablage>` (read on 2026-09-23). The production queries equal the templates in [gams/query/](../gams/query/README.md).
+- The `QUERY` datastreams of `query:szd.standort_search` and `query:szd.category_search` lack `FROM <o:szd.organisation>`, that of `query:szd.work_search` lacks `FROM <o:szd.aufsatzablage>` (read on 2026-09-23). The production queries equalled the templates in [gams/query/](../gams/query/README.md) after the 2026-10-09 update; `query:szd.fulltext` now awaits the updated template (`FROM <o:szd.klawiter>` and `szd:dateOfPublication`).
 
 ### Browser review of the release of 2026-09-24
 

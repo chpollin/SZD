@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2026-10-09
-updated: 2026-12-23
+updated: 2026-12-24
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [rdf-mapping, rendering-architecture, deployment-architecture, specification]
@@ -40,7 +40,7 @@ All five queries read the graphs `o:szd.bibliothek`, `o:szd.autographen`, `o:szd
 | `query:szd.category_search` | [category_search.sparql](../gams/query/category_search.sparql) | glossary URI `…/o:szd.glossar#…` | `?re szd:glossar $1` or through `szd:provenanceCharacteristic` | `o:szd.organisation` |
 | `query:szd.work_search` | [work_search.sparql](../gams/query/work_search.sparql) | URI `…/o:szd.werkindex#SZDWRK.n` | `?re szd:relationToWork $1` | `o:szd.aufsatzablage` |
 
-The files in [gams/query/](../gams/query/README.md) of this repository, formerly `query/` of gams-www, are the templates of the `QUERY` datastreams. GAMS executes the version the operator has copied into Cirilo, and every query object references `szd-Suche.xsl` as its stylesheet, see [deployment-architecture](deployment-architecture.md#query-datastreams). A new collection or theme page is found only after a `FROM` line for its graph has been added to every query that should read it. The Klawiter bibliography `o:szd.klawiter` is read by the full-text query only, because its RDF carries no person, repository, glossary or work index URI that the other four queries bind ([rdf-mapping](rdf-mapping.md#klawiter-bibliography)).
+The files in [gams/query/](../gams/query/README.md) of this repository, formerly `query/` of gams-www, are the templates of the `QUERY` datastreams. GAMS executes the version the operator has copied into Cirilo, and every query object references `szd-Suche.xsl` as its stylesheet, see [deployment-architecture](deployment-architecture.md#query-datastreams). A new collection or theme page is found only after a `FROM` line for its graph has been added to every query that should read it. The Klawiter bibliography `o:szd.klawiter` is read by the full-text query only, because its RDF carries no person, repository, glossary or work index URI that the other four queries bind ([rdf-mapping](rdf-mapping.md#klawiter-bibliography)). `fulltext_search.sparql` also extends `?d` with `szd:dateOfPublication` for Klawiter manifestations; the updated template awaits copying into production `query:szd.fulltext` ([plan](plan.md#staging-ingest)).
 
 ## Renderer
 
@@ -54,7 +54,7 @@ The filter buttons are visibility switches in the browser, radio buttons with th
 
 Hits with a URI under `o:szd.organisation#` stand in the block "Organisationen" (`id="organisation_search"`) after the person block, one entry per organisation with the name from `s:s`, linked relatively to its entry in the organisation index. Before 2026-10-21 the renderer had no row for this collection and dropped them.
 
-Hits with a URI under `o:szd.klawiter#` form the result list "Klawiter-Bibliographie" or "Klawiter Bibliography" (`id="klawiter_search"`). A card of this list carries no "o. V." or "n. a." label when no editor is bound, because the bibliography records no author, and no row for the current location, because a publication Klawiter describes is not held in SZD. Its catalogue link leads to the anchor of the entry on the page of the bibliography.
+Hits with a URI under `o:szd.klawiter#` form the result list "Klawiter-Bibliographie" or "Klawiter Bibliography" (`id="klawiter_search"`). A card of this list carries no "o. V." or "n. a." label when no editor is bound, because the bibliography records no author, and no row for the current location, because a publication Klawiter describes is not held in SZD. Because `fulltext_search.sparql` currently binds neither `szd:pubPlace`, `szd:publisher` nor `szd:translator` (only `?ps` via `szd:publicationStmt/szd:text`, which Klawiter does not emit), Klawiter search cards in `szd-Suche.xsl` do not display place, publisher or translator. Its catalogue link leads to the anchor of the entry on the page of the bibliography.
 
 Hits with a URI under `o:szd.thema.` stand in the block "Themen" (i18n key `subjects`, `id="thema_search"`) before the person block. Every theme page appears once with its title, sorted alphabetically, and links relatively to `/o:szd.thema.<n>/sdef:TEI/get?locale=<de|en>`, so that staging points to staging and not to the production URI from the RDF. Because the URI of a theme page has no fragment, the filter bar groups hits without `#` by the full URI.
 
@@ -68,7 +68,7 @@ This assessment of 2026-09-23 rests on reading the queries and has not been test
 - In the full-text, person and repository queries `?s` is bound in three `OPTIONAL` blocks, at the hit itself, at the author and at the sender. The category query binds no sender, and the work query binds it separately as `?ss`. In the first three a sender with a surname different from the author's is therefore probably lost.
 - `LIMIT` can cut off silently for frequent search terms. The work search has no `LIMIT`.
 
-The queries stay unchanged by operator decision of 2026-09-23, see [specification](specification.md#theme-pages-and-search).
+The query structure stays unchanged by operator decision of 2026-09-23 apart from adding `FROM` graphs and extending `?d` with `szd:dateOfPublication` in `fulltext_search.sparql`, see [specification](specification.md#theme-pages-and-search).
 
 ## Open findings in the renderer
 

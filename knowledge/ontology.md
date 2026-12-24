@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2026-03-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Stefan Zweig Digital Estate Ontology (SZDO)
@@ -50,7 +50,7 @@ nachlass:Place             <--- szdo:Place (+ SZDSTA)
 
 ## 3. Naming convention
 
-- Identifiers are English and ASCII. Classes are UpperCamelCase, properties lowerCamelCase. The SHACL shapes 11 and 12 in `szd-shapes.ttl` enforce this for every `szdo:` term.
+- Identifiers are English and ASCII. Classes are UpperCamelCase, properties lowerCamelCase. The SHACL shapes 11 and 12 in `szd-shapes.ttl` enforce this for `szdo:` OWL classes, object properties and datatype properties.
 - The production vocabulary of GAMS (v0.x) lives in the same namespace and is produced by `szd-TORDF.xsl` in the presentation-layer repository (`ZIMLAB/szd`), which binds the namespace to the prefix `szd:`. Where a GAMS term has the same meaning as an SZDO concept, the GAMS term is the canonical SZDO identifier. Live GAMS data therefore conforms to v2.0.0 without a mapping layer. This is why agent-role properties are bare role nouns (`author`, `sender`, `previousOwner`) and why some canonical names keep GAMS wording (`signature` for the shelfmark, `when` for the date, `page` for the page count, `writerForeword`).
 - Where GAMS uses a term with a different meaning, datatype or spelling, the SZDO concept has its own English name and the GAMS term stays as an `owl:deprecated` legacy term (section 11.3).
 - Concepts without a GAMS term take their name from the English label or, where the ontology aligns with RiC-O or LRM, from that standard (`Record`, `Expression`, `Item`). Other object properties use `has`/`is` verbs (`hasPart`, `isPartOf`).
@@ -72,7 +72,7 @@ nachlass:Place             <--- szdo:Place (+ SZDSTA)
 | `schema:` | `https://schema.org/` | Schema.org bridge, mainly for Klawiter |
 | `gams:` | `https://gams.uni-graz.at/o:gams-ontology#` | GAMS platform ontology |
 | `szdg:` | `https://gams.uni-graz.at/o:szd.glossar#` | SZD glossary (SKOS) |
-| `klawiter:` | `https://klawiter-rescue.github.io/vocab/` | Klawiter bibliography |
+| `klawiter:` | `https://chpollin.github.io/klawiter-rescue/vocab/` | Klawiter bibliography |
 | `gnd:` | `http://d-nb.info/standards/elementset/gnd#` | GND authority data |
 | `wdt:` | `http://www.wikidata.org/prop/direct/` | Wikidata properties |
 | `iiif:` | `http://iiif.io/api/presentation/3#` | IIIF Presentation API |
@@ -142,16 +142,16 @@ Agent roles are properties.
 | Property | Domain | Range | Meaning |
 |----------|--------|-------|---------|
 | `szdo:author` | WorkIndexEntry | Person | Author |
-| `szdo:editor` | Manifestation | Person | Editor |
-| `szdo:translator` | Expression | Person | Translator |
+| `szdo:editor` | Manifestation | Agent | Editor |
+| `szdo:translator` | rdfs:Resource | Agent | Translator |
 | `szdo:composer` | Expression | Person | Composer of a setting |
-| `szdo:illustrator` | Manifestation | Person | Illustrator |
+| `szdo:illustrator` | Manifestation | Agent | Illustrator |
 | `szdo:writerForeword` | Manifestation | Person | Author of a foreword |
 | `szdo:writerAfterword` | Manifestation | Person | Author of an afterword |
 | `szdo:sender` | BundleOfCorrespondence | Person | Sender |
 | `szdo:receiver` | BundleOfCorrespondence | Person | Receiver |
 | `szdo:scribalHand` | Record | Person | Person whose hand is identified on the document |
-| `szdo:partyInvolved` | Record | Agent | Superproperty of all active roles |
+| `szdo:partyInvolved` | rdfs:Resource | Agent | Superproperty of all active roles |
 | `szdo:affectedPerson` | Record | Person | Person the object is about, not an active participant |
 
 `szdo:partyInvolved` is a subproperty of `rico:hasOrHadContributor`, and the ten active roles above it are its subproperties. `szdo:affectedPerson` is a subproperty of `rico:hasOrHadSubject` and not of `szdo:partyInvolved`.
@@ -203,9 +203,9 @@ szdo:ProvenanceFeatureInstance       ⊂ crm:E13_Attribute_Assignment
 | `szdo:identifyingInscription` | Record | langString | `szdg:IdentifyingInscription` |
 | `szdo:incipit` | | string | `szdg:Incipit` |
 | `szdo:enclosures` | Record | Enclosure | `szdg:Enclosures` |
-| `szdo:language` | | string (ISO 639-3) | |
+| `szdo:language` | | `rdf:Property` (ISO 639-2 URI or literal; no fixed range) | |
 
-`szdo:Extent` carries `szdo:leafCount`, `szdo:page` and `szdo:piecesOfCorrespondence`.
+`szdo:Extent` carries `szdo:leafCount`, `szdo:page` and `szdo:piecesOfCorrespondence`. `szdo:language` is declared as `rdf:Property` without a fixed range so it accepts both Library of Congress ISO 639-2 URIs and literal fallbacks; `szdo:title` is an `owl:DatatypeProperty` with range `rdfs:Literal`, accommodating both language-tagged estate titles and untagged transliterated Klawiter titles.
 
 ### 5.8 Glossary
 
@@ -226,7 +226,8 @@ The SKOS glossary (`szdg:`, `data/Glossary/szd-Glossary.xml`) stays the controll
 | Organisation | `gams:o:szd.organisation#{id}` | `gams:o:szd.organisation#SZDORG.1` |
 | Location (repository) | `gams:o:szd.standorte#{id}` | `gams:o:szd.standorte#SZDSTA.1` |
 | Glossary concept | `gams:o:szd.glossar#{id}` | `gams:o:szd.glossar#WritingMaterial` |
-| Klawiter entry | `klawiter:entry/{id}` | `klawiter:entry/52` |
+| Klawiter publication (GAMS) | `gams:o:szd.klawiter#{id}` | `gams:o:szd.klawiter#SZDKLA.3.1` |
+| Klawiter entry (`reconciliation.ttl`) | `klawiter:entry/{id}` | `klawiter:entry/52` |
 
 The patterns use the prefix `gams:` for `https://gams.uni-graz.at/` as shorthand. Turtle files write patterns with a fragment as full IRIs (`<https://gams.uni-graz.at/o:szd.werke#SZDMSK.6>`), because Turtle reads `#` in a prefixed name as the start of a comment.
 
@@ -308,7 +309,8 @@ The Klawiter bibliography adds the reception and publication history and connect
 | `film`, `dramatic-reading` | `szdo:Expression` (adaptation, performance) |
 | `translation` | `szdo:Expression` (Zweig's translations) |
 | `foreword` | `szdo:ForewordAfterword` |
-| `secondary-literature`, `historical-study` | `szdo:SecondaryLiterature` |
+| `historical-study` | `szdo:Manifestation` of `szdo:HistoricalWork` or `szdo:BiographicalWork` (operator decision 2026-11-29 in `klawiter-rescue`; `szd-ontology.ttl` comment and `scripts/reconcile_klawiter.py` still list it under secondary literature) |
+| `secondary-literature` | `szdo:SecondaryLiterature` |
 | `symposium` | `szdo:ScholarlyEvent` |
 
 | Klawiter property | SZDO | Schema.org |
@@ -326,7 +328,7 @@ The Klawiter bibliography adds the reception and publication history and connect
 | `klawiter:contentItems` | `szdo:hasPart` | `schema:hasPart` |
 | `klawiter:categories` | `szdo:category` | |
 
-`scripts/reconcile_klawiter.py` matches Klawiter entries to SZDWRK by exact, normalised and fuzzy title matching and writes the links to `ontology/reconciliation.ttl` (`szdo:hasManifestation` for primary works, `szdo:isSubjectOf` for secondary literature). The match report is `scripts/reconciliation_report.md`.
+`scripts/reconcile_klawiter.py` matches Klawiter entries to SZDWRK by exact, normalised and fuzzy title matching (`difflib >= 0.85`, no GND matching) and writes unreviewed draft links to `ontology/reconciliation.ttl` (`szdo:hasManifestation` for primary works, `szdo:isSubjectOf` for secondary literature). The match report is `scripts/reconciliation_report.md`. These links are unconfirmed automated proposals (including false positives and `historical-study` misclassifications) pending an operator decision on retiring or replacing `reconciliation.ttl` with `klawiter-rescue`'s work-decision outputs ([plan](plan.md#reconciliation)).
 
 Three conditions apply to a full semantic integration of the bibliography. They were taken over from project notes on 2026-12-23. How the present RDF of `o:szd.klawiter` maps entries and roles is described in [rdf-mapping](rdf-mapping.md#klawiter-bibliography).
 
@@ -467,6 +469,9 @@ The generic layer uses the same names except where the SZD name follows a GAMS p
 | GAMS classes `szd:Essay`, `szd:Correspondence`, `szd:PhysicalDescription`, `szd:Binding` have no SZDO counterpart | model them or map them to `szdo:Record` subclasses |
 | `szdo:Extent` and `szdo:Enclosure` are subclasses of `szdo:Record`, although an extent statement is not a record | revisit in a modelling release |
 | `szd:gnd` and `szd:wikidata` are emitted with `rdf:resource`, while `szdo:gndIdentifier` and `szdo:wikidataIdentifier` are datatype properties | align datatype or emission |
+| `gams-www` `041254c` types Klawiter contributor blank nodes as `szdo:Person` with only `szdo:name`, while `szd-ontology.ttl` marks `szdo:name` `owl:deprecated` and `szd-shapes.ttl` Shape 7 requires `szdo:surname` on every `szdo:Person` | operator modelling decision before deploying `041254c`: un-deprecate `szdo:name` on `szdo:Agent` and relax Shape 7 (`szdo:surname` or `szdo:name`), or keep unparsed contributor strings untyped as `szdo:Person` |
+| `szd-shapes.ttl` Shape 12 targets only `owl:ObjectProperty` and `owl:DatatypeProperty` (exempting `szdo:language a rdf:Property`), and no `ManifestationInstanceShape` exists | extend Shape 12 to `rdf:Property` in the `szdo:` namespace and add a `Manifestation` shape |
+| `szd-ontology.ttl` retains stale metadata: `klawiter:` prefix `https://klawiter-rescue.github.io/vocab/`, `szdo:EssayCollection szdo:correspondsToPID "o:szd.essays"` (live PID `o:szd.aufsatzablage`), `historical-study` comment under `szdo:SecondaryLiterature` and `dcterms:modified "2026-09-24"` | clean up in the next ontology edit and regenerate `docs/ontology/` |
 
 ## 13. Serialisation
 
