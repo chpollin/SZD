@@ -97,6 +97,20 @@ These requirements were derived from the corrections of December 2026 (proposal,
 - A person on a theme page counts for the person search with or without `@type="person"` on its `name` (operator decision of 2026-09-23).
 - The SPARQL query structure of the search stays unchanged, because no SPARQL endpoint exists against which a rewrite could be tested (operator decision of 2026-09-23), apart from adding `FROM` graphs and extending `?d` with `szd:dateOfPublication` in `fulltext_search.sparql`. Which version this decision covers is an open question in the [plan](plan.md#operator-questions).
 
+### Estate ontology and live RDF projection (distilled 2026-12-24)
+
+Two distinct semantic artefacts share the namespace `https://gams.uni-graz.at/o:szd.ontology#` and must not be conflated in specifications or checks:
+
+1. The formal OWL 2 DL estate ontology (`nachlass:` v0.3.0 in `ontology/nachlass-ontology.ttl` and `szdo:` v2.1.0 in `ontology/szd-ontology.ttl`), aligned with RiC-O 1.0, IFLA LRM-ER (`E2`–`E5`, `R2`–`R4`) and CIDOC-CRM, and validated by the 7-stage `ontology/validate.py` pipeline ([ontology](ontology.md#14-validation)).
+2. The live GAMS v0.x search projection emitted by `szd-TORDF.xsl` for Blazegraph and the five SPARQL queries ([rdf-mapping](rdf-mapping.md)), which retains legacy wrapper nodes, deprecated Part 10 predicates, literal `szd:pubPlace`/`szd:publisher`, literal `szd:language` fallbacks for uncoded codes (`sh`) and `xsd:gYear` on `szd:dateOfPublication` until a coordinated GAMS migration.
+
+The following requirements were distilled from the 2026-12-24 ontology audit and `curate review` (proposals, agent, 2026-12-24; open for operator adoption):
+
+- **Klawiter author-page searchability**: As a researcher searching Stefan Zweig Digital for a person whose Klawiter entries live on an author page, I want their contributions to be indexed under their name, so that `<author ref="#SZDKLA.<page>.person"/>` references to `<standOff>/<listPerson>` do not disappear from `szd:author` and `gams:textualContent`. Acceptance: `szd-TORDF.xsl` resolves `#SZDKLA.<page>.person` into a typed `szd:author` blank node and full-text tokens, and `klawiter-rescue`'s `szd_preflight.py` verifies author-page names across the corpus.
+- **Projection-aware RDF validation**: As a maintainer changing `szd-ontology.ttl` or `szd-TORDF.xsl`, I want real `local-test-build/build-rdf.mjs` outputs (including `o:szd.klawiter`) checked against an explicit GAMS projection SHACL profile beside the strict OWL 2 DL ontology check, so silent divergence between the formal ontology and the live search graph is caught immediately. Acceptance: an executable check flags any newly introduced undeclared class or property-kind mismatch on real TORDF output.
+- **Standalone reusability of `nachlass:`**: As an external estate project reusing `https://w3id.org/nachlass#`, I want `nachlass-ontology.ttl` to validate independently of SZD with domain-neutral property names (resolving the `nachlass:isManifestationOf` naming clash with LRM before v1.0.0). Acceptance: a standalone `validate.py` mode passes on a non-SZD estate fixture.
+- **Documentation site and static-page parity**: As a reader opening `https://chpollin.github.io/SZD/`, I want the landing, project, downloads, graph and ontology reference pages to report the same ontology version, live PIDs (`o:szd.aufsatzablage`), licence and deterministic JSON-LD serialisation as the Turtle sources. Acceptance: zero stale `v1.2.0`/`o:szd.essays` links, all active and deprecated ontology terms rendered consistently, and byte-stable JSON-LD across CI runs.
+
 ### Lebenskalender
 
 - The multi-holding timeline (Zeitleiste) at `mode=timeline` is not published. Since 2026-10-09 the variable `timelineView` in `szd-static.xsl` is `false()`, every mode of the Lebenskalender renders the vertical view, and the menu links the biography without a timeline entry. Setting the variable to `$mode = ('timeline', 'fancy')` enables the view again.

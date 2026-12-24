@@ -24,6 +24,13 @@ The entries come in two forms, kept in one chronological order since the merge o
 - Entries of the presentation layer, written in gams-www until 2026-10-28, follow the Promptotyping convention. Their heading carries the entry type, `integriert` for integrated knowledge, `verworfen` for a rejected point, `korrigiert` for a correction and `verdichtet` for a compaction of this journal, and their body names source, target and result. The Git history of gams-www keeps every earlier wording of these entries and of the presentation-layer knowledge up to the merge.
 - Entries of the data repository are work-diary entries, one per substantive session, whose heading carries the date after a comma and whose body is labelled Changed, Decided, Checked, Found, Integrated and Open. The entries up to the organisation places of 2026-09-24 were written in German and translated on 2026-09-24, and Git keeps their wording.
 
+## 2026-12-24 verdichtet estate ontology boundary and RDF projection requirements (`distill`)
+
+- Source: operator invocation of `/promptotyping curate and distill`, synthesizing the 2026-12-24 ontology remediation (`5213f05a`), the three-subagent ontology/RDF audit and the fresh-context `curate review` (`7fbff183`).
+- Target: [specification](specification.md#estate-ontology-and-live-rdf-projection-distilled-2026-12-24), [CLAUDE.md](../CLAUDE.md).
+- Result: distilled the explicit two-artefact architectural boundary sharing `https://gams.uni-graz.at/o:szd.ontology#` (formal OWL 2 DL `nachlass:` v0.3.0 / `szdo:` v2.1.0 vs legacy GAMS v0.x search projection in `szd-TORDF.xsl`) and four proposed scholar-/maintainer-centred requirements with observable acceptance criteria (Klawiter author-page `<standOff>` searchability, projection-aware RDF validation on real `build-rdf.mjs` output, standalone `nachlass:` reusability, and static `docs/` + deterministic JSON-LD parity). Updated `CLAUDE.md` to route agents to `plan.md` as the repository's open-work inbox, guard `ontology/sample-instances.ttl` against legacy `scripts/generate_instances.py`, and separate formal ontology checks from live TORDF checks.
+- Open: adoption of the four proposed requirements in [specification](specification.md#estate-ontology-and-live-rdf-projection-distilled-2026-12-24) and the operator decisions in [plan](plan.md#operator-questions).
+
 ## 2026-12-24 korrigiert knowledge curation against project state and fresh-context review (`curate`)
 
 - Source: operator invocation of `/promptotyping curate`, fresh-context `SZD Curate Reviewer` audit across declarative docs and live artefacts after `5213f05a`–`6007a1e3`, and direct file verification by the main agent.

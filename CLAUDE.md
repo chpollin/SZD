@@ -5,7 +5,7 @@ Arbeitsregeln für Agenten im Datenrepository von Stefan Zweig Digital. Beschrei
 ## Zuerst lesen
 
 1. [knowledge/INDEX.md](knowledge/INDEX.md) als Einstieg mit Dokumentliste, Skriptübersicht und Glossar.
-2. [knowledge/plan.md](knowledge/plan.md) für die offene technische Arbeit und die offenen Fragen an Operator und Archiv.
+2. [knowledge/plan.md](knowledge/plan.md) für die offene technische Arbeit und die offenen Fragen an Operator und Archiv (in diesem Repository hält `plan.md` die offenen Punkte statt eines `## Open`-Abschnitts in `journal.md`).
 3. [knowledge/journal.md](knowledge/journal.md) für Verlauf und Entscheidungsgründe, [knowledge/handoff.md](knowledge/handoff.md) für offene Übergaben aus anderen Sessions.
 4. Je nach Aufgabe [collections](knowledge/collections.md) vor jeder Änderung an TEI-Listen und Indizes, [data-quality](knowledge/data-quality.md) für Datenlücken und Checkup-Ergebnisse, [architecture](knowledge/architecture.md) für den Aufbau beider Repositories, [deployment-architecture](knowledge/deployment-architecture.md) für Ingest und Veröffentlichung, [testing](knowledge/testing.md) vor jeder Prüfung, [ontology](knowledge/ontology.md) für SZDO.
 
@@ -57,7 +57,7 @@ Arbeitsregeln für Agenten im Datenrepository von Stefan Zweig Digital. Beschrei
 
 - `python -m pytest -q scripts` läuft vor jedem Commit, der Skripte berührt.
 - Jede geschriebene TEI-Datei ist wohlgeformt, bevor sie committet wird.
-- Nach Änderungen an `ontology/` läuft `python ontology/validate.py`.
+- Nach Änderungen an `ontology/` läuft `python ontology/validate.py` (prüft das formale OWL-2-DL-Modell `nachlass:`/`szdo:` samt der handkuratierten `ontology/sample-instances.ttl`, nicht das veraltete `scripts/generate_instances.py` dagegen laufen lassen). Das produktive GAMS-v0.x-Such-RDF (`szd-TORDF.xsl`) prüfen `local-test-build/` (`npm run test:data`) sowie für `o:szd.klawiter` `klawiter-rescue/pipeline/szd_preflight.py`.
 - Ein Umzug eines Skripts zieht jede Referenz nach, in Dokumenten, in Pfaden über `parents[...]` und in Generator-Kommentaren, und das Skript läuft danach.
 
 ## Git, Staging und Produktion
