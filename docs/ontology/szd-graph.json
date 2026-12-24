@@ -108,7 +108,7 @@
       "comment_en": "Individual physical object in the estate.",
       "layer": "archival",
       "color": "#1a6b47",
-      "properties": 19
+      "properties": 18
     },
     {
       "id": "Manuscript",
@@ -284,7 +284,7 @@
       "comment_en": "Linguistic or medial realization of a work: original text, translation, film adaptation, musical setting.",
       "layer": "work",
       "color": "#2c5aa0",
-      "properties": 4
+      "properties": 3
     },
     {
       "id": "Manifestation",
@@ -1077,14 +1077,6 @@
       "color": "#2c5aa0"
     },
     {
-      "source": "Record",
-      "target": "Agent",
-      "type": "property",
-      "label": "partyInvolved",
-      "label_de": "hat beteiligten Akteur",
-      "color": "#1a6b47"
-    },
-    {
       "source": "WorkIndexEntry",
       "target": "Person",
       "type": "property",
@@ -1094,18 +1086,10 @@
     },
     {
       "source": "Manifestation",
-      "target": "Person",
+      "target": "Agent",
       "type": "property",
       "label": "editor",
       "label_de": "hat Herausgeber",
-      "color": "#2c5aa0"
-    },
-    {
-      "source": "Expression",
-      "target": "Person",
-      "type": "property",
-      "label": "translator",
-      "label_de": "hat Übersetzer",
       "color": "#2c5aa0"
     },
     {
@@ -1118,7 +1102,7 @@
     },
     {
       "source": "Manifestation",
-      "target": "Person",
+      "target": "Agent",
       "type": "property",
       "label": "illustrator",
       "label_de": "hat Illustrator",
@@ -1291,6 +1275,6 @@
     "title": "Stefan Zweig Digital Nachlass-Ontologie",
     "version": "2.0.0",
     "nodeCount": 58,
-    "edgeCount": 84
+    "edgeCount": 82
   }
 }

@@ -75,7 +75,7 @@
   <a href="#certainty">certainty</a>
   <a href="#content">content</a>
   <a href="#dateOfCreation">dateOfCreation</a>
-  <a href="#datatype-properties">... (56 total)</a>
+  <a href="#datatype-properties">... (55 total)</a>
   <div class="download-links">
     <h3>Download</h3>
     <a href="szd-ontology.ttl">Turtle (.ttl)</a>
@@ -315,7 +315,6 @@
     <tr><td><a href="#isPartOf"><code>isPartOf</code></a></td><td>ist Teil von</td><td><a href="#Collection"><code>szdo:Collection</code></a></td></tr>
     <tr><td><a href="#location"><code>location</code></a></td><td>wird aufbewahrt in</td><td><a href="#Location"><code>szdo:Location</code></a></td></tr>
     <tr><td><a href="#objectType"><code>objectType</code></a></td><td>Objekttyp</td><td><code>rdf:langString</code></td></tr>
-    <tr><td><a href="#partyInvolved"><code>partyInvolved</code></a></td><td>hat beteiligten Akteur</td><td><a href="#Agent"><code>szdo:Agent</code></a></td></tr>
     <tr><td><a href="#relationToWork"><code>relationToWork</code></a></td><td>ist Manifestation von</td><td><a href="#WorkIndexEntry"><code>szdo:WorkIndexEntry</code></a></td></tr>
     <tr><td><a href="#scribalHand"><code>scribalHand</code></a></td><td>hat Schreiberhand</td><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
     <tr><td><a href="#signature"><code>signature</code></a></td><td>Signatur</td><td><code>xsd:string</code></td></tr>
@@ -524,7 +523,6 @@
     <tr><td><a href="#composer"><code>composer</code></a></td><td>hat Komponist</td><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
     <tr><td><a href="#isAdaptationOf"><code>isAdaptationOf</code></a></td><td>ist Adaption von</td><td><a href="#WorkIndexEntry"><code>szdo:WorkIndexEntry</code></a></td></tr>
     <tr><td><a href="#isTranslationOf"><code>isTranslationOf</code></a></td><td>ist Übersetzung von</td><td><a href="#Expression"><code>szdo:Expression</code></a></td></tr>
-    <tr><td><a href="#translator"><code>translator</code></a></td><td>hat Übersetzer</td><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
   </table>
 </div>
 <div class="entity-card" id="Manifestation">
@@ -539,11 +537,11 @@
   <table class="prop-table">
     <tr><th>Property</th><th>Label</th><th>Range</th></tr>
     <tr><td><a href="#dateOfPublication"><code>dateOfPublication</code></a></td><td>Publikationsdatum</td><td><code>xsd:gYear</code></td></tr>
-    <tr><td><a href="#editor"><code>editor</code></a></td><td>hat Herausgeber</td><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
+    <tr><td><a href="#editor"><code>editor</code></a></td><td>hat Herausgeber</td><td><a href="#Agent"><code>szdo:Agent</code></a></td></tr>
     <tr><td><a href="#hasItem"><code>hasItem</code></a></td><td>hat Exemplar</td><td><a href="#Item"><code>szdo:Item</code></a></td></tr>
     <tr><td><a href="#hasPublicationPlace"><code>hasPublicationPlace</code></a></td><td>hat Publikationsort</td><td><a href="#Place"><code>szdo:Place</code></a></td></tr>
     <tr><td><a href="#hasPublisher"><code>hasPublisher</code></a></td><td>hat Verlag</td><td><a href="#Organisation"><code>szdo:Organisation</code></a></td></tr>
-    <tr><td><a href="#illustrator"><code>illustrator</code></a></td><td>hat Illustrator</td><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
+    <tr><td><a href="#illustrator"><code>illustrator</code></a></td><td>hat Illustrator</td><td><a href="#Agent"><code>szdo:Agent</code></a></td></tr>
     <tr><td><a href="#isReprintOf"><code>isReprintOf</code></a></td><td>ist Nachdruck von</td><td><a href="#Manifestation"><code>szdo:Manifestation</code></a></td></tr>
     <tr><td><a href="#timePeriod"><code>timePeriod</code></a></td><td>Zeitperiode</td><td><code>xsd:string</code></td></tr>
     <tr><td><a href="#writerAfterword"><code>writerAfterword</code></a></td><td>hat Nachwort-Autor</td><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
@@ -934,7 +932,7 @@
   <table class="prop-table">
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#Manifestation"><code>szdo:Manifestation</code></a></td></tr>
-    <tr><th>Range</th><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
+    <tr><th>Range</th><td><a href="#Agent"><code>szdo:Agent</code></a></td></tr>
   </table>
 </div>
 <div class="entity-card" id="enclosures">
@@ -1132,7 +1130,7 @@
   <table class="prop-table">
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#Manifestation"><code>szdo:Manifestation</code></a></td></tr>
-    <tr><th>Range</th><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
+    <tr><th>Range</th><td><a href="#Agent"><code>szdo:Agent</code></a></td></tr>
   </table>
 </div>
 <div class="entity-card" id="isAdaptationOf">
@@ -1216,10 +1214,10 @@
   <div class="entity-name">szdo:partyInvolved</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#partyInvolved</div>
   <div class="entity-labels"><span class="label-de">DE: hat beteiligten Akteur</span> <span class="label-en">EN: has participating agent</span></div>
-  <div class="entity-comment"><span class="de-only">Generische Obereigenschaft für alle Personen/Organisationen, die aktiv an einem Objekt oder Werk beteiligt sind.</span> <span class="en-only comment-en">Generic superproperty for all persons/organisations actively involved in an object or work.</span></div>
+  <div class="entity-comment"><span class="de-only">Generische Obereigenschaft für alle Personen/Organisationen, die aktiv an einem Objekt, einer Expression oder einer Manifestation beteiligt sind.</span> <span class="en-only comment-en">Generic superproperty for all persons/organisations actively involved in a record, expression or manifestation.</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Object Property</td></tr>
-    <tr><th>Domain</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
+    <tr><th>Domain</th><td><code>rdfs:Resource</code></td></tr>
     <tr><th>Range</th><td><a href="#Agent"><code>szdo:Agent</code></a></td></tr>
   </table>
 </div>
@@ -1328,10 +1326,11 @@
   <div class="entity-name">szdo:translator</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#translator</div>
   <div class="entity-labels"><span class="label-de">DE: hat Übersetzer</span> <span class="label-en">EN: has translator</span></div>
+  <div class="entity-comment"><span class="de-only">Übersetzer (Person oder Organisation) einer Expression oder Manifestation.</span> <span class="en-only comment-en">Translator (person or organisation) of an expression or manifestation.</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Object Property</td></tr>
-    <tr><th>Domain</th><td><a href="#Expression"><code>szdo:Expression</code></a></td></tr>
-    <tr><th>Range</th><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
+    <tr><th>Domain</th><td><code>rdfs:Resource</code></td></tr>
+    <tr><th>Range</th><td><a href="#Agent"><code>szdo:Agent</code></a></td></tr>
   </table>
 </div>
 <div class="entity-card" id="writerAfterword">
@@ -1572,16 +1571,6 @@
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#incipit</div>
   <div class="entity-labels"><span class="label-de">DE: Incipit</span> <span class="label-en">EN: Incipit</span></div>
   <div class="entity-comment"><span class="de-only">Anfangsworte eines Textes zur Identifizierung.</span></div>
-  <table class="prop-table">
-    <tr><th>Type</th><td>Datatype Property</td></tr>
-    <tr><th>Range</th><td><code>xsd:string</code></td></tr>
-  </table>
-</div>
-<div class="entity-card" id="language">
-  <div class="entity-name">szdo:language</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#language</div>
-  <div class="entity-labels"><span class="label-de">DE: Sprache</span> <span class="label-en">EN: Language</span></div>
-  <div class="entity-comment"><span class="de-only">Sprache des Inhalts (ISO 639-3, z.B. ger, eng, fre).</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Datatype Property</td></tr>
     <tr><th>Range</th><td><code>xsd:string</code></td></tr>
@@ -1832,7 +1821,7 @@
   <div class="entity-labels"><span class="label-de">DE: Titel</span> <span class="label-en">EN: Title</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Datatype Property</td></tr>
-    <tr><th>Range</th><td><code>rdf:langString</code></td></tr>
+    <tr><th>Range</th><td><code>rdfs:Literal</code></td></tr>
   </table>
 </div>
 <div class="entity-card" id="viafIdentifier">
