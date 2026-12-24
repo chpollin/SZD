@@ -80,6 +80,7 @@ Every script folder has a README with procedure, options and log format. Scripts
 | [encoding_reparatur_2026_10_13/](../scripts/encoding_reparatur_2026_10_13/README.md) | Run-wise repair of double-encoded UTF-8 in the Konvolut files, including mixed text nodes |
 | [referenzen_2026_10_13/](../scripts/referenzen_2026_10_13/README.md) | Dead object references in the correspondence index, theme pages and news, repointed to the evidenced production objects |
 | [audit_2026_10_13_teil2/](../scripts/audit_2026_10_13_teil2/README.md) | Second batch of live-audit findings: theme page links, locale and typos, two catalogue values, the about page and Konvolut dates with a wrong century |
+| [register_2026_12_23/](../scripts/register_2026_12_23/README.md) | Person index entries, GND numbers and record corrections confirmed by the operator on 2026-12-23, read at the DNB |
 | [korrespondenz_titel/](../scripts/korrespondenz_titel/README.md) | Entry titles of the Konvolut files after the title and date convention |
 | [essay_klassifikation/](../scripts/essay_klassifikation/README.md) | Grouping keys of the Aufsatzablage and survey of the grouped lists |
 | [lebenskalender_lanes/](../scripts/lebenskalender_lanes/README.md) | Timeline lanes of the Lebenskalender from the TEI sources |

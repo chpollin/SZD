@@ -24,6 +24,15 @@ The entries come in two forms, kept in one chronological order since the merge o
 - Entries of the presentation layer, written in gams-www until 2026-10-28, follow the Promptotyping convention. Their heading carries the entry type, `integriert` for integrated knowledge, `verworfen` for a rejected point, `korrigiert` for a correction and `verdichtet` for a compaction of this journal, and their body names source, target and result. The Git history of gams-www keeps every earlier wording of these entries and of the presentation-layer knowledge up to the merge.
 - Entries of the data repository are work-diary entries, one per substantive session, whose heading carries the date after a comma and whose body is labelled Changed, Decided, Checked, Found, Integrated and Open. The entries up to the organisation places of 2026-09-24 were written in German and translated on 2026-09-24, and Git keeps their wording.
 
+## 2026-12-23 korrigiert person index entries and GND numbers
+
+- Source: evaluation of the same day, the operator's confirmation of its proposals, and a fresh reading of every number at the DNB.
+- Target: `SZDPER.xml`, `SZDKOR.xml`, `SZDBIB.xml`, `SZDAUT.xml`, [register_2026_12_23](../scripts/register_2026_12_23/README.md), the correspondence lane, [plan](plan.md#person-index).
+- Result: nine index entries carry the GND their letters already named, so page and RDF resolve the sender. `SZDPER.2330` to `SZDPER.2336` are new for persons whom records named without an index entry. `SZDPER.1849` is Jaume Brossa and no longer the artist Joan Brossa, who was born after the letter was written. The numbers of `SZDPER.203` and `SZDPER.680` and those of the records that named a missing, redirected or foreign number follow the DNB. The header title of the autographs is spelled "Autographensammlung".
+- Decided: life dates of new entries come from the DNB record. The three library records of Johann VI. take the current number like the index entry, although only the entry was named in the proposal. The forename of `SZDPER.2195` stays "Dietmar" as in the archive, where the DNB has "Detmar". The numbers of the library persons that are undifferentiated name records are not added.
+- Checked: every old value was found before the change, `apply_register.py --verify` fails on the state before and passes after it, `check_data.py` reports no unexpected finding and `pytest scripts` passes with the rebuilt lanes.
+- Open: the persons and bodies without number or entry, and the archive question on `SZDPER.1767` and `SZDPER.1933`, are in the [plan](plan.md#person-index).
+
 ## 2026-12-23 korrigiert person links, data basket, news anchors and timeline lanes
 
 - Source: evaluation of the live site and of both repositories on 2026-12-23.

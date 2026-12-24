@@ -1952,7 +1952,7 @@
           <idno type="wikidata">http://www.wikidata.org/entity/Q5679</idno>
         </person>
         <person xml:id="SZDPER.203">
-          <persName ref="http://d-nb.info/gnd/127134786">
+          <persName ref="http://d-nb.info/gnd/116401230">
             <surname>Cahn</surname>
             <forename>Alfredo</forename>
           </persName>
@@ -6404,7 +6404,7 @@
         </person>
         <person corresp="https://de.wikipedia.org/wiki/Johann_VI._%28Portugal%29"
         xml:id="SZDPER.680">
-        <persName ref="http://d-nb.info/gnd/119308169">
+        <persName ref="http://d-nb.info/gnd/119512602">
             <surname>Johann VI.</surname>
             <forename>König von Portugal</forename>
         </persName>
@@ -15655,7 +15655,7 @@
           </persName>
         </person>
         <person xml:id="SZDPER.1683">
-          <persName>
+          <persName ref="http://d-nb.info/gnd/1077752091">
             <surname>Anemoyannis</surname>
             <forename>Georg</forename>
           </persName>
@@ -15781,7 +15781,7 @@
           </persName>
         </person>
         <person xml:id="SZDPER.1709">
-          <persName>
+          <persName ref="http://d-nb.info/gnd/1012761371">
             <surname>Wolf</surname>
             <forename>Alfred</forename>
           </persName>
@@ -16094,7 +16094,7 @@
           </persName>
         </person>
         <person xml:id="SZDPER.1768">
-          <persName>
+          <persName ref="http://d-nb.info/gnd/116516356">
             <surname>Kreitner</surname>
             <forename>Bruno</forename>
           </persName>
@@ -16150,7 +16150,7 @@
           </persName>
         </person>
         <person xml:id="SZDPER.1780">
-          <persName>
+          <persName ref="http://d-nb.info/gnd/127007718X">
             <surname>Fischer</surname>
             <forename>Neschy</forename>
           </persName>
@@ -16338,7 +16338,7 @@
           </persName>
         </person>
         <person xml:id="SZDPER.1817">
-          <persName>
+          <persName ref="http://d-nb.info/gnd/129160784">
             <surname>Brophy</surname>
             <forename>John</forename>
           </persName>
@@ -16496,9 +16496,9 @@
           </persName>
         </person>
         <person xml:id="SZDPER.1849">
-          <persName ref="http://d-nb.info/gnd/118870068">
+          <persName ref="http://d-nb.info/gnd/131632302">
             <surname>Brossa</surname>
-            <forename>Joan</forename>
+            <forename>Jaume</forename>
           </persName>
         </person>
         <person xml:id="SZDPER.1850">
@@ -16640,7 +16640,7 @@
           </persName>
         </person>
         <person xml:id="SZDPER.1877">
-          <persName>
+          <persName ref="http://d-nb.info/gnd/1270077287">
             <surname>Asch</surname>
             <forename>Mathilda</forename>
           </persName>
@@ -16670,7 +16670,7 @@
           </persName>
         </person>
         <person xml:id="SZDPER.1884">
-          <persName>
+          <persName ref="http://d-nb.info/gnd/128492600">
             <surname>Colin</surname>
             <forename>Paul</forename>
           </persName>
@@ -18298,7 +18298,7 @@
           <death when="1976"/>
         </person>
         <person xml:id="SZDPER.2195">
-          <persName>
+          <persName ref="http://d-nb.info/gnd/116807334">
             <surname>Sarnetzki</surname>
             <forename>Dietmar Heinrich</forename>
           </persName>
@@ -18630,7 +18630,7 @@
           </persName>
         </person>
         <person xml:id="SZDPER.2240">
-          <persName>
+          <persName ref="http://d-nb.info/gnd/118668250">
             <surname>Čapek</surname>
             <forename>Karel</forename>
           </persName>
@@ -19203,6 +19203,59 @@
           <birth when="1918"/>
           <death when="2001"/>
           <idno type="wikidata">http://www.wikidata.org/entity/Q568319</idno>
+        </person>
+        <person xml:id="SZDPER.2330">
+          <persName ref="http://d-nb.info/gnd/124857760">
+            <surname>Parijanine</surname>
+            <forename>Maurice</forename>
+          </persName>
+          <birth when="1885-12-28"/>
+          <death when="1937-10-30"/>
+        </person>
+        <person xml:id="SZDPER.2331">
+          <persName ref="http://d-nb.info/gnd/127371354">
+            <surname>Ascoli</surname>
+            <forename>Gracia</forename>
+          </persName>
+        </person>
+        <person xml:id="SZDPER.2332">
+          <persName ref="http://d-nb.info/gnd/133682668">
+            <surname>Fabricius</surname>
+            <forename>Theodor</forename>
+          </persName>
+          <birth when="1501-02-02"/>
+          <death when="1570-09-15"/>
+        </person>
+        <person xml:id="SZDPER.2333">
+          <persName ref="http://d-nb.info/gnd/135246024">
+            <surname>Fuchs</surname>
+            <forename>Guido</forename>
+          </persName>
+          <birth when="1880-07-31"/>
+          <death when="1946-12"/>
+        </person>
+        <person xml:id="SZDPER.2334">
+          <persName ref="http://d-nb.info/gnd/118577646">
+            <surname>Marcuse</surname>
+            <forename>Ludwig</forename>
+          </persName>
+          <birth when="1894-02-08"/>
+          <death when="1971-08-02"/>
+        </person>
+        <person xml:id="SZDPER.2335">
+          <persName ref="http://d-nb.info/gnd/118758160">
+            <surname>Zuckerkandl</surname>
+            <forename>Berta</forename>
+          </persName>
+          <birth when="1864-04-12"/>
+          <death when="1945"/>
+        </person>
+        <person xml:id="SZDPER.2336">
+          <persName ref="http://d-nb.info/gnd/117759996">
+            <surname>Wolf</surname>
+            <forename>Hugo</forename>
+          </persName>
+          <birth when="1888-04-19"/>
         </person>
       </listPerson>
     </body>
