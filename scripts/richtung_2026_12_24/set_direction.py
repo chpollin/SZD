@@ -15,6 +15,10 @@ Usage:
     python scripts/richtung_2026_12_24/set_direction.py            # dry run
     python scripts/richtung_2026_12_24/set_direction.py --apply    # writes data, log and list
     python scripts/richtung_2026_12_24/set_direction.py --verify   # exit 1 on a contradiction
+
+--third-party, with any of the three, also sets thirdParty on letters whose sender and
+recipient are both named and neither is Zweig. The stylesheets in production print
+"unbekannt" as sender for that value, so it is applied together with their release.
 """
 
 import argparse
@@ -30,6 +34,7 @@ KONVOLUTE = HERE.parents[1] / "data" / "Correspondence" / "konvolute"
 TEI = "{http://www.tei-c.org/ns/1.0}"
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 ZWEIG = "http://d-nb.info/gnd/118637479"
+UNKNOWN = re.compile(r"Unbekannt|Unidentified|Unknown", re.IGNORECASE)
 START_TAG = re.compile(rb"<correspDesc\b[^>]*>")
 
 # Clear by the names, but left to the operator.
@@ -69,7 +74,23 @@ def direction(corresp: etree._Element) -> str | None:
     return "fromZweig" if sent else "toZweig"
 
 
-def process(path: Path) -> tuple[bytes, list[dict], list[dict]]:
+def between_others(corresp: etree._Element) -> bool:
+    """Whether both sides name someone identified. An unknown writer could be Zweig.
+
+    A firm counts as identified also where the person who signed for it is not.
+    """
+    if direction(corresp) is not None:
+        return False
+    return all(
+        any(
+            text and not UNKNOWN.search(text)
+            for text in map(_text, _names(corresp, role))
+        )
+        for role in ("sent", "received")
+    )
+
+
+def process(path: Path, third_party: bool) -> tuple[bytes, list[dict], list[dict]]:
     raw = path.read_bytes()
     records = list(etree.fromstring(raw).iter(f"{TEI}correspDesc"))
     tags = list(START_TAG.finditer(raw))
@@ -94,6 +115,8 @@ def process(path: Path) -> tuple[bytes, list[dict], list[dict]]:
             "title": _text(next(bibl.iter(f"{TEI}title"))),
         }
         wanted = direction(corresp)
+        if third_party and between_others(corresp):
+            wanted = "thirdParty"
         if wanted is None or (path.name, row["id"].strip()) in DOUBTFUL:
             open_cases.append(row)
         elif wanted != current:
@@ -118,13 +141,14 @@ def main() -> int:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--apply", action="store_true")
     mode.add_argument("--verify", action="store_true")
+    parser.add_argument("--third-party", action="store_true")
     args = parser.parse_args()
 
     paths = sorted(KONVOLUTE.glob("*.xml"))
     if not paths:
         raise SystemExit(f"no Konvolut files in {KONVOLUTE}")
     # All files are read before the first is written, so an abort leaves no partial state.
-    results = [(path, *process(path)) for path in paths]
+    results = [(path, *process(path, args.third_party)) for path in paths]
     changes = [row for _, _, rows, _ in results for row in rows]
     open_cases = [row for _, _, _, rows in results for row in rows]
     print(f"{len(changes)} to change, {len(open_cases)} open")

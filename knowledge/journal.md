@@ -24,6 +24,14 @@ The entries come in two forms, kept in one chronological order since the merge o
 - Entries of the presentation layer, written in gams-www until 2026-10-28, follow the Promptotyping convention. Their heading carries the entry type, `integriert` for integrated knowledge, `verworfen` for a rejected point, `korrigiert` for a correction and `verdichtet` for a compaction of this journal, and their body names source, target and result. The Git history of gams-www keeps every earlier wording of these entries and of the presentation-layer knowledge up to the merge.
 - Entries of the data repository are work-diary entries, one per substantive session, whose heading carries the date after a comma and whose body is labelled Changed, Decided, Checked, Found, Integrated and Open. The entries up to the organisation places of 2026-09-24 were written in German and translated on 2026-09-24, and Git keeps their wording.
 
+## 2026-12-24 integriert third value for letters between third parties, prepared
+
+- Source: operator commission of 2026-12-24 to prepare a third value of `correspDesc/@type` with the frontend change it needs.
+- Target: `set_direction.py --third-party` in [richtung_2026_12_24](../scripts/richtung_2026_12_24/README.md), `szd-Templates.xsl` on the branch `frontend-final` of gams-www (`9352e81`), [plan](plan.md#konvolute), [collections](collections.md#two-level-architecture).
+- Decided: the value is `thirdParty`. The page reads the sender from the names, so a missing or new value can no longer hide it, and the value serves the arrow tooltip alone. The data change waits for the release, because the production stylesheets would print "unbekannt" as sender.
+- Evidence: every distinct combination of sender, recipient and direction in the Konvolute and the correspondence index was rendered with the old and the new template. Apart from the tooltips only the records without a value differ, and they now name their sender.
+- Open: release and ingest, both by the operator.
+
 ## 2026-12-24 korrigiert direction of the letters by and to Zweig
 
 - Source: operator approval of 2026-12-24 to correct the clear cases only, relayed by the coordinating session.

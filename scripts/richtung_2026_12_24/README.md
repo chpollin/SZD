@@ -13,12 +13,19 @@
 
 The correspondence index `SZDKOR.xml` follows the sender wherever Zweig is named and was not changed.
 
+## Letters between third parties
+
+On the commission of the operator of 2026-12-24 a third value is prepared, `thirdParty`. With `--third-party` the script sets it where sender and recipient are both identified and neither is Zweig. A firm counts as identified also where its signatory is not. Letters by unknown writers stay open, because the writer could be Zweig.
+
+The option is not applied yet. The production stylesheets know only the two old values and would print "unbekannt" as the sender of all these letters, so the data and the frontend state described in the [plan](../../knowledge/plan.md#pending-frontend-release) go out together. The index `SZDKOR.xml` keeps its two values, because its headings are grouped by them.
+
 ## Run
 
 ```bash
 python scripts/richtung_2026_12_24/set_direction.py            # dry run
 python scripts/richtung_2026_12_24/set_direction.py --apply
 python scripts/richtung_2026_12_24/set_direction.py --verify   # exit 1 on a contradiction
+python scripts/richtung_2026_12_24/set_direction.py --third-party --apply   # with the frontend release
 ```
 
 The rule relies on the names in the record. Where these are wrong, the direction is wrong as well, so a corrected sender or recipient calls for a new run.
