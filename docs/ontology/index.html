@@ -15,7 +15,7 @@
     "name": "Stefan Zweig Digital Nachlass-Ontologie",
     "description": "OWL ontology for the digital estate of Stefan Zweig",
     "url": "https://chpollin.github.io/SZD/ontology/",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "creator": {
       "@type": "Organization",
@@ -49,11 +49,71 @@
     <nav class="onto-sidebar">
   <a href="#overview" style="font-weight:600;"><span class="de-only">Überblick</span><span class="en-only">Overview</span></a>
   <h3><span class="de-only">Archivschicht</span><span class="en-only">Archival Layer</span></h3>
+  <a href="#Estate">Nachlass</a>
+  <a href="#Collection">Sammlung</a>
+  <a href="#WorksCollection">Werksammlung</a>
+  <a href="#CorrespondenceCollection">Korrespondenzsammlung</a>
+  <a href="#AutographCollection">Autographensammlung</a>
+  <a href="#LibraryCollection">Bibliothekssammlung</a>
+  <a href="#PersonalDocumentsCollection">Lebensdokumentesammlung</a>
+  <a href="#EssayCollection">Aufsatzsammlung</a>
+  <a href="#ThematicCollection">Thematische Sammlung</a>
+  <a href="#Record">Nachlassobjekt</a>
+  <a href="#Manuscript">Manuskript</a>
+  <a href="#Typescript">Typoskript</a>
+  <a href="#CarbonCopyTypescript">Typoskriptdurchschlag</a>
+  <a href="#Notebook">Notizbuch</a>
+  <a href="#Ensemble">Konvolut</a>
+  <a href="#GalleyProof">Korrekturfahne</a>
+  <a href="#BundleOfCorrespondence">Korrespondenzkonvolut</a>
+  <a href="#CorrespondenceItem">Korrespondenzstück</a>
+  <a href="#Autograph">Autograph</a>
+  <a href="#Book">Buch</a>
+  <a href="#PersonalDocument">Lebensdokument</a>
+  <a href="#DigitalObject">Digitales Objekt</a>
+  <a href="#METSObject">METS-Objekt</a>
+  <a href="#IIIFManifest">IIIF-Manifest</a>
+  <a href="#Facsimile">Faksimile</a>
+  <a href="#Extent">Umfang</a>
+  <a href="#Enclosure">Beilage</a>
   <h3><span class="de-only">Werkschicht</span><span class="en-only">Work Layer</span></h3>
+  <a href="#WorkIndexEntry">Werk</a>
+  <a href="#Expression">Werkexpression</a>
+  <a href="#Manifestation">Manifestation</a>
+  <a href="#Item">Exemplar</a>
+  <a href="#FictionalWork">Belletristisches Werk</a>
+  <a href="#EssayisticWork">Essayistisches Werk</a>
+  <a href="#BiographicalWork">Biographisches Werk</a>
+  <a href="#HistoricalWork">Historisches Werk</a>
+  <a href="#DramaticWork">Dramatisches Werk</a>
+  <a href="#PoeticWork">Lyrisches Werk</a>
+  <a href="#CollectedWork">Sammelwerk</a>
+  <a href="#TranslationWork">Übersetzungswerk</a>
+  <a href="#ForewordAfterword">Vorwort/Nachwort</a>
+  <a href="#SecondaryLiterature">Sekundärliteratur</a>
   <h3><span class="de-only">Akteure</span><span class="en-only">Agents</span></h3>
+  <a href="#Agent">Akteur</a>
+  <a href="#Person">Person</a>
+  <a href="#Organisation">Organisation</a>
   <h3><span class="de-only">Biographie &amp; Ereignisse</span><span class="en-only">Biography &amp; Events</span></h3>
+  <a href="#Event">Ereignis</a>
+  <a href="#BiographicalEvent">Biographisches Ereignis</a>
+  <a href="#Birth">Geburt</a>
+  <a href="#Death">Tod</a>
+  <a href="#Journey">Reise</a>
+  <a href="#PublicationEvent">Publikationsereignis</a>
+  <a href="#Encounter">Begegnung</a>
+  <a href="#InstitutionalEvent">Institutionelles Ereignis</a>
+  <a href="#ExileEvent">Exilereignis</a>
+  <a href="#ScholarlyEvent">Wissenschaftliches Ereignis</a>
   <h3><span class="de-only">Orte</span><span class="en-only">Places</span></h3>
+  <a href="#Place">Ort</a>
+  <a href="#GeographicalPlace">Geographischer Ort</a>
+  <a href="#Location">Aufbewahrungsort</a>
+  <a href="#PlaceOfOrigin">Entstehungsort</a>
   <h3><span class="de-only">Provenienz</span><span class="en-only">Provenance</span></h3>
+  <a href="#ProvenanceEvent">Provenienzereignis</a>
+  <a href="#ProvenanceFeatureInstance">Provenienzmerkmalsinstanz</a>
   <h3>Object Properties</h3>
   <a href="#affectedPerson">affectedPerson</a>
   <a href="#author">author</a>
@@ -65,30 +125,34 @@
   <a href="#editor">editor</a>
   <a href="#enclosures">enclosures</a>
   <a href="#extent">extent</a>
-  <a href="#object-properties">... (48 total)</a>
+  <a href="#object-properties">... (45 total)</a>
   <h3>Datatype Properties</h3>
-  <a href="#acquired">acquired</a>
-  <a href="#additionalMaterial">additionalMaterial</a>
   <a href="#binding">binding</a>
   <a href="#birth">birth</a>
   <a href="#category">category</a>
   <a href="#certainty">certainty</a>
-  <a href="#content">content</a>
   <a href="#dateOfCreation">dateOfCreation</a>
-  <a href="#datatype-properties">... (55 total)</a>
+  <a href="#dateOfPublication">dateOfPublication</a>
+  <a href="#death">death</a>
+  <a href="#description">description</a>
+  <a href="#datatype-properties">... (36 total)</a>
+  <h3>Annotation Properties</h3>
+  <a href="#correspondsToPID">correspondsToPID</a>
+  <h3><a href="#legacy-gams">Legacy GAMS (25)</a></h3>
   <div class="download-links">
     <h3>Download</h3>
-    <a href="szd-ontology.ttl">Turtle (.ttl)</a>
+    <a href="szd-ontology.ttl">SZDO (.ttl)</a>
+    <a href="nachlass-ontology.ttl">nachlass: (.ttl)</a>
     <a href="szd-ontology.jsonld">JSON-LD</a>
   </div>
 </nav>
 
     <div class="onto-content">
   <h1>Stefan Zweig Digital Nachlass-Ontologie</h1>
-  <div class="onto-version">Version 2.0.0 · Namespace: <code>https://gams.uni-graz.at/o:szd.ontology#</code></div>
+  <div class="onto-version">Version 2.1.0, Namespace: <code>https://gams.uni-graz.at/o:szd.ontology#</code></div>
   <p><a href="visualize.html">Interaktive Visualisierung</a></p>
   <div class="badge-row">
-    <span class="badge badge-rico">RiC-O</span>     <span class="badge badge-lrm">LRM</span>     <span class="badge badge-crm">CRM</span>     <span class="badge badge-skos">SKOS</span>     <span class="badge badge-foaf">FOAF</span>     <span class="badge badge-schema">Schema.org</span>     <span class="badge badge-dc">Dublin Core</span>
+    <span class="badge badge-nachlass">nachlass</span>     <span class="badge badge-rico">RiC-O</span>     <span class="badge badge-lrm">LRM</span>     <span class="badge badge-crm">CRM</span>     <span class="badge badge-skos">SKOS</span>     <span class="badge badge-foaf">FOAF</span>     <span class="badge badge-schema">Schema.org</span>     <span class="badge badge-dc">Dublin Core</span>
   </div>
 <section class="onto-prose" id="overview">
 
@@ -180,7 +244,7 @@
   <p class="en-only">
     SZDO connects to the
     <a href="https://chpollin.github.io/klawiter-rescue/" target="_blank" rel="noopener">Klawiter Bibliography</a>
-    (6,296 entries) via the Work/Manifestation layer, enabling scholars to
+    via the Work/Manifestation layer, enabling scholars to
     navigate from a physical manuscript in the Nachlass to its published
     editions and translations. The ontology also links to external authority
     files&mdash;GND, Wikidata, VIAF for persons and organisations, and
@@ -190,7 +254,7 @@
   <p class="de-only">
     SZDO ist über die Werk-/Manifestationsschicht mit der
     <a href="https://chpollin.github.io/klawiter-rescue/" target="_blank" rel="noopener">Klawiter-Bibliographie</a>
-    (6.296 Einträge) verbunden, sodass von einem physischen Manuskript im
+    verbunden, sodass von einem physischen Manuskript im
     Nachlass zu seinen publizierten Ausgaben und Übersetzungen navigiert werden
     kann. Darüber hinaus verknüpft die Ontologie mit externen Normdateien&mdash;GND,
     Wikidata, VIAF für Personen und Organisationen sowie GeoNames für
@@ -206,7 +270,7 @@
   <div class="entity-labels"><span class="label-de">DE: Nachlass</span> <span class="label-en">EN: Estate</span></div>
   <div class="entity-comment"><span class="de-only">Der Gesamtnachlass als archivischer Fonds. Entspricht der obersten Verzeichnungsstufe.</span> <span class="en-only comment-en">The complete estate as an archival fonds. Corresponds to the top-level description unit.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><code>RiC-O:RecordSet</code> <span class="badge badge-rico">RiC-O</span> , <a href="https://w3id.org/nachlass#Estate" target="_blank"><code>Estate</code></a></td></tr>
+    <tr><th>Subclass of</th><td><code>rico:RecordSet</code> <span class="badge badge-rico">RiC-O</span> , <code>nachlass:Estate</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
   <h4 class="properties-heading">Properties</h4>
   <table class="prop-table">
@@ -220,7 +284,7 @@
   <div class="entity-labels"><span class="label-de">DE: Sammlung</span> <span class="label-en">EN: Collection</span></div>
   <div class="entity-comment"><span class="de-only">Teilbestand des Nachlasses, organisiert nach Materialtyp oder Provenienz.</span> <span class="en-only comment-en">Sub-collection of the estate, organized by material type or provenance.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><code>RiC-O:RecordSet</code> <span class="badge badge-rico">RiC-O</span> , <a href="https://w3id.org/nachlass#Collection" target="_blank"><code>Collection</code></a></td></tr>
+    <tr><th>Subclass of</th><td><code>rico:RecordSet</code> <span class="badge badge-rico">RiC-O</span> , <code>nachlass:Collection</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
   <h4 class="properties-heading">Properties</h4>
   <table class="prop-table">
@@ -277,7 +341,7 @@
   <div class="entity-name">szdo:EssayCollection</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#EssayCollection</div>
   <div class="entity-labels"><span class="label-de">DE: Aufsatzsammlung</span> <span class="label-en">EN: Essay Collection</span></div>
-  <div class="entity-comment"><span class="de-only">Sammlung von Essays, Feuilletons und journalistischen Beiträgen.</span> <span class="en-only comment-en">Collection of essays, feuilletons, and journalistic contributions.</span></div>
+  <div class="entity-comment"><span class="de-only">Sammlung von Essays, Feuilletons und journalistischen Beiträgen (Aufsatzablage).</span> <span class="en-only comment-en">Collection of essays, feuilletons, and journalistic contributions (Aufsatzablage).</span></div>
   <table class="prop-table">
     <tr><th>Subclass of</th><td><a href="#Collection"><code>szdo:Collection</code></a></td></tr>
   </table>
@@ -297,13 +361,12 @@
   <div class="entity-labels"><span class="label-de">DE: Nachlassobjekt</span> <span class="label-en">EN: Estate Object</span></div>
   <div class="entity-comment"><span class="de-only">Einzelnes physisches Objekt im Nachlass.</span> <span class="en-only comment-en">Individual physical object in the estate.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><code>RiC-O:Record</code> <span class="badge badge-rico">RiC-O</span> , <a href="https://w3id.org/nachlass#Record" target="_blank"><code>Record</code></a></td></tr>
+    <tr><th>Subclass of</th><td><code>rico:Record</code> <span class="badge badge-rico">RiC-O</span> , <code>nachlass:Record</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
   <h4 class="properties-heading">Properties</h4>
   <table class="prop-table">
     <tr><th>Property</th><th>Label</th><th>Range</th></tr>
     <tr><td><a href="#affectedPerson"><code>affectedPerson</code></a></td><td>hat betroffene Person</td><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
-    <tr><td><a href="#dateOfCreation"><code>dateOfCreation</code></a></td><td>Entstehungsdatum</td><td><code>xsd:string</code></td></tr>
     <tr><td><a href="#enclosures"><code>enclosures</code></a></td><td>hat Beilage</td><td><a href="#Enclosure"><code>szdo:Enclosure</code></a></td></tr>
     <tr><td><a href="#extent"><code>extent</code></a></td><td>hat Umfang</td><td><a href="#Extent"><code>szdo:Extent</code></a></td></tr>
     <tr><td><a href="#format"><code>format</code></a></td><td>Format</td><td><code>xsd:string</code></td></tr>
@@ -311,24 +374,26 @@
     <tr><td><a href="#hasPlaceOfOrigin"><code>hasPlaceOfOrigin</code></a></td><td>hat Entstehungsort</td><td><a href="#Place"><code>szdo:Place</code></a></td></tr>
     <tr><td><a href="#hasProvenance"><code>hasProvenance</code></a></td><td>hat Provenienz</td><td><a href="#ProvenanceEvent"><code>szdo:ProvenanceEvent</code></a></td></tr>
     <tr><td><a href="#hasProvenanceFeature"><code>hasProvenanceFeature</code></a></td><td>hat Provenienzmerkmal</td><td><a href="#ProvenanceFeatureInstance"><code>szdo:ProvenanceFeatureInstance</code></a></td></tr>
-    <tr><td><a href="#identifyingInscription"><code>identifyingInscription</code></a></td><td>Aufschrift</td><td><code>rdf:langString</code></td></tr>
+    <tr><td><a href="#identifyingInscription"><code>identifyingInscription</code></a></td><td>Aufschrift</td><td><code>rdfs:Literal</code></td></tr>
     <tr><td><a href="#isPartOf"><code>isPartOf</code></a></td><td>ist Teil von</td><td><a href="#Collection"><code>szdo:Collection</code></a></td></tr>
     <tr><td><a href="#location"><code>location</code></a></td><td>wird aufbewahrt in</td><td><a href="#Location"><code>szdo:Location</code></a></td></tr>
-    <tr><td><a href="#objectType"><code>objectType</code></a></td><td>Objekttyp</td><td><code>rdf:langString</code></td></tr>
-    <tr><td><a href="#relationToWork"><code>relationToWork</code></a></td><td>ist Manifestation von</td><td><a href="#WorkIndexEntry"><code>szdo:WorkIndexEntry</code></a></td></tr>
+    <tr><td><a href="#objectType"><code>objectType</code></a></td><td>Objekttyp</td><td><code>rdfs:Literal</code></td></tr>
+    <tr><td><a href="#receiver"><code>receiver</code></a></td><td>hat Empfänger</td><td><a href="#Agent"><code>szdo:Agent</code></a></td></tr>
+    <tr><td><a href="#relationToWork"><code>relationToWork</code></a></td><td>bezeugt Werk</td><td><a href="#WorkIndexEntry"><code>szdo:WorkIndexEntry</code></a></td></tr>
     <tr><td><a href="#scribalHand"><code>scribalHand</code></a></td><td>hat Schreiberhand</td><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
+    <tr><td><a href="#sender"><code>sender</code></a></td><td>hat Absender</td><td><a href="#Agent"><code>szdo:Agent</code></a></td></tr>
     <tr><td><a href="#signature"><code>signature</code></a></td><td>Signatur</td><td><code>xsd:string</code></td></tr>
-    <tr><td><a href="#writingInstrument"><code>writingInstrument</code></a></td><td>Schreibstoff</td><td><code>rdf:langString</code></td></tr>
-    <tr><td><a href="#writingMaterial"><code>writingMaterial</code></a></td><td>Beschreibstoff</td><td><code>rdf:langString</code></td></tr>
+    <tr><td><a href="#writingInstrument"><code>writingInstrument</code></a></td><td>Schreibstoff</td><td><code>rdfs:Literal</code></td></tr>
+    <tr><td><a href="#writingMaterial"><code>writingMaterial</code></a></td><td>Beschreibstoff</td><td><code>rdfs:Literal</code></td></tr>
   </table>
 </div>
 <div class="entity-card" id="Manuscript">
   <div class="entity-name">szdo:Manuscript</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#Manuscript</div>
   <div class="entity-labels"><span class="label-de">DE: Manuskript</span> <span class="label-en">EN: Manuscript</span></div>
-  <div class="entity-comment"><span class="de-only">Handschriftliches Werkmanuskript (Autograph).</span> <span class="en-only comment-en">Handwritten work manuscript (autograph).</span></div>
+  <div class="entity-comment"><span class="de-only">Handschriftliches Werkmanuskript.</span> <span class="en-only comment-en">Handwritten work manuscript.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
+    <tr><th>Subclass of</th><td><a href="#Record"><code>szdo:Record</code></a> , <code>nachlass:Manuscript</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="Typescript">
@@ -337,7 +402,7 @@
   <div class="entity-labels"><span class="label-de">DE: Typoskript</span> <span class="label-en">EN: Typescript</span></div>
   <div class="entity-comment"><span class="de-only">Maschinschriftliches Dokument.</span> <span class="en-only comment-en">Typewritten document.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
+    <tr><th>Subclass of</th><td><a href="#Record"><code>szdo:Record</code></a> , <code>nachlass:Typescript</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="CarbonCopyTypescript">
@@ -346,7 +411,7 @@
   <div class="entity-labels"><span class="label-de">DE: Typoskriptdurchschlag</span> <span class="label-en">EN: Carbon Copy Typescript</span></div>
   <div class="entity-comment"><span class="de-only">Durchschlag (Kohlepapier-Kopie) eines Typoskripts.</span> <span class="en-only comment-en">Carbon copy of a typescript.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
+    <tr><th>Subclass of</th><td><a href="#Record"><code>szdo:Record</code></a> , <code>nachlass:CarbonCopyTypescript</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="Notebook">
@@ -355,7 +420,7 @@
   <div class="entity-labels"><span class="label-de">DE: Notizbuch</span> <span class="label-en">EN: Notebook</span></div>
   <div class="entity-comment"><span class="de-only">Notizbuch mit Entwürfen, Notizen oder Skizzen.</span> <span class="en-only comment-en">Notebook with drafts, notes, or sketches.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
+    <tr><th>Subclass of</th><td><a href="#Record"><code>szdo:Record</code></a> , <code>nachlass:Notebook</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="Ensemble">
@@ -364,7 +429,7 @@
   <div class="entity-labels"><span class="label-de">DE: Konvolut</span> <span class="label-en">EN: Ensemble</span></div>
   <div class="entity-comment"><span class="de-only">Zusammengestelltes Ensemble aus mehreren Dokumententypen (z.B. Typoskript + Durchschlag + Umschlag).</span> <span class="en-only comment-en">Assembled ensemble of multiple document types (e.g., typescript + carbon copy + wrapper).</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
+    <tr><th>Subclass of</th><td><a href="#Record"><code>szdo:Record</code></a> , <code>nachlass:Ensemble</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="GalleyProof">
@@ -373,7 +438,7 @@
   <div class="entity-labels"><span class="label-de">DE: Korrekturfahne</span> <span class="label-en">EN: Galley Proof</span></div>
   <div class="entity-comment"><span class="de-only">Druckfahne mit handschriftlichen Korrekturen.</span> <span class="en-only comment-en">Galley proof with handwritten corrections.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
+    <tr><th>Subclass of</th><td><a href="#Record"><code>szdo:Record</code></a> , <code>nachlass:GalleyProof</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="BundleOfCorrespondence">
@@ -382,13 +447,16 @@
   <div class="entity-labels"><span class="label-de">DE: Korrespondenzkonvolut</span> <span class="label-en">EN: Bundle of Correspondence</span></div>
   <div class="entity-comment"><span class="de-only">Bündel von Korrespondenzstücken zwischen Stefan Zweig und einem Korrespondenzpartner.</span> <span class="en-only comment-en">Bundle of correspondence pieces between Stefan Zweig and a correspondence partner.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
+    <tr><th>Subclass of</th><td><a href="#Record"><code>szdo:Record</code></a> , <code>nachlass:BundleOfCorrespondence</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
-  <h4 class="properties-heading">Properties</h4>
+</div>
+<div class="entity-card" id="CorrespondenceItem">
+  <div class="entity-name">szdo:CorrespondenceItem</div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#CorrespondenceItem</div>
+  <div class="entity-labels"><span class="label-de">DE: Korrespondenzstück</span> <span class="label-en">EN: Correspondence Item</span></div>
+  <div class="entity-comment"><span class="de-only">Einzelnes Korrespondenzstück (Brief, Postkarte, Telegramm) innerhalb eines Korrespondenzkonvoluts.</span> <span class="en-only comment-en">Individual piece of correspondence (letter, postcard, telegram) within a correspondence bundle.</span></div>
   <table class="prop-table">
-    <tr><th>Property</th><th>Label</th><th>Range</th></tr>
-    <tr><td><a href="#receiver"><code>receiver</code></a></td><td>hat Empfänger</td><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
-    <tr><td><a href="#sender"><code>sender</code></a></td><td>hat Absender</td><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
+    <tr><th>Subclass of</th><td><a href="#Record"><code>szdo:Record</code></a> , <code>nachlass:CorrespondenceItem</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="Autograph">
@@ -397,7 +465,7 @@
   <div class="entity-labels"><span class="label-de">DE: Autograph</span> <span class="label-en">EN: Autograph</span></div>
   <div class="entity-comment"><span class="de-only">Handschriftliches Dokument eines Dritten aus Zweigs Autographensammlung.</span> <span class="en-only comment-en">Handwritten document by a third party from Zweig&#x27;s autograph collection.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
+    <tr><th>Subclass of</th><td><a href="#Record"><code>szdo:Record</code></a> , <code>nachlass:Autograph</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="Book">
@@ -406,12 +474,12 @@
   <div class="entity-labels"><span class="label-de">DE: Buch</span> <span class="label-en">EN: Book</span></div>
   <div class="entity-comment"><span class="de-only">Buch aus Stefan Zweigs rekonstruierter Privatbibliothek.</span> <span class="en-only comment-en">Book from Stefan Zweig&#x27;s reconstructed personal library.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
+    <tr><th>Subclass of</th><td><a href="#Record"><code>szdo:Record</code></a> , <code>nachlass:Book</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
   <h4 class="properties-heading">Properties</h4>
   <table class="prop-table">
     <tr><th>Property</th><th>Label</th><th>Range</th></tr>
-    <tr><td><a href="#binding"><code>binding</code></a></td><td>Bindung</td><td><code>rdf:langString</code></td></tr>
+    <tr><td><a href="#binding"><code>binding</code></a></td><td>Bindung</td><td><code>rdfs:Literal</code></td></tr>
   </table>
 </div>
 <div class="entity-card" id="PersonalDocument">
@@ -420,7 +488,7 @@
   <div class="entity-labels"><span class="label-de">DE: Lebensdokument</span> <span class="label-en">EN: Personal Document</span></div>
   <div class="entity-comment"><span class="de-only">Persönliches Dokument: Vertrag, Urkunde, Tagebuch, Plakat, Einladung, etc.</span> <span class="en-only comment-en">Personal document: contract, certificate, diary, poster, invitation, etc.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
+    <tr><th>Subclass of</th><td><a href="#Record"><code>szdo:Record</code></a> , <code>nachlass:PersonalDocument</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="DigitalObject">
@@ -429,7 +497,7 @@
   <div class="entity-labels"><span class="label-de">DE: Digitales Objekt</span> <span class="label-en">EN: Digital Object</span></div>
   <div class="entity-comment"><span class="de-only">Digitale Repräsentation eines physischen Nachlassobjekts.</span> <span class="en-only comment-en">Digital representation of a physical estate object.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><code>RiC-O:Instantiation</code> <span class="badge badge-rico">RiC-O</span> , <a href="https://w3id.org/nachlass#DigitalObject" target="_blank"><code>DigitalObject</code></a></td></tr>
+    <tr><th>Subclass of</th><td><code>rico:Instantiation</code> <span class="badge badge-rico">RiC-O</span> , <code>nachlass:DigitalObject</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
   <h4 class="properties-heading">Properties</h4>
   <table class="prop-table">
@@ -443,7 +511,7 @@
   <div class="entity-labels"><span class="label-de">DE: METS-Objekt</span> <span class="label-en">EN: METS Object</span></div>
   <div class="entity-comment"><span class="de-only">METS-Container mit strukturellen Metadaten und Seitenverweisen (DFG-METS).</span> <span class="en-only comment-en">METS container with structural metadata and page references (DFG-METS).</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#DigitalObject"><code>szdo:DigitalObject</code></a></td></tr>
+    <tr><th>Subclass of</th><td><a href="#DigitalObject"><code>szdo:DigitalObject</code></a> , <code>nachlass:METSObject</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="IIIFManifest">
@@ -452,7 +520,7 @@
   <div class="entity-labels"><span class="label-de">DE: IIIF-Manifest</span> <span class="label-en">EN: IIIF Manifest</span></div>
   <div class="entity-comment"><span class="de-only">IIIF Presentation API Manifest für die Darstellung in Viewern (z.B. Mirador).</span> <span class="en-only comment-en">IIIF Presentation API manifest for rendering in viewers (e.g., Mirador).</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#DigitalObject"><code>szdo:DigitalObject</code></a></td></tr>
+    <tr><th>Subclass of</th><td><a href="#DigitalObject"><code>szdo:DigitalObject</code></a> , <code>nachlass:IIIFManifest</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="Facsimile">
@@ -461,16 +529,16 @@
   <div class="entity-labels"><span class="label-de">DE: Faksimile</span> <span class="label-en">EN: Facsimile</span></div>
   <div class="entity-comment"><span class="de-only">Einzelnes hochauflösendes digitales Bild einer Seite.</span> <span class="en-only comment-en">Single high-resolution digital image of a page.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#DigitalObject"><code>szdo:DigitalObject</code></a></td></tr>
+    <tr><th>Subclass of</th><td><a href="#DigitalObject"><code>szdo:DigitalObject</code></a> , <code>nachlass:Facsimile</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="Extent">
   <div class="entity-name">szdo:Extent</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#Extent</div>
   <div class="entity-labels"><span class="label-de">DE: Umfang</span> <span class="label-en">EN: Extent</span></div>
-  <div class="entity-comment"><span class="de-only">Umfangsangabe eines Nachlassobjekts (Blatt, Seiten, Stücke).</span> <span class="en-only comment-en">Extent information of an estate object (leaves, pages, pieces).</span></div>
+  <div class="entity-comment"><span class="de-only">Umfangsangabe eines Nachlassobjekts (Blatt, Seiten, Stücke).</span> <span class="en-only comment-en">Extent statement of an estate object (leaves, pages, pieces).</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
+    <tr><th>Subclass of</th><td><code>crm:E54_Dimension</code> <span class="badge badge-crm">CRM</span> , <code>nachlass:Extent</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
   <h4 class="properties-heading">Properties</h4>
   <table class="prop-table">
@@ -484,9 +552,9 @@
   <div class="entity-name">szdo:Enclosure</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#Enclosure</div>
   <div class="entity-labels"><span class="label-de">DE: Beilage</span> <span class="label-en">EN: Enclosure</span></div>
-  <div class="entity-comment"><span class="de-only">Beilage oder Zusatzmaterial zu einem Nachlassobjekt (Kuvert, Deckblatt, Flügelmappe).</span> <span class="en-only comment-en">Enclosure or supplementary material of an estate object (envelope, cover sheet, flap binder).</span></div>
+  <div class="entity-comment"><span class="de-only">Physische Beilage oder Zusatzmaterial zu einem Nachlassobjekt (Kuvert, Deckblatt, Flügelmappe).</span> <span class="en-only comment-en">Physical enclosure or supplementary material of an estate object (envelope, cover sheet, flap binder).</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
+    <tr><th>Subclass of</th><td><code>rico:RecordPart</code> <span class="badge badge-rico">RiC-O</span> , <code>nachlass:Enclosure</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
   <h2 id="section-work"><span class="de-only">Werkschicht</span><span class="en-only">Work Layer</span></h2>
@@ -494,14 +562,13 @@
   <div class="entity-name">szdo:WorkIndexEntry</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#WorkIndexEntry</div>
   <div class="entity-labels"><span class="label-de">DE: Werk</span> <span class="label-en">EN: Work</span></div>
-  <div class="entity-comment"><span class="de-only">Abstraktes intellektuelles Werk, unabhängig von physischen Trägern. Entspricht SZDWRK-Einträgen im Werkindex.</span> <span class="en-only comment-en">Abstract intellectual work, independent of physical carriers. Corresponds to SZDWRK entries in the work index.</span></div>
+  <div class="entity-comment"><span class="de-only">Abstraktes intellektuelles Werk (IFLA LRM-ER E2), unabhängig von physischen Trägern. Entspricht SZDWRK-Einträgen im Werkindex.</span> <span class="en-only comment-en">Abstract intellectual work (IFLA LRM-ER E2), independent of physical carriers. Corresponds to SZDWRK entries in the work index.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><code>LRM:Work</code> <span class="badge badge-lrm">LRM</span> , <a href="https://w3id.org/nachlass#Work" target="_blank"><code>Work</code></a></td></tr>
+    <tr><th>Subclass of</th><td><code>lrm:E2</code> <span class="badge badge-lrm">LRM</span> , <code>nachlass:Work</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
   <h4 class="properties-heading">Properties</h4>
   <table class="prop-table">
     <tr><th>Property</th><th>Label</th><th>Range</th></tr>
-    <tr><td><a href="#author"><code>author</code></a></td><td>hat Autor</td><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
     <tr><td><a href="#hasExpression"><code>hasExpression</code></a></td><td>hat Expression</td><td><a href="#Expression"><code>szdo:Expression</code></a></td></tr>
     <tr><td><a href="#hasManifestation"><code>hasManifestation</code></a></td><td>hat Manifestation</td><td><a href="#Manifestation"><code>szdo:Manifestation</code></a></td></tr>
     <tr><td><a href="#hasManuscriptWitness"><code>hasManuscriptWitness</code></a></td><td>hat Manuskriptzeugen</td><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
@@ -513,15 +580,16 @@
   <div class="entity-name">szdo:Expression</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#Expression</div>
   <div class="entity-labels"><span class="label-de">DE: Werkexpression</span> <span class="label-en">EN: Work Expression</span></div>
-  <div class="entity-comment"><span class="de-only">Sprachliche oder mediale Realisierung eines Werks: Originaltext, Übersetzung, Verfilmung, Vertonung.</span> <span class="en-only comment-en">Linguistic or medial realization of a work: original text, translation, film adaptation, musical setting.</span></div>
+  <div class="entity-comment"><span class="de-only">Sprachliche oder mediale Realisierung eines Werks (IFLA LRM-ER E3): Originaltext, Übersetzung, Verfilmung, Vertonung.</span> <span class="en-only comment-en">Linguistic or medial realization of a work (IFLA LRM-ER E3): original text, translation, film adaptation, musical setting.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><code>LRM:Expression</code> <span class="badge badge-lrm">LRM</span></td></tr>
+    <tr><th>Subclass of</th><td><code>lrm:E3</code> <span class="badge badge-lrm">LRM</span> , <code>nachlass:Expression</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
   <h4 class="properties-heading">Properties</h4>
   <table class="prop-table">
     <tr><th>Property</th><th>Label</th><th>Range</th></tr>
-    <tr><td><a href="#composer"><code>composer</code></a></td><td>hat Komponist</td><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
+    <tr><td><a href="#composer"><code>composer</code></a></td><td>hat Komponist</td><td><a href="#Agent"><code>szdo:Agent</code></a></td></tr>
     <tr><td><a href="#isAdaptationOf"><code>isAdaptationOf</code></a></td><td>ist Adaption von</td><td><a href="#WorkIndexEntry"><code>szdo:WorkIndexEntry</code></a></td></tr>
+    <tr><td><a href="#isEmbodiedIn"><code>isEmbodiedIn</code></a></td><td>ist verkörpert in</td><td><a href="#Manifestation"><code>szdo:Manifestation</code></a></td></tr>
     <tr><td><a href="#isTranslationOf"><code>isTranslationOf</code></a></td><td>ist Übersetzung von</td><td><a href="#Expression"><code>szdo:Expression</code></a></td></tr>
   </table>
 </div>
@@ -529,14 +597,14 @@
   <div class="entity-name">szdo:Manifestation</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#Manifestation</div>
   <div class="entity-labels"><span class="label-de">DE: Manifestation</span> <span class="label-en">EN: Manifestation</span></div>
-  <div class="entity-comment"><span class="de-only">Publizierte Ausgabe eines Werks: Erstausgabe, Neuauflage, Übersetzungsausgabe. Brücke zu Klawiter-Einträgen.</span> <span class="en-only comment-en">Published edition of a work: first edition, reprint, translation edition. Bridge to Klawiter entries.</span></div>
+  <div class="entity-comment"><span class="de-only">Publizierte Ausgabe eines Werks (IFLA LRM-ER E4): Erstausgabe, Neuauflage, Übersetzungsausgabe. Brücke zu Klawiter-Einträgen (o:szd.klawiter).</span> <span class="en-only comment-en">Published edition of a work (IFLA LRM-ER E4): first edition, reprint, translation edition. Bridge to Klawiter entries (o:szd.klawiter).</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><code>LRM:Manifestation</code> <span class="badge badge-lrm">LRM</span></td></tr>
+    <tr><th>Subclass of</th><td><code>lrm:E4</code> <span class="badge badge-lrm">LRM</span> , <code>nachlass:Manifestation</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
   <h4 class="properties-heading">Properties</h4>
   <table class="prop-table">
     <tr><th>Property</th><th>Label</th><th>Range</th></tr>
-    <tr><td><a href="#dateOfPublication"><code>dateOfPublication</code></a></td><td>Publikationsdatum</td><td><code>xsd:gYear</code></td></tr>
+    <tr><td><a href="#dateOfPublication"><code>dateOfPublication</code></a></td><td>Publikationsdatum</td><td><code>rdfs:Literal</code></td></tr>
     <tr><td><a href="#editor"><code>editor</code></a></td><td>hat Herausgeber</td><td><a href="#Agent"><code>szdo:Agent</code></a></td></tr>
     <tr><td><a href="#hasItem"><code>hasItem</code></a></td><td>hat Exemplar</td><td><a href="#Item"><code>szdo:Item</code></a></td></tr>
     <tr><td><a href="#hasPublicationPlace"><code>hasPublicationPlace</code></a></td><td>hat Publikationsort</td><td><a href="#Place"><code>szdo:Place</code></a></td></tr>
@@ -544,17 +612,17 @@
     <tr><td><a href="#illustrator"><code>illustrator</code></a></td><td>hat Illustrator</td><td><a href="#Agent"><code>szdo:Agent</code></a></td></tr>
     <tr><td><a href="#isReprintOf"><code>isReprintOf</code></a></td><td>ist Nachdruck von</td><td><a href="#Manifestation"><code>szdo:Manifestation</code></a></td></tr>
     <tr><td><a href="#timePeriod"><code>timePeriod</code></a></td><td>Zeitperiode</td><td><code>xsd:string</code></td></tr>
-    <tr><td><a href="#writerAfterword"><code>writerAfterword</code></a></td><td>hat Nachwort-Autor</td><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
-    <tr><td><a href="#writerForeword"><code>writerForeword</code></a></td><td>hat Vorwort-Autor</td><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
+    <tr><td><a href="#writerAfterword"><code>writerAfterword</code></a></td><td>hat Nachwort-Autor</td><td><a href="#Agent"><code>szdo:Agent</code></a></td></tr>
+    <tr><td><a href="#writerForeword"><code>writerForeword</code></a></td><td>hat Vorwort-Autor</td><td><a href="#Agent"><code>szdo:Agent</code></a></td></tr>
   </table>
 </div>
 <div class="entity-card" id="Item">
   <div class="entity-name">szdo:Item</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#Item</div>
   <div class="entity-labels"><span class="label-de">DE: Exemplar</span> <span class="label-en">EN: Item</span></div>
-  <div class="entity-comment"><span class="de-only">Konkretes physisches Exemplar einer Manifestation. Brücke zu szdo:Record (z.B. ein bestimmtes Buch in Zweigs Bibliothek).</span> <span class="en-only comment-en">Concrete physical copy of a manifestation. Bridge to szdo:Record (e.g., a specific book in Zweig&#x27;s library).</span></div>
+  <div class="entity-comment"><span class="de-only">Konkretes physisches Exemplar einer Manifestation (IFLA LRM-ER E5). Brücke zu szdo:Record (z.B. ein bestimmtes Buch in Zweigs Bibliothek).</span> <span class="en-only comment-en">Concrete physical copy of a manifestation (IFLA LRM-ER E5). Bridge to szdo:Record (e.g., a specific book in Zweig&#x27;s library).</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><code>LRM:Item</code> <span class="badge badge-lrm">LRM</span></td></tr>
+    <tr><th>Subclass of</th><td><code>lrm:E5</code> <span class="badge badge-lrm">LRM</span> , <code>nachlass:Item</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="FictionalWork">
@@ -647,9 +715,9 @@
   <div class="entity-name">szdo:SecondaryLiterature</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#SecondaryLiterature</div>
   <div class="entity-labels"><span class="label-de">DE: Sekundärliteratur</span> <span class="label-en">EN: Secondary Literature</span></div>
-  <div class="entity-comment"><span class="de-only">Wissenschaftliche oder publizistische Arbeiten über Stefan Zweig und sein Werk. Nicht Teil des Nachlasses, aber des Forschungskontexts (primär aus Klawiter-Bibliographie).</span> <span class="en-only comment-en">Scholarly or journalistic works about Stefan Zweig and his oeuvre. Not part of the estate, but of the research context (primarily from Klawiter bibliography).</span></div>
+  <div class="entity-comment"><span class="de-only">Wissenschaftliche oder publizistische Arbeiten (Aufsätze, Monographien, Rezensionen) über Stefan Zweig und sein Werk. Nicht Teil des Nachlasses, aber des Forschungskontexts (primär aus der Klawiter-Bibliographie).</span> <span class="en-only comment-en">Scholarly or journalistic works (articles, monographs, reviews) about Stefan Zweig and his oeuvre. Not part of the estate, but of the research context (primarily from the Klawiter bibliography).</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><code>Schema:ScholarlyArticle</code> <span class="badge badge-schema">Schema</span></td></tr>
+    <tr><th>Subclass of</th><td><code>schema:CreativeWork</code> <span class="badge badge-schema">Schema</span> , <code>nachlass:SecondaryLiterature</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
   <h2 id="section-agent"><span class="de-only">Akteure</span><span class="en-only">Agents</span></h2>
@@ -659,8 +727,7 @@
   <div class="entity-labels"><span class="label-de">DE: Akteur</span> <span class="label-en">EN: Agent</span></div>
   <div class="entity-comment"><span class="de-only">Person oder Organisation mit Bezug zum Nachlass.</span> <span class="en-only comment-en">Person or organization related to the estate.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><code>CRM:E39_Actor</code> <span class="badge badge-crm">CRM</span> , <a href="https://w3id.org/nachlass#Agent" target="_blank"><code>Agent</code></a></td></tr>
-    <tr><th>Equivalent to</th><td><code>RiC-O:Agent</code> <span class="badge badge-rico">RiC-O</span></td></tr>
+    <tr><th>Subclass of</th><td><code>rico:Agent</code> <span class="badge badge-rico">RiC-O</span> , <code>crm:E39_Actor</code> <span class="badge badge-crm">CRM</span> , <code>nachlass:Agent</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="Person">
@@ -669,15 +736,14 @@
   <div class="entity-labels"><span class="label-de">DE: Person</span> <span class="label-en">EN: Person</span></div>
   <div class="entity-comment"><span class="de-only">Person mit Normdatenverknüpfung (GND, Wikidata, VIAF). Entspricht SZDPER-Einträgen.</span> <span class="en-only comment-en">Person with authority file links (GND, Wikidata, VIAF). Corresponds to SZDPER entries.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#Agent"><code>szdo:Agent</code></a> , <code>CRM:E21_Person</code> <span class="badge badge-crm">CRM</span> , <code>FOAF:Person</code> <span class="badge badge-foaf">FOAF</span></td></tr>
-    <tr><th>Equivalent to</th><td><code>RiC-O:Person</code> <span class="badge badge-rico">RiC-O</span></td></tr>
+    <tr><th>Subclass of</th><td><a href="#Agent"><code>szdo:Agent</code></a> , <code>nachlass:Person</code> <span class="badge badge-nachlass">nachlass</span> , <code>rico:Person</code> <span class="badge badge-rico">RiC-O</span> , <code>crm:E21_Person</code> <span class="badge badge-crm">CRM</span> , <code>foaf:Person</code> <span class="badge badge-foaf">FOAF</span></td></tr>
     <tr><th>Disjoint with</th><td><a href="#Organisation"><code>szdo:Organisation</code></a></td></tr>
   </table>
   <h4 class="properties-heading">Properties</h4>
   <table class="prop-table">
     <tr><th>Property</th><th>Label</th><th>Range</th></tr>
-    <tr><td><a href="#birth"><code>birth</code></a></td><td>Geburtsdatum</td><td><code>xsd:date</code></td></tr>
-    <tr><td><a href="#death"><code>death</code></a></td><td>Todesdatum</td><td><code>xsd:date</code></td></tr>
+    <tr><td><a href="#birth"><code>birth</code></a></td><td>Geburtsdatum</td><td><code>rdfs:Literal</code></td></tr>
+    <tr><td><a href="#death"><code>death</code></a></td><td>Todesdatum</td><td><code>rdfs:Literal</code></td></tr>
     <tr><td><a href="#forename"><code>forename</code></a></td><td>Vorname</td><td><code>xsd:string</code></td></tr>
     <tr><td><a href="#nameVariant"><code>nameVariant</code></a></td><td>Namensform</td><td><code>xsd:string</code></td></tr>
     <tr><td><a href="#surname"><code>surname</code></a></td><td>Nachname</td><td><code>xsd:string</code></td></tr>
@@ -689,18 +755,17 @@
   <div class="entity-labels"><span class="label-de">DE: Organisation</span> <span class="label-en">EN: Organization</span></div>
   <div class="entity-comment"><span class="de-only">Institution, Verlag, Archiv, Bibliothek. Entspricht den Einträgen des Organisationsindex SZDORG.</span> <span class="en-only comment-en">Institution, publisher, archive, library. Corresponds to the entries of the organisation index SZDORG.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#Agent"><code>szdo:Agent</code></a> , <code>CRM:E74_Group</code> <span class="badge badge-crm">CRM</span> , <code>FOAF:Organization</code> <span class="badge badge-foaf">FOAF</span></td></tr>
-    <tr><th>Equivalent to</th><td><code>RiC-O:CorporateBody</code> <span class="badge badge-rico">RiC-O</span></td></tr>
+    <tr><th>Subclass of</th><td><a href="#Agent"><code>szdo:Agent</code></a> , <code>nachlass:Organisation</code> <span class="badge badge-nachlass">nachlass</span> , <code>rico:CorporateBody</code> <span class="badge badge-rico">RiC-O</span> , <code>crm:E74_Group</code> <span class="badge badge-crm">CRM</span> , <code>foaf:Organization</code> <span class="badge badge-foaf">FOAF</span></td></tr>
   </table>
 </div>
   <h2 id="section-biography"><span class="de-only">Biographie &amp; Ereignisse</span><span class="en-only">Biography &amp; Events</span></h2>
-<div class="entity-card" id="BiographicalEvent">
-  <div class="entity-name">szdo:BiographicalEvent</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#BiographicalEvent</div>
-  <div class="entity-labels"><span class="label-de">DE: Biographisches Ereignis</span> <span class="label-en">EN: Biographical Event</span></div>
-  <div class="entity-comment"><span class="de-only">Ereignis im Leben Stefan Zweigs. Entspricht SZDBIO-Einträgen im Lebenskalender.</span> <span class="en-only comment-en">Event in Stefan Zweig&#x27;s life. Corresponds to SZDBIO entries in the life calendar.</span></div>
+<div class="entity-card" id="Event">
+  <div class="entity-name">szdo:Event</div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#Event</div>
+  <div class="entity-labels"><span class="label-de">DE: Ereignis</span> <span class="label-en">EN: Event</span></div>
+  <div class="entity-comment"><span class="de-only">Zeitlich verortetes Ereignis mit Bezug zu Stefan Zweigs Leben, Werk oder Rezeption.</span> <span class="en-only comment-en">Temporally bounded event related to Stefan Zweig&#x27;s life, work, or reception.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><code>CRM:E5_Event</code> <span class="badge badge-crm">CRM</span> , <a href="https://w3id.org/nachlass#BiographicalEvent" target="_blank"><code>BiographicalEvent</code></a></td></tr>
+    <tr><th>Subclass of</th><td><code>crm:E5_Event</code> <span class="badge badge-crm">CRM</span> , <code>nachlass:Event</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
   <h4 class="properties-heading">Properties</h4>
   <table class="prop-table">
@@ -709,13 +774,22 @@
     <tr><td><a href="#hasPlace"><code>hasPlace</code></a></td><td>hat Ort</td><td><a href="#Place"><code>szdo:Place</code></a></td></tr>
   </table>
 </div>
+<div class="entity-card" id="BiographicalEvent">
+  <div class="entity-name">szdo:BiographicalEvent</div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#BiographicalEvent</div>
+  <div class="entity-labels"><span class="label-de">DE: Biographisches Ereignis</span> <span class="label-en">EN: Biographical Event</span></div>
+  <div class="entity-comment"><span class="de-only">Ereignis im Leben Stefan Zweigs. Entspricht SZDBIO-Einträgen im Lebenskalender.</span> <span class="en-only comment-en">Event in Stefan Zweig&#x27;s life. Corresponds to SZDBIO entries in the life calendar.</span></div>
+  <table class="prop-table">
+    <tr><th>Subclass of</th><td><a href="#Event"><code>szdo:Event</code></a> , <code>nachlass:BiographicalEvent</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
+  </table>
+</div>
 <div class="entity-card" id="Birth">
   <div class="entity-name">szdo:Birth</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#Birth</div>
   <div class="entity-labels"><span class="label-de">DE: Geburt</span> <span class="label-en">EN: Birth</span></div>
   <div class="entity-comment"><span class="de-only">Geburtsereignis einer Person.</span> <span class="en-only comment-en">Birth event of a person.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#BiographicalEvent"><code>szdo:BiographicalEvent</code></a> , <code>CRM:E67_Birth</code> <span class="badge badge-crm">CRM</span></td></tr>
+    <tr><th>Subclass of</th><td><a href="#BiographicalEvent"><code>szdo:BiographicalEvent</code></a> , <code>nachlass:Birth</code> <span class="badge badge-nachlass">nachlass</span> , <code>crm:E67_Birth</code> <span class="badge badge-crm">CRM</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="Death">
@@ -724,7 +798,7 @@
   <div class="entity-labels"><span class="label-de">DE: Tod</span> <span class="label-en">EN: Death</span></div>
   <div class="entity-comment"><span class="de-only">Todesereignis einer Person.</span> <span class="en-only comment-en">Death event of a person.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#BiographicalEvent"><code>szdo:BiographicalEvent</code></a> , <code>CRM:E69_Death</code> <span class="badge badge-crm">CRM</span></td></tr>
+    <tr><th>Subclass of</th><td><a href="#BiographicalEvent"><code>szdo:BiographicalEvent</code></a> , <code>nachlass:Death</code> <span class="badge badge-nachlass">nachlass</span> , <code>crm:E69_Death</code> <span class="badge badge-crm">CRM</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="Journey">
@@ -733,16 +807,16 @@
   <div class="entity-labels"><span class="label-de">DE: Reise</span> <span class="label-en">EN: Journey</span></div>
   <div class="entity-comment"><span class="de-only">Reisen, Aufenthalte, Ortswechsel.</span> <span class="en-only comment-en">Journeys, stays, relocations.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#BiographicalEvent"><code>szdo:BiographicalEvent</code></a></td></tr>
+    <tr><th>Subclass of</th><td><a href="#BiographicalEvent"><code>szdo:BiographicalEvent</code></a> , <code>nachlass:Journey</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="PublicationEvent">
   <div class="entity-name">szdo:PublicationEvent</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#PublicationEvent</div>
   <div class="entity-labels"><span class="label-de">DE: Publikationsereignis</span> <span class="label-en">EN: Publication Event</span></div>
-  <div class="entity-comment"><span class="de-only">Veröffentlichung eines Werks.</span> <span class="en-only comment-en">Publication of a work.</span></div>
+  <div class="entity-comment"><span class="de-only">Veröffentlichung eines Werks (zu Lebzeiten oder postum).</span> <span class="en-only comment-en">Publication of a work (lifetime or posthumous).</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#BiographicalEvent"><code>szdo:BiographicalEvent</code></a></td></tr>
+    <tr><th>Subclass of</th><td><a href="#Event"><code>szdo:Event</code></a> , <code>nachlass:PublicationEvent</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="Encounter">
@@ -751,7 +825,7 @@
   <div class="entity-labels"><span class="label-de">DE: Begegnung</span> <span class="label-en">EN: Encounter</span></div>
   <div class="entity-comment"><span class="de-only">Treffen mit Personen.</span> <span class="en-only comment-en">Meeting with persons.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#BiographicalEvent"><code>szdo:BiographicalEvent</code></a></td></tr>
+    <tr><th>Subclass of</th><td><a href="#BiographicalEvent"><code>szdo:BiographicalEvent</code></a> , <code>nachlass:Encounter</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="InstitutionalEvent">
@@ -760,7 +834,7 @@
   <div class="entity-labels"><span class="label-de">DE: Institutionelles Ereignis</span> <span class="label-en">EN: Institutional Event</span></div>
   <div class="entity-comment"><span class="de-only">Verleihungen, Ehrungen, Mitgliedschaften.</span> <span class="en-only comment-en">Awards, honors, memberships.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#BiographicalEvent"><code>szdo:BiographicalEvent</code></a></td></tr>
+    <tr><th>Subclass of</th><td><a href="#BiographicalEvent"><code>szdo:BiographicalEvent</code></a> , <code>nachlass:InstitutionalEvent</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="ExileEvent">
@@ -769,7 +843,7 @@
   <div class="entity-labels"><span class="label-de">DE: Exilereignis</span> <span class="label-en">EN: Exile Event</span></div>
   <div class="entity-comment"><span class="de-only">Emigration, Flucht, Exilstationen.</span> <span class="en-only comment-en">Emigration, flight, exile stations.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#BiographicalEvent"><code>szdo:BiographicalEvent</code></a></td></tr>
+    <tr><th>Subclass of</th><td><a href="#BiographicalEvent"><code>szdo:BiographicalEvent</code></a> , <code>nachlass:ExileEvent</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="ScholarlyEvent">
@@ -778,7 +852,7 @@
   <div class="entity-labels"><span class="label-de">DE: Wissenschaftliches Ereignis</span> <span class="label-en">EN: Scholarly Event</span></div>
   <div class="entity-comment"><span class="de-only">Symposien, Konferenzen, Ausstellungen zu Stefan Zweig.</span> <span class="en-only comment-en">Symposia, conferences, exhibitions about Stefan Zweig.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#BiographicalEvent"><code>szdo:BiographicalEvent</code></a></td></tr>
+    <tr><th>Subclass of</th><td><a href="#Event"><code>szdo:Event</code></a> , <code>nachlass:ScholarlyEvent</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
   <h2 id="section-place"><span class="de-only">Orte</span><span class="en-only">Places</span></h2>
@@ -788,35 +862,34 @@
   <div class="entity-labels"><span class="label-de">DE: Ort</span> <span class="label-en">EN: Place</span></div>
   <div class="entity-comment"><span class="de-only">Geographischer oder institutioneller Ort.</span> <span class="en-only comment-en">Geographical or institutional place.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><code>CRM:E53_Place</code> <span class="badge badge-crm">CRM</span> , <a href="https://w3id.org/nachlass#Place" target="_blank"><code>Place</code></a></td></tr>
-    <tr><th>Equivalent to</th><td><code>RiC-O:Place</code> <span class="badge badge-rico">RiC-O</span></td></tr>
+    <tr><th>Subclass of</th><td><code>rico:Place</code> <span class="badge badge-rico">RiC-O</span> , <code>crm:E53_Place</code> <span class="badge badge-crm">CRM</span> , <code>nachlass:Place</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="GeographicalPlace">
   <div class="entity-name">szdo:GeographicalPlace</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#GeographicalPlace</div>
   <div class="entity-labels"><span class="label-de">DE: Geographischer Ort</span> <span class="label-en">EN: Geographical Place</span></div>
-  <div class="entity-comment"><span class="de-only">Stadt, Land, Region (Geonames-verknüpft).</span> <span class="en-only comment-en">City, country, region (Geonames-linked).</span></div>
+  <div class="entity-comment"><span class="de-only">Stadt, Land, Region (GeoNames-verknüpft).</span> <span class="en-only comment-en">City, country, region (GeoNames-linked).</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#Place"><code>szdo:Place</code></a></td></tr>
+    <tr><th>Subclass of</th><td><a href="#Place"><code>szdo:Place</code></a> , <code>nachlass:GeographicalPlace</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="Location">
   <div class="entity-name">szdo:Location</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#Location</div>
   <div class="entity-labels"><span class="label-de">DE: Aufbewahrungsort</span> <span class="label-en">EN: Repository</span></div>
-  <div class="entity-comment"><span class="de-only">Archiv, Bibliothek oder Museum als Aufbewahrungsort von Nachlassobjekten. Entspricht den Einträgen der Standortliste SZDSTA.</span> <span class="en-only comment-en">Archive, library, or museum as repository for estate objects. Corresponds to the entries of the repository list SZDSTA.</span></div>
+  <div class="entity-comment"><span class="de-only">Standort eines Archivs, einer Bibliothek, eines Museums oder einer Privatsammlung als Aufbewahrungsort von Nachlassobjekten. Entspricht den Einträgen der Standortliste SZDSTA.</span> <span class="en-only comment-en">Site of an archive, library, museum, or private holding as repository for estate objects. Corresponds to the entries of the repository list SZDSTA.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#Place"><code>szdo:Place</code></a></td></tr>
+    <tr><th>Subclass of</th><td><a href="#Place"><code>szdo:Place</code></a> , <code>nachlass:Repository</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="PlaceOfOrigin">
   <div class="entity-name">szdo:PlaceOfOrigin</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#PlaceOfOrigin</div>
   <div class="entity-labels"><span class="label-de">DE: Entstehungsort</span> <span class="label-en">EN: Place of Origin</span></div>
-  <div class="entity-comment"><span class="de-only">Ort, an dem ein Objekt oder Werk geschaffen wurde.</span> <span class="en-only comment-en">Place where an object or work was created.</span></div>
+  <div class="entity-comment"><span class="de-only">Rollenklasse für einen Ort, an dem ein Objekt oder Werk geschaffen wurde (nicht disjunkt mit GeographicalPlace).</span> <span class="en-only comment-en">Role-like subclass for a place where an object or work was created (not disjoint with GeographicalPlace).</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><a href="#Place"><code>szdo:Place</code></a></td></tr>
+    <tr><th>Subclass of</th><td><a href="#Place"><code>szdo:Place</code></a> , <code>nachlass:PlaceOfOrigin</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
   <h2 id="section-provenance"><span class="de-only">Provenienz</span><span class="en-only">Provenance</span></h2>
@@ -824,9 +897,9 @@
   <div class="entity-name">szdo:ProvenanceEvent</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#ProvenanceEvent</div>
   <div class="entity-labels"><span class="label-de">DE: Provenienzereignis</span> <span class="label-en">EN: Provenance Event</span></div>
-  <div class="entity-comment"><span class="de-only">Einzelnes Erwerbungs- oder Besitzwechsel-Ereignis in der Geschichte eines Objekts.</span> <span class="en-only comment-en">Single acquisition or ownership-change event in the history of an object.</span></div>
+  <div class="entity-comment"><span class="de-only">Ereignis in der Besitz-, Verwahrungs- oder Überlieferungsgeschichte eines Objekts (Erwerbung, Leihgabe, Depositum, Beschlagnahme).</span> <span class="en-only comment-en">Event in the ownership, custody, or transmission history of an object (acquisition, loan, deposit, confiscation).</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><code>CRM:E8_Acquisition</code> <span class="badge badge-crm">CRM</span></td></tr>
+    <tr><th>Subclass of</th><td><a href="#Event"><code>szdo:Event</code></a> , <code>crm:E7_Activity</code> <span class="badge badge-crm">CRM</span> , <code>nachlass:ProvenanceEvent</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
   <h4 class="properties-heading">Properties</h4>
   <table class="prop-table">
@@ -839,14 +912,14 @@
   <div class="entity-name">szdo:ProvenanceFeatureInstance</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#ProvenanceFeatureInstance</div>
   <div class="entity-labels"><span class="label-de">DE: Provenienzmerkmalsinstanz</span> <span class="label-en">EN: Provenance Feature Instance</span></div>
-  <div class="entity-comment"><span class="de-only">Konkretes Provenienzmerkmal an einem Objekt (Stempel, Exlibris, Marginalie, etc.). Verknüpft mit szdg:ProvenanceFeature (SKOS).</span> <span class="en-only comment-en">Concrete provenance feature on an object (stamp, bookplate, marginalia, etc.). Linked to szdg:ProvenanceFeature (SKOS).</span></div>
+  <div class="entity-comment"><span class="de-only">Konkretes physisches Provenienzmerkmal an einem Objekt (Stempel, Exlibris, Marginalie, etc.). Über szdo:hasFeatureType mit einem SKOS-Konzept unter szdg:ProvenanceFeature verknüpft.</span> <span class="en-only comment-en">Concrete physical provenance feature on an object (stamp, bookplate, marginalia, etc.). Linked via szdo:hasFeatureType to a SKOS concept under szdg:ProvenanceFeature.</span></div>
   <table class="prop-table">
-    <tr><th>Subclass of</th><td><code>CRM:E13_Attribute_Assignment</code> <span class="badge badge-crm">CRM</span></td></tr>
+    <tr><th>Subclass of</th><td><code>crm:E26_Physical_Feature</code> <span class="badge badge-crm">CRM</span> , <code>nachlass:ProvenanceFeatureInstance</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
   <h4 class="properties-heading">Properties</h4>
   <table class="prop-table">
     <tr><th>Property</th><th>Label</th><th>Range</th></tr>
-    <tr><td><a href="#hasFeatureType"><code>hasFeatureType</code></a></td><td>hat Merkmaltyp</td><td><a href="https://gams.uni-graz.at/o:szd.glossar#ProvenanceFeature" target="_blank"><code>ProvenanceFeature</code></a></td></tr>
+    <tr><td><a href="#hasFeatureType"><code>hasFeatureType</code></a></td><td>hat Merkmaltyp</td><td><code>skos:Concept</code> <span class="badge badge-skos">SKOS</span></td></tr>
   </table>
 </div>
   <h2 id="object-properties">Object Properties</h2>
@@ -854,21 +927,24 @@
   <div class="entity-name">szdo:affectedPerson</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#affectedPerson</div>
   <div class="entity-labels"><span class="label-de">DE: hat betroffene Person</span> <span class="label-en">EN: has affected person</span></div>
-  <div class="entity-comment"><span class="de-only">Person, die im Objekt thematisch erwähnt oder behandelt wird — kein aktiver Beteiligter.</span> <span class="en-only comment-en">Person mentioned or discussed in the object — not an active participant.</span></div>
+  <div class="entity-comment"><span class="de-only">Person, die im Objekt thematisch erwähnt oder behandelt wird und kein aktiver Beteiligter ist.</span> <span class="en-only comment-en">Person mentioned or discussed in the object rather than acting as a participant.</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
     <tr><th>Range</th><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:affectedPerson</code> <span class="badge badge-nachlass">nachlass</span> , <code>rico:hasOrHadSubject</code> <span class="badge badge-rico">RiC-O</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="author">
   <div class="entity-name">szdo:author</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#author</div>
   <div class="entity-labels"><span class="label-de">DE: hat Autor</span> <span class="label-en">EN: has author</span></div>
+  <div class="entity-comment"><span class="de-only">Urheber (Person oder Organisation) eines Werks, Objekts oder einer Ausgabe.</span> <span class="en-only comment-en">Creator (person or organisation) of a work, record, or publication.</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Object Property</td></tr>
-    <tr><th>Domain</th><td><a href="#WorkIndexEntry"><code>szdo:WorkIndexEntry</code></a></td></tr>
-    <tr><th>Range</th><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
+    <tr><th>Domain</th><td><code>owl:Thing</code></td></tr>
+    <tr><th>Range</th><td><a href="#Agent"><code>szdo:Agent</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><a href="#partyInvolved"><code>szdo:partyInvolved</code></a> , <code>nachlass:author</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="composer">
@@ -878,7 +954,8 @@
   <table class="prop-table">
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#Expression"><code>szdo:Expression</code></a></td></tr>
-    <tr><th>Range</th><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
+    <tr><th>Range</th><td><a href="#Agent"><code>szdo:Agent</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><a href="#partyInvolved"><code>szdo:partyInvolved</code></a> , <code>nachlass:composer</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="concernsPerson">
@@ -887,20 +964,21 @@
   <div class="entity-labels"><span class="label-de">DE: betrifft Person</span> <span class="label-en">EN: concerns person</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Object Property</td></tr>
-    <tr><th>Domain</th><td><a href="#BiographicalEvent"><code>szdo:BiographicalEvent</code></a></td></tr>
+    <tr><th>Domain</th><td><a href="#Event"><code>szdo:Event</code></a></td></tr>
     <tr><th>Range</th><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:concernsPerson</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="contains">
   <div class="entity-name">szdo:contains</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#contains</div>
   <div class="entity-labels"><span class="label-de">DE: enthält</span> <span class="label-en">EN: contains</span></div>
-  <div class="entity-comment"><span class="de-only">Der Nachlass/die Sammlung enthält untergeordnete Sammlungen oder Objekte.</span></div>
+  <div class="entity-comment"><span class="de-only">Der Nachlass enthält untergeordnete Sammlungen.</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#Estate"><code>szdo:Estate</code></a></td></tr>
     <tr><th>Range</th><td><a href="#Collection"><code>szdo:Collection</code></a></td></tr>
-    <tr><th>Equivalent to</th><td><code>RiC-O:includesOrIncluded</code> <span class="badge badge-rico">RiC-O</span></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:contains</code> <span class="badge badge-nachlass">nachlass</span> , <code>rico:includesOrIncluded</code> <span class="badge badge-rico">RiC-O</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="containsRecord">
@@ -911,6 +989,7 @@
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#Collection"><code>szdo:Collection</code></a></td></tr>
     <tr><th>Range</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:containsRecord</code> <span class="badge badge-nachlass">nachlass</span> , <code>rico:includesOrIncluded</code> <span class="badge badge-rico">RiC-O</span></td></tr>
     <tr><th>Inverse of</th><td><a href="#isPartOf"><code>szdo:isPartOf</code></a></td></tr>
   </table>
 </div>
@@ -918,11 +997,12 @@
   <div class="entity-name">szdo:dateEvidence</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#dateEvidence</div>
   <div class="entity-labels"><span class="label-de">DE: Datum-Evidenz</span> <span class="label-en">EN: date evidence</span></div>
-  <div class="entity-comment"><span class="de-only">Qualifiziert die Quelle einer Datierung (aus Dokument, aus Kontext, aus externer Quelle, unbekannt). Verweist auf SKOS-Konzepte im SZD-Glossar.</span> <span class="en-only comment-en">Qualifies the source of a date assignment (from document, from context, from external source, unknown). Points to SKOS concepts in the SZD Glossary.</span></div>
+  <div class="entity-comment"><span class="de-only">Qualifiziert die Quelle einer Datierung (aus Dokument, aus Kontext, aus externer Quelle, unbekannt) über ein SKOS-Konzept unter szdg:DatumEvidenz im SZD-Glossar.</span> <span class="en-only comment-en">Qualifies the source of a date assignment (from document, from context, from external source, unknown) via a SKOS concept under szdg:DatumEvidenz in the SZD Glossary.</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><code>owl:Thing</code></td></tr>
-    <tr><th>Range</th><td><a href="https://gams.uni-graz.at/o:szd.glossar#DatumEvidenz" target="_blank"><code>DatumEvidenz</code></a></td></tr>
+    <tr><th>Range</th><td><code>skos:Concept</code> <span class="badge badge-skos">SKOS</span></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:dateEvidence</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="editor">
@@ -933,6 +1013,7 @@
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#Manifestation"><code>szdo:Manifestation</code></a></td></tr>
     <tr><th>Range</th><td><a href="#Agent"><code>szdo:Agent</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><a href="#partyInvolved"><code>szdo:partyInvolved</code></a> , <code>nachlass:editor</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="enclosures">
@@ -943,6 +1024,7 @@
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
     <tr><th>Range</th><td><a href="#Enclosure"><code>szdo:Enclosure</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:hasEnclosure</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="extent">
@@ -953,24 +1035,7 @@
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
     <tr><th>Range</th><td><a href="#Extent"><code>szdo:Extent</code></a></td></tr>
-  </table>
-</div>
-<div class="entity-card" id="glossar">
-  <div class="entity-name">szdo:glossar</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#glossar</div>
-  <div class="entity-labels"><span class="label-en">EN: glossar (GAMS v0.x)</span></div>
-  <div class="entity-comment"><span class="en-only comment-en">Links to a szdg: SKOS concept. v2.0.0 uses szdo:hasFeatureType for provenance features or direct SKOS references.</span></div>
-  <table class="prop-table">
-    <tr><th>Type</th><td>Object Property</td></tr>
-  </table>
-</div>
-<div class="entity-card" id="hasContentRelation">
-  <div class="entity-name">szdo:hasContentRelation</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#hasContentRelation</div>
-  <div class="entity-labels"><span class="label-en">EN: hasContentRelation (GAMS v0.x)</span></div>
-  <div class="entity-comment"><span class="en-only comment-en">Content-based relation between objects. v2.0.0 uses szdo:seeAlso.</span></div>
-  <table class="prop-table">
-    <tr><th>Type</th><td>Object Property</td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:hasExtent</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="hasDigitalObject">
@@ -982,7 +1047,7 @@
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
     <tr><th>Range</th><td><a href="#DigitalObject"><code>szdo:DigitalObject</code></a></td></tr>
-    <tr><th>Equivalent to</th><td><code>RiC-O:hasInstantiation</code> <span class="badge badge-rico">RiC-O</span></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:hasDigitalObject</code> <span class="badge badge-nachlass">nachlass</span> , <code>rico:hasOrHadInstantiation</code> <span class="badge badge-rico">RiC-O</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="hasExpression">
@@ -994,6 +1059,7 @@
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#WorkIndexEntry"><code>szdo:WorkIndexEntry</code></a></td></tr>
     <tr><th>Range</th><td><a href="#Expression"><code>szdo:Expression</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:hasExpression</code> <span class="badge badge-nachlass">nachlass</span> , <code>lrm:R2</code> <span class="badge badge-lrm">LRM</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="hasFacsimile">
@@ -1004,17 +1070,19 @@
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#DigitalObject"><code>szdo:DigitalObject</code></a></td></tr>
     <tr><th>Range</th><td><a href="#Facsimile"><code>szdo:Facsimile</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:hasFacsimile</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="hasFeatureType">
   <div class="entity-name">szdo:hasFeatureType</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#hasFeatureType</div>
   <div class="entity-labels"><span class="label-de">DE: hat Merkmaltyp</span> <span class="label-en">EN: has feature type</span></div>
-  <div class="entity-comment"><span class="de-only">Verknüpft eine Provenienzmerkmalsinstanz mit dem SKOS-Konzept aus dem Glossar.</span></div>
+  <div class="entity-comment"><span class="de-only">Verknüpft eine Provenienzmerkmalsinstanz mit einem SKOS-Konzept unter szdg:ProvenanceFeature im SZD-Glossar.</span> <span class="en-only comment-en">Links a provenance feature instance to a SKOS concept under szdg:ProvenanceFeature in the SZD Glossary.</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#ProvenanceFeatureInstance"><code>szdo:ProvenanceFeatureInstance</code></a></td></tr>
-    <tr><th>Range</th><td><a href="https://gams.uni-graz.at/o:szd.glossar#ProvenanceFeature" target="_blank"><code>ProvenanceFeature</code></a></td></tr>
+    <tr><th>Range</th><td><code>skos:Concept</code> <span class="badge badge-skos">SKOS</span></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:hasFeatureType</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="hasItem">
@@ -1025,6 +1093,7 @@
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#Manifestation"><code>szdo:Manifestation</code></a></td></tr>
     <tr><th>Range</th><td><a href="#Item"><code>szdo:Item</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:hasItem</code> <span class="badge badge-nachlass">nachlass</span> , <code>lrm:R4</code> <span class="badge badge-lrm">LRM</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="hasManifestation">
@@ -1036,6 +1105,7 @@
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#WorkIndexEntry"><code>szdo:WorkIndexEntry</code></a></td></tr>
     <tr><th>Range</th><td><a href="#Manifestation"><code>szdo:Manifestation</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:hasManifestation</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="hasManuscriptWitness">
@@ -1047,6 +1117,7 @@
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#WorkIndexEntry"><code>szdo:WorkIndexEntry</code></a></td></tr>
     <tr><th>Range</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:hasManuscriptWitness</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
     <tr><th>Inverse of</th><td><a href="#relationToWork"><code>szdo:relationToWork</code></a></td></tr>
   </table>
 </div>
@@ -1059,6 +1130,7 @@
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#CollectedWork"><code>szdo:CollectedWork</code></a></td></tr>
     <tr><th>Range</th><td><a href="#WorkIndexEntry"><code>szdo:WorkIndexEntry</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:hasPart</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
     <tr><th>Inverse of</th><td><a href="#isPartOfWork"><code>szdo:isPartOfWork</code></a></td></tr>
   </table>
 </div>
@@ -1068,8 +1140,9 @@
   <div class="entity-labels"><span class="label-de">DE: hat Ort</span> <span class="label-en">EN: has place</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Object Property</td></tr>
-    <tr><th>Domain</th><td><a href="#BiographicalEvent"><code>szdo:BiographicalEvent</code></a></td></tr>
+    <tr><th>Domain</th><td><a href="#Event"><code>szdo:Event</code></a></td></tr>
     <tr><th>Range</th><td><a href="#Place"><code>szdo:Place</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:hasPlace</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="hasPlaceOfOrigin">
@@ -1080,6 +1153,7 @@
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
     <tr><th>Range</th><td><a href="#Place"><code>szdo:Place</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:hasPlaceOfOrigin</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="hasProvenance">
@@ -1090,6 +1164,7 @@
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
     <tr><th>Range</th><td><a href="#ProvenanceEvent"><code>szdo:ProvenanceEvent</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:hasProvenance</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="hasProvenanceFeature">
@@ -1101,6 +1176,7 @@
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
     <tr><th>Range</th><td><a href="#ProvenanceFeatureInstance"><code>szdo:ProvenanceFeatureInstance</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:hasProvenanceFeature</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="hasPublicationPlace">
@@ -1111,6 +1187,7 @@
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#Manifestation"><code>szdo:Manifestation</code></a></td></tr>
     <tr><th>Range</th><td><a href="#Place"><code>szdo:Place</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:hasPublicationPlace</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="hasPublisher">
@@ -1121,6 +1198,7 @@
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#Manifestation"><code>szdo:Manifestation</code></a></td></tr>
     <tr><th>Range</th><td><a href="#Organisation"><code>szdo:Organisation</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:hasPublisher</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="illustrator">
@@ -1131,6 +1209,7 @@
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#Manifestation"><code>szdo:Manifestation</code></a></td></tr>
     <tr><th>Range</th><td><a href="#Agent"><code>szdo:Agent</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><a href="#partyInvolved"><code>szdo:partyInvolved</code></a> , <code>nachlass:illustrator</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="isAdaptationOf">
@@ -1142,6 +1221,19 @@
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#Expression"><code>szdo:Expression</code></a></td></tr>
     <tr><th>Range</th><td><a href="#WorkIndexEntry"><code>szdo:WorkIndexEntry</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:isAdaptationOf</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
+  </table>
+</div>
+<div class="entity-card" id="isEmbodiedIn">
+  <div class="entity-name">szdo:isEmbodiedIn</div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#isEmbodiedIn</div>
+  <div class="entity-labels"><span class="label-de">DE: ist verkörpert in</span> <span class="label-en">EN: is embodied in</span></div>
+  <div class="entity-comment"><span class="de-only">Verbindet eine Werkexpression mit einer Manifestation, die sie verkörpert (IFLA LRM-ER R3).</span> <span class="en-only comment-en">Connects an expression with a manifestation that embodies it (IFLA LRM-ER R3).</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Object Property</td></tr>
+    <tr><th>Domain</th><td><a href="#Expression"><code>szdo:Expression</code></a></td></tr>
+    <tr><th>Range</th><td><a href="#Manifestation"><code>szdo:Manifestation</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:isEmbodiedIn</code> <span class="badge badge-nachlass">nachlass</span> , <code>lrm:R3</code> <span class="badge badge-lrm">LRM</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="isPartOf">
@@ -1153,8 +1245,8 @@
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
     <tr><th>Range</th><td><a href="#Collection"><code>szdo:Collection</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:isPartOf</code> <span class="badge badge-nachlass">nachlass</span> , <code>rico:isOrWasIncludedIn</code> <span class="badge badge-rico">RiC-O</span></td></tr>
     <tr><th>Inverse of</th><td><a href="#containsRecord"><code>szdo:containsRecord</code></a></td></tr>
-    <tr><th>Equivalent to</th><td><code>RiC-O:isOrWasIncludedIn</code> <span class="badge badge-rico">RiC-O</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="isPartOfWork">
@@ -1165,6 +1257,7 @@
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#WorkIndexEntry"><code>szdo:WorkIndexEntry</code></a></td></tr>
     <tr><th>Range</th><td><a href="#CollectedWork"><code>szdo:CollectedWork</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:isPartOfWork</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
     <tr><th>Inverse of</th><td><a href="#hasPart"><code>szdo:hasPart</code></a></td></tr>
   </table>
 </div>
@@ -1176,6 +1269,7 @@
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#Manifestation"><code>szdo:Manifestation</code></a></td></tr>
     <tr><th>Range</th><td><a href="#Manifestation"><code>szdo:Manifestation</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:isReprintOf</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="isSubjectOf">
@@ -1187,6 +1281,7 @@
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#WorkIndexEntry"><code>szdo:WorkIndexEntry</code></a></td></tr>
     <tr><th>Range</th><td><a href="#SecondaryLiterature"><code>szdo:SecondaryLiterature</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:isSubjectOf</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="isTranslationOf">
@@ -1197,6 +1292,19 @@
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#Expression"><code>szdo:Expression</code></a></td></tr>
     <tr><th>Range</th><td><a href="#Expression"><code>szdo:Expression</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:isTranslationOf</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
+  </table>
+</div>
+<div class="entity-card" id="language">
+  <div class="entity-name">szdo:language</div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#language</div>
+  <div class="entity-labels"><span class="label-de">DE: Sprache</span> <span class="label-en">EN: Language</span></div>
+  <div class="entity-comment"><span class="de-only">Sprache des Inhalts als ISO-639-2-Ressource (http://id.loc.gov/vocabulary/iso639-2/...). Für uncodierte Sprachbezeichnungen dient szdo:languageLabel; die produktive GAMS-Projektion nutzt szd:language pragmatisch für beide Formen.</span> <span class="en-only comment-en">Language of the content as an ISO 639-2 resource (http://id.loc.gov/vocabulary/iso639-2/...). Use szdo:languageLabel for uncoded literal fallbacks; the live GAMS projection pragmatically uses szd:language for both.</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Object Property</td></tr>
+    <tr><th>Domain</th><td><code>owl:Thing</code></td></tr>
+    <tr><th>Range</th><td><code>owl:Thing</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:language</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="location">
@@ -1207,18 +1315,20 @@
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
     <tr><th>Range</th><td><a href="#Location"><code>szdo:Location</code></a></td></tr>
-    <tr><th>Equivalent to</th><td><code>RiC-O:hasOrHadHolder</code> <span class="badge badge-rico">RiC-O</span></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:isHeldAt</code> <span class="badge badge-nachlass">nachlass</span> , <code>rico:hasOrHadLocation</code> <span class="badge badge-rico">RiC-O</span></td></tr>
+    <tr><th>See also</th><td><code>rico:hasOrHadHolder</code> <span class="badge badge-rico">RiC-O</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="partyInvolved">
   <div class="entity-name">szdo:partyInvolved</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#partyInvolved</div>
   <div class="entity-labels"><span class="label-de">DE: hat beteiligten Akteur</span> <span class="label-en">EN: has participating agent</span></div>
-  <div class="entity-comment"><span class="de-only">Generische Obereigenschaft für alle Personen/Organisationen, die aktiv an einem Objekt, einer Expression oder einer Manifestation beteiligt sind.</span> <span class="en-only comment-en">Generic superproperty for all persons/organisations actively involved in a record, expression or manifestation.</span></div>
+  <div class="entity-comment"><span class="de-only">Generische Obereigenschaft für alle Personen oder Organisationen, die aktiv an einem Objekt, Werk, einer Expression oder einer Manifestation beteiligt sind.</span> <span class="en-only comment-en">Generic superproperty for all persons or organisations actively involved in a record, work, expression, or manifestation.</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Object Property</td></tr>
-    <tr><th>Domain</th><td><code>rdfs:Resource</code></td></tr>
+    <tr><th>Domain</th><td><code>owl:Thing</code></td></tr>
     <tr><th>Range</th><td><a href="#Agent"><code>szdo:Agent</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:partyInvolved</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="previousOwner">
@@ -1229,15 +1339,7 @@
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#ProvenanceEvent"><code>szdo:ProvenanceEvent</code></a></td></tr>
     <tr><th>Range</th><td><a href="#Agent"><code>szdo:Agent</code></a></td></tr>
-  </table>
-</div>
-<div class="entity-card" id="provenanceCharacteristic">
-  <div class="entity-name">szdo:provenanceCharacteristic</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#provenanceCharacteristic</div>
-  <div class="entity-labels"><span class="label-en">EN: provenanceCharacteristic (GAMS v0.x)</span></div>
-  <div class="entity-comment"><span class="en-only comment-en">Links a book to its aggregated szdo:ProvenanceCharacteristic node.</span></div>
-  <table class="prop-table">
-    <tr><th>Type</th><td>Object Property</td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:previousOwner</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="receiver">
@@ -1246,37 +1348,21 @@
   <div class="entity-labels"><span class="label-de">DE: hat Empfänger</span> <span class="label-en">EN: has receiver</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Object Property</td></tr>
-    <tr><th>Domain</th><td><a href="#BundleOfCorrespondence"><code>szdo:BundleOfCorrespondence</code></a></td></tr>
-    <tr><th>Range</th><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
-  </table>
-</div>
-<div class="entity-card" id="relationTo">
-  <div class="entity-name">szdo:relationTo</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#relationTo</div>
-  <div class="entity-labels"><span class="label-en">EN: relationTo (GAMS v0.x)</span></div>
-  <div class="entity-comment"><span class="en-only comment-en">Generic relation used in the life calendar. v2.0.0 uses specific properties (szdo:concernsPerson, szdo:hasPlace, etc.).</span></div>
-  <table class="prop-table">
-    <tr><th>Type</th><td>Object Property</td></tr>
-  </table>
-</div>
-<div class="entity-card" id="relationToPerson">
-  <div class="entity-name">szdo:relationToPerson</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#relationToPerson</div>
-  <div class="entity-labels"><span class="label-en">EN: relationToPerson (GAMS v0.x)</span></div>
-  <div class="entity-comment"><span class="en-only comment-en">Person named as a subject keyword of an object. Broader than szdo:affectedPerson, which GAMS sets for keywords of the type person_affected.</span></div>
-  <table class="prop-table">
-    <tr><th>Type</th><td>Object Property</td></tr>
+    <tr><th>Domain</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
+    <tr><th>Range</th><td><a href="#Agent"><code>szdo:Agent</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><a href="#partyInvolved"><code>szdo:partyInvolved</code></a> , <code>nachlass:receiver</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="relationToWork">
   <div class="entity-name">szdo:relationToWork</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#relationToWork</div>
-  <div class="entity-labels"><span class="label-de">DE: ist Manifestation von</span> <span class="label-en">EN: is manifestation of</span></div>
+  <div class="entity-labels"><span class="label-de">DE: bezeugt Werk</span> <span class="label-en">EN: witnesses work</span></div>
   <div class="entity-comment"><span class="de-only">Verbindet ein physisches Nachlassobjekt (SZDMSK) mit dem abstrakten Werk (SZDWRK), dessen Textzeuge es ist.</span> <span class="en-only comment-en">Connects a physical estate object (SZDMSK) with the abstract work (SZDWRK) it witnesses.</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
     <tr><th>Range</th><td><a href="#WorkIndexEntry"><code>szdo:WorkIndexEntry</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:isManifestationOf</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
     <tr><th>Inverse of</th><td><a href="#hasManuscriptWitness"><code>szdo:hasManuscriptWitness</code></a></td></tr>
   </table>
 </div>
@@ -1289,6 +1375,7 @@
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
     <tr><th>Range</th><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><a href="#partyInvolved"><code>szdo:partyInvolved</code></a> , <code>nachlass:scribalHand</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="seeAlso">
@@ -1297,9 +1384,10 @@
   <div class="entity-labels"><span class="label-de">DE: siehe auch</span> <span class="label-en">EN: see also</span></div>
   <div class="entity-comment"><span class="de-only">Allgemeine Querverknüpfung zwischen verwandten Ressourcen.</span> <span class="en-only comment-en">General cross-reference between related resources.</span></div>
   <table class="prop-table">
-    <tr><th>Type</th><td>Object Property · Symmetric</td></tr>
-    <tr><th>Domain</th><td><code>rdfs:Resource</code></td></tr>
-    <tr><th>Range</th><td><code>rdfs:Resource</code></td></tr>
+    <tr><th>Type</th><td>Object Property, Symmetric</td></tr>
+    <tr><th>Domain</th><td><code>owl:Thing</code></td></tr>
+    <tr><th>Range</th><td><code>owl:Thing</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:seeAlso</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="sender">
@@ -1308,8 +1396,9 @@
   <div class="entity-labels"><span class="label-de">DE: hat Absender</span> <span class="label-en">EN: has sender</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Object Property</td></tr>
-    <tr><th>Domain</th><td><a href="#BundleOfCorrespondence"><code>szdo:BundleOfCorrespondence</code></a></td></tr>
-    <tr><th>Range</th><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
+    <tr><th>Domain</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
+    <tr><th>Range</th><td><a href="#Agent"><code>szdo:Agent</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><a href="#partyInvolved"><code>szdo:partyInvolved</code></a> , <code>nachlass:sender</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="subsequentOwner">
@@ -1320,6 +1409,7 @@
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#ProvenanceEvent"><code>szdo:ProvenanceEvent</code></a></td></tr>
     <tr><th>Range</th><td><a href="#Agent"><code>szdo:Agent</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:subsequentOwner</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="translator">
@@ -1329,8 +1419,9 @@
   <div class="entity-comment"><span class="de-only">Übersetzer (Person oder Organisation) einer Expression oder Manifestation.</span> <span class="en-only comment-en">Translator (person or organisation) of an expression or manifestation.</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Object Property</td></tr>
-    <tr><th>Domain</th><td><code>rdfs:Resource</code></td></tr>
+    <tr><th>Domain</th><td><code>owl:Thing</code></td></tr>
     <tr><th>Range</th><td><a href="#Agent"><code>szdo:Agent</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><a href="#partyInvolved"><code>szdo:partyInvolved</code></a> , <code>nachlass:translator</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="writerAfterword">
@@ -1340,7 +1431,8 @@
   <table class="prop-table">
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#Manifestation"><code>szdo:Manifestation</code></a></td></tr>
-    <tr><th>Range</th><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
+    <tr><th>Range</th><td><a href="#Agent"><code>szdo:Agent</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><a href="#partyInvolved"><code>szdo:partyInvolved</code></a> , <code>nachlass:writerAfterword</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="writerForeword">
@@ -1350,28 +1442,11 @@
   <table class="prop-table">
     <tr><th>Type</th><td>Object Property</td></tr>
     <tr><th>Domain</th><td><a href="#Manifestation"><code>szdo:Manifestation</code></a></td></tr>
-    <tr><th>Range</th><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
+    <tr><th>Range</th><td><a href="#Agent"><code>szdo:Agent</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><a href="#partyInvolved"><code>szdo:partyInvolved</code></a> , <code>nachlass:writerForeword</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
   <h2 id="datatype-properties">Datatype Properties</h2>
-<div class="entity-card" id="acquired">
-  <div class="entity-name">szdo:acquired</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#acquired</div>
-  <div class="entity-labels"><span class="label-en">EN: acquired (GAMS v0.x)</span></div>
-  <div class="entity-comment"><span class="en-only comment-en">Free-text acquisition note. v2.0.0 models acquisitions as szdo:ProvenanceEvent.</span></div>
-  <table class="prop-table">
-    <tr><th>Type</th><td>Datatype Property</td></tr>
-  </table>
-</div>
-<div class="entity-card" id="additionalMaterial">
-  <div class="entity-name">szdo:additionalMaterial</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#additionalMaterial</div>
-  <div class="entity-labels"><span class="label-en">EN: additionalMaterial (GAMS v0.x)</span></div>
-  <div class="entity-comment"><span class="en-only comment-en">Free-text description of additional material. No direct v2.0.0 equivalent.</span></div>
-  <table class="prop-table">
-    <tr><th>Type</th><td>Datatype Property</td></tr>
-  </table>
-</div>
 <div class="entity-card" id="binding">
   <div class="entity-name">szdo:binding</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#binding</div>
@@ -1379,7 +1454,8 @@
   <table class="prop-table">
     <tr><th>Type</th><td>Datatype Property</td></tr>
     <tr><th>Domain</th><td><a href="#Book"><code>szdo:Book</code></a></td></tr>
-    <tr><th>Range</th><td><code>rdf:langString</code></td></tr>
+    <tr><th>Range</th><td><code>rdfs:Literal</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:binding</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="birth">
@@ -1389,7 +1465,8 @@
   <table class="prop-table">
     <tr><th>Type</th><td>Datatype Property</td></tr>
     <tr><th>Domain</th><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
-    <tr><th>Range</th><td><code>xsd:date</code></td></tr>
+    <tr><th>Range</th><td><code>rdfs:Literal</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:dateOfBirth</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="category">
@@ -1399,6 +1476,7 @@
   <table class="prop-table">
     <tr><th>Type</th><td>Datatype Property</td></tr>
     <tr><th>Range</th><td><code>xsd:string</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:category</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="certainty">
@@ -1409,16 +1487,7 @@
   <table class="prop-table">
     <tr><th>Type</th><td>Datatype Property</td></tr>
     <tr><th>Range</th><td><code>xsd:string</code></td></tr>
-  </table>
-</div>
-<div class="entity-card" id="content">
-  <div class="entity-name">szdo:content</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#content</div>
-  <div class="entity-labels"><span class="label-en">EN: content (GAMS v0.x)</span></div>
-  <div class="entity-comment"><span class="en-only comment-en">Event description in the life calendar.</span></div>
-  <table class="prop-table">
-    <tr><th>Type</th><td>Datatype Property</td></tr>
-    <tr><th>Equivalent to</th><td><a href="#description"><code>szdo:description</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:certainty</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="dateOfCreation">
@@ -1427,18 +1496,21 @@
   <div class="entity-labels"><span class="label-de">DE: Entstehungsdatum</span> <span class="label-en">EN: Date of Creation</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Datatype Property</td></tr>
-    <tr><th>Domain</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
-    <tr><th>Range</th><td><code>xsd:string</code></td></tr>
+    <tr><th>Domain</th><td><code>owl:Thing</code></td></tr>
+    <tr><th>Range</th><td><code>rdfs:Literal</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:dateOfCreation</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="dateOfPublication">
   <div class="entity-name">szdo:dateOfPublication</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#dateOfPublication</div>
   <div class="entity-labels"><span class="label-de">DE: Publikationsdatum</span> <span class="label-en">EN: Publication Date</span></div>
+  <div class="entity-comment"><span class="de-only">Publikationsjahr oder ISO-8601-Datum (bevorzugt YYYY).</span> <span class="en-only comment-en">Publication year or ISO 8601 date (preferably YYYY).</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Datatype Property</td></tr>
     <tr><th>Domain</th><td><a href="#Manifestation"><code>szdo:Manifestation</code></a></td></tr>
-    <tr><th>Range</th><td><code>xsd:gYear</code></td></tr>
+    <tr><th>Range</th><td><code>rdfs:Literal</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:dateOfPublication</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="death">
@@ -1448,17 +1520,8 @@
   <table class="prop-table">
     <tr><th>Type</th><td>Datatype Property</td></tr>
     <tr><th>Domain</th><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
-    <tr><th>Range</th><td><code>xsd:date</code></td></tr>
-  </table>
-</div>
-<div class="entity-card" id="desc">
-  <div class="entity-name">szdo:desc</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#desc</div>
-  <div class="entity-labels"><span class="label-en">EN: desc (GAMS v0.x)</span></div>
-  <div class="entity-comment"><span class="en-only comment-en">Description of a content relation.</span></div>
-  <table class="prop-table">
-    <tr><th>Type</th><td>Datatype Property</td></tr>
-    <tr><th>Equivalent to</th><td><a href="#description"><code>szdo:description</code></a></td></tr>
+    <tr><th>Range</th><td><code>rdfs:Literal</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:dateOfDeath</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="description">
@@ -1467,24 +1530,8 @@
   <div class="entity-labels"><span class="label-de">DE: Beschreibung</span> <span class="label-en">EN: Description</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Datatype Property</td></tr>
-    <tr><th>Range</th><td><code>rdf:langString</code></td></tr>
-  </table>
-</div>
-<div class="entity-card" id="edition">
-  <div class="entity-name">szdo:edition</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#edition</div>
-  <div class="entity-labels"><span class="label-en">EN: edition (GAMS v0.x)</span></div>
-  <table class="prop-table">
-    <tr><th>Type</th><td>Datatype Property</td></tr>
-  </table>
-</div>
-<div class="entity-card" id="facsimile">
-  <div class="entity-name">szdo:facsimile</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#facsimile</div>
-  <div class="entity-labels"><span class="label-en">EN: facsimile (GAMS v0.x)</span></div>
-  <div class="entity-comment"><span class="en-only comment-en">GAMS PID of the digital facsimile as a literal. v2.0.0 uses szdo:hasDigitalObject with szdo:METSObject.</span></div>
-  <table class="prop-table">
-    <tr><th>Type</th><td>Datatype Property</td></tr>
+    <tr><th>Range</th><td><code>rdfs:Literal</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:description</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="forename">
@@ -1495,6 +1542,7 @@
     <tr><th>Type</th><td>Datatype Property</td></tr>
     <tr><th>Domain</th><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
     <tr><th>Range</th><td><code>xsd:string</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:forename</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="format">
@@ -1506,6 +1554,7 @@
     <tr><th>Type</th><td>Datatype Property</td></tr>
     <tr><th>Domain</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
     <tr><th>Range</th><td><code>xsd:string</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:format</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="gamsIdentifier">
@@ -1521,19 +1570,11 @@
 <div class="entity-card" id="geonamesIdentifier">
   <div class="entity-name">szdo:geonamesIdentifier</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#geonamesIdentifier</div>
-  <div class="entity-labels"><span class="label-de">DE: Geonames-Identifikator</span> <span class="label-en">EN: Geonames Identifier</span></div>
+  <div class="entity-labels"><span class="label-de">DE: GeoNames-Identifikator</span> <span class="label-en">EN: GeoNames Identifier</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Datatype Property</td></tr>
     <tr><th>Range</th><td><code>xsd:anyURI</code></td></tr>
-  </table>
-</div>
-<div class="entity-card" id="gnd">
-  <div class="entity-name">szdo:gnd</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#gnd</div>
-  <div class="entity-labels"><span class="label-en">EN: gnd (GAMS v0.x)</span></div>
-  <table class="prop-table">
-    <tr><th>Type</th><td>Datatype Property</td></tr>
-    <tr><th>Equivalent to</th><td><a href="#gndIdentifier"><code>szdo:gndIdentifier</code></a></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:geonamesIdentifier</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="gndIdentifier">
@@ -1544,15 +1585,7 @@
   <table class="prop-table">
     <tr><th>Type</th><td>Datatype Property</td></tr>
     <tr><th>Range</th><td><code>xsd:anyURI</code></td></tr>
-  </table>
-</div>
-<div class="entity-card" id="head">
-  <div class="entity-name">szdo:head</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#head</div>
-  <div class="entity-labels"><span class="label-en">EN: head (GAMS v0.x)</span></div>
-  <div class="entity-comment"><span class="en-only comment-en">Event heading in the life calendar. v2.0.0 uses szdo:description.</span></div>
-  <table class="prop-table">
-    <tr><th>Type</th><td>Datatype Property</td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:gndIdentifier</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="identifyingInscription">
@@ -1563,7 +1596,8 @@
   <table class="prop-table">
     <tr><th>Type</th><td>Datatype Property</td></tr>
     <tr><th>Domain</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
-    <tr><th>Range</th><td><code>rdf:langString</code></td></tr>
+    <tr><th>Range</th><td><code>rdfs:Literal</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:identifyingInscription</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="incipit">
@@ -1574,6 +1608,18 @@
   <table class="prop-table">
     <tr><th>Type</th><td>Datatype Property</td></tr>
     <tr><th>Range</th><td><code>xsd:string</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:incipit</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
+  </table>
+</div>
+<div class="entity-card" id="languageLabel">
+  <div class="entity-name">szdo:languageLabel</div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#languageLabel</div>
+  <div class="entity-labels"><span class="label-de">DE: Sprachbezeichnung</span> <span class="label-en">EN: Language Label</span></div>
+  <div class="entity-comment"><span class="de-only">Sprachbezeichnung als Textliteral, wenn kein ISO-639-2-Code existiert (z.B. Serbo-Croatian).</span> <span class="en-only comment-en">Language name as a text literal when no ISO 639-2 code exists (e.g. Serbo-Croatian).</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Datatype Property</td></tr>
+    <tr><th>Range</th><td><code>rdfs:Literal</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:languageLabel</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="leafCount">
@@ -1584,15 +1630,19 @@
     <tr><th>Type</th><td>Datatype Property</td></tr>
     <tr><th>Domain</th><td><a href="#Extent"><code>szdo:Extent</code></a></td></tr>
     <tr><th>Range</th><td><code>xsd:integer</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:leafCount</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="name">
   <div class="entity-name">szdo:name</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#name</div>
-  <div class="entity-labels"><span class="label-en">EN: name (GAMS v0.x)</span></div>
-  <div class="entity-comment"><span class="en-only comment-en">Name of a person or location. v2.0.0 uses szdo:forename and szdo:surname for persons.</span></div>
+  <div class="entity-labels"><span class="label-de">DE: Name</span> <span class="label-en">EN: Name</span></div>
+  <div class="entity-comment"><span class="de-only">Anzeige- oder Vollname einer Organisation (SZDORG), eines Standorts (SZDSTA) oder eines nicht in Vor- und Nachname zerlegten Akteurs (z.B. Klawiter-Beteiligte).</span> <span class="en-only comment-en">Display or full name of an organisation (SZDORG), repository (SZDSTA), or unparsed agent (e.g. Klawiter contributor blank nodes).</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Datatype Property</td></tr>
+    <tr><th>Domain</th><td><code>owl:Thing</code></td></tr>
+    <tr><th>Range</th><td><code>rdfs:Literal</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:name</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="nameVariant">
@@ -1604,6 +1654,7 @@
     <tr><th>Type</th><td>Datatype Property</td></tr>
     <tr><th>Domain</th><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
     <tr><th>Range</th><td><code>xsd:string</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:nameVariant</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="notAfter">
@@ -1613,7 +1664,8 @@
   <div class="entity-comment"><span class="de-only">Spätestmögliches Datum (TEI @notAfter).</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Datatype Property</td></tr>
-    <tr><th>Range</th><td><code>xsd:date</code></td></tr>
+    <tr><th>Range</th><td><code>rdfs:Literal</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:notAfter</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="notBefore">
@@ -1623,7 +1675,8 @@
   <div class="entity-comment"><span class="de-only">Frühestmögliches Datum (TEI @notBefore).</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Datatype Property</td></tr>
-    <tr><th>Range</th><td><code>xsd:date</code></td></tr>
+    <tr><th>Range</th><td><code>rdfs:Literal</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:notBefore</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="note">
@@ -1632,7 +1685,8 @@
   <div class="entity-labels"><span class="label-de">DE: Anmerkung</span> <span class="label-en">EN: Note</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Datatype Property</td></tr>
-    <tr><th>Range</th><td><code>rdf:langString</code></td></tr>
+    <tr><th>Range</th><td><code>rdfs:Literal</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:note</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="objectType">
@@ -1643,17 +1697,8 @@
   <table class="prop-table">
     <tr><th>Type</th><td>Datatype Property</td></tr>
     <tr><th>Domain</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
-    <tr><th>Range</th><td><code>rdf:langString</code></td></tr>
-  </table>
-</div>
-<div class="entity-card" id="objecttyp">
-  <div class="entity-name">szdo:objecttyp</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#objecttyp</div>
-  <div class="entity-labels"><span class="label-en">EN: objecttyp (GAMS v0.x)</span></div>
-  <div class="entity-comment"><span class="en-only comment-en">GAMS spelling of szdo:objectType.</span></div>
-  <table class="prop-table">
-    <tr><th>Type</th><td>Datatype Property</td></tr>
-    <tr><th>Equivalent to</th><td><a href="#objectType"><code>szdo:objectType</code></a></td></tr>
+    <tr><th>Range</th><td><code>rdfs:Literal</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:objectType</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="originaltitle">
@@ -1662,7 +1707,8 @@
   <div class="entity-labels"><span class="label-de">DE: Originaltitel</span> <span class="label-en">EN: Original Title</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Datatype Property</td></tr>
-    <tr><th>Range</th><td><code>rdf:langString</code></td></tr>
+    <tr><th>Range</th><td><code>rdfs:Literal</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:originalTitle</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="page">
@@ -1673,6 +1719,7 @@
     <tr><th>Type</th><td>Datatype Property</td></tr>
     <tr><th>Domain</th><td><a href="#Extent"><code>szdo:Extent</code></a></td></tr>
     <tr><th>Range</th><td><code>xsd:integer</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:pageCount</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="piecesOfCorrespondence">
@@ -1684,76 +1731,7 @@
     <tr><th>Type</th><td>Datatype Property</td></tr>
     <tr><th>Domain</th><td><a href="#Extent"><code>szdo:Extent</code></a></td></tr>
     <tr><th>Range</th><td><code>xsd:integer</code></td></tr>
-  </table>
-</div>
-<div class="entity-card" id="piecesOfEnclosures">
-  <div class="entity-name">szdo:piecesOfEnclosures</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#piecesOfEnclosures</div>
-  <div class="entity-labels"><span class="label-en">EN: piecesOfEnclosures (GAMS v0.x)</span></div>
-  <table class="prop-table">
-    <tr><th>Type</th><td>Datatype Property</td></tr>
-  </table>
-</div>
-<div class="entity-card" id="provenance">
-  <div class="entity-name">szdo:provenance</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#provenance</div>
-  <div class="entity-labels"><span class="label-en">EN: provenance (GAMS v0.x)</span></div>
-  <div class="entity-comment"><span class="en-only comment-en">Free-text provenance note. v2.0.0 uses szdo:hasProvenance with szdo:ProvenanceEvent.</span></div>
-  <table class="prop-table">
-    <tr><th>Type</th><td>Datatype Property</td></tr>
-  </table>
-</div>
-<div class="entity-card" id="pubDate">
-  <div class="entity-name">szdo:pubDate</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#pubDate</div>
-  <div class="entity-labels"><span class="label-en">EN: pubDate (GAMS v0.x)</span></div>
-  <table class="prop-table">
-    <tr><th>Type</th><td>Datatype Property</td></tr>
-    <tr><th>Equivalent to</th><td><a href="#dateOfPublication"><code>szdo:dateOfPublication</code></a></td></tr>
-  </table>
-</div>
-<div class="entity-card" id="pubPlace">
-  <div class="entity-name">szdo:pubPlace</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#pubPlace</div>
-  <div class="entity-labels"><span class="label-en">EN: pubPlace (GAMS v0.x)</span></div>
-  <div class="entity-comment"><span class="en-only comment-en">Place of publication as a literal. v2.0.0 links the place with the object property szdo:hasPublicationPlace.</span></div>
-  <table class="prop-table">
-    <tr><th>Type</th><td>Datatype Property</td></tr>
-  </table>
-</div>
-<div class="entity-card" id="publisher">
-  <div class="entity-name">szdo:publisher</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#publisher</div>
-  <div class="entity-labels"><span class="label-en">EN: publisher (GAMS v0.x)</span></div>
-  <div class="entity-comment"><span class="en-only comment-en">Publisher as a literal. v2.0.0 links the organisation with the object property szdo:hasPublisher.</span></div>
-  <table class="prop-table">
-    <tr><th>Type</th><td>Datatype Property</td></tr>
-  </table>
-</div>
-<div class="entity-card" id="secretarialHand">
-  <div class="entity-name">szdo:secretarialHand</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#secretarialHand</div>
-  <div class="entity-labels"><span class="label-en">EN: secretarialHand (GAMS v0.x)</span></div>
-  <div class="entity-comment"><span class="en-only comment-en">Scribal hand as a literal. v2.0.0 links the person with the object property szdo:scribalHand.</span></div>
-  <table class="prop-table">
-    <tr><th>Type</th><td>Datatype Property</td></tr>
-  </table>
-</div>
-<div class="entity-card" id="series">
-  <div class="entity-name">szdo:series</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#series</div>
-  <div class="entity-labels"><span class="label-en">EN: series (GAMS v0.x)</span></div>
-  <table class="prop-table">
-    <tr><th>Type</th><td>Datatype Property</td></tr>
-  </table>
-</div>
-<div class="entity-card" id="settlement">
-  <div class="entity-name">szdo:settlement</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#settlement</div>
-  <div class="entity-labels"><span class="label-en">EN: settlement (GAMS v0.x)</span></div>
-  <div class="entity-comment"><span class="en-only comment-en">City name on a location. v2.0.0 models it with szdo:GeographicalPlace.</span></div>
-  <table class="prop-table">
-    <tr><th>Type</th><td>Datatype Property</td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:pieceCount</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="signature">
@@ -1765,15 +1743,7 @@
     <tr><th>Type</th><td>Datatype Property</td></tr>
     <tr><th>Domain</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
     <tr><th>Range</th><td><code>xsd:string</code></td></tr>
-  </table>
-</div>
-<div class="entity-card" id="stamp">
-  <div class="entity-name">szdo:stamp</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#stamp</div>
-  <div class="entity-labels"><span class="label-en">EN: stamp (GAMS v0.x)</span></div>
-  <div class="entity-comment"><span class="en-only comment-en">Stamp description on a library book. v2.0.0 uses szdo:hasProvenanceFeature with the concept szdg:Stamp.</span></div>
-  <table class="prop-table">
-    <tr><th>Type</th><td>Datatype Property</td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:shelfmark</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="summary">
@@ -1782,7 +1752,8 @@
   <div class="entity-labels"><span class="label-de">DE: Zusammenfassung</span> <span class="label-en">EN: Summary</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Datatype Property</td></tr>
-    <tr><th>Range</th><td><code>rdf:langString</code></td></tr>
+    <tr><th>Range</th><td><code>rdfs:Literal</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:summary</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="surname">
@@ -1793,15 +1764,7 @@
     <tr><th>Type</th><td>Datatype Property</td></tr>
     <tr><th>Domain</th><td><a href="#Person"><code>szdo:Person</code></a></td></tr>
     <tr><th>Range</th><td><code>xsd:string</code></td></tr>
-  </table>
-</div>
-<div class="entity-card" id="text">
-  <div class="entity-name">szdo:text</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#text</div>
-  <div class="entity-labels"><span class="label-en">EN: text (GAMS v0.x)</span></div>
-  <div class="entity-comment"><span class="en-only comment-en">Generic text container for extent statements, dates and free text. No single v2.0.0 equivalent.</span></div>
-  <table class="prop-table">
-    <tr><th>Type</th><td>Datatype Property</td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:surname</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="timePeriod">
@@ -1822,6 +1785,7 @@
   <table class="prop-table">
     <tr><th>Type</th><td>Datatype Property</td></tr>
     <tr><th>Range</th><td><code>rdfs:Literal</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:title</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="viafIdentifier">
@@ -1831,24 +1795,18 @@
   <table class="prop-table">
     <tr><th>Type</th><td>Datatype Property</td></tr>
     <tr><th>Range</th><td><code>xsd:anyURI</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:viafIdentifier</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="when">
   <div class="entity-name">szdo:when</div>
   <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#when</div>
   <div class="entity-labels"><span class="label-de">DE: Datum</span> <span class="label-en">EN: Date</span></div>
+  <div class="entity-comment"><span class="de-only">ISO-8601-Datum (YYYY, YYYY-MM oder YYYY-MM-DD).</span> <span class="en-only comment-en">ISO 8601 date (YYYY, YYYY-MM, or YYYY-MM-DD).</span></div>
   <table class="prop-table">
     <tr><th>Type</th><td>Datatype Property</td></tr>
-    <tr><th>Range</th><td><code>xsd:date</code></td></tr>
-  </table>
-</div>
-<div class="entity-card" id="wikidata">
-  <div class="entity-name">szdo:wikidata</div>
-  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#wikidata</div>
-  <div class="entity-labels"><span class="label-en">EN: wikidata (GAMS v0.x)</span></div>
-  <table class="prop-table">
-    <tr><th>Type</th><td>Datatype Property</td></tr>
-    <tr><th>Equivalent to</th><td><a href="#wikidataIdentifier"><code>szdo:wikidataIdentifier</code></a></td></tr>
+    <tr><th>Range</th><td><code>rdfs:Literal</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:date</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="wikidataIdentifier">
@@ -1858,6 +1816,7 @@
   <table class="prop-table">
     <tr><th>Type</th><td>Datatype Property</td></tr>
     <tr><th>Range</th><td><code>xsd:anyURI</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:wikidataIdentifier</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="writingInstrument">
@@ -1868,7 +1827,8 @@
   <table class="prop-table">
     <tr><th>Type</th><td>Datatype Property</td></tr>
     <tr><th>Domain</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
-    <tr><th>Range</th><td><code>rdf:langString</code></td></tr>
+    <tr><th>Range</th><td><code>rdfs:Literal</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:writingInstrument</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
   </table>
 </div>
 <div class="entity-card" id="writingMaterial">
@@ -1879,7 +1839,260 @@
   <table class="prop-table">
     <tr><th>Type</th><td>Datatype Property</td></tr>
     <tr><th>Domain</th><td><a href="#Record"><code>szdo:Record</code></a></td></tr>
-    <tr><th>Range</th><td><code>rdf:langString</code></td></tr>
+    <tr><th>Range</th><td><code>rdfs:Literal</code></td></tr>
+    <tr><th>Subproperty of</th><td><code>nachlass:writingMaterial</code> <span class="badge badge-nachlass">nachlass</span></td></tr>
+  </table>
+</div>
+  <h2 id="annotation-properties">Annotation Properties</h2>
+<div class="entity-card" id="correspondsToPID">
+  <div class="entity-name">szdo:correspondsToPID</div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#correspondsToPID</div>
+  <div class="entity-labels"><span class="label-de">DE: entspricht PID</span> <span class="label-en">EN: corresponds to PID</span></div>
+  <div class="entity-comment"><span class="de-only">GAMS Collection-PID, dem diese Klasse entspricht.</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Annotation Property</td></tr>
+  </table>
+</div>
+  <h2 id="legacy-gams"><span class="de-only">Veraltete GAMS-Terme (v0.x, Deprecated)</span><span class="en-only">Legacy GAMS Terms (v0.x, Deprecated)</span></h2>
+<div class="entity-card" id="acquired">
+  <div class="entity-name">szdo:acquired <span class="badge badge-dc">Deprecated</span></div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#acquired</div>
+  <div class="entity-labels"><span class="label-en">EN: acquired (GAMS v0.x)</span></div>
+  <div class="entity-comment"><span class="en-only comment-en">Free-text acquisition note. Canonical modelling uses szdo:ProvenanceEvent.</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Datatype Property</td></tr>
+    <tr><th>See also</th><td><a href="#hasProvenance"><code>szdo:hasProvenance</code></a></td></tr>
+  </table>
+</div>
+<div class="entity-card" id="additionalMaterial">
+  <div class="entity-name">szdo:additionalMaterial <span class="badge badge-dc">Deprecated</span></div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#additionalMaterial</div>
+  <div class="entity-labels"><span class="label-en">EN: additionalMaterial (GAMS v0.x)</span></div>
+  <div class="entity-comment"><span class="en-only comment-en">Free-text description of additional material. No direct canonical equivalent.</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Datatype Property</td></tr>
+  </table>
+</div>
+<div class="entity-card" id="content">
+  <div class="entity-name">szdo:content <span class="badge badge-dc">Deprecated</span></div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#content</div>
+  <div class="entity-labels"><span class="label-en">EN: content (GAMS v0.x)</span></div>
+  <div class="entity-comment"><span class="en-only comment-en">Event description in the life calendar.</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Datatype Property</td></tr>
+    <tr><th>Equivalent to</th><td><a href="#description"><code>szdo:description</code></a></td></tr>
+  </table>
+</div>
+<div class="entity-card" id="desc">
+  <div class="entity-name">szdo:desc <span class="badge badge-dc">Deprecated</span></div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#desc</div>
+  <div class="entity-labels"><span class="label-en">EN: desc (GAMS v0.x)</span></div>
+  <div class="entity-comment"><span class="en-only comment-en">Description of a content relation.</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Datatype Property</td></tr>
+    <tr><th>Equivalent to</th><td><a href="#description"><code>szdo:description</code></a></td></tr>
+  </table>
+</div>
+<div class="entity-card" id="edition">
+  <div class="entity-name">szdo:edition <span class="badge badge-dc">Deprecated</span></div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#edition</div>
+  <div class="entity-labels"><span class="label-en">EN: edition (GAMS v0.x)</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Datatype Property</td></tr>
+  </table>
+</div>
+<div class="entity-card" id="facsimile">
+  <div class="entity-name">szdo:facsimile <span class="badge badge-dc">Deprecated</span></div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#facsimile</div>
+  <div class="entity-labels"><span class="label-en">EN: facsimile (GAMS v0.x)</span></div>
+  <div class="entity-comment"><span class="en-only comment-en">GAMS PID of the digital facsimile as a literal. Canonical modelling uses szdo:hasDigitalObject with szdo:METSObject.</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Datatype Property</td></tr>
+    <tr><th>See also</th><td><a href="#hasDigitalObject"><code>szdo:hasDigitalObject</code></a></td></tr>
+  </table>
+</div>
+<div class="entity-card" id="glossar">
+  <div class="entity-name">szdo:glossar <span class="badge badge-dc">Deprecated</span></div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#glossar</div>
+  <div class="entity-labels"><span class="label-en">EN: glossar (GAMS v0.x)</span></div>
+  <div class="entity-comment"><span class="en-only comment-en">Links to a szdg: SKOS concept. Canonical modelling uses szdo:hasFeatureType for provenance features or direct SKOS references.</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Object Property</td></tr>
+  </table>
+</div>
+<div class="entity-card" id="gnd">
+  <div class="entity-name">szdo:gnd <span class="badge badge-dc">Deprecated</span></div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#gnd</div>
+  <div class="entity-labels"><span class="label-en">EN: gnd (GAMS v0.x)</span></div>
+  <div class="entity-comment"><span class="en-only comment-en">GAMS v0.x object property emitted with rdf:resource for GND URIs. Canonical modelling uses szdo:gndIdentifier (xsd:anyURI).</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Object Property</td></tr>
+    <tr><th>See also</th><td><a href="#gndIdentifier"><code>szdo:gndIdentifier</code></a></td></tr>
+  </table>
+</div>
+<div class="entity-card" id="hasContentRelation">
+  <div class="entity-name">szdo:hasContentRelation <span class="badge badge-dc">Deprecated</span></div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#hasContentRelation</div>
+  <div class="entity-labels"><span class="label-en">EN: hasContentRelation (GAMS v0.x)</span></div>
+  <div class="entity-comment"><span class="en-only comment-en">Content-based relation between objects. Canonical modelling uses szdo:seeAlso.</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Object Property</td></tr>
+    <tr><th>See also</th><td><a href="#seeAlso"><code>szdo:seeAlso</code></a></td></tr>
+  </table>
+</div>
+<div class="entity-card" id="head">
+  <div class="entity-name">szdo:head <span class="badge badge-dc">Deprecated</span></div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#head</div>
+  <div class="entity-labels"><span class="label-en">EN: head (GAMS v0.x)</span></div>
+  <div class="entity-comment"><span class="en-only comment-en">Event heading in the life calendar. Canonical modelling uses szdo:description.</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Datatype Property</td></tr>
+    <tr><th>See also</th><td><a href="#description"><code>szdo:description</code></a></td></tr>
+  </table>
+</div>
+<div class="entity-card" id="objecttyp">
+  <div class="entity-name">szdo:objecttyp <span class="badge badge-dc">Deprecated</span></div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#objecttyp</div>
+  <div class="entity-labels"><span class="label-en">EN: objecttyp (GAMS v0.x)</span></div>
+  <div class="entity-comment"><span class="en-only comment-en">GAMS spelling of szdo:objectType.</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Datatype Property</td></tr>
+    <tr><th>Equivalent to</th><td><a href="#objectType"><code>szdo:objectType</code></a></td></tr>
+  </table>
+</div>
+<div class="entity-card" id="piecesOfEnclosures">
+  <div class="entity-name">szdo:piecesOfEnclosures <span class="badge badge-dc">Deprecated</span></div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#piecesOfEnclosures</div>
+  <div class="entity-labels"><span class="label-en">EN: piecesOfEnclosures (GAMS v0.x)</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Datatype Property</td></tr>
+  </table>
+</div>
+<div class="entity-card" id="provenance">
+  <div class="entity-name">szdo:provenance <span class="badge badge-dc">Deprecated</span></div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#provenance</div>
+  <div class="entity-labels"><span class="label-en">EN: provenance (GAMS v0.x)</span></div>
+  <div class="entity-comment"><span class="en-only comment-en">Free-text provenance note. Canonical modelling uses szdo:hasProvenance with szdo:ProvenanceEvent.</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Datatype Property</td></tr>
+    <tr><th>See also</th><td><a href="#hasProvenance"><code>szdo:hasProvenance</code></a></td></tr>
+  </table>
+</div>
+<div class="entity-card" id="provenanceCharacteristic">
+  <div class="entity-name">szdo:provenanceCharacteristic <span class="badge badge-dc">Deprecated</span></div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#provenanceCharacteristic</div>
+  <div class="entity-labels"><span class="label-en">EN: provenanceCharacteristic (GAMS v0.x)</span></div>
+  <div class="entity-comment"><span class="en-only comment-en">Links a book to its aggregated szdo:ProvenanceCharacteristic node.</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Object Property</td></tr>
+    <tr><th>See also</th><td><a href="#hasProvenanceFeature"><code>szdo:hasProvenanceFeature</code></a></td></tr>
+  </table>
+</div>
+<div class="entity-card" id="pubDate">
+  <div class="entity-name">szdo:pubDate <span class="badge badge-dc">Deprecated</span></div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#pubDate</div>
+  <div class="entity-labels"><span class="label-en">EN: pubDate (GAMS v0.x)</span></div>
+  <div class="entity-comment"><span class="en-only comment-en">GAMS v0.x object property nesting a publication-date statement resource in SZDBIB. Canonical modelling uses datatype property szdo:dateOfPublication.</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Object Property</td></tr>
+    <tr><th>See also</th><td><a href="#dateOfPublication"><code>szdo:dateOfPublication</code></a></td></tr>
+  </table>
+</div>
+<div class="entity-card" id="pubPlace">
+  <div class="entity-name">szdo:pubPlace <span class="badge badge-dc">Deprecated</span></div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#pubPlace</div>
+  <div class="entity-labels"><span class="label-en">EN: pubPlace (GAMS v0.x)</span></div>
+  <div class="entity-comment"><span class="en-only comment-en">Place of publication as a literal. Canonical modelling links the place with the object property szdo:hasPublicationPlace.</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Datatype Property</td></tr>
+    <tr><th>See also</th><td><a href="#hasPublicationPlace"><code>szdo:hasPublicationPlace</code></a></td></tr>
+  </table>
+</div>
+<div class="entity-card" id="publisher">
+  <div class="entity-name">szdo:publisher <span class="badge badge-dc">Deprecated</span></div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#publisher</div>
+  <div class="entity-labels"><span class="label-en">EN: publisher (GAMS v0.x)</span></div>
+  <div class="entity-comment"><span class="en-only comment-en">Publisher as a literal. Canonical modelling links the organisation with the object property szdo:hasPublisher.</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Datatype Property</td></tr>
+    <tr><th>See also</th><td><a href="#hasPublisher"><code>szdo:hasPublisher</code></a></td></tr>
+  </table>
+</div>
+<div class="entity-card" id="relationTo">
+  <div class="entity-name">szdo:relationTo <span class="badge badge-dc">Deprecated</span></div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#relationTo</div>
+  <div class="entity-labels"><span class="label-en">EN: relationTo (GAMS v0.x)</span></div>
+  <div class="entity-comment"><span class="en-only comment-en">Generic relation used in the life calendar. Canonical modelling uses specific properties (szdo:concernsPerson, szdo:hasPlace, etc.).</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Object Property</td></tr>
+  </table>
+</div>
+<div class="entity-card" id="relationToPerson">
+  <div class="entity-name">szdo:relationToPerson <span class="badge badge-dc">Deprecated</span></div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#relationToPerson</div>
+  <div class="entity-labels"><span class="label-en">EN: relationToPerson (GAMS v0.x)</span></div>
+  <div class="entity-comment"><span class="en-only comment-en">Person named as a subject keyword of an object. Broader than szdo:affectedPerson, which GAMS sets for keywords of the type person_affected.</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Object Property</td></tr>
+    <tr><th>Subproperty of</th><td><code>rico:hasOrHadSubject</code> <span class="badge badge-rico">RiC-O</span></td></tr>
+    <tr><th>See also</th><td><a href="#affectedPerson"><code>szdo:affectedPerson</code></a></td></tr>
+  </table>
+</div>
+<div class="entity-card" id="secretarialHand">
+  <div class="entity-name">szdo:secretarialHand <span class="badge badge-dc">Deprecated</span></div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#secretarialHand</div>
+  <div class="entity-labels"><span class="label-en">EN: secretarialHand (GAMS v0.x)</span></div>
+  <div class="entity-comment"><span class="en-only comment-en">Scribal hand as a literal. Canonical modelling links the person with the object property szdo:scribalHand.</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Datatype Property</td></tr>
+    <tr><th>See also</th><td><a href="#scribalHand"><code>szdo:scribalHand</code></a></td></tr>
+  </table>
+</div>
+<div class="entity-card" id="series">
+  <div class="entity-name">szdo:series <span class="badge badge-dc">Deprecated</span></div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#series</div>
+  <div class="entity-labels"><span class="label-en">EN: series (GAMS v0.x)</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Datatype Property</td></tr>
+  </table>
+</div>
+<div class="entity-card" id="settlement">
+  <div class="entity-name">szdo:settlement <span class="badge badge-dc">Deprecated</span></div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#settlement</div>
+  <div class="entity-labels"><span class="label-en">EN: settlement (GAMS v0.x)</span></div>
+  <div class="entity-comment"><span class="en-only comment-en">City name on a location. Canonical modelling uses szdo:GeographicalPlace.</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Datatype Property</td></tr>
+    <tr><th>See also</th><td><a href="#GeographicalPlace"><code>szdo:GeographicalPlace</code></a></td></tr>
+  </table>
+</div>
+<div class="entity-card" id="stamp">
+  <div class="entity-name">szdo:stamp <span class="badge badge-dc">Deprecated</span></div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#stamp</div>
+  <div class="entity-labels"><span class="label-en">EN: stamp (GAMS v0.x)</span></div>
+  <div class="entity-comment"><span class="en-only comment-en">Stamp description on a library book. Canonical modelling uses szdo:hasProvenanceFeature with the concept szdg:Stamp.</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Datatype Property</td></tr>
+    <tr><th>See also</th><td><a href="#hasProvenanceFeature"><code>szdo:hasProvenanceFeature</code></a></td></tr>
+  </table>
+</div>
+<div class="entity-card" id="text">
+  <div class="entity-name">szdo:text <span class="badge badge-dc">Deprecated</span></div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#text</div>
+  <div class="entity-labels"><span class="label-en">EN: text (GAMS v0.x)</span></div>
+  <div class="entity-comment"><span class="en-only comment-en">Generic text container for extent statements, dates and free text. No single canonical equivalent.</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Datatype Property</td></tr>
+  </table>
+</div>
+<div class="entity-card" id="wikidata">
+  <div class="entity-name">szdo:wikidata <span class="badge badge-dc">Deprecated</span></div>
+  <div class="entity-uri">https://gams.uni-graz.at/o:szd.ontology#wikidata</div>
+  <div class="entity-labels"><span class="label-en">EN: wikidata (GAMS v0.x)</span></div>
+  <div class="entity-comment"><span class="en-only comment-en">GAMS v0.x object property emitted with rdf:resource for Wikidata URIs. Canonical modelling uses szdo:wikidataIdentifier (xsd:anyURI).</span></div>
+  <table class="prop-table">
+    <tr><th>Type</th><td>Object Property</td></tr>
+    <tr><th>See also</th><td><a href="#wikidataIdentifier"><code>szdo:wikidataIdentifier</code></a></td></tr>
   </table>
 </div>
 </div>
@@ -1888,7 +2101,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>&copy; 2026 Stefan Zweig Digital · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a> · Generated from <a href="szd-ontology.ttl">szd-ontology.ttl</a></p>
+      <p>&copy; 2026 Stefan Zweig Digital | <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a> | Generated from <a href="szd-ontology.ttl">szd-ontology.ttl</a></p>
       <p>Technical implementation by Digital Humanities Craft, <a href="https://dhcraft.org/imprint/" target="_blank" rel="noopener">Imprint</a></p>
     </div>
   </footer>

@@ -1,205 +1,261 @@
 @prefix szdo:    <https://gams.uni-graz.at/o:szd.ontology#> .
+@prefix szdg:    <https://gams.uni-graz.at/o:szd.glossar#> .
 @prefix gams:    <https://gams.uni-graz.at/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
 # =============================================================================
-# Sample Instance Data for SHACL Validation
-# Generated from TEI-XML by scripts/generate_instances.py
+# Comprehensive Sample Instance Data for SHACL, OWL-RL, and CQ Validation
+# Covers all ontology layers (Estate, Collections, Records, Digital Objects,
+# WEMI Work/Expression/Manifestation/Item, Agents, Places, Events, Provenance,
+# Extent, Enclosure, Date Evidence, and Klawiter Manifestation blank nodes).
 # =============================================================================
 
-# --- Estate (fonds) ---
+# --- Estate (fonds) and Collections ---
 
 gams:context:szd a szdo:Estate ;
     szdo:title "Stefan Zweig Nachlass"@de , "Stefan Zweig Estate"@en ;
     szdo:contains gams:o:szd.werke , gams:o:szd.korrespondenzen , gams:o:szd.bibliothek .
 
-# --- Works collection ---
-
 gams:o:szd.werke a szdo:WorksCollection ;
     szdo:title "Werke"@de , "Works"@en .
 
-# SZDMSK.2: Clarissa
-<https://gams.uni-graz.at/o:szd.werke#SZDMSK.2> a szdo:Manuscript ;
-    szdo:title "Clarissa"@de ;
-    szdo:signature "SZ-AAP/W1" ;
-    szdo:isPartOf gams:o:szd.werke .
+gams:o:szd.korrespondenzen a szdo:CorrespondenceCollection ;
+    szdo:title "Korrespondenzen"@de , "Correspondence"@en .
 
-# SZDMSK.3: Rausch der Verwandlung
-<https://gams.uni-graz.at/o:szd.werke#SZDMSK.3> a szdo:Manuscript ;
-    szdo:title "Rausch der Verwandlung"@de ;
-    szdo:signature "SZ-AAP/W2.1" ;
-    szdo:isPartOf gams:o:szd.werke .
+gams:o:szd.bibliothek a szdo:LibraryCollection ;
+    szdo:title "Bibliothek"@de , "Library"@en .
 
-# SZDMSK.4: Rausch der Verwandlung
-<https://gams.uni-graz.at/o:szd.werke#SZDMSK.4> a szdo:Manuscript ;
-    szdo:title "Rausch der Verwandlung"@de ;
-    szdo:signature "SZ-AAP/W2.2" ;
-    szdo:isPartOf gams:o:szd.werke .
+# --- Places and Repositories (non-disjoint GeographicalPlace + PlaceOfOrigin) ---
 
-# SZDMSK.5: Magellan
-<https://gams.uni-graz.at/o:szd.werke#SZDMSK.5> a szdo:Manuscript ;
-    szdo:title "Magellan"@de ;
-    szdo:signature "SZ-AAP/W3" ;
-    szdo:isPartOf gams:o:szd.werke .
+<https://gams.uni-graz.at/o:szd.standorte#SZDSTA.1> a szdo:Location ;
+    szdo:name "Literaturarchiv Salzburg"@de , "Literature Archive Salzburg"@en ;
+    szdo:gndIdentifier "http://d-nb.info/gnd/1047605287"^^xsd:anyURI .
 
-# SZDMSK.6: Montaigne
-<https://gams.uni-graz.at/o:szd.werke#SZDMSK.6> a szdo:Manuscript ;
-    szdo:title "Montaigne"@de ;
-    szdo:signature "SZ-AAP/W4.1" ;
-    szdo:isPartOf gams:o:szd.werke .
+<https://sws.geonames.org/2766824/> a szdo:GeographicalPlace , szdo:PlaceOfOrigin ;
+    szdo:name "Salzburg"@de , "Salzburg"@en ;
+    szdo:geonamesIdentifier "https://sws.geonames.org/2766824/"^^xsd:anyURI .
 
-# --- Correspondence collection ---
+# --- Organisations ---
 
-# SZDKOR.1: 1 Korrespondenzstück AN Stefan Zweig
-<https://gams.uni-graz.at/o:szd.korrespondenzen#SZDKOR.1> a szdo:BundleOfCorrespondence ;
-    szdo:title "1 Korrespondenzstück AN Stefan Zweig"@de ;
-    szdo:signature "SZ-AP1/B-1.1" ;
-    szdo:sender <http://d-nb.info/gnd/116007605> ;
-    szdo:receiver <http://d-nb.info/gnd/118637479> ;
-    szdo:isPartOf gams:o:szd.korrespondenzen .
-<http://d-nb.info/gnd/116007605> a szdo:Person ;
-    szdo:forename "Leonhard" ;
-    szdo:surname "Adelt" .
-<http://d-nb.info/gnd/118637479> a szdo:Person ;
+<https://gams.uni-graz.at/o:szd.organisation#SZDORG.1> a szdo:Organisation ;
+    szdo:name "Insel-Verlag"@de ;
+    szdo:gndIdentifier "http://d-nb.info/gnd/2014261-4"^^xsd:anyURI .
+
+# --- Persons (SZDPER) ---
+
+<https://gams.uni-graz.at/o:szd.personen#SZDPER.1560> a szdo:Person ;
     szdo:forename "Stefan" ;
-    szdo:surname "Zweig" .
+    szdo:surname "Zweig" ;
+    szdo:birth "1881-11-28" ;
+    szdo:death "1942-02-23" ;
+    szdo:gndIdentifier "http://d-nb.info/gnd/118637479"^^xsd:anyURI ;
+    rdfs:label "Stefan Zweig" .
 
-# SZDKOR.2: 1 Korrespondenzstück AN Stefan Zweig
-<https://gams.uni-graz.at/o:szd.korrespondenzen#SZDKOR.2> a szdo:BundleOfCorrespondence ;
-    szdo:title "1 Korrespondenzstück AN Stefan Zweig"@de ;
-    szdo:signature "SZ-AP1/B-1.2" ;
-    szdo:sender <http://d-nb.info/gnd/118500686> ;
-    szdo:receiver <http://d-nb.info/gnd/118637479> ;
-    szdo:isPartOf gams:o:szd.korrespondenzen .
-<http://d-nb.info/gnd/118500686> a szdo:Person ;
-    szdo:forename "Alfred" ;
-    szdo:surname "Adler" .
-
-# SZDKOR.3: 1 Korrespondenzstück AN Stefan Zweig
-<https://gams.uni-graz.at/o:szd.korrespondenzen#SZDKOR.3> a szdo:BundleOfCorrespondence ;
-    szdo:title "1 Korrespondenzstück AN Stefan Zweig"@de ;
-    szdo:signature "SZ-AP2/B-54A" ;
-    szdo:sender <http://d-nb.info/gnd/116007966> ;
-    szdo:receiver <http://d-nb.info/gnd/118637479> ;
-    szdo:isPartOf gams:o:szd.korrespondenzen .
-<http://d-nb.info/gnd/116007966> a szdo:Person ;
-    szdo:forename "Elmer" ;
-    szdo:surname "Adler" .
-
-# SZDKOR.4: 3 Korrespondenzstücke AN Stefan Zweig
-<https://gams.uni-graz.at/o:szd.korrespondenzen#SZDKOR.4> a szdo:BundleOfCorrespondence ;
-    szdo:title "3 Korrespondenzstücke AN Stefan Zweig"@de ;
-    szdo:signature "SZ-AP1/B-1.3" ;
-    szdo:sender <http://d-nb.info/gnd/118501038> ;
-    szdo:receiver <http://d-nb.info/gnd/118637479> ;
-    szdo:isPartOf gams:o:szd.korrespondenzen .
-<http://d-nb.info/gnd/118501038> a szdo:Person ;
-    szdo:forename "Samuel Josef" ;
-    szdo:surname "Agnon" .
-
-# SZDKOR.5: 1 Korrespondenzstück AN Stefan Zweig
-<https://gams.uni-graz.at/o:szd.korrespondenzen#SZDKOR.5> a szdo:BundleOfCorrespondence ;
-    szdo:title "1 Korrespondenzstück AN Stefan Zweig"@de ;
-    szdo:signature "SZ-AP1/B-1.4" ;
-    szdo:sender <http://d-nb.info/gnd/118501526> ;
-    szdo:receiver <http://d-nb.info/gnd/118637479> ;
-    szdo:isPartOf gams:o:szd.korrespondenzen .
-<http://d-nb.info/gnd/118501526> a szdo:Person ;
-    szdo:forename "Lou" ;
-    szdo:surname "Albert-Lasard" .
-
-# --- Library collection ---
-
-# SZDBIB.1: Der goldene Pfad : eine Botschaft der Liebe und Selbstentäuß
-<https://gams.uni-graz.at/o:szd.bibliothek#SZDBIB.1> a szdo:Book ;
-    szdo:title "Der goldene Pfad : eine Botschaft der Liebe und Selbstentäußerung ; dem\n                heutigen Verständnis genähert"@de ;
-    szdo:signature "SZ-BIB.KUR/GOLD1921" ;
-    szdo:isPartOf gams:o:szd.bibliothek .
-
-# SZDBIB.2: Aufgesang : Gedichte
-<https://gams.uni-graz.at/o:szd.bibliothek#SZDBIB.2> a szdo:Book ;
-    szdo:title "Aufgesang : Gedichte"@de ;
-    szdo:signature "SZ-BIB.SEN/AUFG1928" ;
-    szdo:isPartOf gams:o:szd.bibliothek .
-
-# SZDBIB.3: Im Atem der Erde
-<https://gams.uni-graz.at/o:szd.bibliothek#SZDBIB.3> a szdo:Book ;
-    szdo:title "Im Atem der Erde"@de ;
-    szdo:signature "SZ-BIB.SCHWO/IMAT" ;
-    szdo:isPartOf gams:o:szd.bibliothek .
-
-# SZDBIB.4: Der abtrünnige Zar : eine Legende in sechs Vorgängen
-<https://gams.uni-graz.at/o:szd.bibliothek#SZDBIB.4> a szdo:Book ;
-    szdo:title "Der abtrünnige Zar : eine Legende in sechs Vorgängen"@de ;
-    szdo:isPartOf gams:o:szd.bibliothek .
-
-# SZDBIB.5: Kleiner Garten : Erlebnisse und Dichtungen
-<https://gams.uni-graz.at/o:szd.bibliothek#SZDBIB.5> a szdo:Book ;
-    szdo:title "Kleiner Garten : Erlebnisse und Dichtungen"@de ;
-    szdo:isPartOf gams:o:szd.bibliothek .
-
-# --- Persons ---
-
-# SZDPER.1: Pierre Abraham
 <https://gams.uni-graz.at/o:szd.personen#SZDPER.1> a szdo:Person ;
     szdo:surname "Abraham" ;
     szdo:forename "Pierre" ;
     szdo:gndIdentifier "http://d-nb.info/gnd/12490310X"^^xsd:anyURI ;
     rdfs:label "Pierre Abraham" .
 
-# SZDPER.2: Paul Adam
 <https://gams.uni-graz.at/o:szd.personen#SZDPER.2> a szdo:Person ;
     szdo:surname "Adam" ;
     szdo:forename "Paul" ;
     szdo:gndIdentifier "http://d-nb.info/gnd/118643746"^^xsd:anyURI ;
     rdfs:label "Paul Adam" .
 
-# SZDPER.4: Felix Aderca
 <https://gams.uni-graz.at/o:szd.personen#SZDPER.4> a szdo:Person ;
     szdo:surname "Aderca" ;
     szdo:forename "Felix" ;
     szdo:gndIdentifier "http://d-nb.info/gnd/119445336"^^xsd:anyURI ;
     rdfs:label "Felix Aderca" .
 
-# SZDPER.5: Paul Adler
 <https://gams.uni-graz.at/o:szd.personen#SZDPER.5> a szdo:Person ;
     szdo:surname "Adler" ;
     szdo:forename "Paul" ;
     szdo:gndIdentifier "http://d-nb.info/gnd/118647059"^^xsd:anyURI ;
     rdfs:label "Paul Adler" .
 
-# SZDPER.6: Victor Adler
 <https://gams.uni-graz.at/o:szd.personen#SZDPER.6> a szdo:Person ;
     szdo:surname "Adler" ;
     szdo:forename "Victor" ;
     szdo:gndIdentifier "http://d-nb.info/gnd/118647075"^^xsd:anyURI ;
     rdfs:label "Victor Adler" .
 
-# --- Biographical events ---
+<http://d-nb.info/gnd/116007605> a szdo:Person ;
+    szdo:forename "Leonhard" ;
+    szdo:surname "Adelt" .
 
-# SZDBIO.1
-<https://gams.uni-graz.at/o:szd.lebenskalender#SZDBIO.1> a szdo:BiographicalEvent ;
-    szdo:when "1881-11-28"^^xsd:date ;
+<http://d-nb.info/gnd/118500686> a szdo:Person ;
+    szdo:forename "Alfred" ;
+    szdo:surname "Adler" .
+
+# --- Work layer (complete WEMI stack + translation Expression + multi-genre work + Klawiter Manifestation) ---
+# Note: szdo:hasManuscriptWitness is intentionally NOT asserted explicitly here,
+# so CQ-A02 verifies owl:inverseOf inference from SZDMSK.6 szdo:relationToWork SZDWRK.4.
+
+<https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.4> a szdo:WorkIndexEntry , szdo:BiographicalWork , szdo:HistoricalWork ;
+    szdo:title "Montaigne"@de , "Montaigne"@en ;
+    szdo:author <https://gams.uni-graz.at/o:szd.personen#SZDPER.1560> ;
+    szdo:hasExpression <https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.4-expr-de> ,
+                       <https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.4-expr-ro> ;
+    szdo:hasManifestation <https://gams.uni-graz.at/o:szd.klawiter#SZDKLA.212.1> ;
+    szdo:isSubjectOf <https://gams.uni-graz.at/o:szd.klawiter#SZDKLA.sample-sec> .
+
+<https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.4-expr-de> a szdo:Expression ;
+    szdo:title "Montaigne"@de ;
+    szdo:language <http://id.loc.gov/vocabulary/iso639-2/ger> ;
+    szdo:isEmbodiedIn <https://gams.uni-graz.at/o:szd.klawiter#SZDKLA.41.1> .
+
+<https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.4-expr-ro> a szdo:Expression ;
+    szdo:title "Montaigne"@ro ;
+    szdo:language <http://id.loc.gov/vocabulary/iso639-2/rum> ;
+    szdo:isTranslationOf <https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.4-expr-de> ;
+    szdo:isEmbodiedIn <https://gams.uni-graz.at/o:szd.klawiter#SZDKLA.212.1> .
+
+<https://gams.uni-graz.at/o:szd.klawiter#SZDKLA.41.1> a szdo:Manifestation ;
+    szdo:title "Montaigne"@de ;
+    szdo:dateOfPublication "1960" ;
+    szdo:language <http://id.loc.gov/vocabulary/iso639-2/ger> ;
+    szdo:hasPublisher <https://gams.uni-graz.at/o:szd.organisation#SZDORG.1> ;
+    szdo:hasPublicationPlace <https://sws.geonames.org/2766824/> .
+
+<https://gams.uni-graz.at/o:szd.klawiter#SZDKLA.212.1> a szdo:Manifestation ;
+    szdo:title "Montaigne" ;
+    szdo:dateOfPublication "1996" ;
+    szdo:language <http://id.loc.gov/vocabulary/iso639-2/rum> ;
+    szdo:hasPublisher <https://gams.uni-graz.at/o:szd.organisation#SZDORG.1> ;
+    szdo:hasPublicationPlace <https://sws.geonames.org/2766824/> ;
+    szdo:hasItem <https://gams.uni-graz.at/o:szd.bibliothek#SZDBIB.1-item> ;
+    szdo:translator [
+        a szdo:Person ;
+        szdo:name "Eugen Relgis"
+    ] .
+
+<https://gams.uni-graz.at/o:szd.klawiter#SZDKLA.sample-uncoded-lang> a szdo:Manifestation ;
+    szdo:title "Novela o šahu" ;
+    szdo:dateOfPublication "1965" ;
+    szdo:languageLabel "Serbo-Croatian" .
+
+<https://gams.uni-graz.at/o:szd.bibliothek#SZDBIB.1-item> a szdo:Item .
+
+<https://gams.uni-graz.at/o:szd.klawiter#SZDKLA.sample-sec> a szdo:SecondaryLiterature ;
+    szdo:title "Studien zu Stefan Zweigs Montaigne"@de .
+
+# --- Works collection (Records + Extent + Enclosure + DigitalObject + DateEvidence) ---
+
+<https://gams.uni-graz.at/o:szd.werke#SZDMSK.2> a szdo:Manuscript ;
+    szdo:title "Clarissa"@de ;
+    szdo:signature "SZ-AAP/W1" ;
+    szdo:location <https://gams.uni-graz.at/o:szd.standorte#SZDSTA.1> ;
+    szdo:affectedPerson <https://gams.uni-graz.at/o:szd.personen#SZDPER.1> ;
+    szdo:isPartOf gams:o:szd.werke .
+
+<https://gams.uni-graz.at/o:szd.werke#SZDMSK.3> a szdo:Manuscript ;
+    szdo:title "Rausch der Verwandlung"@de ;
+    szdo:signature "SZ-AAP/W2.1" ;
+    szdo:isPartOf gams:o:szd.werke .
+
+<https://gams.uni-graz.at/o:szd.werke#SZDMSK.6> a szdo:Notebook ;
+    szdo:title "Montaigne"@de ;
+    szdo:signature "SZ-AAP/W4.1" ;
+    szdo:author <https://gams.uni-graz.at/o:szd.personen#SZDPER.1560> ;
+    szdo:scribalHand <https://gams.uni-graz.at/o:szd.personen#SZDPER.1560> ;
+    szdo:location <https://gams.uni-graz.at/o:szd.standorte#SZDSTA.1> ;
+    szdo:hasPlaceOfOrigin <https://sws.geonames.org/2766824/> ;
+    szdo:relationToWork <https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.4> ;
+    szdo:when "1941" ;
+    szdo:dateEvidence szdg:AusDokument ;
+    szdo:extent <https://gams.uni-graz.at/o:szd.werke#SZDMSK.6-extent> ;
+    szdo:enclosures <https://gams.uni-graz.at/o:szd.werke#SZDMSK.6-enclosure> ;
+    szdo:hasDigitalObject gams:o:szd.271 ;
+    szdo:isPartOf gams:o:szd.werke .
+
+<https://gams.uni-graz.at/o:szd.werke#SZDMSK.6-extent> a szdo:Extent ;
+    szdo:leafCount 42 ;
+    szdo:page 84 .
+
+<https://gams.uni-graz.at/o:szd.werke#SZDMSK.6-enclosure> a szdo:Enclosure ;
+    szdo:description "Eingelegter Notizzettel"@de .
+
+gams:o:szd.271 a szdo:METSObject ;
+    szdo:gamsIdentifier "o:szd.271" ;
+    szdo:hasFacsimile <https://gams.uni-graz.at/o:szd.271/IMAGE.1> .
+
+<https://gams.uni-graz.at/o:szd.271/IMAGE.1> a szdo:Facsimile .
+
+# --- Correspondence collection (personal + corporate Agent correspondents) ---
+
+<https://gams.uni-graz.at/o:szd.korrespondenzen#SZDKOR.1> a szdo:BundleOfCorrespondence ;
+    szdo:title "1 Korrespondenzstück AN Stefan Zweig"@de ;
+    szdo:signature "SZ-AP1/B-1.1" ;
+    szdo:sender <http://d-nb.info/gnd/116007605> ;
+    szdo:receiver <https://gams.uni-graz.at/o:szd.personen#SZDPER.1560> ;
+    szdo:isPartOf gams:o:szd.korrespondenzen .
+
+<https://gams.uni-graz.at/o:szd.korrespondenzen#SZDKOR.2> a szdo:BundleOfCorrespondence ;
+    szdo:title "1 Korrespondenzstück AN Stefan Zweig"@de ;
+    szdo:signature "SZ-AP1/B-1.2" ;
+    szdo:sender <http://d-nb.info/gnd/118500686> ;
+    szdo:receiver <https://gams.uni-graz.at/o:szd.personen#SZDPER.1560> ;
+    szdo:isPartOf gams:o:szd.korrespondenzen .
+
+<https://gams.uni-graz.at/o:szd.korrespondenzen#SZDKOR.41> a szdo:BundleOfCorrespondence ;
+    szdo:title "Korrespondenz mit dem Insel-Verlag"@de ;
+    szdo:signature "SZ-LAS/B-41" ;
+    szdo:sender <https://gams.uni-graz.at/o:szd.organisation#SZDORG.1> ;
+    szdo:receiver <https://gams.uni-graz.at/o:szd.personen#SZDPER.1560> ;
+    szdo:isPartOf gams:o:szd.korrespondenzen .
+
+<https://gams.uni-graz.at/o:szd.korrespondenzen.insel-verlag#SZDKOR.insel.1> a szdo:CorrespondenceItem ;
+    szdo:title "Brief des Insel-Verlags an Stefan Zweig"@de ;
+    szdo:signature "SZ-LAS/B-41.1" ;
+    szdo:sender <https://gams.uni-graz.at/o:szd.organisation#SZDORG.1> ;
+    szdo:receiver <https://gams.uni-graz.at/o:szd.personen#SZDPER.1560> ;
+    szdo:isPartOf gams:o:szd.korrespondenzen .
+
+# --- Library collection (Book + ProvenanceEvent + ProvenanceFeatureInstance) ---
+
+<https://gams.uni-graz.at/o:szd.bibliothek#SZDBIB.1> a szdo:Book ;
+    szdo:title "Der goldene Pfad"@de ;
+    szdo:signature "SZ-BIB.KUR/GOLD1921" ;
+    szdo:location <https://gams.uni-graz.at/o:szd.standorte#SZDSTA.1> ;
+    szdo:hasProvenance <https://gams.uni-graz.at/o:szd.bibliothek#SZDBIB.1-prov-1> ;
+    szdo:hasProvenanceFeature <https://gams.uni-graz.at/o:szd.bibliothek#SZDBIB.1-feat-1> ;
+    szdo:isPartOf gams:o:szd.bibliothek .
+
+<https://gams.uni-graz.at/o:szd.bibliothek#SZDBIB.1-prov-1> a szdo:ProvenanceEvent ;
+    szdo:previousOwner <https://gams.uni-graz.at/o:szd.personen#SZDPER.1560> ;
+    szdo:subsequentOwner <https://gams.uni-graz.at/o:szd.organisation#SZDORG.1> .
+
+<https://gams.uni-graz.at/o:szd.bibliothek#SZDBIB.1-feat-1> a szdo:ProvenanceFeatureInstance ;
+    szdo:hasFeatureType szdg:Stamp ;
+    szdo:description "Bibliotheksstempel Stefan Zweig"@de .
+
+# --- Biographical and Scholarly Events ---
+
+<https://gams.uni-graz.at/o:szd.lebenskalender#SZDBIO.1> a szdo:BiographicalEvent , szdo:Birth ;
+    szdo:when "1881-11-28" ;
+    szdo:concernsPerson <https://gams.uni-graz.at/o:szd.personen#SZDPER.1560> ;
+    szdo:hasPlace <https://sws.geonames.org/2766824/> ;
     rdfs:label "SZDBIO.1" .
 
-# SZDBIO.2
 <https://gams.uni-graz.at/o:szd.lebenskalender#SZDBIO.2> a szdo:BiographicalEvent ;
     szdo:when "1892-04" ;
     rdfs:label "SZDBIO.2" .
 
-# SZDBIO.3
-<https://gams.uni-graz.at/o:szd.lebenskalender#SZDBIO.3> a szdo:BiographicalEvent ;
-    szdo:when "1895-06" ;
-    rdfs:label "SZDBIO.3" .
-
-# SZDBIO.4
 <https://gams.uni-graz.at/o:szd.lebenskalender#SZDBIO.4> a szdo:BiographicalEvent ;
-    szdo:when "1897-03-10"^^xsd:date ;
+    szdo:when "1897-03-10" ;
     rdfs:label "SZDBIO.4" .
 
-# SZDBIO.5
-<https://gams.uni-graz.at/o:szd.lebenskalender#SZDBIO.5> a szdo:BiographicalEvent ;
-    szdo:when "1900-07" ;
-    rdfs:label "SZDBIO.5" .
+<https://gams.uni-graz.at/o:szd.events#symposium-2025> a szdo:ScholarlyEvent ;
+    szdo:when "2025" ;
+    szdo:hasPlace <https://sws.geonames.org/2766824/> ;
+    rdfs:label "Stefan Zweig Symposium 2025"@en .
+
+# --- Glossary concepts referenced in sample instances ---
+
+szdg:Stamp a skos:Concept .
+szdg:AusDokument a skos:Concept .

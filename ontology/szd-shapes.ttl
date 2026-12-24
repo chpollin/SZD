@@ -1,39 +1,56 @@
-@prefix sh:      <http://www.w3.org/ns/shacl#> .
-@prefix szdo:    <https://gams.uni-graz.at/o:szd.ontology#> .
-@prefix rico:    <https://www.ica.org/standards/RiC/ontology#> .
-@prefix lrm:     <http://iflastandards.info/ns/lrm/lrmer/> .
-@prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
-@prefix owl:     <http://www.w3.org/2002/07/owl#> .
-@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
-@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
-@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix sh:       <http://www.w3.org/ns/shacl#> .
+@prefix szdo:     <https://gams.uni-graz.at/o:szd.ontology#> .
+@prefix nachlass: <https://w3id.org/nachlass#> .
+@prefix rico:     <https://www.ica.org/standards/RiC/ontology#> .
+@prefix lrm:      <http://iflastandards.info/ns/lrm/lrmer/> .
+@prefix crm:      <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
 
 # =============================================================================
-# SHACL Shapes for the Stefan Zweig Digital Estate Ontology (SZDO)
-# Validates structural constraints, naming conventions, and completeness.
+# SHACL Shapes for the Stefan Zweig Digital Estate Ontology (SZDO v2.1.0)
+# and Generic Estate Ontology (nachlass: v0.3.0)
+# Validates structural constraints, naming conventions, and instance data.
 # =============================================================================
 
 # -----------------------------------------------------------------------------
-# Shape 1: Every OWL Class must have bilingual labels and a comment
+# Shape 1: Every non-deprecated szdo:/nachlass: OWL Class must have labels & comment
 # -----------------------------------------------------------------------------
 
 szdo:ClassShape
     a sh:NodeShape ;
     sh:targetClass owl:Class ;
-    sh:property [
-        sh:path rdfs:label ;
-        sh:minCount 1 ;
-        sh:message "Every class must have at least one rdfs:label."@en ;
+    sh:sparql [
+        sh:message "Class {$this} must have at least one rdfs:label." ;
+        sh:select """
+            SELECT $this WHERE {
+                $this a owl:Class .
+                FILTER NOT EXISTS { $this rdfs:label ?l }
+                FILTER NOT EXISTS { $this owl:deprecated true }
+                FILTER(isIRI($this))
+                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#')
+                    || STRSTARTS(STR($this), 'https://w3id.org/nachlass#'))
+            }
+        """ ;
     ] ;
-    sh:property [
-        sh:path rdfs:comment ;
-        sh:minCount 1 ;
-        sh:message "Every class must have at least one rdfs:comment."@en ;
+    sh:sparql [
+        sh:message "Class {$this} must have at least one rdfs:comment." ;
+        sh:select """
+            SELECT $this WHERE {
+                $this a owl:Class .
+                FILTER NOT EXISTS { $this rdfs:comment ?c }
+                FILTER NOT EXISTS { $this owl:deprecated true }
+                FILTER(isIRI($this))
+                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#')
+                    || STRSTARTS(STR($this), 'https://w3id.org/nachlass#'))
+            }
+        """ ;
     ] .
 
-# Check that labels exist in both languages (via SPARQL constraint)
 szdo:ClassBilingualLabelShape
     a sh:NodeShape ;
     sh:targetClass owl:Class ;
@@ -45,7 +62,8 @@ szdo:ClassBilingualLabelShape
                 FILTER NOT EXISTS { $this rdfs:label ?labelDe . FILTER(lang(?labelDe) = 'de') }
                 FILTER NOT EXISTS { $this owl:deprecated true }
                 FILTER(isIRI($this))
-                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#'))
+                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#')
+                    || STRSTARTS(STR($this), 'https://w3id.org/nachlass#'))
             }
         """ ;
     ] ;
@@ -57,39 +75,56 @@ szdo:ClassBilingualLabelShape
                 FILTER NOT EXISTS { $this rdfs:label ?labelEn . FILTER(lang(?labelEn) = 'en') }
                 FILTER NOT EXISTS { $this owl:deprecated true }
                 FILTER(isIRI($this))
-                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#'))
+                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#')
+                    || STRSTARTS(STR($this), 'https://w3id.org/nachlass#'))
             }
         """ ;
     ] .
 
 # -----------------------------------------------------------------------------
-# Shape 2: Every OWL ObjectProperty must have a label
+# Shape 2: Every non-deprecated szdo:/nachlass: ObjectProperty must have a label
 # -----------------------------------------------------------------------------
 
 szdo:ObjectPropertyShape
     a sh:NodeShape ;
     sh:targetClass owl:ObjectProperty ;
-    sh:property [
-        sh:path rdfs:label ;
-        sh:minCount 1 ;
-        sh:message "Every object property must have at least one rdfs:label."@en ;
+    sh:sparql [
+        sh:message "Object property {$this} must have at least one rdfs:label." ;
+        sh:select """
+            SELECT $this WHERE {
+                $this a owl:ObjectProperty .
+                FILTER NOT EXISTS { $this rdfs:label ?l }
+                FILTER NOT EXISTS { $this owl:deprecated true }
+                FILTER(isIRI($this))
+                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#')
+                    || STRSTARTS(STR($this), 'https://w3id.org/nachlass#'))
+            }
+        """ ;
     ] .
 
 # -----------------------------------------------------------------------------
-# Shape 3: Every OWL DatatypeProperty must have a label
+# Shape 3: Every non-deprecated szdo:/nachlass: DatatypeProperty must have a label
 # -----------------------------------------------------------------------------
 
 szdo:DatatypePropertyShape
     a sh:NodeShape ;
     sh:targetClass owl:DatatypeProperty ;
-    sh:property [
-        sh:path rdfs:label ;
-        sh:minCount 1 ;
-        sh:message "Every datatype property must have at least one rdfs:label."@en ;
+    sh:sparql [
+        sh:message "Datatype property {$this} must have at least one rdfs:label." ;
+        sh:select """
+            SELECT $this WHERE {
+                $this a owl:DatatypeProperty .
+                FILTER NOT EXISTS { $this rdfs:label ?l }
+                FILTER NOT EXISTS { $this owl:deprecated true }
+                FILTER(isIRI($this))
+                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#')
+                    || STRSTARTS(STR($this), 'https://w3id.org/nachlass#'))
+            }
+        """ ;
     ] .
 
 # -----------------------------------------------------------------------------
-# Shape 4: ObjectProperties should have domain and range
+# Shape 4: Non-deprecated ObjectProperties must declare both domain and range
 # -----------------------------------------------------------------------------
 
 szdo:ObjectPropertyDomainRangeShape
@@ -97,25 +132,33 @@ szdo:ObjectPropertyDomainRangeShape
     sh:targetClass owl:ObjectProperty ;
     sh:sparql [
         sh:message "Object property {$this} has no rdfs:domain declared." ;
-        sh:prefixes [
-            sh:declare [ sh:prefix "rdfs" ; sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ] ;
-            sh:declare [ sh:prefix "owl" ; sh:namespace "http://www.w3.org/2002/07/owl#"^^xsd:anyURI ] ;
-            sh:declare [ sh:prefix "szdo" ; sh:namespace "https://gams.uni-graz.at/o:szd.ontology#"^^xsd:anyURI ] ;
-        ] ;
         sh:select """
             SELECT $this WHERE {
                 $this a owl:ObjectProperty .
                 FILTER NOT EXISTS { $this rdfs:domain ?d }
                 FILTER NOT EXISTS { $this owl:deprecated true }
                 FILTER(isIRI($this))
-                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#'))
+                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#')
+                    || STRSTARTS(STR($this), 'https://w3id.org/nachlass#'))
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "Object property {$this} has no rdfs:range declared." ;
+        sh:select """
+            SELECT $this WHERE {
+                $this a owl:ObjectProperty .
+                FILTER NOT EXISTS { $this rdfs:range ?r }
+                FILTER NOT EXISTS { $this owl:deprecated true }
+                FILTER(isIRI($this))
+                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#')
+                    || STRSTARTS(STR($this), 'https://w3id.org/nachlass#'))
             }
         """ ;
     ] .
 
 # -----------------------------------------------------------------------------
 # Shape 5: An estate must contain collections
-# (for instance data validation)
 # -----------------------------------------------------------------------------
 
 szdo:EstateInstanceShape
@@ -130,7 +173,6 @@ szdo:EstateInstanceShape
 
 # -----------------------------------------------------------------------------
 # Shape 6: A record must belong to a collection
-# (for instance data validation)
 # -----------------------------------------------------------------------------
 
 szdo:RecordInstanceShape
@@ -142,8 +184,8 @@ szdo:RecordInstanceShape
         sh:class szdo:Collection ;
         sh:message "Every Record must be part of a Collection."@en ;
     ] ;
-    # A warning, not a violation: books in private ownership (SZDBIB, holder
-    # SZDSTA.12) carry inventory numbers but no shelfmark.
+    # Warning rather than violation: books in private ownership (SZDBIB, holder
+    # SZDSTA.12) carry inventory numbers rather than archival shelfmarks.
     sh:property [
         sh:path szdo:signature ;
         sh:minCount 1 ;
@@ -153,43 +195,40 @@ szdo:RecordInstanceShape
     ] .
 
 # -----------------------------------------------------------------------------
-# Shape 7: Person must have a name
-# (for instance data validation)
+# Shape 7: Person must have a surname (SZDPER) or display name (Klawiter)
 # -----------------------------------------------------------------------------
 
 szdo:PersonInstanceShape
     a sh:NodeShape ;
     sh:targetClass szdo:Person ;
-    sh:property [
-        sh:path szdo:surname ;
-        sh:minCount 1 ;
-        sh:message "Every Person must have a surname."@en ;
-    ] .
+    sh:or (
+        [ sh:property [ sh:path szdo:surname ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path szdo:name ; sh:minCount 1 ] ]
+    ) ;
+    sh:message "Every Person must have either szdo:surname or szdo:name."@en .
 
 # -----------------------------------------------------------------------------
-# Shape 8: A bundle of correspondence must have sender and receiver
-# (for instance data validation)
+# Shape 8: Correspondence bundles and items must have sender and receiver (Agent)
 # -----------------------------------------------------------------------------
 
 szdo:BundleOfCorrespondenceInstanceShape
     a sh:NodeShape ;
-    sh:targetClass szdo:BundleOfCorrespondence ;
+    sh:targetClass szdo:BundleOfCorrespondence , szdo:CorrespondenceItem ;
     sh:property [
         sh:path szdo:sender ;
         sh:minCount 1 ;
-        sh:class szdo:Person ;
-        sh:message "Every BundleOfCorrespondence must have a sender."@en ;
+        sh:class szdo:Agent ;
+        sh:message "Every BundleOfCorrespondence or CorrespondenceItem must have a sender (szdo:Agent)."@en ;
     ] ;
     sh:property [
         sh:path szdo:receiver ;
         sh:minCount 1 ;
-        sh:class szdo:Person ;
-        sh:message "Every BundleOfCorrespondence must have a receiver."@en ;
+        sh:class szdo:Agent ;
+        sh:message "Every BundleOfCorrespondence or CorrespondenceItem must have a receiver (szdo:Agent)."@en ;
     ] .
 
 # -----------------------------------------------------------------------------
 # Shape 9: A work index entry must have a title
-# (for instance data validation)
 # -----------------------------------------------------------------------------
 
 szdo:WorkIndexEntryInstanceShape
@@ -202,8 +241,7 @@ szdo:WorkIndexEntryInstanceShape
     ] .
 
 # -----------------------------------------------------------------------------
-# Shape 10: A biographical event must have a date
-# (for instance data validation)
+# Shape 10: A biographical event must have a valid ISO 8601 date (YYYY[-MM[-DD]])
 # -----------------------------------------------------------------------------
 
 szdo:BiographicalEventInstanceShape
@@ -212,11 +250,12 @@ szdo:BiographicalEventInstanceShape
     sh:property [
         sh:path szdo:when ;
         sh:minCount 1 ;
-        sh:message "Every BiographicalEvent must have a date (szdo:when)."@en ;
+        sh:pattern "^\\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01]))?)?$" ;
+        sh:message "Every BiographicalEvent must have a date (szdo:when) in valid ISO 8601 form YYYY, YYYY-MM, or YYYY-MM-DD."@en ;
     ] .
 
 # -----------------------------------------------------------------------------
-# Shape 11: Naming convention, szdo: classes are ASCII UpperCamelCase
+# Shape 11: Naming convention, szdo: and nachlass: classes are UpperCamelCase
 # -----------------------------------------------------------------------------
 
 szdo:NamingConventionClassShape
@@ -228,7 +267,8 @@ szdo:NamingConventionClassShape
             SELECT $this WHERE {
                 $this a owl:Class .
                 FILTER(isIRI($this))
-                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#'))
+                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#')
+                    || STRSTARTS(STR($this), 'https://w3id.org/nachlass#'))
                 BIND(REPLACE(STR($this), '^.*#', '') AS ?local)
                 FILTER(!REGEX(?local, '^[A-Z][A-Za-z0-9]*$'))
             }
@@ -236,7 +276,7 @@ szdo:NamingConventionClassShape
     ] .
 
 # -----------------------------------------------------------------------------
-# Shape 12: Naming convention, szdo: properties are ASCII lowerCamelCase
+# Shape 12: Naming convention, szdo: and nachlass: properties are lowerCamelCase
 # -----------------------------------------------------------------------------
 
 szdo:NamingConventionPropertyShape
@@ -246,9 +286,13 @@ szdo:NamingConventionPropertyShape
         sh:message "Property local name '{$this}' is not ASCII lowerCamelCase." ;
         sh:select """
             SELECT $this WHERE {
-                { $this a owl:ObjectProperty } UNION { $this a owl:DatatypeProperty }
+                { $this a owl:ObjectProperty }
+                UNION { $this a owl:DatatypeProperty }
+                UNION { $this a owl:AnnotationProperty }
+                UNION { $this a rdf:Property }
                 FILTER(isIRI($this))
-                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#'))
+                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#')
+                    || STRSTARTS(STR($this), 'https://w3id.org/nachlass#'))
                 BIND(REPLACE(STR($this), '^.*#', '') AS ?local)
                 FILTER(!REGEX(?local, '^[a-z][A-Za-z0-9]*$'))
             }
@@ -263,12 +307,13 @@ szdo:OrphanClassShape
     a sh:NodeShape ;
     sh:targetClass owl:Class ;
     sh:sparql [
-        sh:message "Class {$this} has no rdfs:subClassOf or owl:equivalentClass — it is orphaned in the hierarchy." ;
+        sh:message "Class {$this} has no rdfs:subClassOf or owl:equivalentClass -- it is orphaned in the hierarchy." ;
         sh:select """
             SELECT $this WHERE {
                 $this a owl:Class .
                 FILTER(isIRI($this))
-                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#'))
+                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#')
+                    || STRSTARTS(STR($this), 'https://w3id.org/nachlass#'))
                 FILTER NOT EXISTS { $this rdfs:subClassOf ?parent }
                 FILTER NOT EXISTS { $this owl:equivalentClass ?eq }
                 FILTER NOT EXISTS { $this owl:deprecated true }
@@ -277,11 +322,96 @@ szdo:OrphanClassShape
     ] .
 
 # -----------------------------------------------------------------------------
-# Shape 14: dateEvidence must reference a SKOS concept
+# Shape 14: dateEvidence must reference a SKOS concept IRI
 # -----------------------------------------------------------------------------
 
 szdo:DateEvidenceShape
     a sh:NodeShape ;
     sh:targetObjectsOf szdo:dateEvidence ;
     sh:nodeKind sh:IRI ;
-    sh:message "dateEvidence must reference an IRI (expected a concept of szdg:DatumEvidenz)."@en .
+    sh:class skos:Concept ;
+    sh:message "dateEvidence must reference a skos:Concept IRI (expected under szdg:DatumEvidenz)."@en .
+
+# -----------------------------------------------------------------------------
+# Shape 15: Manifestation instance constraints (Klawiter & published editions)
+# -----------------------------------------------------------------------------
+
+szdo:ManifestationInstanceShape
+    a sh:NodeShape ;
+    sh:targetClass szdo:Manifestation ;
+    sh:property [
+        sh:path szdo:title ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "A Manifestation should have at least one szdo:title."@en ;
+    ] ;
+    sh:property [
+        sh:path szdo:dateOfPublication ;
+        sh:pattern "^\\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01]))?)?$" ;
+        sh:message "szdo:dateOfPublication on a Manifestation must be an ISO 8601 year or date (YYYY[-MM[-DD]])."@en ;
+    ] ;
+    sh:property [
+        sh:path szdo:language ;
+        sh:nodeKind sh:IRI ;
+        sh:message "szdo:language on a Manifestation must be a controlled language IRI (use szdo:languageLabel for uncoded strings)."@en ;
+    ] ;
+    sh:property [
+        sh:path szdo:author ;
+        sh:class szdo:Agent ;
+        sh:message "szdo:author on a Manifestation must be a szdo:Agent."@en ;
+    ] ;
+    sh:property [
+        sh:path szdo:translator ;
+        sh:class szdo:Agent ;
+        sh:message "szdo:translator on a Manifestation must be a szdo:Agent."@en ;
+    ] ;
+    sh:property [
+        sh:path szdo:editor ;
+        sh:class szdo:Agent ;
+        sh:message "szdo:editor on a Manifestation must be a szdo:Agent."@en ;
+    ] ;
+    sh:property [
+        sh:path szdo:illustrator ;
+        sh:class szdo:Agent ;
+        sh:message "szdo:illustrator on a Manifestation must be a szdo:Agent."@en ;
+    ] ;
+    sh:property [
+        sh:path szdo:writerForeword ;
+        sh:class szdo:Agent ;
+        sh:message "szdo:writerForeword on a Manifestation must be a szdo:Agent."@en ;
+    ] ;
+    sh:property [
+        sh:path szdo:writerAfterword ;
+        sh:class szdo:Agent ;
+        sh:message "szdo:writerAfterword on a Manifestation must be a szdo:Agent."@en ;
+    ] ;
+    sh:property [
+        sh:path szdo:partyInvolved ;
+        sh:class szdo:Agent ;
+        sh:message "szdo:partyInvolved on a Manifestation must be a szdo:Agent."@en ;
+    ] ;
+    sh:property [
+        sh:path szdo:hasPublisher ;
+        sh:class szdo:Organisation ;
+        sh:message "szdo:hasPublisher on a Manifestation must be a szdo:Organisation."@en ;
+    ] ;
+    sh:property [
+        sh:path szdo:hasPublicationPlace ;
+        sh:class szdo:Place ;
+        sh:message "szdo:hasPublicationPlace on a Manifestation must be a szdo:Place."@en ;
+    ] .
+
+# -----------------------------------------------------------------------------
+# Shape 16: ProvenanceFeatureInstance must carry a SKOS feature-type IRI
+# -----------------------------------------------------------------------------
+
+szdo:ProvenanceFeatureInstanceShape
+    a sh:NodeShape ;
+    sh:targetClass szdo:ProvenanceFeatureInstance ;
+    sh:property [
+        sh:path szdo:hasFeatureType ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class skos:Concept ;
+        sh:message "Every ProvenanceFeatureInstance must carry a szdo:hasFeatureType skos:Concept IRI (under szdg:ProvenanceFeature)."@en ;
+    ] .

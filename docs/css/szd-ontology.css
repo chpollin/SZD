@@ -335,6 +335,7 @@ h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 400; }
 .badge-schema { background: #0f9d58; color: #fff; }
 .badge-dc { background: #555; color: #fff; }
 .badge-gams { background: var(--sz-burgundy); color: #fff; }
+.badge-nachlass { background: var(--sz-burgundy-light); color: #fff; }
 
 /* --- Property table --- */
 .prop-table {

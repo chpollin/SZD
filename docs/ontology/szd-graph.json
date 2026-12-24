@@ -82,8 +82,8 @@
       "uri": "https://gams.uni-graz.at/o:szd.ontology#EssayCollection",
       "label_de": "Aufsatzsammlung",
       "label_en": "Essay Collection",
-      "comment_de": "Sammlung von Essays, Feuilletons und journalistischen Beiträgen.",
-      "comment_en": "Collection of essays, feuilletons, and journalistic contributions.",
+      "comment_de": "Sammlung von Essays, Feuilletons und journalistischen Beiträgen (Aufsatzablage).",
+      "comment_en": "Collection of essays, feuilletons, and journalistic contributions (Aufsatzablage).",
       "layer": "archival",
       "color": "#1a6b47",
       "properties": 0
@@ -108,15 +108,15 @@
       "comment_en": "Individual physical object in the estate.",
       "layer": "archival",
       "color": "#1a6b47",
-      "properties": 18
+      "properties": 19
     },
     {
       "id": "Manuscript",
       "uri": "https://gams.uni-graz.at/o:szd.ontology#Manuscript",
       "label_de": "Manuskript",
       "label_en": "Manuscript",
-      "comment_de": "Handschriftliches Werkmanuskript (Autograph).",
-      "comment_en": "Handwritten work manuscript (autograph).",
+      "comment_de": "Handschriftliches Werkmanuskript.",
+      "comment_en": "Handwritten work manuscript.",
       "layer": "archival",
       "color": "#1a6b47",
       "properties": 0
@@ -177,6 +177,17 @@
       "properties": 0
     },
     {
+      "id": "CorrespondenceItem",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#CorrespondenceItem",
+      "label_de": "Korrespondenzstück",
+      "label_en": "Correspondence Item",
+      "comment_de": "Einzelnes Korrespondenzstück (Brief, Postkarte, Telegramm) innerhalb eines Korrespondenzkonvoluts.",
+      "comment_en": "Individual piece of correspondence (letter, postcard, telegram) within a correspondence bundle.",
+      "layer": "archival",
+      "color": "#1a6b47",
+      "properties": 0
+    },
+    {
       "id": "BundleOfCorrespondence",
       "uri": "https://gams.uni-graz.at/o:szd.ontology#BundleOfCorrespondence",
       "label_de": "Korrespondenzkonvolut",
@@ -185,7 +196,7 @@
       "comment_en": "Bundle of correspondence pieces between Stefan Zweig and a correspondence partner.",
       "layer": "archival",
       "color": "#1a6b47",
-      "properties": 2
+      "properties": 0
     },
     {
       "id": "Autograph",
@@ -269,30 +280,30 @@
       "uri": "https://gams.uni-graz.at/o:szd.ontology#WorkIndexEntry",
       "label_de": "Werk",
       "label_en": "Work",
-      "comment_de": "Abstraktes intellektuelles Werk, unabhängig von physischen Trägern. Entspricht SZDWRK-Einträgen im Werkindex.",
-      "comment_en": "Abstract intellectual work, independent of physical carriers. Corresponds to SZDWRK entries in the work index.",
+      "comment_de": "Abstraktes intellektuelles Werk (IFLA LRM-ER E2), unabhängig von physischen Trägern. Entspricht SZDWRK-Einträgen im Werkindex.",
+      "comment_en": "Abstract intellectual work (IFLA LRM-ER E2), independent of physical carriers. Corresponds to SZDWRK entries in the work index.",
       "layer": "work",
       "color": "#2c5aa0",
-      "properties": 6
+      "properties": 5
     },
     {
       "id": "Expression",
       "uri": "https://gams.uni-graz.at/o:szd.ontology#Expression",
       "label_de": "Werkexpression",
       "label_en": "Work Expression",
-      "comment_de": "Sprachliche oder mediale Realisierung eines Werks: Originaltext, Übersetzung, Verfilmung, Vertonung.",
-      "comment_en": "Linguistic or medial realization of a work: original text, translation, film adaptation, musical setting.",
+      "comment_de": "Sprachliche oder mediale Realisierung eines Werks (IFLA LRM-ER E3): Originaltext, Übersetzung, Verfilmung, Vertonung.",
+      "comment_en": "Linguistic or medial realization of a work (IFLA LRM-ER E3): original text, translation, film adaptation, musical setting.",
       "layer": "work",
       "color": "#2c5aa0",
-      "properties": 3
+      "properties": 4
     },
     {
       "id": "Manifestation",
       "uri": "https://gams.uni-graz.at/o:szd.ontology#Manifestation",
       "label_de": "Manifestation",
       "label_en": "Manifestation",
-      "comment_de": "Publizierte Ausgabe eines Werks: Erstausgabe, Neuauflage, Übersetzungsausgabe. Brücke zu Klawiter-Einträgen.",
-      "comment_en": "Published edition of a work: first edition, reprint, translation edition. Bridge to Klawiter entries.",
+      "comment_de": "Publizierte Ausgabe eines Werks (IFLA LRM-ER E4): Erstausgabe, Neuauflage, Übersetzungsausgabe. Brücke zu Klawiter-Einträgen (o:szd.klawiter).",
+      "comment_en": "Published edition of a work (IFLA LRM-ER E4): first edition, reprint, translation edition. Bridge to Klawiter entries (o:szd.klawiter).",
       "layer": "work",
       "color": "#2c5aa0",
       "properties": 10
@@ -302,8 +313,8 @@
       "uri": "https://gams.uni-graz.at/o:szd.ontology#Item",
       "label_de": "Exemplar",
       "label_en": "Item",
-      "comment_de": "Konkretes physisches Exemplar einer Manifestation. Brücke zu szdo:Record (z.B. ein bestimmtes Buch in Zweigs Bibliothek).",
-      "comment_en": "Concrete physical copy of a manifestation. Bridge to szdo:Record (e.g., a specific book in Zweig's library).",
+      "comment_de": "Konkretes physisches Exemplar einer Manifestation (IFLA LRM-ER E5). Brücke zu szdo:Record (z.B. ein bestimmtes Buch in Zweigs Bibliothek).",
+      "comment_en": "Concrete physical copy of a manifestation (IFLA LRM-ER E5). Bridge to szdo:Record (e.g., a specific book in Zweig's library).",
       "layer": "work",
       "color": "#2c5aa0",
       "properties": 0
@@ -412,8 +423,8 @@
       "uri": "https://gams.uni-graz.at/o:szd.ontology#SecondaryLiterature",
       "label_de": "Sekundärliteratur",
       "label_en": "Secondary Literature",
-      "comment_de": "Wissenschaftliche oder publizistische Arbeiten über Stefan Zweig und sein Werk. Nicht Teil des Nachlasses, aber des Forschungskontexts (primär aus Klawiter-Bibliographie).",
-      "comment_en": "Scholarly or journalistic works about Stefan Zweig and his oeuvre. Not part of the estate, but of the research context (primarily from Klawiter bibliography).",
+      "comment_de": "Wissenschaftliche oder publizistische Arbeiten (Aufsätze, Monographien, Rezensionen) über Stefan Zweig und sein Werk. Nicht Teil des Nachlasses, aber des Forschungskontexts (primär aus der Klawiter-Bibliographie).",
+      "comment_en": "Scholarly or journalistic works (articles, monographs, reviews) about Stefan Zweig and his oeuvre. Not part of the estate, but of the research context (primarily from the Klawiter bibliography).",
       "layer": "work",
       "color": "#2c5aa0",
       "properties": 0
@@ -452,6 +463,17 @@
       "properties": 0
     },
     {
+      "id": "Event",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Event",
+      "label_de": "Ereignis",
+      "label_en": "Event",
+      "comment_de": "Zeitlich verortetes Ereignis mit Bezug zu Stefan Zweigs Leben, Werk oder Rezeption.",
+      "comment_en": "Temporally bounded event related to Stefan Zweig's life, work, or reception.",
+      "layer": "biography",
+      "color": "#8b5e3c",
+      "properties": 2
+    },
+    {
       "id": "BiographicalEvent",
       "uri": "https://gams.uni-graz.at/o:szd.ontology#BiographicalEvent",
       "label_de": "Biographisches Ereignis",
@@ -460,7 +482,7 @@
       "comment_en": "Event in Stefan Zweig's life. Corresponds to SZDBIO entries in the life calendar.",
       "layer": "biography",
       "color": "#8b5e3c",
-      "properties": 2
+      "properties": 0
     },
     {
       "id": "Birth",
@@ -491,17 +513,6 @@
       "label_en": "Journey",
       "comment_de": "Reisen, Aufenthalte, Ortswechsel.",
       "comment_en": "Journeys, stays, relocations.",
-      "layer": "biography",
-      "color": "#8b5e3c",
-      "properties": 0
-    },
-    {
-      "id": "PublicationEvent",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#PublicationEvent",
-      "label_de": "Publikationsereignis",
-      "label_en": "Publication Event",
-      "comment_de": "Veröffentlichung eines Werks.",
-      "comment_en": "Publication of a work.",
       "layer": "biography",
       "color": "#8b5e3c",
       "properties": 0
@@ -540,6 +551,17 @@
       "properties": 0
     },
     {
+      "id": "PublicationEvent",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#PublicationEvent",
+      "label_de": "Publikationsereignis",
+      "label_en": "Publication Event",
+      "comment_de": "Veröffentlichung eines Werks (zu Lebzeiten oder postum).",
+      "comment_en": "Publication of a work (lifetime or posthumous).",
+      "layer": "biography",
+      "color": "#8b5e3c",
+      "properties": 0
+    },
+    {
       "id": "ScholarlyEvent",
       "uri": "https://gams.uni-graz.at/o:szd.ontology#ScholarlyEvent",
       "label_de": "Wissenschaftliches Ereignis",
@@ -566,8 +588,8 @@
       "uri": "https://gams.uni-graz.at/o:szd.ontology#GeographicalPlace",
       "label_de": "Geographischer Ort",
       "label_en": "Geographical Place",
-      "comment_de": "Stadt, Land, Region (Geonames-verknüpft).",
-      "comment_en": "City, country, region (Geonames-linked).",
+      "comment_de": "Stadt, Land, Region (GeoNames-verknüpft).",
+      "comment_en": "City, country, region (GeoNames-linked).",
       "layer": "place",
       "color": "#6a5acd",
       "properties": 0
@@ -577,8 +599,8 @@
       "uri": "https://gams.uni-graz.at/o:szd.ontology#Location",
       "label_de": "Aufbewahrungsort",
       "label_en": "Repository",
-      "comment_de": "Archiv, Bibliothek oder Museum als Aufbewahrungsort von Nachlassobjekten. Entspricht den Einträgen der Standortliste SZDSTA.",
-      "comment_en": "Archive, library, or museum as repository for estate objects. Corresponds to the entries of the repository list SZDSTA.",
+      "comment_de": "Standort eines Archivs, einer Bibliothek, eines Museums oder einer Privatsammlung als Aufbewahrungsort von Nachlassobjekten. Entspricht den Einträgen der Standortliste SZDSTA.",
+      "comment_en": "Site of an archive, library, museum, or private holding as repository for estate objects. Corresponds to the entries of the repository list SZDSTA.",
       "layer": "place",
       "color": "#6a5acd",
       "properties": 0
@@ -588,8 +610,8 @@
       "uri": "https://gams.uni-graz.at/o:szd.ontology#PlaceOfOrigin",
       "label_de": "Entstehungsort",
       "label_en": "Place of Origin",
-      "comment_de": "Ort, an dem ein Objekt oder Werk geschaffen wurde.",
-      "comment_en": "Place where an object or work was created.",
+      "comment_de": "Rollenklasse für einen Ort, an dem ein Objekt oder Werk geschaffen wurde (nicht disjunkt mit GeographicalPlace).",
+      "comment_en": "Role-like subclass for a place where an object or work was created (not disjoint with GeographicalPlace).",
       "layer": "place",
       "color": "#6a5acd",
       "properties": 0
@@ -599,8 +621,8 @@
       "uri": "https://gams.uni-graz.at/o:szd.ontology#ProvenanceEvent",
       "label_de": "Provenienzereignis",
       "label_en": "Provenance Event",
-      "comment_de": "Einzelnes Erwerbungs- oder Besitzwechsel-Ereignis in der Geschichte eines Objekts.",
-      "comment_en": "Single acquisition or ownership-change event in the history of an object.",
+      "comment_de": "Ereignis in der Besitz-, Verwahrungs- oder Überlieferungsgeschichte eines Objekts (Erwerbung, Leihgabe, Depositum, Beschlagnahme).",
+      "comment_en": "Event in the ownership, custody, or transmission history of an object (acquisition, loan, deposit, confiscation).",
       "layer": "provenance",
       "color": "#9b3a4e",
       "properties": 2
@@ -610,8 +632,8 @@
       "uri": "https://gams.uni-graz.at/o:szd.ontology#ProvenanceFeatureInstance",
       "label_de": "Provenienzmerkmalsinstanz",
       "label_en": "Provenance Feature Instance",
-      "comment_de": "Konkretes Provenienzmerkmal an einem Objekt (Stempel, Exlibris, Marginalie, etc.). Verknüpft mit szdg:ProvenanceFeature (SKOS).",
-      "comment_en": "Concrete provenance feature on an object (stamp, bookplate, marginalia, etc.). Linked to szdg:ProvenanceFeature (SKOS).",
+      "comment_de": "Konkretes physisches Provenienzmerkmal an einem Objekt (Stempel, Exlibris, Marginalie, etc.). Über szdo:hasFeatureType mit einem SKOS-Konzept unter szdg:ProvenanceFeature verknüpft.",
+      "comment_en": "Concrete physical provenance feature on an object (stamp, bookplate, marginalia, etc.). Linked via szdo:hasFeatureType to a SKOS concept under szdg:ProvenanceFeature.",
       "layer": "provenance",
       "color": "#9b3a4e",
       "properties": 1
@@ -622,7 +644,7 @@
       "label_de": "Umfang",
       "label_en": "Extent",
       "comment_de": "Umfangsangabe eines Nachlassobjekts (Blatt, Seiten, Stücke).",
-      "comment_en": "Extent information of an estate object (leaves, pages, pieces).",
+      "comment_en": "Extent statement of an estate object (leaves, pages, pieces).",
       "layer": "archival",
       "color": "#1a6b47",
       "properties": 3
@@ -632,8 +654,8 @@
       "uri": "https://gams.uni-graz.at/o:szd.ontology#Enclosure",
       "label_de": "Beilage",
       "label_en": "Enclosure",
-      "comment_de": "Beilage oder Zusatzmaterial zu einem Nachlassobjekt (Kuvert, Deckblatt, Flügelmappe).",
-      "comment_en": "Enclosure or supplementary material of an estate object (envelope, cover sheet, flap binder).",
+      "comment_de": "Physische Beilage oder Zusatzmaterial zu einem Nachlassobjekt (Kuvert, Deckblatt, Flügelmappe).",
+      "comment_en": "Physical enclosure or supplementary material of an estate object (envelope, cover sheet, flap binder).",
       "layer": "archival",
       "color": "#1a6b47",
       "properties": 0
@@ -726,6 +748,13 @@
     },
     {
       "source": "GalleyProof",
+      "target": "Record",
+      "type": "subClassOf",
+      "label": "subClassOf",
+      "color": "#999"
+    },
+    {
+      "source": "CorrespondenceItem",
       "target": "Record",
       "type": "subClassOf",
       "label": "subClassOf",
@@ -858,6 +887,13 @@
       "color": "#999"
     },
     {
+      "source": "BiographicalEvent",
+      "target": "Event",
+      "type": "subClassOf",
+      "label": "subClassOf",
+      "color": "#999"
+    },
+    {
       "source": "Birth",
       "target": "BiographicalEvent",
       "type": "subClassOf",
@@ -873,13 +909,6 @@
     },
     {
       "source": "Journey",
-      "target": "BiographicalEvent",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "PublicationEvent",
       "target": "BiographicalEvent",
       "type": "subClassOf",
       "label": "subClassOf",
@@ -907,8 +936,15 @@
       "color": "#999"
     },
     {
+      "source": "PublicationEvent",
+      "target": "Event",
+      "type": "subClassOf",
+      "label": "subClassOf",
+      "color": "#999"
+    },
+    {
       "source": "ScholarlyEvent",
-      "target": "BiographicalEvent",
+      "target": "Event",
       "type": "subClassOf",
       "label": "subClassOf",
       "color": "#999"
@@ -935,15 +971,8 @@
       "color": "#999"
     },
     {
-      "source": "Extent",
-      "target": "Record",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "Enclosure",
-      "target": "Record",
+      "source": "ProvenanceEvent",
+      "target": "Event",
       "type": "subClassOf",
       "label": "subClassOf",
       "color": "#999"
@@ -993,7 +1022,7 @@
       "target": "WorkIndexEntry",
       "type": "property",
       "label": "relationToWork",
-      "label_de": "ist Manifestation von",
+      "label_de": "bezeugt Werk",
       "color": "#1a6b47"
     },
     {
@@ -1018,6 +1047,14 @@
       "type": "property",
       "label": "hasExpression",
       "label_de": "hat Expression",
+      "color": "#2c5aa0"
+    },
+    {
+      "source": "Expression",
+      "target": "Manifestation",
+      "type": "property",
+      "label": "isEmbodiedIn",
+      "label_de": "ist verkörpert in",
       "color": "#2c5aa0"
     },
     {
@@ -1077,14 +1114,6 @@
       "color": "#2c5aa0"
     },
     {
-      "source": "WorkIndexEntry",
-      "target": "Person",
-      "type": "property",
-      "label": "author",
-      "label_de": "hat Autor",
-      "color": "#2c5aa0"
-    },
-    {
       "source": "Manifestation",
       "target": "Agent",
       "type": "property",
@@ -1094,7 +1123,7 @@
     },
     {
       "source": "Expression",
-      "target": "Person",
+      "target": "Agent",
       "type": "property",
       "label": "composer",
       "label_de": "hat Komponist",
@@ -1110,7 +1139,7 @@
     },
     {
       "source": "Manifestation",
-      "target": "Person",
+      "target": "Agent",
       "type": "property",
       "label": "writerForeword",
       "label_de": "hat Vorwort-Autor",
@@ -1118,23 +1147,23 @@
     },
     {
       "source": "Manifestation",
-      "target": "Person",
+      "target": "Agent",
       "type": "property",
       "label": "writerAfterword",
       "label_de": "hat Nachwort-Autor",
       "color": "#2c5aa0"
     },
     {
-      "source": "BundleOfCorrespondence",
-      "target": "Person",
+      "source": "Record",
+      "target": "Agent",
       "type": "property",
       "label": "sender",
       "label_de": "hat Absender",
       "color": "#1a6b47"
     },
     {
-      "source": "BundleOfCorrespondence",
-      "target": "Person",
+      "source": "Record",
+      "target": "Agent",
       "type": "property",
       "label": "receiver",
       "label_de": "hat Empfänger",
@@ -1213,7 +1242,15 @@
       "color": "#2c5aa0"
     },
     {
-      "source": "BiographicalEvent",
+      "source": "Manifestation",
+      "target": "Organisation",
+      "type": "property",
+      "label": "hasPublisher",
+      "label_de": "hat Verlag",
+      "color": "#2c5aa0"
+    },
+    {
+      "source": "Event",
       "target": "Place",
       "type": "property",
       "label": "hasPlace",
@@ -1221,7 +1258,7 @@
       "color": "#8b5e3c"
     },
     {
-      "source": "BiographicalEvent",
+      "source": "Event",
       "target": "Person",
       "type": "property",
       "label": "concernsPerson",
@@ -1243,14 +1280,6 @@
       "label": "extent",
       "label_de": "hat Umfang",
       "color": "#1a6b47"
-    },
-    {
-      "source": "Manifestation",
-      "target": "Organisation",
-      "type": "property",
-      "label": "hasPublisher",
-      "label_de": "hat Verlag",
-      "color": "#2c5aa0"
     }
   ],
   "layers": {
@@ -1273,8 +1302,8 @@
   },
   "meta": {
     "title": "Stefan Zweig Digital Nachlass-Ontologie",
-    "version": "2.0.0",
-    "nodeCount": 58,
-    "edgeCount": 82
+    "version": "2.1.0",
+    "nodeCount": 60,
+    "edgeCount": 83
   }
 }

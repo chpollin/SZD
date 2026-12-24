@@ -2,79 +2,221 @@
 Stefan Zweig Digital Estate Ontology -- Validation Pipeline
 ==============================================================
 
-Runs a multi-stage validation of szd-ontology.ttl:
-  1. Syntax check (rdflib parse)
-  2. Structural metrics (class/property counts)
-  3. SHACL validation (szd-shapes.ttl) of the ontology together with
-     sample-instances.ttl
-  4. OWL consistency checks (rdflib-based, no Java required), including the
-     guard against the retired v1.2.0 identifiers of migration-v2.csv
-  5. OntoClean taxonomy checks
-  6. Competency question SPARQL tests
+Runs a 7-stage validation of szd-ontology.ttl and nachlass-ontology.ttl:
+  1. Syntax check (rdflib parse of both ontologies, shapes, sample instances)
+  2. Structural metrics and two-layer alignment (szdo: -> nachlass:)
+  3. SHACL validation (szd-shapes.ttl) + non-vacuous instance-shape coverage
+  4. OWL 2 DL profile checks + OWL 2 RL deductive closure (owlrl) with
+     RiC-O / CRM / LRM-ER external axioms + retired v1.2.0 identifier guard
+  5. OntoClean rigidity and taxonomic category checks (over transitive subClassOf)
+  6. Competency question SPARQL tests (both TBox schema and ABox data queries
+     over the OWL-RL-inferred sample instance graph)
+  7. Glossary health diagnostics (non-blocking) and explicit validation scope
 
 Usage:
-    python validate.py
-    python validate.py --verbose
-    python validate.py --fix  (apply auto-fixes where possible)
+    python ontology/validate.py
+    python ontology/validate.py --verbose
 """
 
-import sys
-import os
-import csv
 import argparse
-from pathlib import Path
+import csv
+import os
+import sys
 from collections import defaultdict
+from pathlib import Path
 
-# Fix Windows console encoding for Unicode output
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
     os.environ.setdefault("PYTHONIOENCODING", "utf-8")
 
-from rdflib import Graph, Namespace, RDF, RDFS, OWL, XSD, URIRef, Literal
+from rdflib import Graph, Literal, Namespace, OWL, RDF, RDFS, URIRef
+from rdflib.collection import Collection
 from rdflib.namespace import SKOS
 
 # ---------------------------------------------------------------------------
-# Namespaces
+# Namespaces and paths
 # ---------------------------------------------------------------------------
 SZDO = Namespace("https://gams.uni-graz.at/o:szd.ontology#")
 SZDG = Namespace("https://gams.uni-graz.at/o:szd.glossar#")
 NACHLASS = Namespace("https://w3id.org/nachlass#")
 RICO = Namespace("https://www.ica.org/standards/RiC/ontology#")
-LRM  = Namespace("http://iflastandards.info/ns/lrm/lrmer/")
-CRM  = Namespace("http://www.cidoc-crm.org/cidoc-crm/")
+LRM = Namespace("http://iflastandards.info/ns/lrm/lrmer/")
+CRM = Namespace("http://www.cidoc-crm.org/cidoc-crm/")
 GAMS = Namespace("https://gams.uni-graz.at/o:gams-ontology#")
 DCTERMS = Namespace("http://purl.org/dc/terms/")
+SH = Namespace("http://www.w3.org/ns/shacl#")
 
-ONTOLOGY_FILE  = Path(__file__).parent / "szd-ontology.ttl"
-NACHLASS_FILE  = Path(__file__).parent / "nachlass-ontology.ttl"
-SHAPES_FILE    = Path(__file__).parent / "szd-shapes.ttl"
-SAMPLE_FILE    = Path(__file__).parent / "sample-instances.ttl"
-# Generated RDF that must use current identifiers. reconciliation.ttl is a
-# link set without entity descriptions and is therefore not SHACL-validated.
-INSTANCE_FILES = [SAMPLE_FILE, Path(__file__).parent / "reconciliation.ttl"]
-MIGRATION_FILE = Path(__file__).parent / "migration-v2.csv"
+ONTOLOGY_DIR = Path(__file__).parent
+ONTOLOGY_FILE = ONTOLOGY_DIR / "szd-ontology.ttl"
+NACHLASS_FILE = ONTOLOGY_DIR / "nachlass-ontology.ttl"
+SHAPES_FILE = ONTOLOGY_DIR / "szd-shapes.ttl"
+SAMPLE_FILE = ONTOLOGY_DIR / "sample-instances.ttl"
+RECONCILIATION_FILE = ONTOLOGY_DIR / "reconciliation.ttl"
+MIGRATION_FILE = ONTOLOGY_DIR / "migration-v2.csv"
+GLOSSARY_FILE = ONTOLOGY_DIR.parent / "data" / "Glossary" / "szd-Glossary.xml"
 
-# ---------------------------------------------------------------------------
-# SPARQL prefix block for competency question tests (defined once)
-# ---------------------------------------------------------------------------
+INSTANCE_FILES = [SAMPLE_FILE, RECONCILIATION_FILE]
+
+# Minimal external RiC-O 1.0 / LRM-ER / CRM axioms relevant to our alignments,
+# so OWL 2 RL deductive closure catches real cross-ontology contradictions
+# without requiring live network downloads.
+EXTERNAL_AXIOMS_TTL = """
+@prefix rico: <https://www.ica.org/standards/RiC/ontology#> .
+@prefix lrm:  <http://iflastandards.info/ns/lrm/lrmer/> .
+@prefix crm:  <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+rico:RecordResource a owl:Class .
+rico:RecordSet a owl:Class ; rdfs:subClassOf rico:RecordResource .
+rico:Record a owl:Class ; rdfs:subClassOf rico:RecordResource .
+rico:RecordPart a owl:Class .
+rico:Instantiation a owl:Class .
+rico:Agent a owl:Class .
+rico:Person a owl:Class ; rdfs:subClassOf rico:Agent .
+rico:CorporateBody a owl:Class ; rdfs:subClassOf rico:Agent .
+rico:Place a owl:Class .
+
+rico:Agent owl:disjointWith rico:Place .
+rico:RecordResource owl:disjointWith rico:Agent .
+rico:RecordResource owl:disjointWith rico:Place .
+
+rico:includesOrIncluded a owl:ObjectProperty ;
+    rdfs:domain rico:RecordSet ;
+    rdfs:range rico:RecordResource ;
+    owl:inverseOf rico:isOrWasIncludedIn .
+rico:isOrWasIncludedIn a owl:ObjectProperty ;
+    rdfs:domain rico:RecordResource ;
+    rdfs:range rico:RecordSet ;
+    owl:inverseOf rico:includesOrIncluded .
+rico:hasOrHadInstantiation a owl:ObjectProperty ;
+    rdfs:domain rico:RecordResource ;
+    rdfs:range rico:Instantiation .
+rico:hasOrHadHolder a owl:ObjectProperty ;
+    rdfs:range rico:Agent .
+rico:hasOrHadLocation a owl:ObjectProperty ;
+    rdfs:range rico:Place .
+rico:hasOrHadSubject a owl:ObjectProperty ;
+    rdfs:domain rico:RecordResource .
+
+lrm:E2 a owl:Class .
+lrm:E3 a owl:Class .
+lrm:E4 a owl:Class .
+lrm:E5 a owl:Class .
+[] a owl:AllDisjointClasses ;
+    owl:members ( lrm:E2 lrm:E3 lrm:E4 lrm:E5 ) .
+lrm:R2 a owl:ObjectProperty ;
+    rdfs:domain lrm:E2 ;
+    rdfs:range lrm:E3 .
+lrm:R3 a owl:ObjectProperty ;
+    rdfs:domain lrm:E3 ;
+    rdfs:range lrm:E4 .
+lrm:R4 a owl:ObjectProperty ;
+    rdfs:domain lrm:E4 ;
+    rdfs:range lrm:E5 .
+
+crm:E5_Event a owl:Class .
+crm:E7_Activity a owl:Class ; rdfs:subClassOf crm:E5_Event .
+crm:E13_Attribute_Assignment a owl:Class ; rdfs:subClassOf crm:E7_Activity .
+crm:E26_Physical_Feature a owl:Class .
+crm:E39_Actor a owl:Class .
+crm:E21_Person a owl:Class ; rdfs:subClassOf crm:E39_Actor .
+crm:E74_Group a owl:Class ; rdfs:subClassOf crm:E39_Actor .
+crm:E53_Place a owl:Class .
+crm:E54_Dimension a owl:Class .
+crm:E67_Birth a owl:Class ; rdfs:subClassOf crm:E5_Event .
+crm:E69_Death a owl:Class ; rdfs:subClassOf crm:E5_Event .
+"""
+
+# W3C OWL 2 Datatype Map (OWL 2 Structural Specification §4)
+OWL2_DATATYPE_MAP = {
+    RDFS.Literal,
+    URIRef("http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral"),
+    URIRef("http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral"),
+    URIRef("http://www.w3.org/2002/07/owl#real"),
+    URIRef("http://www.w3.org/2002/07/owl#rational"),
+    URIRef("http://www.w3.org/2001/XMLSchema#decimal"),
+    URIRef("http://www.w3.org/2001/XMLSchema#integer"),
+    URIRef("http://www.w3.org/2001/XMLSchema#nonNegativeInteger"),
+    URIRef("http://www.w3.org/2001/XMLSchema#nonPositiveInteger"),
+    URIRef("http://www.w3.org/2001/XMLSchema#positiveInteger"),
+    URIRef("http://www.w3.org/2001/XMLSchema#negativeInteger"),
+    URIRef("http://www.w3.org/2001/XMLSchema#long"),
+    URIRef("http://www.w3.org/2001/XMLSchema#int"),
+    URIRef("http://www.w3.org/2001/XMLSchema#short"),
+    URIRef("http://www.w3.org/2001/XMLSchema#byte"),
+    URIRef("http://www.w3.org/2001/XMLSchema#unsignedLong"),
+    URIRef("http://www.w3.org/2001/XMLSchema#unsignedInt"),
+    URIRef("http://www.w3.org/2001/XMLSchema#unsignedShort"),
+    URIRef("http://www.w3.org/2001/XMLSchema#unsignedByte"),
+    URIRef("http://www.w3.org/2001/XMLSchema#string"),
+    URIRef("http://www.w3.org/2001/XMLSchema#normalizedString"),
+    URIRef("http://www.w3.org/2001/XMLSchema#token"),
+    URIRef("http://www.w3.org/2001/XMLSchema#language"),
+    URIRef("http://www.w3.org/2001/XMLSchema#Name"),
+    URIRef("http://www.w3.org/2001/XMLSchema#NCName"),
+    URIRef("http://www.w3.org/2001/XMLSchema#NMTOKEN"),
+    URIRef("http://www.w3.org/2001/XMLSchema#boolean"),
+    URIRef("http://www.w3.org/2001/XMLSchema#hexBinary"),
+    URIRef("http://www.w3.org/2001/XMLSchema#base64Binary"),
+    URIRef("http://www.w3.org/2001/XMLSchema#anyURI"),
+    URIRef("http://www.w3.org/2001/XMLSchema#dateTime"),
+    URIRef("http://www.w3.org/2001/XMLSchema#dateTimeStamp"),
+    URIRef("http://www.w3.org/2001/XMLSchema#double"),
+    URIRef("http://www.w3.org/2001/XMLSchema#float"),
+}
+
+OWL2_BUILTIN_CLASSES = {OWL.Thing, OWL.Nothing}
+OWL2_BUILTIN_ANNOTATIONS = {
+    RDFS.label,
+    RDFS.comment,
+    RDFS.seeAlso,
+    RDFS.isDefinedBy,
+    OWL.versionInfo,
+    OWL.deprecated,
+    OWL.priorVersion,
+    OWL.backwardCompatibleWith,
+    OWL.incompatibleWith,
+}
+OWL2_STRUCTURAL_PREDICATES = {
+    RDF.type,
+    RDF.first,
+    RDF.rest,
+    RDFS.subClassOf,
+    RDFS.subPropertyOf,
+    RDFS.domain,
+    RDFS.range,
+    OWL.equivalentClass,
+    OWL.equivalentProperty,
+    OWL.disjointWith,
+    OWL.inverseOf,
+    OWL.members,
+    OWL.imports,
+    OWL.versionIRI,
+}
+
 CQ_PREFIX_BLOCK = """
     PREFIX szdo:     <https://gams.uni-graz.at/o:szd.ontology#>
     PREFIX szdg:     <https://gams.uni-graz.at/o:szd.glossar#>
     PREFIX nachlass: <https://w3id.org/nachlass#>
     PREFIX rico:     <https://www.ica.org/standards/RiC/ontology#>
-    PREFIX lrm:     <http://iflastandards.info/ns/lrm/lrmer/>
-    PREFIX crm:     <http://www.cidoc-crm.org/cidoc-crm/>
-    PREFIX owl:     <http://www.w3.org/2002/07/owl#>
-    PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-    PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
-    PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
-    PREFIX dcterms: <http://purl.org/dc/terms/>
+    PREFIX lrm:      <http://iflastandards.info/ns/lrm/lrmer/>
+    PREFIX crm:      <http://www.cidoc-crm.org/cidoc-crm/>
+    PREFIX owl:      <http://www.w3.org/2002/07/owl#>
+    PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+    PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+    PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+    PREFIX dcterms:  <http://purl.org/dc/terms/>
 """
 
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
+# SZD-specific properties that intentionally have no nachlass: superproperty.
+SZD_ONLY_PROPERTIES = {
+    SZDO.gamsIdentifier,
+    SZDO.timePeriod,
+    SZDO.correspondsToPID,
+}
+
 
 class ValidationResult:
     def __init__(self):
@@ -114,16 +256,15 @@ class ValidationResult:
         print("\n" + "-" * 72)
         print(f"  Total: {len(self.errors)} errors, {len(self.warnings)} warnings, {len(self.info)} info")
         if not self.errors:
-            print("  ✓ Ontology validation PASSED")
+            print("  PASS: Ontology validation succeeded")
         else:
-            print("  ✗ Ontology validation FAILED")
+            print("  FAIL: Ontology validation failed")
         print("-" * 72 + "\n")
 
         return len(self.errors) == 0
 
 
 def local_name(uri):
-    """Extract the local name after # or /."""
     s = str(uri)
     if "#" in s:
         return s.split("#")[-1]
@@ -131,8 +272,48 @@ def local_name(uri):
 
 
 def is_szdo(uri):
-    """Check if a URI belongs to the SZDO namespace."""
     return str(uri).startswith(str(SZDO))
+
+
+def is_nachlass(uri):
+    return str(uri).startswith(str(NACHLASS))
+
+
+def is_project_term(uri):
+    return is_szdo(uri) or is_nachlass(uri)
+
+
+def is_deprecated(g, uri):
+    return (uri, OWL.deprecated, Literal(True)) in g
+
+
+def transitive_superclasses(g, cls):
+    """Return all transitive rdfs:subClassOf targets of cls."""
+    seen = set()
+    stack = list(g.objects(cls, RDFS.subClassOf))
+    while stack:
+        cur = stack.pop()
+        if cur not in seen:
+            seen.add(cur)
+            stack.extend(g.objects(cur, RDFS.subClassOf))
+    return seen
+
+
+def collect_disjoint_pairs(g):
+    """Expand both pairwise owl:disjointWith and owl:AllDisjointClasses."""
+    pairs = set()
+    for a, b in g.subject_objects(OWL.disjointWith):
+        if isinstance(a, URIRef) and isinstance(b, URIRef):
+            pairs.add((a, b))
+            pairs.add((b, a))
+    for node in g.subjects(RDF.type, OWL.AllDisjointClasses):
+        for lst in g.objects(node, OWL.members):
+            members = [m for m in Collection(g, lst) if isinstance(m, URIRef)]
+            for i, a in enumerate(members):
+                for b in members[i + 1 :]:
+                    pairs.add((a, b))
+                    pairs.add((b, a))
+    return pairs
 
 
 # ---------------------------------------------------------------------------
@@ -140,712 +321,732 @@ def is_szdo(uri):
 # ---------------------------------------------------------------------------
 
 def stage_syntax(result, verbose=False):
-    print("\n[1/6] Syntax Check ...")
+    print("\n[1/7] Syntax Check ...")
     g = Graph()
-    try:
-        g.parse(str(ONTOLOGY_FILE), format="turtle")
-        n_triples = len(g)
-        result.add_info("SYNTAX", f"Parsed OK: {n_triples} triples from {ONTOLOGY_FILE.name}")
-    except Exception as e:
-        result.error("SYNTAX", f"Failed to parse {ONTOLOGY_FILE.name}: {e}")
-        return None
-    # Also load the generic nachlass ontology if present
-    if NACHLASS_FILE.exists():
-        try:
-            g.parse(str(NACHLASS_FILE), format="turtle")
-            result.add_info("SYNTAX", f"Parsed OK: nachlass-ontology.ttl ({len(g) - n_triples} additional triples)")
-        except Exception as e:
-            result.error("SYNTAX", f"Failed to parse {NACHLASS_FILE.name}: {e}")
+    for path in (ONTOLOGY_FILE, NACHLASS_FILE):
+        if not path.exists():
+            result.error("SYNTAX", f"Required ontology file missing: {path.name}")
             return None
+        before = len(g)
+        try:
+            g.parse(str(path), format="turtle")
+            result.add_info("SYNTAX", f"Parsed OK: {path.name} ({len(g) - before} triples)")
+        except Exception as e:
+            result.error("SYNTAX", f"Failed to parse {path.name}: {e}")
+            return None
+
+    for path in (SHAPES_FILE, SAMPLE_FILE):
+        if not path.exists():
+            result.error("SYNTAX", f"Required validation file missing: {path.name}")
+            return None
+        try:
+            tmp = Graph()
+            tmp.parse(str(path), format="turtle")
+            result.add_info("SYNTAX", f"Parsed OK: {path.name} ({len(tmp)} triples)")
+        except Exception as e:
+            result.error("SYNTAX", f"Failed to parse {path.name}: {e}")
+            return None
+
     return g
 
 
 # ---------------------------------------------------------------------------
-# Stage 2: Structural Metrics
+# Stage 2: Structural Metrics and Two-Layer Alignment
 # ---------------------------------------------------------------------------
 
 def stage_metrics(g, result, verbose=False):
-    print("[2/6] Structural Metrics ...")
+    print("[2/7] Structural Metrics & Layer Alignment ...")
 
     classes = set(g.subjects(RDF.type, OWL.Class))
     obj_props = set(g.subjects(RDF.type, OWL.ObjectProperty))
     dat_props = set(g.subjects(RDF.type, OWL.DatatypeProperty))
     ann_props = set(g.subjects(RDF.type, OWL.AnnotationProperty))
 
-    szdo_classes = [c for c in classes if is_szdo(c)]
-    szdo_obj = [p for p in obj_props if is_szdo(p)]
-    szdo_dat = [p for p in dat_props if is_szdo(p)]
+    szdo_active_cls = [c for c in classes if is_szdo(c) and not is_deprecated(g, c)]
+    nach_cls = [c for c in classes if is_nachlass(c)]
+    szdo_active_obj = [p for p in obj_props if is_szdo(p) and not is_deprecated(g, p)]
+    nach_obj = [p for p in obj_props if is_nachlass(p)]
+    szdo_active_dat = [p for p in dat_props if is_szdo(p) and not is_deprecated(g, p)]
+    nach_dat = [p for p in dat_props if is_nachlass(p)]
 
-    result.add_info("METRICS", f"Total OWL Classes: {len(classes)} (szdo: {len(szdo_classes)})")
-    result.add_info("METRICS", f"Object Properties:  {len(obj_props)} (szdo: {len(szdo_obj)})")
-    result.add_info("METRICS", f"Datatype Properties: {len(dat_props)} (szdo: {len(szdo_dat)})")
-    result.add_info("METRICS", f"Annotation Properties: {len(ann_props)}")
+    result.add_info(
+        "METRICS",
+        f"Active OWL Classes: szdo={len(szdo_active_cls)}, nachlass={len(nach_cls)}",
+    )
+    result.add_info(
+        "METRICS",
+        f"Active ObjectProperties: szdo={len(szdo_active_obj)}, nachlass={len(nach_obj)}",
+    )
+    result.add_info(
+        "METRICS",
+        f"Active DatatypeProperties: szdo={len(szdo_active_dat)}, nachlass={len(nach_dat)}",
+    )
+    result.add_info("METRICS", f"AnnotationProperties: {len(ann_props)}")
 
-    # Depth analysis
-    max_depth = 0
-    for cls in szdo_classes:
-        depth = 0
-        current = cls
-        visited = set()
-        while True:
-            parents = list(g.objects(current, RDFS.subClassOf))
-            szdo_parents = [p for p in parents if is_szdo(p)]
-            if not szdo_parents or current in visited:
-                break
-            visited.add(current)
-            current = szdo_parents[0]
-            depth += 1
-        max_depth = max(max_depth, depth)
+    # Verify two-layer alignment: every active szdo: class reaches a declared
+    # nachlass: class, and every shared active szdo: property aligns via
+    # rdfs:subPropertyOf to a declared nachlass: property of the exact same kind.
+    nach_cls_set = set(nach_cls)
+    nach_obj_set = set(nach_obj)
+    nach_dat_set = set(nach_dat)
 
-    result.add_info("METRICS", f"Max class hierarchy depth (szdo only): {max_depth}")
+    unaligned_cls = []
+    for cls in szdo_active_cls:
+        supers = transitive_superclasses(g, cls)
+        nach_targets = [s for s in supers if is_nachlass(s)]
+        if not nach_targets:
+            unaligned_cls.append(local_name(cls))
+        else:
+            for t in nach_targets:
+                if t not in nach_cls_set:
+                    result.error("ALIGNMENT", f"{local_name(cls)} references undeclared nachlass: class {t}")
+    if unaligned_cls:
+        result.error(
+            "ALIGNMENT",
+            f"Active szdo: classes not aligned to nachlass:: {', '.join(sorted(unaligned_cls))}",
+        )
 
-    if verbose:
-        print(f"    Classes: {[local_name(c) for c in sorted(szdo_classes, key=str)]}")
+    unaligned_props = []
+    for prop in szdo_active_obj:
+        if prop in SZD_ONLY_PROPERTIES:
+            continue
+        nach_targets = [s for s in g.objects(prop, RDFS.subPropertyOf) if is_nachlass(s)]
+        if not nach_targets:
+            unaligned_props.append(local_name(prop))
+        else:
+            for t in nach_targets:
+                if t not in nach_obj_set:
+                    result.error(
+                        "ALIGNMENT",
+                        f"ObjectProperty {local_name(prop)} aligns to {t}, which is not a declared nachlass: ObjectProperty",
+                    )
+    for prop in szdo_active_dat:
+        if prop in SZD_ONLY_PROPERTIES:
+            continue
+        nach_targets = [s for s in g.objects(prop, RDFS.subPropertyOf) if is_nachlass(s)]
+        if not nach_targets:
+            unaligned_props.append(local_name(prop))
+        else:
+            for t in nach_targets:
+                if t not in nach_dat_set:
+                    result.error(
+                        "ALIGNMENT",
+                        f"DatatypeProperty {local_name(prop)} aligns to {t}, which is not a declared nachlass: DatatypeProperty",
+                    )
+    if unaligned_props:
+        result.error(
+            "ALIGNMENT",
+            f"Active szdo: properties not aligned to nachlass:: {', '.join(sorted(unaligned_props))}",
+        )
+    else:
+        result.add_info(
+            "ALIGNMENT",
+            "Two-layer alignment verified: all active szdo: classes and shared properties align to declared same-kind nachlass: terms.",
+        )
 
 
 # ---------------------------------------------------------------------------
-# Stage 3: SHACL Validation
+# Stage 3: SHACL Validation + Non-Vacuous Instance-Shape Coverage
 # ---------------------------------------------------------------------------
 
 def stage_shacl(g, result, verbose=False):
-    print("[3/6] SHACL Validation ...")
+    print("[3/7] SHACL Validation ...")
 
-    if not SHAPES_FILE.exists():
-        result.warn("SHACL", f"Shapes file not found: {SHAPES_FILE}")
-        return
-
-    # The instance shapes (5-10) only fire on instance data, so the sample
-    # instances are validated together with the ontology they use.
     data = Graph()
     data += g
-    if SAMPLE_FILE.exists():
-        data.parse(str(SAMPLE_FILE), format="turtle")
-        result.add_info("SHACL", f"Instance data included: {SAMPLE_FILE.name}")
-    else:
-        result.warn("SHACL", f"Sample instances not found: {SAMPLE_FILE.name}")
+    data.parse(str(SAMPLE_FILE), format="turtle")
 
     try:
         from pyshacl import validate
+    except ImportError:
+        result.error("SHACL", "pyshacl not installed -- cannot run SHACL validation.")
+        return
+
+    try:
         conforms, results_graph, results_text = validate(
             data_graph=data,
             shacl_graph=str(SHAPES_FILE),
             inference="rdfs",
             abort_on_first=False,
         )
-
-        if conforms:
-            result.add_info("SHACL", "All SHACL shapes conform.")
-        else:
-            # Parse individual violations
-            SH = Namespace("http://www.w3.org/ns/shacl#")
-            for report_node in results_graph.subjects(RDF.type, SH.ValidationResult):
-                severity = list(results_graph.objects(report_node, SH.resultSeverity))
-                message = list(results_graph.objects(report_node, SH.resultMessage))
-                focus = list(results_graph.objects(report_node, SH.focusNode))
-
-                sev_str = local_name(severity[0]) if severity else "?"
-                msg_str = str(message[0]) if message else "?"
-                focus_str = local_name(focus[0]) if focus else "?"
-
-                if sev_str == "Violation":
-                    result.error("SHACL", f"{focus_str}: {msg_str}")
-                else:
-                    result.warn("SHACL", f"[{sev_str}] {focus_str}: {msg_str}")
-
-            if verbose:
-                print(results_text[:2000])
-
-    except ImportError:
-        result.warn("SHACL", "pyshacl not installed -- skipping SHACL validation.")
     except Exception as e:
         result.error("SHACL", f"SHACL validation error: {e}")
-
-
-# ---------------------------------------------------------------------------
-# Stage 4: OWL Consistency Checks (rdflib-based, no Java)
-# ---------------------------------------------------------------------------
-
-def is_deprecated(g, uri):
-    """Check if a resource is marked owl:deprecated true."""
-    return (uri, OWL.deprecated, Literal(True)) in g
-
-
-def _check_labels(g, classes, result):
-    """4a: rdfs:label in de and en; 4b: rdfs:comment present."""
-    for cls in classes:
-        labels = list(g.objects(cls, RDFS.label))
-        langs = {l.language for l in labels if hasattr(l, "language") and l.language}
-        name = local_name(cls)
-        if "de" not in langs:
-            result.error("OWL", f"Class '{name}' missing rdfs:label@de")
-        if "en" not in langs:
-            result.error("OWL", f"Class '{name}' missing rdfs:label@en")
-
-    for cls in classes:
-        comments = list(g.objects(cls, RDFS.comment))
-        if not comments:
-            result.warn("OWL", f"Class '{local_name(cls)}' has no rdfs:comment")
-
-
-def _check_hierarchy(g, classes, result):
-    """4c: orphan classes (no superclass); 4i: circular subClassOf."""
-    # 4c
-    for cls in classes:
-        parents = list(g.objects(cls, RDFS.subClassOf))
-        equivs = list(g.objects(cls, OWL.equivalentClass))
-        if not parents and not equivs:
-            result.error("OWL", f"Class '{local_name(cls)}' has no rdfs:subClassOf -- orphaned in hierarchy")
-
-    # 4i
-    for cls in classes:
-        visited = set()
-        current = cls
-        is_cyclic = False
-        while True:
-            if current in visited:
-                is_cyclic = True
-                break
-            visited.add(current)
-            parents = [p for p in g.objects(current, RDFS.subClassOf) if is_szdo(p)]
-            if not parents:
-                break
-            current = parents[0]
-        if is_cyclic:
-            result.error("OWL", f"Circular subClassOf detected involving '{local_name(cls)}'")
-
-
-def _check_naming(g, classes, obj_props, dat_props, result):
-    """4d: ObjectProperty lowercase; 4e: DatatypeProperty lowercase; 4f: Class uppercase."""
-    for prop in obj_props:
-        name = local_name(prop)
-        if name and name[0].isupper():
-            result.warn("OWL", f"ObjectProperty '{name}' starts with uppercase -- convention is lowercase")
-
-    for prop in dat_props:
-        name = local_name(prop)
-        if name and name[0].isupper():
-            result.warn("OWL", f"DatatypeProperty '{name}' starts with uppercase -- convention is lowercase")
-
-    for cls in classes:
-        name = local_name(cls)
-        if name and name[0].islower():
-            result.warn("OWL", f"Class '{name}' starts with lowercase -- convention is uppercase")
-
-
-def _check_property_constraints(g, obj_props, dat_props, result):
-    """4g: multiple rdfs:domain; 4h: multiple rdfs:range; 4j: missing domain; 4k: missing range."""
-    all_props = list(obj_props) + list(dat_props)
-
-    # 4g
-    for prop in all_props:
-        domains = list(g.objects(prop, RDFS.domain))
-        if len(domains) > 1:
-            result.warn("OWL",
-                f"Property '{local_name(prop)}' has {len(domains)} rdfs:domain declarations -- "
-                f"in OWL this means intersection (AND), not union. Consider using owl:unionOf.")
-
-    # 4h
-    for prop in all_props:
-        ranges = list(g.objects(prop, RDFS.range))
-        if len(ranges) > 1:
-            result.warn("OWL",
-                f"Property '{local_name(prop)}' has {len(ranges)} rdfs:range declarations -- "
-                f"in OWL this means intersection. Consider using owl:unionOf.")
-
-    # 4j
-    for prop in obj_props:
-        domains = list(g.objects(prop, RDFS.domain))
-        if not domains:
-            result.warn("OWL", f"ObjectProperty '{local_name(prop)}' has no rdfs:domain")
-
-    # 4k
-    for prop in obj_props:
-        ranges = list(g.objects(prop, RDFS.range))
-        if not ranges:
-            result.warn("OWL", f"ObjectProperty '{local_name(prop)}' has no rdfs:range")
-
-
-def _check_inverses(g, obj_props, result):
-    """4l: owl:inverseOf consistency."""
-    for prop in obj_props:
-        inverses = list(g.objects(prop, OWL.inverseOf))
-        for inv in inverses:
-            back_inverses = list(g.objects(inv, OWL.inverseOf))
-            if prop not in back_inverses:
-                result.warn("OWL",
-                    f"'{local_name(prop)}' declares owl:inverseOf '{local_name(inv)}' "
-                    f"but '{local_name(inv)}' does not declare inverse back")
-
-
-def _check_disjointness(g, classes, result):
-    """4m: sibling classes should ideally be disjoint."""
-    parent_children = defaultdict(list)
-    for cls in classes:
-        for parent in g.objects(cls, RDFS.subClassOf):
-            if is_szdo(parent):
-                parent_children[parent].append(cls)
-
-    disjoint_missing = 0
-    for parent, children in parent_children.items():
-        if len(children) > 1:
-            has_disjoint = False
-            for i, c1 in enumerate(children):
-                for c2 in children[i+1:]:
-                    d1 = list(g.objects(c1, OWL.disjointWith))
-                    d2 = list(g.objects(c2, OWL.disjointWith))
-                    if c2 in d1 or c1 in d2:
-                        has_disjoint = True
-                        break
-            if not has_disjoint:
-                disjoint_missing += 1
-
-    if disjoint_missing > 0:
-        result.warn("OWL",
-            f"{disjoint_missing} parent classes have siblings without owl:disjointWith. "
-            f"Consider adding disjointness axioms for clearer semantics.")
-
-
-def _check_retired_identifiers(g, result):
-    """4j: no retired v1.2.0 identifier from migration-v2.csv reappears in the
-    ontology or in the generated instance files."""
-    if not MIGRATION_FILE.exists():
-        result.error("OWL", f"Mapping file not found: {MIGRATION_FILE.name}")
         return
-    with MIGRATION_FILE.open(encoding="utf-8") as f:
-        retired = {URIRef(row["old_iri"]) for row in csv.DictReader(f)}
-    data = Graph()
-    data += g
-    for f in INSTANCE_FILES:
-        if f.exists():
-            data.parse(str(f), format="turtle")
-    used = {t for triple in data for t in triple if isinstance(t, URIRef)}
-    for uri in sorted(retired & used, key=str):
-        result.error("OWL", f"Retired v1.2.0 identifier still used: {uri}")
+
+    # Always inspect ValidationResult nodes so sh:Warning items are reported
+    # even when pySHACL returns conforms == True.
+    warning_count = 0
+    for report_node in results_graph.subjects(RDF.type, SH.ValidationResult):
+        severity = list(results_graph.objects(report_node, SH.resultSeverity))
+        message = list(results_graph.objects(report_node, SH.resultMessage))
+        focus = list(results_graph.objects(report_node, SH.focusNode))
+        sev_str = local_name(severity[0]) if severity else "?"
+        msg_str = str(message[0]) if message else "?"
+        focus_str = local_name(focus[0]) if focus else "?"
+        if sev_str == "Violation":
+            result.error("SHACL", f"{focus_str}: {msg_str}")
+        else:
+            warning_count += 1
+            result.warn("SHACL", f"[{sev_str}] {focus_str}: {msg_str}")
+
+    if conforms:
+        result.add_info(
+            "SHACL",
+            f"All SHACL shapes conform (with RDFS inference; {warning_count} warnings).",
+        )
+    elif verbose:
+        print(results_text[:2000])
+
+    # Non-vacuous check: every instance shape targeting a szdo: class or
+    # property must match at least one node in sample-instances.ttl.
+    shapes_g = Graph()
+    shapes_g.parse(str(SHAPES_FILE), format="turtle")
+    sample_g = Graph()
+    sample_g.parse(str(SAMPLE_FILE), format="turtle")
+
+    # Compute RDFS subclass closure for instance typing check.
+    inst_types = defaultdict(set)
+    for s, o in sample_g.subject_objects(RDF.type):
+        inst_types[s].add(o)
+        inst_types[s].update(transitive_superclasses(g, o))
+
+    vacuous = []
+    for shape in shapes_g.subjects(RDF.type, SH.NodeShape):
+        for tc in shapes_g.objects(shape, SH.targetClass):
+            if is_szdo(tc):
+                matched = [s for s, ts in inst_types.items() if tc in ts]
+                if not matched:
+                    vacuous.append(f"{local_name(shape)} (targetClass {local_name(tc)})")
+        for to in shapes_g.objects(shape, SH.targetObjectsOf):
+            if is_szdo(to):
+                matched = list(sample_g.objects(None, to))
+                if not matched:
+                    vacuous.append(f"{local_name(shape)} (targetObjectsOf {local_name(to)})")
+
+    if vacuous:
+        result.error("SHACL", f"Vacuous instance shapes with 0 matched sample nodes: {', '.join(vacuous)}")
+    else:
+        result.add_info("SHACL", "All instance SHACL shapes executed against >=1 sample node.")
+
+
+# ---------------------------------------------------------------------------
+# Stage 4: OWL 2 DL Profile Checks + OWL 2 RL Deductive Closure with RiC-O
+# ---------------------------------------------------------------------------
+
+def _check_owl2_dl_profile(g, sample_g, result):
+    """Check strict OWL 2 DL profile constraints on szdo:, nachlass:, and sample instances."""
+    all_classes = set(g.subjects(RDF.type, OWL.Class))
+    all_obj_props = set(g.subjects(RDF.type, OWL.ObjectProperty))
+    all_dat_props = set(g.subjects(RDF.type, OWL.DatatypeProperty))
+    all_ann_props = set(g.subjects(RDF.type, OWL.AnnotationProperty))
+
+    classes = {c for c in all_classes if is_project_term(c)}
+    obj_props = {p for p in all_obj_props if is_project_term(p)}
+    dat_props = {p for p in all_dat_props if is_project_term(p)}
+    ann_props = {p for p in all_ann_props if is_project_term(p)}
+    bare_props = {
+        p for p in g.subjects(RDF.type, RDF.Property)
+        if is_project_term(p) and p not in (obj_props | dat_props | ann_props)
+    }
+
+    for p in sorted(bare_props, key=str):
+        result.error("OWL2-DL", f"Untyped rdf:Property (illegal in OWL 2 DL): {p}")
+
+    # Punning between disjoint property kinds or class/property
+    for p in sorted(obj_props & dat_props, key=str):
+        result.error("OWL2-DL", f"Property declared as both ObjectProperty and DatatypeProperty: {p}")
+    for p in sorted((obj_props | dat_props) & ann_props, key=str):
+        result.error("OWL2-DL", f"Property declared as both logical and AnnotationProperty: {p}")
+    for x in sorted(classes & (obj_props | dat_props | ann_props), key=str):
+        result.error("OWL2-DL", f"Term declared as both Class and Property: {x}")
+
+    # Disallow subPropertyOf / equivalentProperty crossing ObjectProperty and DatatypeProperty
+    for pred in (RDFS.subPropertyOf, OWL.equivalentProperty):
+        for s, o in g.subject_objects(pred):
+            if (s in all_obj_props and o in all_dat_props) or (s in all_dat_props and o in all_obj_props):
+                result.error(
+                    "OWL2-DL",
+                    f"Property axiom {local_name(pred)} crosses ObjectProperty/DatatypeProperty: {s} -> {o}",
+                )
+
+    # W3C OWL 2 Datatype Map check on all DatatypeProperty ranges and typed literals
+    for p in all_dat_props:
+        for r in g.objects(p, RDFS.range):
+            if isinstance(r, URIRef) and r not in OWL2_DATATYPE_MAP:
+                result.error("OWL2-DL", f"Datatype {r} on {p} is outside the W3C OWL 2 Datatype Map")
+
+    for label_src, src_g in (("ontology", g), ("sample-instances", sample_g)):
+        for s, p, o in src_g:
+            if isinstance(o, Literal) and o.datatype is not None and o.language is None:
+                if o.datatype not in OWL2_DATATYPE_MAP:
+                    result.error(
+                        "OWL2-DL",
+                        f"Literal datatype {o.datatype} in {label_src} ({s} {local_name(p)}) is outside the W3C OWL 2 Datatype Map",
+                    )
+
+    # Disallow rdfs:Resource as domain or range (OWL 2 DL requires owl:Thing or class expr)
+    for pred in (RDFS.domain, RDFS.range):
+        for s in g.subjects(pred, RDFS.Resource):
+            if is_project_term(s):
+                result.error("OWL2-DL", f"{s} uses rdfs:Resource as {local_name(pred)} (use owl:Thing)")
+
+    # Disallow fabricated LRM-ER local names (must use E2..E5)
+    bad_lrm = {LRM.Work, LRM.Expression, LRM.Manifestation, LRM.Item}
+    for s, p, o in g:
+        if o in bad_lrm:
+            result.error("OWL2-DL", f"{s} references non-existent LRM-ER IRI {o} (use lrm:E2..E5)")
+
+    # Disallow SKOS concept individuals as rdfs:range
+    for s, o in g.subject_objects(RDFS.range):
+        if is_project_term(s) and str(o).startswith(str(SZDG)):
+            result.error(
+                "OWL2-DL",
+                f"{s} uses SKOS concept individual {o} as rdfs:range (use skos:Concept + SHACL)",
+            )
+
+    # OWL 2 Syntax §5.8.1: external classes, object properties, and annotation
+    # properties referenced in axioms must be explicitly declared.
+    declared_classes = all_classes | OWL2_BUILTIN_CLASSES
+    declared_obj_props = all_obj_props
+    declared_dat_props = all_dat_props
+    declared_ann_props = all_ann_props | OWL2_BUILTIN_ANNOTATIONS
+
+    for pred in (RDFS.subClassOf, OWL.equivalentClass, OWL.disjointWith):
+        for s, o in g.subject_objects(pred):
+            for term in (s, o):
+                if isinstance(term, URIRef) and term not in declared_classes:
+                    result.error("OWL2-DL", f"Undeclared class in {local_name(pred)}: {term}")
+
+    for p in all_obj_props:
+        for d in g.objects(p, RDFS.domain):
+            if isinstance(d, URIRef) and d not in declared_classes:
+                result.error("OWL2-DL", f"Undeclared domain class on {p}: {d}")
+        for r in g.objects(p, RDFS.range):
+            if isinstance(r, URIRef) and r not in declared_classes:
+                result.error("OWL2-DL", f"Undeclared range class on {p}: {r}")
+        for sup in list(g.objects(p, RDFS.subPropertyOf)) + list(g.objects(p, OWL.equivalentProperty)) + list(g.objects(p, OWL.inverseOf)):
+            if isinstance(sup, URIRef) and sup not in declared_obj_props:
+                result.error("OWL2-DL", f"Undeclared ObjectProperty referenced by {p}: {sup}")
+
+    for p in all_dat_props:
+        for d in g.objects(p, RDFS.domain):
+            if isinstance(d, URIRef) and d not in declared_classes:
+                result.error("OWL2-DL", f"Undeclared domain class on {p}: {d}")
+        for sup in list(g.objects(p, RDFS.subPropertyOf)) + list(g.objects(p, OWL.equivalentProperty)):
+            if isinstance(sup, URIRef) and sup not in declared_dat_props:
+                result.error("OWL2-DL", f"Undeclared DatatypeProperty referenced by {p}: {sup}")
+
+    for s, p, o in g:
+        if p in OWL2_STRUCTURAL_PREDICATES or p in declared_ann_props:
+            continue
+        result.error("OWL2-DL", f"Undeclared annotation predicate in ontology: {p} (on {s})")
+
+    # Full DFS cycle detection across all rdfs:subClassOf edges
+    all_proj_classes = [c for c in classes if not is_deprecated(g, c)]
+    for cls in all_proj_classes:
+        if cls in transitive_superclasses(g, cls):
+            result.error("OWL2-DL", f"Circular rdfs:subClassOf cycle detected involving {cls}")
+
+    # Inverse symmetry
+    for prop in obj_props:
+        if is_deprecated(g, prop):
+            continue
+        for inv in g.objects(prop, OWL.inverseOf):
+            if (inv, OWL.inverseOf, prop) not in g:
+                result.error("OWL2-DL", f"{prop} declares owl:inverseOf {inv} without symmetric inverse")
+
+    # Retired v1.2.0 identifiers
+    if not MIGRATION_FILE.exists():
+        result.error("OWL2-DL", f"Mapping file not found: {MIGRATION_FILE.name}")
+    else:
+        with MIGRATION_FILE.open(encoding="utf-8") as f:
+            retired = {URIRef(row["old_iri"]) for row in csv.DictReader(f)}
+        check_g = Graph()
+        check_g += g
+        for inst_file in INSTANCE_FILES:
+            if inst_file.exists():
+                check_g.parse(str(inst_file), format="turtle")
+        used = {t for triple in check_g for t in triple if isinstance(t, URIRef)}
+        for uri in sorted(retired & used, key=str):
+            result.error("OWL2-DL", f"Retired v1.2.0 identifier still used: {uri}")
+
+
+def _run_owlrl_consistency(g, sample_g, extra_axioms_ttl=None):
+    """Expand OWL 2 RL closure with external RiC-O/LRM/CRM axioms and return
+    a list of inconsistency descriptions plus the expanded graph."""
+    import owlrl
+
+    expanded = Graph()
+    expanded += g
+    expanded += sample_g
+    expanded.parse(data=EXTERNAL_AXIOMS_TTL, format="turtle")
+    if extra_axioms_ttl:
+        expanded.parse(data=extra_axioms_ttl, format="turtle")
+
+    owlrl.DeductiveClosure(owlrl.OWLRL_Semantics).expand(expanded)
+
+    issues = []
+    # Check owl:Nothing
+    for s in expanded.subjects(RDF.type, OWL.Nothing):
+        issues.append(f"Resource typed owl:Nothing: {s}")
+
+    # Check AllDisjointClasses and owl:disjointWith clashes on every typed instance
+    disjoint_pairs = collect_disjoint_pairs(expanded)
+    types_by_node = defaultdict(set)
+    for s, o in expanded.subject_objects(RDF.type):
+        if isinstance(o, URIRef) and o != OWL.Class:
+            types_by_node[s].add(o)
+
+    seen_clashes = set()
+    for node, node_types in types_by_node.items():
+        if OWL.Class in node_types or OWL.ObjectProperty in node_types:
+            continue
+        tlist = sorted(node_types, key=str)
+        for i, a in enumerate(tlist):
+            for b in tlist[i + 1 :]:
+                if (a, b) in disjoint_pairs:
+                    key = (str(node), str(a), str(b))
+                    if key not in seen_clashes:
+                        seen_clashes.add(key)
+                        issues.append(
+                            f"Disjoint class clash on {node}: both {local_name(a)} and {local_name(b)}"
+                        )
+
+    return issues, expanded
 
 
 def stage_owl_checks(g, result, verbose=False):
-    print("[4/6] OWL Consistency Checks ...")
+    print("[4/7] OWL 2 DL Profile & OWL 2 RL Reasoner Consistency ...")
+    sample_g = Graph()
+    sample_g.parse(str(SAMPLE_FILE), format="turtle")
 
-    classes = set(g.subjects(RDF.type, OWL.Class))
-    obj_props = set(g.subjects(RDF.type, OWL.ObjectProperty))
-    dat_props = set(g.subjects(RDF.type, OWL.DatatypeProperty))
-    szdo_classes = [c for c in classes if is_szdo(c) and not is_deprecated(g, c)]
-    szdo_obj = [p for p in obj_props if is_szdo(p) and not is_deprecated(g, p)]
-    szdo_dat = [p for p in dat_props if is_szdo(p) and not is_deprecated(g, p)]
+    _check_owl2_dl_profile(g, sample_g, result)
 
-    # Count deprecated for info
-    n_dep_cls = len([c for c in classes if is_szdo(c) and is_deprecated(g, c)])
-    n_dep_prop = len([p for p in (obj_props | dat_props) if is_szdo(p) and is_deprecated(g, p)])
-    if n_dep_cls or n_dep_prop:
-        result.add_info("OWL", f"Skipping {n_dep_cls} deprecated classes, {n_dep_prop} deprecated properties (legacy GAMS v0.x terms)")
+    try:
+        issues, expanded = _run_owlrl_consistency(g, sample_g)
+    except ImportError:
+        result.error("OWL2-RL", "owlrl not installed -- cannot run deductive closure check.")
+        return None
+    except Exception as e:
+        result.error("OWL2-RL", f"OWL 2 RL reasoning error: {e}")
+        return None
 
-    _check_labels(g, szdo_classes, result)
-    _check_hierarchy(g, szdo_classes, result)
-    _check_naming(g, szdo_classes, szdo_obj, szdo_dat, result)
-    _check_property_constraints(g, szdo_obj, szdo_dat, result)
-    _check_inverses(g, szdo_obj, result)
-    _check_disjointness(g, szdo_classes, result)
-    _check_retired_identifiers(g, result)
+    if issues:
+        for issue in issues[:20]:
+            result.error("OWL2-RL", issue)
+    else:
+        result.add_info(
+            "OWL2-RL",
+            f"OWL 2 RL deductive closure with RiC-O/LRM/CRM axioms is consistent ({len(expanded)} inferred triples).",
+        )
+
+    # Self-test guard: verify our reasoner actually catches a RiC-O contradiction
+    # if someone reintroduces owl:equivalentProperty on szdo:location.
+    planted = """
+        @prefix szdo: <https://gams.uni-graz.at/o:szd.ontology#> .
+        @prefix rico: <https://www.ica.org/standards/RiC/ontology#> .
+        @prefix owl:  <http://www.w3.org/2002/07/owl#> .
+        szdo:location owl:equivalentProperty rico:hasOrHadHolder .
+    """
+    planted_issues, _ = _run_owlrl_consistency(g, sample_g, extra_axioms_ttl=planted)
+    if not planted_issues:
+        result.error("OWL2-RL", "Reasoner self-test failed: planted RiC-O disjointness clash was not detected.")
+    elif verbose:
+        result.add_info("OWL2-RL", f"Reasoner self-test caught planted RiC-O clash ({len(planted_issues)} violations).")
+
+    return expanded
 
 
 # ---------------------------------------------------------------------------
-# Stage 5: OntoClean Taxonomy Checks
+# Stage 5: Real OntoClean Taxonomy Checks (Graph Traversal)
 # ---------------------------------------------------------------------------
 
 def stage_ontoclean(g, result, verbose=False):
-    print("[5/6] OntoClean Taxonomy Checks ...")
+    print("[5/7] OntoClean Taxonomy & Category Checks ...")
 
-    # OntoClean meta-properties for key classes
-    # +R = rigid (essential to instances), ~R = anti-rigid, -R = non-rigid
-    # We tag classes based on domain knowledge
-
+    # Rigid (+R) entity classes vs anti-rigid (~R) role classes
     rigid_classes = {
         SZDO.Person, SZDO.Organisation, SZDO.Estate, SZDO.Collection,
-        SZDO.Record, SZDO.Manuscript, SZDO.Typescript, SZDO.Notebook,
-        SZDO.Book, SZDO.Autograph, SZDO.PersonalDocument, SZDO.Ensemble,
-        SZDO.WorkIndexEntry, SZDO.Place, SZDO.BiographicalEvent,
-        SZDO.DigitalObject, SZDO.METSObject, SZDO.Facsimile,
-        SZDO.BundleOfCorrespondence, SZDO.GalleyProof,
-        SZDO.CarbonCopyTypescript, SZDO.IIIFManifest,
+        SZDO.Record, SZDO.Manuscript, SZDO.Typescript, SZDO.CarbonCopyTypescript,
+        SZDO.Notebook, SZDO.Ensemble, SZDO.GalleyProof, SZDO.CorrespondenceItem,
+        SZDO.BundleOfCorrespondence, SZDO.Autograph, SZDO.Book,
+        SZDO.PersonalDocument, SZDO.WorkIndexEntry, SZDO.Expression,
+        SZDO.Manifestation, SZDO.Item, SZDO.Place, SZDO.GeographicalPlace,
+        SZDO.Location, SZDO.Event, SZDO.BiographicalEvent, SZDO.ProvenanceEvent,
+        SZDO.ProvenanceFeatureInstance, SZDO.DigitalObject, SZDO.METSObject,
+        SZDO.IIIFManifest, SZDO.Facsimile,
+        NACHLASS.Person, NACHLASS.Organisation, NACHLASS.Estate,
+        NACHLASS.Collection, NACHLASS.Record, NACHLASS.Work, NACHLASS.Expression,
+        NACHLASS.Manifestation, NACHLASS.Item, NACHLASS.Place,
+        NACHLASS.GeographicalPlace, NACHLASS.Repository, NACHLASS.Event,
+        NACHLASS.ProvenanceEvent, NACHLASS.ProvenanceFeatureInstance,
+    }
+    anti_rigid_classes = {
+        SZDO.PlaceOfOrigin,
+        NACHLASS.PlaceOfOrigin,
     }
 
-    # Anti-rigid: role-like classes that depend on context
-    # (Currently SZDO doesn't have explicit role classes -- roles are modeled as properties,
-    #  which is actually the correct ODP approach)
-
-    # Check: No anti-rigid class should be superclass of a rigid class
-    # Since we don't have anti-rigid classes, this passes by definition
-
-    # Check: Rigid classes should not be subclass of non-rigid utility classes
-    # (e.g., a rigid class should not subclass a "mixin" or "descriptor")
-
-    # Verify that all rigid classes actually exist in the ontology
     all_classes = set(g.subjects(RDF.type, OWL.Class))
-    for cls in rigid_classes:
+    for cls in rigid_classes | anti_rigid_classes:
         if cls not in all_classes:
-            result.warn("ONTOCLEAN", f"Rigid class '{local_name(cls)}' not found in ontology")
+            result.error("ONTOCLEAN", f"Tagged class missing from ontology: {cls}")
 
-    # Check identity criteria: classes with +I (identity-carrying) should
-    # have an identifier property (signature, gamsIdentifier, etc.)
-    identity_classes = {
-        SZDO.Record: "szdo:signature",
-        SZDO.Person: "szdo:gndIdentifier or szdo:surname",
-        SZDO.WorkIndexEntry: "szdo:title",
-        SZDO.Place: "szdo:geonamesIdentifier",
-    }
+    # Rule 1: No rigid class (+R) may be a subclass of an anti-rigid class (~R)
+    for rcls in rigid_classes:
+        supers = transitive_superclasses(g, rcls)
+        bad = supers & anti_rigid_classes
+        if bad:
+            result.error(
+                "ONTOCLEAN",
+                f"Rigidity violation: rigid class {local_name(rcls)} is subClassOf anti-rigid {[local_name(b) for b in bad]}",
+            )
 
-    for cls, id_hint in identity_classes.items():
-        if cls in all_classes:
-            result.add_info("ONTOCLEAN",
-                f"'{local_name(cls)}' (+R +I): identity via {id_hint}")
+    # Rule 2: Category boundaries (guard against past taxonomic errors)
+    forbidden_subsumptions = [
+        (SZDO.Extent, SZDO.Record, "Extent is a Dimension (crm:E54_Dimension), not an archival Record"),
+        (NACHLASS.Extent, NACHLASS.Record, "nachlass:Extent is a Dimension, not a Record"),
+        (SZDO.Enclosure, SZDO.Record, "Enclosure is a rico:RecordPart, not a standalone Record"),
+        (NACHLASS.Enclosure, NACHLASS.Record, "nachlass:Enclosure is a rico:RecordPart, not a Record"),
+        (SZDO.ProvenanceFeatureInstance, CRM.E13_Attribute_Assignment, "ProvenanceFeatureInstance is a physical feature (E26), not an E13 assertion event"),
+        (NACHLASS.ProvenanceFeatureInstance, CRM.E13_Attribute_Assignment, "nachlass:ProvenanceFeatureInstance is a physical feature (E26), not E13"),
+        (SZDO.ScholarlyEvent, SZDO.BiographicalEvent, "Posthumous ScholarlyEvent is an Event, not a BiographicalEvent"),
+        (NACHLASS.ScholarlyEvent, NACHLASS.BiographicalEvent, "nachlass:ScholarlyEvent is an Event, not a BiographicalEvent"),
+        (SZDO.PublicationEvent, SZDO.BiographicalEvent, "PublicationEvent (including posthumous editions) is an Event, not a BiographicalEvent"),
+        (NACHLASS.PublicationEvent, NACHLASS.BiographicalEvent, "nachlass:PublicationEvent is an Event, not a BiographicalEvent"),
+    ]
+    for sub, sup, reason in forbidden_subsumptions:
+        if sup in transitive_superclasses(g, sub):
+            result.error("ONTOCLEAN", f"Category error: {sub} rdfs:subClassOf+ {sup} ({reason})")
 
-    # Roles are correctly modeled as properties (author, editor, etc.)
-    # rather than as role subclasses -- this follows the Agent-Role ODP
-    result.add_info("ONTOCLEAN",
-        "Agent roles modeled as properties (ODP Agent-Role pattern) -- correct approach")
-
-    result.add_info("ONTOCLEAN",
-        f"Analyzed {len(rigid_classes)} rigid classes -- no anti-rigid/rigid conflicts detected")
+    result.add_info(
+        "ONTOCLEAN",
+        f"Verified rigidity and category boundaries over {len(rigid_classes)} rigid and {len(anti_rigid_classes)} anti-rigid classes.",
+    )
 
 
 # ---------------------------------------------------------------------------
-# Stage 6: Competency Question SPARQL Tests
+# Stage 6: Competency Question Tests (TBox Schema + ABox Inferred Data)
 # ---------------------------------------------------------------------------
 
-def stage_competency_questions(g, result, verbose=False):
-    print("[6/6] Competency Question Tests ...")
+def stage_competency_questions(g, expanded_g, result, verbose=False):
+    print("[6/7] Competency Question Tests (TBox + ABox Data) ...")
 
-    # These test that the ontology SCHEMA can support answering the questions,
-    # i.e., the required classes and properties exist.
+    tbox_cqs = [
+        ("CQ-T01", "WEMI uses official IFLA LRM-ER IRIs (E2-E5) and R2/R3/R4", """
+            ASK {
+                szdo:WorkIndexEntry rdfs:subClassOf lrm:E2 , nachlass:Work .
+                szdo:Expression rdfs:subClassOf lrm:E3 , nachlass:Expression .
+                szdo:Manifestation rdfs:subClassOf lrm:E4 , nachlass:Manifestation .
+                szdo:Item rdfs:subClassOf lrm:E5 , nachlass:Item .
+                szdo:hasExpression rdfs:subPropertyOf lrm:R2 .
+                szdo:isEmbodiedIn rdfs:subPropertyOf lrm:R3 .
+                szdo:hasItem rdfs:subPropertyOf lrm:R4 .
+            }
+        """),
+        ("CQ-T02", "RiC-O 1.0 alignments use subPropertyOf (not conflicting equivalentProperty)", """
+            ASK {
+                szdo:contains rdfs:subPropertyOf rico:includesOrIncluded .
+                szdo:isPartOf rdfs:subPropertyOf rico:isOrWasIncludedIn .
+                szdo:hasDigitalObject rdfs:subPropertyOf rico:hasOrHadInstantiation .
+                szdo:location rdfs:subPropertyOf rico:hasOrHadLocation .
+                FILTER NOT EXISTS { szdo:contains owl:equivalentProperty rico:includesOrIncluded }
+                FILTER NOT EXISTS { szdo:isPartOf owl:equivalentProperty rico:isOrWasIncludedIn }
+                FILTER NOT EXISTS { szdo:location owl:equivalentProperty rico:hasOrHadHolder }
+            }
+        """),
+        ("CQ-T03", "szdo:language is owl:ObjectProperty and szdo:languageLabel is owl:DatatypeProperty", """
+            ASK {
+                szdo:language a owl:ObjectProperty ; rdfs:subPropertyOf nachlass:language .
+                szdo:languageLabel a owl:DatatypeProperty ; rdfs:subPropertyOf nachlass:languageLabel .
+            }
+        """),
+        ("CQ-T04", "szdo:name is an active canonical DatatypeProperty aligned to nachlass:name", """
+            ASK {
+                szdo:name a owl:DatatypeProperty ; rdfs:subPropertyOf nachlass:name .
+                FILTER NOT EXISTS { szdo:name owl:deprecated true }
+            }
+        """),
+        ("CQ-T05", "szdo:EssayCollection carries live PID o:szd.aufsatzablage", """
+            ASK {
+                szdo:EssayCollection szdo:correspondsToPID "o:szd.aufsatzablage" .
+            }
+        """),
+        ("CQ-T06", "SZDO imports nachlass: and aligns core properties", """
+            ASK {
+                <https://gams.uni-graz.at/o:szd.ontology> owl:imports <https://w3id.org/nachlass> .
+                szdo:author rdfs:subPropertyOf nachlass:author .
+                szdo:sender rdfs:subPropertyOf nachlass:sender .
+                szdo:location rdfs:subPropertyOf nachlass:isHeldAt .
+                szdo:signature rdfs:subPropertyOf nachlass:shelfmark .
+            }
+        """),
+    ]
 
-    cq_tests = [
-        # CQ1: Welche Sammlungen umfasst der Nachlass?
-        {
-            "id": "CQ01",
-            "question": "Welche Sammlungen umfasst der Nachlass?",
-            "query": """
-                ASK {
-                    szdo:Estate a owl:Class .
-                    szdo:Collection a owl:Class .
-                    szdo:contains a owl:ObjectProperty .
-                }
-            """,
-            "expected": True,
-        },
-        # CQ2: Welche Manuskriptzeugen existieren zu einem Werk?
-        {
-            "id": "CQ02",
-            "question": "Welche Manuskriptzeugen existieren zu einem Werk?",
-            "query": """
-                ASK {
-                    szdo:WorkIndexEntry a owl:Class .
-                    szdo:hasManuscriptWitness a owl:ObjectProperty .
-                    szdo:Record a owl:Class .
-                }
-            """,
-            "expected": True,
-        },
-        # CQ3: Wie ist die Provenienzkette eines Bibliotheksbuchs?
-        {
-            "id": "CQ03",
-            "question": "Wie ist die Provenienzkette eines Bibliotheksbuchs?",
-            "query": """
-                ASK {
-                    szdo:Book a owl:Class .
-                    szdo:hasProvenance a owl:ObjectProperty .
-                    szdo:ProvenanceEvent a owl:Class .
-                    szdo:previousOwner a owl:ObjectProperty .
-                    szdo:subsequentOwner a owl:ObjectProperty .
-                }
-            """,
-            "expected": True,
-        },
-        # CQ4: Welche Schreiberhände finden sich auf einem Manuskript?
-        {
-            "id": "CQ04",
-            "question": "Welche Schreiberhände finden sich auf einem Manuskript?",
-            "query": """
-                ASK {
-                    szdo:Manuscript a owl:Class .
-                    szdo:scribalHand a owl:ObjectProperty .
-                    szdo:Person a owl:Class .
-                }
-            """,
-            "expected": True,
-        },
-        # CQ5: Wo wird ein Objekt aufbewahrt und unter welcher Signatur?
-        {
-            "id": "CQ05",
-            "question": "Wo wird ein Objekt aufbewahrt?",
-            "query": """
-                ASK {
-                    szdo:location a owl:ObjectProperty .
-                    szdo:Location a owl:Class .
-                    szdo:signature a owl:DatatypeProperty .
-                }
-            """,
-            "expected": True,
-        },
-        # CQ6: Welche publizierten Ausgaben existieren zu einem Werk? (Klawiter)
-        {
-            "id": "CQ06",
-            "question": "Welche Manifestationen hat ein Werk?",
-            "query": """
-                ASK {
-                    szdo:WorkIndexEntry a owl:Class .
-                    szdo:hasManifestation a owl:ObjectProperty .
-                    szdo:Manifestation a owl:Class .
-                }
-            """,
-            "expected": True,
-        },
-        # CQ7: In welche Sprachen wurde ein Werk übersetzt?
-        {
-            "id": "CQ07",
-            "question": "In welche Sprachen wurde ein Werk übersetzt?",
-            "query": """
-                ASK {
-                    szdo:Expression a owl:Class .
-                    szdo:isTranslationOf a owl:ObjectProperty .
-                    szdo:language a rdf:Property .
-                }
-            """,
-            "expected": True,
-        },
-        # CQ8: Textgenese eines Werks
-        {
-            "id": "CQ08",
-            "question": "Gibt es Klassen für Textgenese (Notizbuch, Manuskript, Typoskript, Korrekturfahne)?",
-            "query": """
-                ASK {
-                    szdo:Notebook a owl:Class .
-                    szdo:Manuscript a owl:Class .
-                    szdo:Typescript a owl:Class .
-                    szdo:GalleyProof a owl:Class .
-                    szdo:relationToWork a owl:ObjectProperty .
-                }
-            """,
-            "expected": True,
-        },
-        # CQ9: Sekundärliteratur zu einem Werk
-        {
-            "id": "CQ09",
-            "question": "Gibt es eine Klasse für Sekundärliteratur?",
-            "query": """
-                ASK {
-                    szdo:SecondaryLiterature a owl:Class .
-                    szdo:isSubjectOf a owl:ObjectProperty .
-                }
-            """,
-            "expected": True,
-        },
-        # CQ10: Lebensereignisse mit Ort
-        {
-            "id": "CQ10",
-            "question": "Können biographische Ereignisse mit Orten verknüpft werden?",
-            "query": """
-                ASK {
-                    szdo:BiographicalEvent a owl:Class .
-                    szdo:hasPlace a owl:ObjectProperty .
-                    szdo:Place a owl:Class .
-                    szdo:when a owl:DatatypeProperty .
-                }
-            """,
-            "expected": True,
-        },
-        # CQ11: Korrespondenzpartner
-        {
-            "id": "CQ11",
-            "question": "Können Korrespondenzpartner identifiziert werden?",
-            "query": """
-                ASK {
-                    szdo:BundleOfCorrespondence a owl:Class .
-                    szdo:sender a owl:ObjectProperty .
-                    szdo:receiver a owl:ObjectProperty .
-                }
-            """,
-            "expected": True,
-        },
-        # CQ12: Werke einer Lebensphase
-        {
-            "id": "CQ12",
-            "question": "Können Werke zeitlich eingeordnet werden?",
-            "query": """
-                ASK {
-                    szdo:WorkIndexEntry a owl:Class .
-                    szdo:dateOfCreation a owl:DatatypeProperty .
-                    szdo:timePeriod a owl:DatatypeProperty .
-                }
-            """,
-            "expected": True,
-        },
-        # CQ13: Klawiter-Eintrag -> Werkindex
-        {
-            "id": "CQ13",
-            "question": "Kann ein Klawiter-Eintrag (Manifestation) einem Werk zugeordnet werden?",
-            "query": """
-                ASK {
-                    szdo:Manifestation a owl:Class .
-                    szdo:hasManifestation a owl:ObjectProperty .
-                    szdo:WorkIndexEntry a owl:Class .
-                }
-            """,
-            "expected": True,
-        },
-        # CQ14: GND-Verknüpfung
-        {
-            "id": "CQ14",
-            "question": "Gibt es GND-Identifikatoren für Personen?",
-            "query": """
-                ASK {
-                    szdo:Person a owl:Class .
-                    szdo:gndIdentifier a owl:DatatypeProperty .
-                }
-            """,
-            "expected": True,
-        },
-        # CQ15: Provenienzmerkmale (SKOS)
-        {
-            "id": "CQ15",
-            "question": "Können Provenienzmerkmale mit SKOS-Konzepten verknüpft werden?",
-            "query": """
-                ASK {
-                    szdo:ProvenanceFeatureInstance a owl:Class .
-                    szdo:hasFeatureType a owl:ObjectProperty .
-                }
-            """,
-            "expected": True,
-        },
-        # CQ-extra: WEMI stack complete
-        {
-            "id": "CQ-WEMI",
-            "question": "Ist die vollständige WEMI-Hierarchie (Werk-Expression-Manifestation-Exemplar) modelliert?",
-            "query": """
-                ASK {
-                    szdo:WorkIndexEntry a owl:Class .
-                    szdo:Expression a owl:Class .
-                    szdo:Manifestation a owl:Class .
-                    szdo:Item a owl:Class .
-                    szdo:hasExpression a owl:ObjectProperty .
-                    szdo:hasManifestation a owl:ObjectProperty .
-                    szdo:hasItem a owl:ObjectProperty .
-                }
-            """,
-            "expected": True,
-        },
-        # CQ-extra: RiC alignment
-        {
-            "id": "CQ-RiC",
-            "question": "Sind die RiC-Alignments korrekt (Nachlass->RecordSet, NachlassObjekt->Record)?",
-            "query": """
-                ASK {
-                    szdo:Estate rdfs:subClassOf rico:RecordSet .
-                    szdo:Record rdfs:subClassOf rico:Record .
-                    szdo:DigitalObject rdfs:subClassOf rico:Instantiation .
-                }
-            """,
-            "expected": True,
-        },
-        # CQ16: Active participants vs mentioned persons
-        {
-            "id": "CQ16",
-            "question": "Kann man aktive Beteiligte von erwähnten Personen unterscheiden?",
-            "query": """
-                ASK {
-                    szdo:partyInvolved a owl:ObjectProperty .
-                    szdo:partyInvolved rdfs:subPropertyOf rico:hasOrHadContributor .
-                    szdo:author rdfs:subPropertyOf szdo:partyInvolved .
-                    szdo:affectedPerson a owl:ObjectProperty .
-                    szdo:affectedPerson rdfs:subPropertyOf rico:hasOrHadSubject .
-                    FILTER NOT EXISTS { szdo:affectedPerson rdfs:subPropertyOf szdo:partyInvolved }
-                }
-            """,
-            "expected": True,
-        },
-        # CQ17: Date evidence qualification
-        {
-            "id": "CQ17",
-            "question": "Kann die Evidenz einer Datierung qualifiziert werden?",
-            "query": """
-                ASK {
-                    szdo:dateEvidence a owl:ObjectProperty .
-                    szdo:when a owl:DatatypeProperty .
-                    szdo:certainty a owl:DatatypeProperty .
-                }
-            """,
-            "expected": True,
-        },
-        # CQ-G1: Nachlass-Ontologie imported
-        {
-            "id": "CQ-G1",
-            "question": "Importiert die SZDO die generische Nachlass-Ontologie?",
-            "query": """
-                ASK {
-                    <https://gams.uni-graz.at/o:szd.ontology> owl:imports <https://w3id.org/nachlass> .
-                }
-            """,
-            "expected": True,
-        },
-        # CQ-G2: Core classes aligned to nachlass:
-        {
-            "id": "CQ-G2",
-            "question": "Sind die Kernklassen mit nachlass: aligniert?",
-            "query": """
-                ASK {
-                    szdo:Estate rdfs:subClassOf nachlass:Estate .
-                    szdo:Record rdfs:subClassOf nachlass:Record .
-                    szdo:WorkIndexEntry rdfs:subClassOf nachlass:Work .
-                    szdo:Agent rdfs:subClassOf nachlass:Agent .
-                    szdo:BiographicalEvent rdfs:subClassOf nachlass:BiographicalEvent .
-                    szdo:Place rdfs:subClassOf nachlass:Place .
-                }
-            """,
-            "expected": True,
-        },
-        # CQ-G3: nachlass: ontology is self-contained
-        {
-            "id": "CQ-G3",
-            "question": "Definiert die nachlass:-Ontologie eigenstaendige Kernklassen?",
-            "query": """
-                ASK {
-                    nachlass:Estate a owl:Class .
-                    nachlass:Record a owl:Class .
-                    nachlass:Work a owl:Class .
-                    nachlass:Person a owl:Class .
-                    nachlass:BiographicalEvent a owl:Class .
-                    nachlass:Place a owl:Class .
-                    nachlass:ProvenanceEvent a owl:Class .
-                }
-            """,
-            "expected": True,
-        },
+    abox_cqs = [
+        ("CQ-A01", "Which collections does the estate comprise?", """
+            ASK { ?estate a nachlass:Estate ; nachlass:contains ?col . ?col a nachlass:Collection . }
+        """),
+        ("CQ-A02", "Which manuscript witnesses exist for a work (via generic nachlass:)?", """
+            ASK { ?w a nachlass:Work ; nachlass:hasManuscriptWitness ?r . ?r a nachlass:Record . }
+        """),
+        ("CQ-A03", "Full WEMI traversal: Work -> Expression -> Manifestation -> Item", """
+            ASK {
+                ?w a lrm:E2 ; szdo:hasExpression ?e .
+                ?e a lrm:E3 ; szdo:isEmbodiedIn ?m .
+                ?m a lrm:E4 ; szdo:hasItem ?i .
+                ?i a lrm:E5 .
+            }
+        """),
+        ("CQ-A04", "Can a work carry multiple genre classes (BiographicalWork + HistoricalWork)?", """
+            ASK { ?w a szdo:BiographicalWork , szdo:HistoricalWork . }
+        """),
+        ("CQ-A05", "Provenance chain and physical provenance feature on a library book", """
+            ASK {
+                ?b a szdo:Book ;
+                   szdo:hasProvenance ?pe ;
+                   szdo:hasProvenanceFeature ?pf .
+                ?pe a crm:E7_Activity ; szdo:previousOwner ?prev .
+                ?pf a crm:E26_Physical_Feature ; szdo:hasFeatureType ?ft .
+            }
+        """),
+        ("CQ-A06", "Scribal hand and repository location with shelfmark on a record", """
+            ASK {
+                ?r a szdo:Record ;
+                   szdo:scribalHand ?p ;
+                   szdo:location ?loc ;
+                   szdo:signature ?sig .
+                ?loc a rico:Place .
+            }
+        """),
+        ("CQ-A07", "Klawiter Manifestation with language URI and typed Person blank node via szdo:name", """
+            ASK {
+                ?m a szdo:Manifestation ;
+                   szdo:dateOfPublication ?y ;
+                   szdo:language ?lang ;
+                   szdo:translator ?t .
+                ?t a szdo:Person ; szdo:name ?tname .
+                FILTER(isIRI(?lang))
+            }
+        """),
+        ("CQ-A08", "Corporate Organisation acting as correspondence sender and publisher", """
+            ASK {
+                ?org a szdo:Organisation ; szdo:name ?oname .
+                ?cor a szdo:CorrespondenceItem ; szdo:sender ?org .
+                ?m a szdo:Manifestation ; szdo:hasPublisher ?org .
+            }
+        """),
+        ("CQ-A09", "Date evidence on a record points to a SKOS concept IRI", """
+            ASK { ?r a szdo:Record ; szdo:dateEvidence ?ev . FILTER(isIRI(?ev)) }
+        """),
+        ("CQ-A10", "Extent and Enclosure exist without being typed as archival Records", """
+            ASK {
+                ?ext a szdo:Extent ; a crm:E54_Dimension .
+                ?enc a szdo:Enclosure ; a rico:RecordPart .
+                FILTER NOT EXISTS { ?ext a szdo:Record }
+                FILTER NOT EXISTS { ?enc a szdo:Record }
+            }
+        """),
+        ("CQ-A11", "GeographicalPlace can also serve as PlaceOfOrigin", """
+            ASK { ?p a szdo:GeographicalPlace , szdo:PlaceOfOrigin . }
+        """),
+        ("CQ-A12", "ScholarlyEvent is an Event without being a BiographicalEvent", """
+            ASK {
+                ?ev a szdo:ScholarlyEvent , szdo:Event .
+                FILTER NOT EXISTS { ?ev a szdo:BiographicalEvent }
+            }
+        """),
+        ("CQ-A13", "Secondary literature links to a work via isSubjectOf", """
+            ASK { ?w a szdo:WorkIndexEntry ; szdo:isSubjectOf ?sec . ?sec a szdo:SecondaryLiterature . }
+        """),
+        ("CQ-A14", "Active participants (partyInvolved via subPropertyOf) are distinct from affectedPerson", """
+            ASK {
+                ?r1 a szdo:Record ; szdo:partyInvolved ?active .
+                ?r2 a szdo:Record ; szdo:affectedPerson ?affected .
+                FILTER NOT EXISTS { ?r2 szdo:partyInvolved ?affected }
+            }
+        """),
+        ("CQ-A15", "Translation expression chain (isTranslationOf -> isEmbodiedIn) and uncoded languageLabel fallback", """
+            ASK {
+                ?eRo a lrm:E3 ; szdo:isTranslationOf ?eDe ; szdo:isEmbodiedIn ?mRo .
+                ?eDe a lrm:E3 ; szdo:isEmbodiedIn ?mDe .
+                ?mUnc a szdo:Manifestation ; szdo:languageLabel ?lbl .
+                FILTER(?mRo != ?mDe)
+            }
+        """),
     ]
 
     passed = 0
     failed = 0
-    for test in cq_tests:
-        full_query = CQ_PREFIX_BLOCK + test["query"]
+    for cid, label, query in tbox_cqs:
         try:
-            actual = bool(g.query(full_query).askAnswer)
+            ok = bool(g.query(CQ_PREFIX_BLOCK + query).askAnswer)
         except Exception as e:
-            result.error("CQ", f"{test['id']}: Query error -- {e}")
+            result.error("CQ", f"{cid}: Query error -- {e}")
             failed += 1
             continue
-
-        if actual == test["expected"]:
+        if ok:
             passed += 1
             if verbose:
-                result.add_info("CQ", f"{test['id']} PASS: {test['question']}")
+                result.add_info("CQ", f"{cid} PASS: {label}")
         else:
-            result.error("CQ", f"{test['id']} FAIL: {test['question']} (expected {test['expected']}, got {actual})")
+            result.error("CQ", f"{cid} FAIL: {label}")
             failed += 1
 
-    result.add_info("CQ", f"Competency Questions: {passed}/{passed+failed} passed")
+    target_g = expanded_g if expanded_g is not None else g
+    for cid, label, query in abox_cqs:
+        try:
+            ok = bool(target_g.query(CQ_PREFIX_BLOCK + query).askAnswer)
+        except Exception as e:
+            result.error("CQ", f"{cid}: Query error -- {e}")
+            failed += 1
+            continue
+        if ok:
+            passed += 1
+            if verbose:
+                result.add_info("CQ", f"{cid} PASS: {label}")
+        else:
+            result.error("CQ", f"{cid} FAIL: {label}")
+            failed += 1
+
+    result.add_info("CQ", f"Competency Questions: {passed}/{passed + failed} passed ({len(tbox_cqs)} TBox + {len(abox_cqs)} ABox)")
 
 
 # ---------------------------------------------------------------------------
-# Main
+# Stage 7: Glossary Health Check (Non-Blocking) & Explicit Validation Scope
 # ---------------------------------------------------------------------------
+
+def stage_glossary_and_scope(result, verbose=False):
+    print("[7/7] Glossary Diagnostics & Scope ...")
+
+    if GLOSSARY_FILE.exists():
+        try:
+            gl = Graph()
+            gl.parse(str(GLOSSARY_FILE), format="xml")
+            concepts = set(gl.subjects(RDF.type, SKOS.Concept))
+            result.add_info("GLOSSARY", f"Parsed {GLOSSARY_FILE.name}: {len(concepts)} skos:Concept entries")
+
+            # Known GAMS-coupled glossary defects reported as warnings (non-blocking)
+            bad_scheme = list(gl.subjects(RDF.type, URIRef(str(SKOS) + "Schema")))
+            if bad_scheme:
+                result.warn(
+                    "GLOSSARY",
+                    "szd-Glossary.xml uses non-standard skos:Schema (kept while szd-static.xsl matches //skos:Schema).",
+                )
+            for top in gl.objects(None, SKOS.hasTopConcept):
+                if top not in concepts:
+                    result.warn("GLOSSARY", f"Dangling skos:hasTopConcept in szd-Glossary.xml: {top}")
+        except Exception as e:
+            result.warn("GLOSSARY", f"Could not parse {GLOSSARY_FILE.name}: {e}")
+
+    result.add_info(
+        "SCOPE",
+        "Validated: nachlass-ontology.ttl, szd-ontology.ttl, szd-shapes.ttl, sample-instances.ttl (strict OWL 2 DL profile + OWL 2 RL ABox closure over sample instances with RiC-O 1.0/LRM-ER/CRM axioms; uninstantiated TBox classes are not tableau-checked).",
+    )
+    result.add_info(
+        "SCOPE",
+        "Not claimed: live GAMS szd-TORDF.xsl output is a legacy v0.x search projection tested by local-test-build/test/tordf.*.mjs; ontology/reconciliation.ttl is an unconfirmed draft.",
+    )
+
 
 def main():
     parser = argparse.ArgumentParser(description="SZDO Ontology Validation Pipeline")
@@ -854,28 +1055,18 @@ def main():
 
     result = ValidationResult()
 
-    # Stage 1
     g = stage_syntax(result, args.verbose)
     if g is None:
         result.print_report()
         sys.exit(1)
 
-    # Stage 2
     stage_metrics(g, result, args.verbose)
-
-    # Stage 3
     stage_shacl(g, result, args.verbose)
-
-    # Stage 4
-    stage_owl_checks(g, result, args.verbose)
-
-    # Stage 5
+    expanded_g = stage_owl_checks(g, result, args.verbose)
     stage_ontoclean(g, result, args.verbose)
+    stage_competency_questions(g, expanded_g, result, args.verbose)
+    stage_glossary_and_scope(result, args.verbose)
 
-    # Stage 6
-    stage_competency_questions(g, result, args.verbose)
-
-    # Report
     ok = result.print_report()
     sys.exit(0 if ok else 1)
 
