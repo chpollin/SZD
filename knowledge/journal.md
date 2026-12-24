@@ -24,6 +24,16 @@ The entries come in two forms, kept in one chronological order since the merge o
 - Entries of the presentation layer, written in gams-www until 2026-10-28, follow the Promptotyping convention. Their heading carries the entry type, `integriert` for integrated knowledge, `verworfen` for a rejected point, `korrigiert` for a correction and `verdichtet` for a compaction of this journal, and their body names source, target and result. The Git history of gams-www keeps every earlier wording of these entries and of the presentation-layer knowledge up to the merge.
 - Entries of the data repository are work-diary entries, one per substantive session, whose heading carries the date after a comma and whose body is labelled Changed, Decided, Checked, Found, Integrated and Open. The entries up to the organisation places of 2026-09-24 were written in German and translated on 2026-09-24, and Git keeps their wording.
 
+## 2026-12-23 korrigiert knowledge base compared with code and data
+
+- Source: operator commission to curate the documentation, a reading of every knowledge document except testing and this journal against `data/`, `scripts/`, `ontology/` and gams-www.
+- Target: the documents under `knowledge/`, both READMEs.
+- Corrected: `GetPersonlist` splits on whitespace, so a leading space in `@ref` loses no person in the RDF, only the GND link on the index page. The check scripts read identifiers with a letter suffix. The Aufsatzablage has its own renderer `szd-Essays.xsl`. A letter by Zweig without contributor appears in the catch-all group of the gallery instead of disappearing. Not every collection object has a facsimile. The paths of the CSV mapping lacked `sourceDesc/msDesc`.
+- Merged: identifiers in [data-model](data-model.md#identifiers), query objects in [search-architecture](search-architecture.md#query-objects), datastreams in [architecture](architecture.md#gams-concepts), the `TORDF` reference in [deployment-architecture](deployment-architecture.md#rdf-ingest-reference), unloaded files in [rendering-architecture](rendering-architecture.md#script-loading), timeline fields in [lebenskalender-lanes](lebenskalender-lanes.md).
+- Handoff point of 2026-10-31 on errors in the person and organisation indexes, from szd-teiCrafter: the shared GND 116402873 and `SZDORG.15` went into the [plan](plan.md#person-index). The superseded `SZDPER` identifiers stay, because the RDF emits them as `dcterms:replaces` and no TEI file refers to them.
+- Checked: links and anchors of the documents, claims against the files. No page was rendered and no server was read.
+- Open: the location of the gams-www checkout and proposals for `CLAUDE.md`, both for the operator.
+
 ## 2026-12-23 korrigiert person index entries and GND numbers
 
 - Source: evaluation of the same day, the operator's confirmation of its proposals, and a fresh reading of every number at the DNB.
