@@ -30,10 +30,15 @@ from pathlib import Path
 from lxml import etree
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from _szd_io import gnd_ids, write_atomic
+
 KONVOLUTE = HERE.parents[1] / "data" / "Correspondence" / "konvolute"
 TEI = "{http://www.tei-c.org/ns/1.0}"
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
-ZWEIG = "http://d-nb.info/gnd/118637479"
+ZWEIG_GND = "118637479"
+ZWEIG_INDEX = "SZDPER.1560"
+ZWEIG_NAME = re.compile(r"\bStefan\b.*\bZweig\b|\bZweig\b.*\bStefan\b")
 UNKNOWN = re.compile(r"Unbekannt|Unidentified|Unknown", re.IGNORECASE)
 START_TAG = re.compile(rb"<correspDesc\b[^>]*>")
 
@@ -65,10 +70,16 @@ def _names(corresp: etree._Element, role: str) -> list[etree._Element]:
     ]
 
 
+def is_zweig(name: etree._Element) -> bool:
+    """Whether the reference names Stefan Zweig, in any of the forms the files use."""
+    ref = name.get("ref", "")
+    return ZWEIG_GND in gnd_ids(ref) or ZWEIG_INDEX in re.split(r"[\s;,#]+", ref)
+
+
 def direction(corresp: etree._Element) -> str | None:
     """Return the direction the names state, None where Zweig stands on no side or on both."""
-    sent = any(name.get("ref") == ZWEIG for name in _names(corresp, "sent"))
-    received = any(name.get("ref") == ZWEIG for name in _names(corresp, "received"))
+    sent = any(map(is_zweig, _names(corresp, "sent")))
+    received = any(map(is_zweig, _names(corresp, "received")))
     if sent == received:
         return None
     return "fromZweig" if sent else "toZweig"
@@ -79,7 +90,8 @@ def between_others(corresp: etree._Element) -> bool:
 
     A firm counts as identified also where the person who signed for it is not.
     """
-    if direction(corresp) is not None:
+    names = _names(corresp, "sent") + _names(corresp, "received")
+    if any(is_zweig(name) or ZWEIG_NAME.search(_text(name)) for name in names):
         return False
     return all(
         any(
@@ -160,7 +172,7 @@ def main() -> int:
     if args.apply and changes:
         for path, content, rows, _ in results:
             if rows:
-                path.write_bytes(content)
+                write_atomic(path, content.decode("utf-8"))
         fields = ["file", "id", "old", "new", "sender", "recipient", "title"]
         log = HERE / "direction_log.csv"
         # A later run adds to the log, so that the first correction stays on record.

@@ -144,7 +144,7 @@ The name of the Konvolut says whose correspondence the file collects. It does no
 
 ### Entry title and date convention (konvolut objects)
 
-Many entries still carry older title forms such as `Margot Alberts an Stefan Zweig, 1930-09-19`. Under the convention the title of a single-letter entry is derived from `correspDesc/correspAction` and the physical extent, in both languages.
+Many entries still carry older title forms such as `Margot Alberts an Stefan Zweig, 1930-09-19`. In others the English title repeats the German wording, as `Brief an Stefan Zweig vom 27. Juni 1944` in `SZDKOR.cohen-betty.1`. Under the convention the title of a single-letter entry is derived from `correspDesc/correspAction` and the physical extent, in both languages.
 
 ```
 de: <Dokumenttyp> von <Sender> an <Empfänger> [<Tag>. <Monat> <Jahr>]

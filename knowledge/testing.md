@@ -82,8 +82,8 @@ A structure-preserving refactoring counts as checked only when the output before
 
 Outside `local-test-build/`, the data repository runs four separate checks from the repository root:
 
-- `python scripts/check_data.py` — read-only TEI check over all holdings (well-formedness, encoding, dangling references, GND form, dates, Konvolut PIDs; does not yet check trailing whitespace in `xml:id` values or `correspDesc/@type` direction).
-- `python -m pytest -q scripts` — unit tests for shared helpers (`_szd_io.py`), data checks and timeline lanes (`scripts/richtung_2026_12_24/set_direction.py` currently has no pytest file and is checked via `set_direction.py --verify`).
+- `python scripts/check_data.py` — read-only TEI check over all holdings (well-formedness, encoding, dangling references, GND form, dates, Konvolut PIDs; does not yet check trailing whitespace in `xml:id` values or `correspDesc/@type` direction, which `set_direction.py --verify` checks).
+- `python -m pytest -q scripts` — unit tests for shared helpers (`_szd_io.py`), data checks and timeline lanes, and for the rules of `set_direction.py`.
 - `python ontology/validate.py` — 7-stage validation of `nachlass-ontology.ttl`, `szd-ontology.ttl`, `szd-shapes.ttl` and `sample-instances.ttl` (syntax, alignment, SHACL, strict OWL 2 DL profile + `owlrl` OWL 2 RL ABox closure over sample instances, OntoClean, 21 TBox/ABox competency questions, glossary diagnostics; see [ontology](ontology.md#14-validation)).
 - `klawiter-rescue` `pipeline/szd_preflight.py` — validates `data/Klawiter/SZDKLA.xml`, renders DE/EN HTML via `szd-klawiter.xsl`, and runs `szd-TORDF.xsl` + SHACL (`data/schema/szd-pilot-shapes.ttl`) for `o:szd.klawiter`, which is not covered by `local-test-build/`'s `npm run test:rdf`.
 
