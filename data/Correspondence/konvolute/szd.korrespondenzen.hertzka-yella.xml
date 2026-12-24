@@ -73,8 +73,8 @@
         <biblFull xml:id="SZDKOR.hertzka-yella.1">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Stefan Zweig an Hertzka Yella, [Date Unknown]</title>
-              <title xml:lang="en">Stefan Zweig to Hertzka Yella, [Date Unknown]</title>
+              <title xml:lang="de">Yella Hertzka an Friderike Zweig, [Date Unknown]</title>
+              <title xml:lang="en">Yella Hertzka to Friderike Zweig, [Date Unknown]</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -96,16 +96,15 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
-                <persName ref="http://d-nb.info/gnd/118637479">
-                  <surname>Zweig</surname>
-                  <forename>Stefan</forename>
+                <persName ref="http://d-nb.info/gnd/130181749">
+                  <surname>Hertzka</surname>
+                  <forename>Yella</forename>
                 </persName>
-                <placeName ana="deduced">Salzburg</placeName>
               </correspAction>
               <correspAction type="received">
-                <persName>
-                  <surname>Yella</surname>
-                  <forename>Hertzka</forename>
+                <persName ref="http://d-nb.info/gnd/118637460">
+                  <surname>Zweig</surname>
+                  <forename>Friderike</forename>
                 </persName>
               </correspAction>
             </correspDesc>

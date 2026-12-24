@@ -73,8 +73,8 @@
         <biblFull xml:id="SZDKOR.bad-schallerbach.1">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Stefan Zweig an Bad Schallerbach, [Date Unknown]</title>
-              <title xml:lang="en">Stefan Zweig to Bad Schallerbach, [Date Unknown]</title>
+              <title xml:lang="de">Kurverwaltung Bad Schallerbach an Friderike Zweig, [Date Unknown]</title>
+              <title xml:lang="en">Kurverwaltung Bad Schallerbach to Friderike Zweig, [Date Unknown]</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -93,16 +93,12 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
-                <persName ref="http://d-nb.info/gnd/118637479">
-                  <surname>Zweig</surname>
-                  <forename>Stefan</forename>
-                </persName>
-                <placeName ana="deduced">Salzburg</placeName>
+                <orgName ref="http://d-nb.info/gnd/2136648-2">Kurverwaltung Bad Schallerbach</orgName>
               </correspAction>
               <correspAction type="received">
-                <persName>
-                  <surname>Schallerbach</surname>
-                  <forename>Bad</forename>
+                <persName ref="http://d-nb.info/gnd/118637460">
+                  <surname>Zweig</surname>
+                  <forename>Friderike</forename>
                 </persName>
               </correspAction>
             </correspDesc>

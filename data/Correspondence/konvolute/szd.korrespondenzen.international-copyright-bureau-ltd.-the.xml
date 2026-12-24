@@ -108,10 +108,7 @@
                 <placeName ana="deduced">Salzburg</placeName>
               </correspAction>
               <correspAction type="received">
-                <persName>
-                  <surname>Bureau</surname>
-                  <forename>International</forename>
-                </persName>
+                <orgName ref="http://d-nb.info/gnd/1197651861">International Copyright Bureau Ltd.</orgName>
               </correspAction>
             </correspDesc>
           </profileDesc>
@@ -154,10 +151,7 @@
                 <placeName ana="deduced">Salzburg</placeName>
               </correspAction>
               <correspAction type="received">
-                <persName>
-                  <surname>Bureau</surname>
-                  <forename>International</forename>
-                </persName>
+                <orgName ref="http://d-nb.info/gnd/1197651861">International Copyright Bureau Ltd.</orgName>
               </correspAction>
             </correspDesc>
           </profileDesc>
@@ -200,10 +194,7 @@
                 <placeName ana="deduced">Salzburg</placeName>
               </correspAction>
               <correspAction type="received">
-                <persName>
-                  <surname>Bureau</surname>
-                  <forename>International</forename>
-                </persName>
+                <orgName ref="http://d-nb.info/gnd/1197651861">International Copyright Bureau Ltd.</orgName>
               </correspAction>
             </correspDesc>
           </profileDesc>
@@ -246,10 +237,7 @@
                 <placeName ana="deduced">Salzburg</placeName>
               </correspAction>
               <correspAction type="received">
-                <persName>
-                  <surname>Bureau</surname>
-                  <forename>International</forename>
-                </persName>
+                <orgName ref="http://d-nb.info/gnd/1197651861">International Copyright Bureau Ltd.</orgName>
               </correspAction>
             </correspDesc>
           </profileDesc>
@@ -292,10 +280,7 @@
                 <placeName ana="deduced">Salzburg</placeName>
               </correspAction>
               <correspAction type="received">
-                <persName>
-                  <surname>Bureau</surname>
-                  <forename>International</forename>
-                </persName>
+                <orgName ref="http://d-nb.info/gnd/1197651861">International Copyright Bureau Ltd.</orgName>
               </correspAction>
             </correspDesc>
           </profileDesc>
@@ -329,19 +314,16 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
-                <persName ref="http://d-nb.info/gnd/118637479">
-                  <surname>Zweig</surname>
-                  <forename>Stefan</forename>
+                <persName ref="#SZDPER.2171">
+                  <surname>Munsell</surname>
+                  <forename>Warren P.</forename>
                 </persName>
+                <orgName ref="http://d-nb.info/gnd/510308-3">Theatre Guild, Inc.</orgName>
                 <date when="1939-06-22" xml:lang="de">22. 6. 39</date>
                 <date when="1939-06-22" xml:lang="en">22. 6. 39</date>
-                <placeName ana="deduced">Salzburg</placeName>
               </correspAction>
               <correspAction type="received">
-                <persName>
-                  <surname>Bureau</surname>
-                  <forename>International</forename>
-                </persName>
+                <orgName ref="http://d-nb.info/gnd/1197651861">International Copyright Bureau Ltd.</orgName>
               </correspAction>
             </correspDesc>
           </profileDesc>
@@ -384,10 +366,7 @@
                 <placeName ana="deduced">Salzburg</placeName>
               </correspAction>
               <correspAction type="received">
-                <persName>
-                  <surname>Bureau</surname>
-                  <forename>International</forename>
-                </persName>
+                <orgName ref="http://d-nb.info/gnd/1197651861">International Copyright Bureau Ltd.</orgName>
               </correspAction>
             </correspDesc>
           </profileDesc>
@@ -430,10 +409,7 @@
                 <placeName ana="deduced">Salzburg</placeName>
               </correspAction>
               <correspAction type="received">
-                <persName>
-                  <surname>Bureau</surname>
-                  <forename>International</forename>
-                </persName>
+                <orgName ref="http://d-nb.info/gnd/1197651861">International Copyright Bureau Ltd.</orgName>
               </correspAction>
             </correspDesc>
           </profileDesc>
@@ -465,9 +441,7 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
-                <persName>
-                  <name>Bureau International</name>
-                </persName>
+                <orgName ref="http://d-nb.info/gnd/1197651861">International Copyright Bureau Ltd.</orgName>
               </correspAction>
               <correspAction type="received">
                 <persName ref="http://d-nb.info/gnd/118637479">
@@ -481,8 +455,8 @@
         <biblFull xml:id="SZDKOR.international-copyright-bureau.10">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Brief an Stefan Zweig vom 22. Mai 1940</title>
-              <title xml:lang="en">Brief an Stefan Zweig vom 22. Mai 1940</title>
+              <title xml:lang="de">Brief an das International Copyright Bureau vom 22. Mai 1940</title>
+              <title xml:lang="en">Brief an das International Copyright Bureau vom 22. Mai 1940</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -505,15 +479,13 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
-                <persName>
-                  <name>Bureau International</name>
-                </persName>
-              </correspAction>
-              <correspAction type="received">
                 <persName ref="http://d-nb.info/gnd/118637479">
                   <surname>Zweig</surname>
                   <forename>Stefan</forename>
                 </persName>
+              </correspAction>
+              <correspAction type="received">
+                <orgName ref="http://d-nb.info/gnd/1197651861">International Copyright Bureau Ltd.</orgName>
               </correspAction>
             </correspDesc>
           </profileDesc>
@@ -545,18 +517,18 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
+                <persName ref="#SZDPER.2104">
+                  <surname>Czech</surname>
+                  <forename>Suzanne</forename>
+                </persName>
+                <orgName ref="http://d-nb.info/gnd/1197651861">International Copyright Bureau Ltd.</orgName>
+                <date when="1939-07-10" xml:lang="de">10. 7. 39</date>
+                <date when="1939-07-10" xml:lang="en">10. 7. 39</date>
+              </correspAction>
+              <correspAction type="received">
                 <persName ref="http://d-nb.info/gnd/118637479">
                   <surname>Zweig</surname>
                   <forename>Stefan</forename>
-                </persName>
-                <date when="1939-07-10" xml:lang="de">10. 7. 39</date>
-                <date when="1939-07-10" xml:lang="en">10. 7. 39</date>
-                <placeName ana="deduced">Salzburg</placeName>
-              </correspAction>
-              <correspAction type="received">
-                <persName>
-                  <surname>Suzanne</surname>
-                  <forename>Czech</forename>
                 </persName>
               </correspAction>
             </correspDesc>
@@ -589,18 +561,18 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
+                <persName ref="#SZDPER.2104">
+                  <surname>Czech</surname>
+                  <forename>Suzanne</forename>
+                </persName>
+                <orgName ref="http://d-nb.info/gnd/1197651861">International Copyright Bureau Ltd.</orgName>
+                <date when="1939-07-12" xml:lang="de">12. 7. 39</date>
+                <date when="1939-07-12" xml:lang="en">12. 7. 39</date>
+              </correspAction>
+              <correspAction type="received">
                 <persName ref="http://d-nb.info/gnd/118637479">
                   <surname>Zweig</surname>
                   <forename>Stefan</forename>
-                </persName>
-                <date when="1939-07-12" xml:lang="de">12. 7. 39</date>
-                <date when="1939-07-12" xml:lang="en">12. 7. 39</date>
-                <placeName ana="deduced">Salzburg</placeName>
-              </correspAction>
-              <correspAction type="received">
-                <persName>
-                  <surname>Suzanne</surname>
-                  <forename>Czech</forename>
                 </persName>
               </correspAction>
             </correspDesc>
@@ -633,18 +605,18 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
+                <persName ref="#SZDPER.2104">
+                  <surname>Czech</surname>
+                  <forename>Suzanne</forename>
+                </persName>
+                <orgName ref="http://d-nb.info/gnd/1197651861">International Copyright Bureau Ltd.</orgName>
+                <date when="1940-05-15" xml:lang="de">15. 5. 40</date>
+                <date when="1940-05-15" xml:lang="en">15. 5. 40</date>
+              </correspAction>
+              <correspAction type="received">
                 <persName ref="http://d-nb.info/gnd/118637479">
                   <surname>Zweig</surname>
                   <forename>Stefan</forename>
-                </persName>
-                <date when="1940-05-15" xml:lang="de">15. 5. 40</date>
-                <date when="1940-05-15" xml:lang="en">15. 5. 40</date>
-                <placeName ana="deduced">Salzburg</placeName>
-              </correspAction>
-              <correspAction type="received">
-                <persName>
-                  <surname>Suzanne</surname>
-                  <forename>Czech</forename>
                 </persName>
               </correspAction>
             </correspDesc>
@@ -677,18 +649,18 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
+                <persName ref="#SZDPER.2104">
+                  <surname>Czech</surname>
+                  <forename>Suzanne</forename>
+                </persName>
+                <orgName ref="http://d-nb.info/gnd/1197651861">International Copyright Bureau Ltd.</orgName>
+                <date when="1940-03-18" xml:lang="de">18. 3. 40</date>
+                <date when="1940-03-18" xml:lang="en">18. 3. 40</date>
+              </correspAction>
+              <correspAction type="received">
                 <persName ref="http://d-nb.info/gnd/118637479">
                   <surname>Zweig</surname>
                   <forename>Stefan</forename>
-                </persName>
-                <date when="1940-03-18" xml:lang="de">18. 3. 40</date>
-                <date when="1940-03-18" xml:lang="en">18. 3. 40</date>
-                <placeName ana="deduced">Salzburg</placeName>
-              </correspAction>
-              <correspAction type="received">
-                <persName>
-                  <surname>Suzanne</surname>
-                  <forename>Czech</forename>
                 </persName>
               </correspAction>
             </correspDesc>
@@ -721,18 +693,18 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
+                <persName ref="#SZDPER.2104">
+                  <surname>Czech</surname>
+                  <forename>Suzanne</forename>
+                </persName>
+                <orgName ref="http://d-nb.info/gnd/1197651861">International Copyright Bureau Ltd.</orgName>
+                <date when="1939-07-18" xml:lang="de">18. 7. 39</date>
+                <date when="1939-07-18" xml:lang="en">18. 7. 39</date>
+              </correspAction>
+              <correspAction type="received">
                 <persName ref="http://d-nb.info/gnd/118637479">
                   <surname>Zweig</surname>
                   <forename>Stefan</forename>
-                </persName>
-                <date when="1939-07-18" xml:lang="de">18. 7. 39</date>
-                <date when="1939-07-18" xml:lang="en">18. 7. 39</date>
-                <placeName ana="deduced">Salzburg</placeName>
-              </correspAction>
-              <correspAction type="received">
-                <persName>
-                  <surname>Suzanne</surname>
-                  <forename>Czech</forename>
                 </persName>
               </correspAction>
             </correspDesc>
@@ -765,18 +737,18 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
+                <persName ref="#SZDPER.2104">
+                  <surname>Czech</surname>
+                  <forename>Suzanne</forename>
+                </persName>
+                <orgName ref="http://d-nb.info/gnd/1197651861">International Copyright Bureau Ltd.</orgName>
+                <date when="1939-07-18" xml:lang="de">18. 7. 39</date>
+                <date when="1939-07-18" xml:lang="en">18. 7. 39</date>
+              </correspAction>
+              <correspAction type="received">
                 <persName ref="http://d-nb.info/gnd/118637479">
                   <surname>Zweig</surname>
                   <forename>Stefan</forename>
-                </persName>
-                <date when="1939-07-18" xml:lang="de">18. 7. 39</date>
-                <date when="1939-07-18" xml:lang="en">18. 7. 39</date>
-                <placeName ana="deduced">Salzburg</placeName>
-              </correspAction>
-              <correspAction type="received">
-                <persName>
-                  <surname>Suzanne</surname>
-                  <forename>Czech</forename>
                 </persName>
               </correspAction>
             </correspDesc>
@@ -809,18 +781,18 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
+                <persName ref="#SZDPER.2104">
+                  <surname>Czech</surname>
+                  <forename>Suzanne</forename>
+                </persName>
+                <orgName ref="http://d-nb.info/gnd/1197651861">International Copyright Bureau Ltd.</orgName>
+                <date when="1940-06-20" xml:lang="de">20. 6. 40</date>
+                <date when="1940-06-20" xml:lang="en">20. 6. 40</date>
+              </correspAction>
+              <correspAction type="received">
                 <persName ref="http://d-nb.info/gnd/118637479">
                   <surname>Zweig</surname>
                   <forename>Stefan</forename>
-                </persName>
-                <date when="1940-06-20" xml:lang="de">20. 6. 40</date>
-                <date when="1940-06-20" xml:lang="en">20. 6. 40</date>
-                <placeName ana="deduced">Salzburg</placeName>
-              </correspAction>
-              <correspAction type="received">
-                <persName>
-                  <surname>Suzanne</surname>
-                  <forename>Czech</forename>
                 </persName>
               </correspAction>
             </correspDesc>
@@ -853,18 +825,18 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
+                <persName ref="#SZDPER.2104">
+                  <surname>Czech</surname>
+                  <forename>Suzanne</forename>
+                </persName>
+                <orgName ref="http://d-nb.info/gnd/1197651861">International Copyright Bureau Ltd.</orgName>
+                <date when="1940-05-21" xml:lang="de">21. 5. 40</date>
+                <date when="1940-05-21" xml:lang="en">21. 5. 40</date>
+              </correspAction>
+              <correspAction type="received">
                 <persName ref="http://d-nb.info/gnd/118637479">
                   <surname>Zweig</surname>
                   <forename>Stefan</forename>
-                </persName>
-                <date when="1940-05-21" xml:lang="de">21. 5. 40</date>
-                <date when="1940-05-21" xml:lang="en">21. 5. 40</date>
-                <placeName ana="deduced">Salzburg</placeName>
-              </correspAction>
-              <correspAction type="received">
-                <persName>
-                  <surname>Suzanne</surname>
-                  <forename>Czech</forename>
                 </persName>
               </correspAction>
             </correspDesc>
@@ -897,18 +869,18 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
+                <persName ref="#SZDPER.2104">
+                  <surname>Czech</surname>
+                  <forename>Suzanne</forename>
+                </persName>
+                <orgName ref="http://d-nb.info/gnd/1197651861">International Copyright Bureau Ltd.</orgName>
+                <date when="1940-05-23" xml:lang="de">23. 5. 40</date>
+                <date when="1940-05-23" xml:lang="en">23. 5. 40</date>
+              </correspAction>
+              <correspAction type="received">
                 <persName ref="http://d-nb.info/gnd/118637479">
                   <surname>Zweig</surname>
                   <forename>Stefan</forename>
-                </persName>
-                <date when="1940-05-23" xml:lang="de">23. 5. 40</date>
-                <date when="1940-05-23" xml:lang="en">23. 5. 40</date>
-                <placeName ana="deduced">Salzburg</placeName>
-              </correspAction>
-              <correspAction type="received">
-                <persName>
-                  <surname>Suzanne</surname>
-                  <forename>Czech</forename>
                 </persName>
               </correspAction>
             </correspDesc>
@@ -941,18 +913,18 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
+                <persName ref="#SZDPER.2104">
+                  <surname>Czech</surname>
+                  <forename>Suzanne</forename>
+                </persName>
+                <orgName ref="http://d-nb.info/gnd/1197651861">International Copyright Bureau Ltd.</orgName>
+                <date when="1940-05-24" xml:lang="de">24. 5. 40</date>
+                <date when="1940-05-24" xml:lang="en">24. 5. 40</date>
+              </correspAction>
+              <correspAction type="received">
                 <persName ref="http://d-nb.info/gnd/118637479">
                   <surname>Zweig</surname>
                   <forename>Stefan</forename>
-                </persName>
-                <date when="1940-05-24" xml:lang="de">24. 5. 40</date>
-                <date when="1940-05-24" xml:lang="en">24. 5. 40</date>
-                <placeName ana="deduced">Salzburg</placeName>
-              </correspAction>
-              <correspAction type="received">
-                <persName>
-                  <surname>Suzanne</surname>
-                  <forename>Czech</forename>
                 </persName>
               </correspAction>
             </correspDesc>
@@ -985,18 +957,18 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
+                <persName ref="#SZDPER.2104">
+                  <surname>Czech</surname>
+                  <forename>Suzanne</forename>
+                </persName>
+                <orgName ref="http://d-nb.info/gnd/1197651861">International Copyright Bureau Ltd.</orgName>
+                <date when="1940-05-30" xml:lang="de">30. 5. 40</date>                
+<date when="1940-05-30" xml:lang="en">30. 5. 40</date>
+              </correspAction>
+              <correspAction type="received">
                 <persName ref="http://d-nb.info/gnd/118637479">
                   <surname>Zweig</surname>
                   <forename>Stefan</forename>
-                </persName>
-                <date when="1940-05-30" xml:lang="de">30. 5. 40</date>                
-<date when="1940-05-30" xml:lang="en">30. 5. 40</date>
-                <placeName ana="deduced">Salzburg</placeName>
-              </correspAction>
-              <correspAction type="received">
-                <persName>
-                  <surname>Suzanne</surname>
-                  <forename>Czech</forename>
                 </persName>
               </correspAction>
             </correspDesc>
@@ -1200,18 +1172,18 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
+                <persName ref="#SZDPER.2132">
+                  <surname>Heilbron</surname>
+                  <forename>George</forename>
+                </persName>
+                <orgName ref="http://d-nb.info/gnd/1197651861">International Copyright Bureau Ltd.</orgName>
+                <date when="1938-11-15" xml:lang="de">15. 11. 38</date>
+                <date when="1938-11-15" xml:lang="en">15. 11. 38</date>
+              </correspAction>
+              <correspAction type="received">
                 <persName ref="http://d-nb.info/gnd/118637479">
                   <surname>Zweig</surname>
                   <forename>Stefan</forename>
-                </persName>
-                <date when="1938-11-15" xml:lang="de">15. 11. 38</date>
-                <date when="1938-11-15" xml:lang="en">15. 11. 38</date>
-                <placeName ana="deduced">Salzburg</placeName>
-              </correspAction>
-              <correspAction type="received">
-                <persName>
-                  <surname>George</surname>
-                  <forename>Heilbron</forename>
                 </persName>
               </correspAction>
             </correspDesc>
@@ -1243,18 +1215,18 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
+                <persName ref="#SZDPER.2132">
+                  <surname>Heilbron</surname>
+                  <forename>George</forename>
+                </persName>
+                <orgName ref="http://d-nb.info/gnd/1197651861">International Copyright Bureau Ltd.</orgName>
+                <date when="1939-01-20" xml:lang="de">20. 1. 39</date>
+                <date when="1939-01-20" xml:lang="en">20. 1. 39</date>
+              </correspAction>
+              <correspAction type="received">
                 <persName ref="http://d-nb.info/gnd/118637479">
                   <surname>Zweig</surname>
                   <forename>Stefan</forename>
-                </persName>
-                <date when="1939-01-20" xml:lang="de">20. 1. 39</date>
-                <date when="1939-01-20" xml:lang="en">20. 1. 39</date>
-                <placeName ana="deduced">Salzburg</placeName>
-              </correspAction>
-              <correspAction type="received">
-                <persName>
-                  <surname>George</surname>
-                  <forename>Heilbron</forename>
                 </persName>
               </correspAction>
             </correspDesc>

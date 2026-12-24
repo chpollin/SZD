@@ -18,6 +18,7 @@ const agents = about(xml(resolve(rdfCurrentDir, 'SZDPER.raw.xml')), 'o:szd.perso
 const persons = [...xml(resolve(dataRoot, 'data/Index/Person/SZDPER.xml')).getElementsByTagName('person')];
 const surnames = new Map();
 let forenames = 0;
+let dates = 0;
 for (const person of persons) {
   const id = person.getAttribute('xml:id');
   const agent = agents.get(id);
@@ -30,12 +31,15 @@ for (const person of persons) {
   const gnd = main.getAttribute('ref');
   assert.deepEqual(child(agent, 'gnd').map((e) => e.getAttribute('rdf:resource')), gnd === null ? [] : [gnd], id + ': szd:gnd');
   for (const date of ['birth', 'death']) {
-    assert.equal(child(agent, date).length, child(person, date).some((e) => e.hasAttribute('when')) ? 1 : 0, `${id}: szd:${date}`);
+    const when = child(person, date).filter((e) => e.hasAttribute('when')).map((e) => squash(e.getAttribute('when')));
+    assert.deepEqual(texts(agent, date), when, `${id}: szd:${date}`);
+    dates += when.length;
   }
   if (expected.surname[0]) { surnames.set(id, expected.surname[0]); }
   forenames += expected.forename.length;
 }
 assert.equal(agents.size, persons.length, 'persons in the RDF');
+assert.ok(dates > persons.length / 2, 'the index lost its life dates');
 assert.ok(surnames.size > persons.length / 2 && forenames > persons.length / 2, 'the index lost its surnames or forenames');
 console.log(`PASS SZDPER: ${persons.length} persons with name, GND and life dates as in the index`);
 

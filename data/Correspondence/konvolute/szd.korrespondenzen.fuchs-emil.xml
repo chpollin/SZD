@@ -437,7 +437,7 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
-                <persName ref="http://d-nb.info/gnd/118637479">
+                <persName ref="http://d-nb.info/gnd/1080041869">
                   <surname>Fuchs</surname>
                   <forename>Emil</forename>
                 </persName>
@@ -489,9 +489,9 @@
                 <placeName ana="deduced">Salzburg</placeName>
               </correspAction>
               <correspAction type="received">
-                <persName>
-                  <surname>Emil</surname>
-                  <forename>Fuchs</forename>
+                <persName ref="http://d-nb.info/gnd/1080041869">
+                  <surname>Fuchs</surname>
+                  <forename>Emil</forename>
                 </persName>
               </correspAction>
             </correspDesc>

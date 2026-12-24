@@ -130,7 +130,7 @@ The multi-holding timeline is implemented in the template `contentTimeline`, the
 - The density buttons form a `role="group"` whose buttons carry `aria-pressed`, styled like the view tabs and handled by event delegation. The module defines `setLebenskalenderDensity` for existing calls.
 - Within a year, periods and inferred dates come first, then year-only entries, then month and day dates in date order.
 - Stylesheet, module, CSS and the five JSON files form one deliverable state and are deployed together.
-- [lebenskalender-timeline.smoke.mjs](../local-test-build/test/lebenskalender-timeline.smoke.mjs) checks the view against the rendered page and the JSON files and counts as skipped while the switch is off.
+- [lebenskalender-timeline.smoke.mjs](../local-test-build/test/lebenskalender-timeline.smoke.mjs) checks the view against the rendered page and the JSON files. While the switch is off, it checks that `mode=timeline` shows the plain biography in both languages without the application and its scripts.
 
 ## Klawiter bibliography
 

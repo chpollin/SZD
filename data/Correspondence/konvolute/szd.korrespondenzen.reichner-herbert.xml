@@ -6486,7 +6486,7 @@
                   <surname>Willert</surname>
                   <forename>Paul</forename>
                 </persName>
-                <orgName ref="http://d-nb.info/gnd/1008745-X">Oxford University Press New
+                <orgName ref="http://d-nb.info/gnd/812629-X">Oxford University Press New
                   York</orgName>
                 <date when="1937-07-13">July 13, 1937</date>
                 <placeName ana="deduced">New York</placeName>
@@ -7035,8 +7035,8 @@
         <biblFull xml:id="SZDKOR.reichner-herbert.B.80">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Brief an Stefan Zweig vom 28. August 1937</title>
-              <title xml:lang="en">Brief an Stefan Zweig vom 28. August 1937</title>
+              <title xml:lang="de">Brief an Edward Bing vom 28. August 1937</title>
+              <title xml:lang="en">Brief an Edward Bing vom 28. August 1937</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -7111,7 +7111,7 @@
                 </address>
               </correspAction>
               <correspAction type="received">
-                <persName>
+                <persName ref="http://d-nb.info/gnd/127851461">
                   <surname>Bing</surname>
                   <forename>Edward</forename>
                 </persName>
@@ -7358,7 +7358,7 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
-                <persName>
+                <persName ref="http://d-nb.info/gnd/127851461">
                   <surname>Bing</surname>
                   <forename>Edward</forename>
                 </persName>
@@ -8008,7 +8008,7 @@
                 <msIdentifier>
                   <country>Österreich</country>
                   <settlement>Salzburg</settlement>
-                  <repository ref="http://d-nb.info/gnd/116001151">Literaturarchiv
+                  <repository ref="http://d-nb.info/gnd/1047605287">Literaturarchiv
                     Salzburg</repository>
                   <idno type="signature">SZ-AAP/B1.91</idno>
                   <altIdentifier>
@@ -8460,7 +8460,7 @@
                 <msIdentifier>
                   <country>Österreich</country>
                   <settlement>Salzburg</settlement>
-                  <repository ref="http://d-nb.info/gnd/116001151">Literaturarchiv
+                  <repository ref="http://d-nb.info/gnd/1047605287">Literaturarchiv
                     Salzburg</repository>
                   <idno type="signature">SZ-AAP/B1.96</idno>
                   <altIdentifier>
@@ -10440,7 +10440,7 @@
                 <msIdentifier>
                   <country>Österreich</country>
                   <settlement>Salzburg</settlement>
-                  <repository ref="http://d-nb.info/gnd/116001151">Literaturarchiv
+                  <repository ref="http://d-nb.info/gnd/1047605287">Literaturarchiv
                     Salzburg</repository>
                   <idno type="signature">SZ-AAP/B1.119</idno>
                   <altIdentifier>
@@ -18200,7 +18200,7 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
-                <persName ref="http://d-nb.info/gnd/116402873">
+                <persName ref="#SZDPER.2226">
                   <surname>Weisflog</surname>
                   <forename>Heinrich</forename>
                 </persName>
@@ -18414,8 +18414,8 @@
         <biblFull xml:id="SZDKOR.reichner-herbert.B.209">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Stefan Zweig an Werner Stauffacher, 04.05.1938</title>
-              <title xml:lang="en">Stefan Zweig to Werner Stauffacher, 04.05.1938</title>
+              <title xml:lang="de">Stefan Zweig an Heinrich Weisflog, 04.05.1938</title>
+              <title xml:lang="en">Stefan Zweig to Heinrich Weisflog, 04.05.1938</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -18503,7 +18503,7 @@
                 </address>
               </correspAction>
               <correspAction type="received">
-                <persName>
+                <persName ref="#SZDPER.2226">
                   <surname>Weisflog</surname>
                   <forename>Rechtsanwaltskanzlei H.</forename>
                 </persName>
@@ -19484,7 +19484,7 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
-                <persName ref="http://d-nb.info/gnd/116402873">
+                <persName ref="#SZDPER.2226">
                   <surname>Weisflog</surname>
                   <forename>Heinrich</forename>
                 </persName>
@@ -19847,7 +19847,7 @@
                 </address>
               </correspAction>
               <correspAction type="received">
-                <persName ref="http://d-nb.info/gnd/116402873">
+                <persName ref="#SZDPER.2226">
                   <surname>Weisflog</surname>
                   <forename>Heinrich</forename>
                 </persName>
@@ -20684,8 +20684,8 @@
         <biblFull xml:id="SZDKOR.reichner-herbert.B.234">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Stefan Zweig an Werner Stauffacher, 15.05.1938</title>
-              <title xml:lang="en">Stefan Zweig to Werner Stauffacher, 15.05.1938</title>
+              <title xml:lang="de">Stefan Zweig an Rascher und Cie., 15.05.1938</title>
+              <title xml:lang="en">Stefan Zweig to Rascher und Cie., 15.05.1938</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -20777,10 +20777,7 @@
                 </address>
               </correspAction>
               <correspAction type="received">
-                <persName ref="http://d-nb.info/gnd/2001535-5">
-                  <surname>CIE.</surname>
-                  <forename>Rascher &amp;</forename>  
-              </persName>
+                <orgName ref="http://d-nb.info/gnd/2001535-5">Rascher und Cie.</orgName>
               </correspAction>
             </correspDesc>
           </profileDesc>
@@ -20960,8 +20957,8 @@
         <biblFull xml:id="SZDKOR.reichner-herbert.B.237">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Stefan Zweig an Stefan Zweig, 18.05.1938</title>
-              <title xml:lang="en">Stefan Zweig to Stefan Zweig, 18.05.1938</title>
+              <title xml:lang="de">Stefan Zweig an Werner Stauffacher, 18.05.1938</title>
+              <title xml:lang="en">Stefan Zweig to Werner Stauffacher, 18.05.1938</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -21039,7 +21036,6 @@
                   <surname>Zweig</surname>
                   <forename>Stefan</forename>
                 </persName>
-                <orgName>Stauffacher, Werner</orgName>
                 <date when="1938-05-18">18. Mai 1938.</date>
                 <placeName ana="deduced">London</placeName>
                 <date xml:lang="de">18. Mai 1938.</date>
@@ -21050,7 +21046,7 @@
                 </address>
               </correspAction>
               <correspAction type="received">
-                <persName>
+                <persName ref="#SZDPER.2206">
                   <surname>Stauffacher</surname>
                   <forename>Rechtsanwalt Dr. W.</forename>
                 </persName>
@@ -21142,8 +21138,8 @@
         <biblFull xml:id="SZDKOR.reichner-herbert.B.239">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Stefan Zweig an Klara Modern, 18.05.1938</title>
-              <title xml:lang="en">Stefan Zweig to Klara Modern, 18.05.1938</title>
+              <title xml:lang="de">Schweizerisches Vereinssortiment Olten an Klara Modern, 18.05.1938</title>
+              <title xml:lang="en">Schweizerisches Vereinssortiment Olten to Klara Modern, 18.05.1938</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -21201,11 +21197,7 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
-                <persName ref="http://d-nb.info/gnd/2021755-9">
-                  <surname>Olten</surname>
-                  <forename>Schweizerisches
-                  Vereinssortiment</forename>
-                </persName>
+                <orgName ref="http://d-nb.info/gnd/2021755-9">Schweizerisches Vereinssortiment Olten</orgName>
                 <date when="1938-05-18">18. 5. 38.</date>
                 <placeName>Olten</placeName>
                 <date xml:lang="de">18. 5. 38.</date>
@@ -21582,8 +21574,8 @@
         <biblFull xml:id="SZDKOR.reichner-herbert.B.244">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Stefan Zweig an Stefan Zweig, 24.05.1938</title>
-              <title xml:lang="en">Stefan Zweig to Stefan Zweig, 24.05.1938</title>
+              <title xml:lang="de">Stefan Zweig an Werner Stauffacher, 24.05.1938</title>
+              <title xml:lang="en">Stefan Zweig to Werner Stauffacher, 24.05.1938</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -21645,7 +21637,6 @@
                   <surname>Zweig</surname>
                   <forename>Stefan</forename>
                 </persName>
-                <orgName>Stauffacher, Werner</orgName>
                 <date when="1938-05-24">24. Mai 1938.</date>
                 <placeName ana="deduced">London</placeName>
                 <date xml:lang="de">24. Mai 1938.</date>
@@ -21656,7 +21647,7 @@
                 </address>
               </correspAction>
               <correspAction type="received">
-                <persName>
+                <persName ref="#SZDPER.2206">
                   <surname>Stauffacher</surname>
                   <forename>Rechtsanwalt Dr. W.</forename>
                 </persName>
@@ -23409,7 +23400,6 @@
                   <surname>Zweig</surname>
                   <forename>Stefan</forename>
                 </persName>
-                <orgName ref="http://d-nb.info/gnd/119331314">Meulenhoff, Johannes Marius</orgName>
                 <date when="1938-07-29">29. Juli 1938.</date>
                 <placeName ana="deduced">London</placeName>
                 <date xml:lang="de">29. Juli 1938.</date>
@@ -23420,11 +23410,11 @@
                 </address>
               </correspAction>
               <correspAction type="received">
-                <orgName ref="http://d-nb.info/gnd/142661-8">Meulenhoff &amp; Co.</orgName>
-                <persName ref="http://d-nb.info/gnd/142661-8">
-                  <surname>Co.</surname>
-                  <forename>Meulenhoff &amp;</forename>
+                <persName ref="http://d-nb.info/gnd/119331314">
+                  <surname>Meulenhoff</surname>
+                  <forename>Johannes Marius</forename>
                 </persName>
+                <orgName ref="http://d-nb.info/gnd/142661-8">Meulenhoff &amp; Co.</orgName>
               </correspAction>
             </correspDesc>
           </profileDesc>
@@ -23432,8 +23422,8 @@
         <biblFull xml:id="SZDKOR.reichner-herbert.B.265">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Otto J. Tressl an Ltd. Cassell &amp; Company, 19.08.1938</title>
-              <title xml:lang="en">Otto J. Tressl to Ltd. Cassell &amp; Company, 19.08.1938</title>
+              <title xml:lang="de">Otto J. Tressl an Cassell &amp; Company Ltd., 19.08.1938</title>
+              <title xml:lang="en">Otto J. Tressl to Cassell &amp; Company Ltd., 19.08.1938</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -23510,10 +23500,7 @@
                 </address>
               </correspAction>
               <correspAction type="received">
-                <persName>
-                  <surname>Cassell &amp; Company</surname>
-                  <forename>Ltd.</forename>
-                </persName>
+                <orgName ref="http://d-nb.info/gnd/251858-2">Cassell &amp; Company Ltd.</orgName>
               </correspAction>
             </correspDesc>
           </profileDesc>
@@ -23974,8 +23961,8 @@
         <biblFull xml:id="SZDKOR.reichner-herbert.B.271">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Stefan Zweig an Manfred Altmann</title>
-              <title xml:lang="en">Stefan Zweig to Manfred Altmann</title>
+              <title xml:lang="de">Stefan Zweig an Herbert Reichner Verlag</title>
+              <title xml:lang="en">Stefan Zweig to Herbert Reichner Verlag</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -24056,14 +24043,17 @@
                   <addrLine>Zürich, St. Peterstraße 18</addrLine>
                 </address>
               </correspAction>
+              <correspAction type="received">
+                <orgName ref="http://d-nb.info/gnd/10119809-7">Herbert Reichner Verlag</orgName>
+              </correspAction>
             </correspDesc>
           </profileDesc>
         </biblFull>
         <biblFull xml:id="SZDKOR.reichner-herbert.B.272">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Stefan Zweig an Manfred Altmann</title>
-              <title xml:lang="en">Stefan Zweig to Manfred Altmann</title>
+              <title xml:lang="de">Stefan Zweig an Herbert Reichner</title>
+              <title xml:lang="en">Stefan Zweig to Herbert Reichner</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -24143,6 +24133,12 @@
                 <address>
                   <addrLine>Zürich, Hauptpostlagernd</addrLine>
                 </address>
+              </correspAction>
+              <correspAction type="received">
+                <persName ref="http://d-nb.info/gnd/116402873">
+                  <surname>Reichner</surname>
+                  <forename>Herbert</forename>
+                </persName>
               </correspAction>
             </correspDesc>
           </profileDesc>

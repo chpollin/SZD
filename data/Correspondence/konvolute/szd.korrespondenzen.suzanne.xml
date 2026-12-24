@@ -73,8 +73,8 @@
         <biblFull xml:id="SZDKOR.suzanne.1">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Stefan Zweig an Suzanne, [Date Unknown]</title>
-              <title xml:lang="en">Stefan Zweig to Suzanne, [Date Unknown]</title>
+              <title xml:lang="de">Suzanne Clauser an Stefan Zweig, [Date Unknown]</title>
+              <title xml:lang="en">Suzanne Clauser to Stefan Zweig, [Date Unknown]</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -93,16 +93,15 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
+                <persName ref="http://d-nb.info/gnd/1215494157">
+                  <surname>Clauser</surname>
+                  <forename>Suzanne</forename>
+                </persName>
+              </correspAction>
+              <correspAction type="received">
                 <persName ref="http://d-nb.info/gnd/118637479">
                   <surname>Zweig</surname>
                   <forename>Stefan</forename>
-                </persName>
-                <placeName ana="deduced">Salzburg</placeName>
-              </correspAction>
-              <correspAction type="received">
-                <persName>
-                  <surname>Suzanne</surname>
-                  <forename>Suzanne</forename>
                 </persName>
               </correspAction>
             </correspDesc>

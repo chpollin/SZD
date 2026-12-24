@@ -73,8 +73,8 @@
         <biblFull xml:id="SZDKOR.heilbron-george.1">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Stefan Zweig an Heilbron George, [Date Unknown]</title>
-              <title xml:lang="en">Stefan Zweig to Heilbron George, [Date Unknown]</title>
+              <title xml:lang="de">George Heilbron an Stefan Zweig, [Date Unknown]</title>
+              <title xml:lang="en">George Heilbron to Stefan Zweig, [Date Unknown]</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -93,17 +93,17 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
-                <persName ref="http://d-nb.info/gnd/118637479">
-                  <surname>Zweig</surname>
-                  <forename>Stefan</forename>
+                <persName ref="#SZDPER.2132">
+                  <surname>Heilbron</surname>
+                  <forename>George</forename>
                 </persName>
-                <placeName ana="deduced">Salzburg</placeName>
+                <orgName ref="http://d-nb.info/gnd/1197651861">International Copyright Bureau Ltd.</orgName>
               </correspAction>
               <correspAction type="received">            
-    <persName>
-                  <surname>George</surname>
-                  <forename>Heilbron</forename>
-                </persName>
+    <persName ref="http://d-nb.info/gnd/118637479">            
+      <surname>Zweig</surname>            
+      <forename>Stefan</forename>            
+    </persName>
               </correspAction>
             </correspDesc>
           </profileDesc>
@@ -111,8 +111,8 @@
         <biblFull xml:id="SZDKOR.heilbron-george.2">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Stefan Zweig an Heilbron George, [Date Unknown]</title>
-              <title xml:lang="en">Stefan Zweig to Heilbron George, [Date Unknown]</title>
+              <title xml:lang="de">George Heilbron an Stefan Zweig, [Date Unknown]</title>
+              <title xml:lang="en">George Heilbron to Stefan Zweig, [Date Unknown]</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -131,16 +131,16 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
+                <persName ref="#SZDPER.2132">
+                  <surname>Heilbron</surname>
+                  <forename>George</forename>
+                </persName>
+                <orgName ref="http://d-nb.info/gnd/1197651861">International Copyright Bureau Ltd.</orgName>
+              </correspAction>
+              <correspAction type="received">
                 <persName ref="http://d-nb.info/gnd/118637479">
                   <surname>Zweig</surname>
                   <forename>Stefan</forename>
-                </persName>
-                <placeName ana="deduced">Salzburg</placeName>
-              </correspAction>
-              <correspAction type="received">
-                <persName>
-                  <surname>George</surname>
-                  <forename>Heilbron</forename>
                 </persName>
               </correspAction>
             </correspDesc>

@@ -11,16 +11,25 @@ import assert from 'node:assert/strict';
 import { buildDir } from './paths.mjs';
 import { dataRoot } from '../harness.mjs';
 
+// A parsed page is released only once the event loop turns, so each one waits for a turn. Without
+// it the pages pile up and Node runs out of heap.
+const load = async (path, options) => {
+	await new Promise((done) => setImmediate(done));
+	return new JSDOM(readFileSync(path, 'utf8'), options).window.document;
+};
+const loadTei = (page) => load(resolve(buildDir, page + '.input.xml'), { contentType: 'text/xml' });
+const loadPage = (file) => load(resolve(buildDir, file));
+
 const text = (node) => (node ? node.textContent.replace(/\s+/g, ' ').trim() : '');
 const named = (action) => [...action.children].filter((e) => ['persName', 'name', 'orgName'].includes(e.localName) && text(e));
 // surname, or the whole name where the TEI does not divide it
 const key = (name) => text(name.getElementsByTagName('surname')[0]) || text(name);
 
 for (const page of ['szd-Korrespondenzen', 'szd-Konvolut']) {
-	const tei = new JSDOM(readFileSync(resolve(buildDir, page + '.input.xml'), 'utf8'), { contentType: 'text/xml' }).window.document;
+	const tei = await loadTei(page);
 	const records = [...tei.getElementsByTagName('biblFull')];
 	for (const file of [page + '.html', page + '.en.html']) {
-		const { document } = new JSDOM(readFileSync(resolve(buildDir, file), 'utf8')).window;
+		const document = await loadPage(file);
 		let bundlesToOthers = 0;
 		for (const record of records) {
 			const id = record.getAttribute('xml:id');
@@ -53,9 +62,9 @@ for (const page of ['szd-Korrespondenzen', 'szd-Konvolut']) {
 // location and shelfmark of an autograph stand in its provenance, not in an msIdentifier
 {
 	const page = 'szd-Autographen';
-	const tei = new JSDOM(readFileSync(resolve(buildDir, page + '.input.xml'), 'utf8'), { contentType: 'text/xml' }).window.document;
+	const tei = await loadTei(page);
 	for (const file of [page + '.html', page + '.en.html']) {
-		const { document } = new JSDOM(readFileSync(resolve(buildDir, file), 'utf8')).window;
+		const document = await loadPage(file);
 		let located = 0;
 		for (const record of tei.getElementsByTagName('biblFull')) {
 			const id = record.getAttribute('xml:id');
@@ -70,19 +79,35 @@ for (const page of ['szd-Korrespondenzen', 'szd-Konvolut']) {
 	}
 }
 
-const repositories = new Map([...new JSDOM(readFileSync(resolve(dataRoot, 'data/Index/Location/SZDSTA.xml'), 'utf8'), { contentType: 'text/xml' }).window.document
-	.getElementsByTagName('org')].map((org) => [org.getAttribute('xml:id'), text(org.getElementsByTagName('orgName')[0])]));
+// the repository that holds the item, also where the provenance names an earlier or later owner
+for (const page of ['szd-Bibliothek', 'szd-Werke', 'szd-Lebensdokumente', 'szd-Essays']) {
+	const tei = await loadTei(page);
+	const held = new Map([...tei.getElementsByTagName('biblFull')].map((r) => [r.getAttribute('xml:id'), text(r.getElementsByTagName('repository')[0])]));
+	for (const file of [page + '.html', page + '.en.html']) {
+		const entries = [...(await loadPage(file)).querySelectorAll('.db_entry[data-location]')];
+		assert.ok(entries.length, file + ': no entries');
+		for (const entry of entries) { assert.equal(entry.dataset.location.trim(), held.get(entry.id), `${file} ${entry.id}: location`); }
+		console.log(`OK ${file}: ${entries.length} locations`);
+	}
+}
+
+const repositories = new Map([...(await load(resolve(dataRoot, 'data/Index/Location/SZDSTA.xml'), { contentType: 'text/xml' }))
+	.getElementsByTagName('org')].map((org) => [org.getAttribute('xml:id'), [...org.getElementsByTagName('orgName')]]));
+const repositoryName = (id, locale) => {
+	const names = repositories.get(id) || [];
+	return text(names.find((name) => name.getAttribute('xml:lang') === locale) || names[0]);
+};
 const catalogues = { SZDKOR: 'szd-Korrespondenzen', SZDMSK: 'szd-Werke', SZDLEB: 'szd-Lebensdokumente', SZDAUT: 'szd-Autographen', SZDBIB: 'szd-Bibliothek' };
 const datasets = new Map();
-const catalogueEntry = (page, id) => {
+const catalogueEntry = async (page, id) => {
 	if (!datasets.has(page)) {
-		const { document } = new JSDOM(readFileSync(resolve(buildDir, page + '.html'), 'utf8')).window;
+		const document = await loadPage(page + '.html');
 		datasets.set(page, new Map([...document.querySelectorAll('.db_entry')].map((e) => [e.id, { ...e.dataset }])));
 	}
 	return datasets.get(page).get(id);
 };
 for (const file of ['szd-Suche.html', 'szd-Suche.en.html', 'szd-Suche-Volltext.html', 'szd-Suche-Volltext.en.html']) {
-	const { document } = new JSDOM(readFileSync(resolve(buildDir, file), 'utf8')).window;
+	const document = await loadPage(file);
 	const hits = readFileSync(resolve(buildDir, file.replace(/(\.en)?\.html$/, '.input.xml')), 'utf8');
 	const locations = new Map();
 	for (const [, uri, id] of hits.matchAll(/<result>(?:(?!<\/result>)[\s\S])*?<re uri="([^"]+)"(?:(?!<\/result>)[\s\S])*?<lo uri="[^"]*#([^"]+)"/g)) {
@@ -95,13 +120,13 @@ for (const file of ['szd-Suche.html', 'szd-Suche.en.html', 'szd-Suche-Volltext.h
 		const stored = { ...entry.dataset };
 		if (catalogue === 'szd-Korrespondenzen') {
 			bundles++;
-			assert.deepEqual(stored, catalogueEntry(catalogue, entry.id), `${file} ${entry.id}`);
+			assert.deepEqual(stored, await catalogueEntry(catalogue, entry.id), `${file} ${entry.id}`);
 		} else if (catalogue) {
-			assert.equal(stored.location.trim(), repositories.get(locations.get(stored.uri)) || '', `${file} ${entry.id}: location`);
+			assert.equal(stored.location.trim(), repositoryName(locations.get(stored.uri), file.endsWith('.en.html') ? 'en' : 'de'), `${file} ${entry.id}: location`);
 			if (file.endsWith('.en.html')) { continue; }
 			// both hit lists were queried in German, so only the German pages mark the right
 			// title, and they are older than some English titles of the TEI
-			const { title, titleEn } = catalogueEntry(catalogue, entry.id);
+			const { title, titleEn } = await catalogueEntry(catalogue, entry.id);
 			const expected = titleEn && hits.includes(`>${titleEn}</t>`) ? titleEn : undefined;
 			assert.deepEqual([stored.title, stored.titleEn], [title, expected], `${file} ${entry.id}: titles`);
 		}

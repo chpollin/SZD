@@ -96,18 +96,17 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
-                <persName ref="http://d-nb.info/gnd/118637479">
-                  <surname>Zweig</surname>
-                  <forename>Stefan</forename>
+                <persName ref="http://d-nb.info/gnd/118637460">
+                  <surname>Winternitz</surname>
+                  <forename>Friderike von</forename>
                 </persName>
-                <date when="2019-02-20" xml:lang="de">20. 2. 19</date>
-                <date when="2019-02-20" xml:lang="en">20. 2. 19</date>
-                <placeName ana="deduced">Salzburg</placeName>
+                <date when="1919-02-20" xml:lang="de">20. 2. 19</date>
+                <date when="1919-02-20" xml:lang="en">20. 2. 19</date>
               </correspAction>
               <correspAction type="received">
-                <persName>
-                  <surname>Von</surname>
-                  <forename>Winternitz</forename>
+                <persName ref="http://d-nb.info/gnd/118578669">
+                  <surname>Masereel</surname>
+                  <forename>Frans</forename>
                 </persName>
               </correspAction>
             </correspDesc>

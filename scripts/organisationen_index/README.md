@@ -83,13 +83,9 @@ Unclear cases and the locations excluded as non-corporate stand in the table and
 | `neue_referenz` | Attribute and value after it |
 | `aktion` | `Verweis umgestellt` or `SZDPER-Eintrag entfernt` |
 
-## Open findings in the source data
+## Settled findings in the source data
 
-Two contradictions stay unchanged after the decision of 11 September 2026 and are recorded here for an editorial ruling.
-
-GND 38379-X stands in the location index for two different bodies, `SZDSTA.37` „The British Museum“ and `SZDSTA.38` „David H. Lowenherz“. Because the index merges by authority number, both names stand in the entry `SZDORG.15`, the dealer's name as main name and the museum as variant, and only `SZDSTA.38` is referenced back. 38379-X is correct for the British Museum, and the autograph dealer needs a number of its own or none.
-
-GND 117322695 stands in the holdings at an `orgName` „Schweizerisches Vereinssortiment Olten“ in `SZDKOR`, but is the number of a person in the person index. The number therefore does not enter the index, and this one reference in the holdings stays unresolved on purpose. The run reports it as a warning.
+Two contradictions recorded here on 11 September 2026 were settled on 2026-12-24 ([gnd_2026_12_24](../gnd_2026_12_24/README.md)). GND 38379-X belongs to the British Museum, which has its own entry `SZDORG.69`, and the autograph dealer David H. Lowenherz (`SZDORG.15`, `SZDSTA.38`) carries no number. The „Schweizerisches Vereinssortiment Olten“ has 2021755-9 in `SZDKOR` instead of the number of a person.
 
 ## Scope
 

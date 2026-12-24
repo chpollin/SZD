@@ -158,7 +158,7 @@
             </sourceDesc>
           </fileDesc>
           <profileDesc>
-            <correspDesc>
+            <correspDesc type="toZweig">
               <correspAction type="sent">
                 <persName ref="#SZDPER.2216">
                   <surname>Tressl</surname>
@@ -172,10 +172,7 @@
                 </address>
               </correspAction>
               <correspAction type="received">
-                <persName>
-                  <surname>Cassell &amp; Company</surname>
-                  <forename>Ltd.</forename>
-                </persName>
+                <orgName ref="http://d-nb.info/gnd/251858-2">Cassell &amp; Company Ltd.</orgName>
               </correspAction>
             </correspDesc>
           </profileDesc>

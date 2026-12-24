@@ -97,18 +97,23 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
-                <persName ref="http://d-nb.info/gnd/118637479">
-                  <surname>Zweig</surname>
-                  <forename>Stefan</forename>
-                </persName>
-                <date when="1930-06-21" xml:lang="de">21. 6. 30</date>
-                <date when="1930-06-21" xml:lang="en">21. 6. 30</date>
-                <placeName ana="deduced">Salzburg</placeName>
-              </correspAction>
-              <correspAction type="received">
                 <persName ref="#SZDPER.2239">
                   <surname>Zweig</surname>
                   <forename>Stefanie</forename>
+                </persName>
+                <date when="1930-06-21" xml:lang="de">21. 6. 30</date>
+                <date when="1930-06-21" xml:lang="en">21. 6. 30</date>
+              </correspAction>
+              <correspAction type="sent">
+                <persName ref="http://d-nb.info/gnd/1161770038">
+                  <surname>Zweig</surname>
+                  <forename>Alfred</forename>
+                </persName>
+              </correspAction>
+              <correspAction type="received">
+                <persName ref="http://d-nb.info/gnd/118637460">
+                  <surname>Zweig</surname>
+                  <forename>Friderike</forename>
                 </persName>
               </correspAction>
             </correspDesc>

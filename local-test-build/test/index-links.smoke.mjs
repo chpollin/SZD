@@ -43,16 +43,15 @@ const biography = read('szd-Lebenskalender.input.xml', 'text/xml');
 const events = [...biography.getElementsByTagName('event')];
 const ranges = events.filter((e) => e.getElementsByTagName('date')[0].hasAttribute('from'));
 assert.ok(ranges.length, 'the biography holds no event with a date range');
-// the page leaves out an event whose German heading has no date element; the only one known waits for
-// its correction in the data (knowledge/plan.md), any further one fails
+// the page leaves out an event whose German heading has no date element, so none may
+// lack it
 const undated = events.filter((e) => ![...e.getElementsByTagName('span')].find((s) => s.getAttribute('xml:lang') === 'de')?.getElementsByTagName('date').length);
-assert.deepEqual(undated.map((e) => e.getAttribute('xml:id')).filter((id) => id !== 'SZDBIO.5'), [], 'events without a German date');
-const dated = events.filter((e) => !undated.includes(e));
+assert.deepEqual(undated.map((e) => e.getAttribute('xml:id')), [], 'events without a German date');
 for (const locale of ['de', 'en']) {
   const file = 'szd-Lebenskalender' + (locale === 'en' ? '.en' : '') + '.html';
   const document = read(file);
   let links = 0;
-  for (const event of dated) {
+  for (const event of events) {
     const id = event.getAttribute('xml:id');
     const shown = document.querySelectorAll(`.timeline li[id="${id}"]`);
     assert.equal(shown.length, 1, `${file} ${id}: shown ${shown.length} times`);
@@ -72,22 +71,26 @@ for (const locale of ['de', 'en']) {
     assert.deepEqual(got, expected, `${file} ${id}`);
     links += got.length;
   }
-  assert.equal(document.querySelectorAll('.timeline li').length, dated.length, file + ': entries');
-  console.log(`PASS ${file}: ${dated.length} events, ${ranges.length} with a date range, ${links} links as in the TEI`);
+  assert.equal(document.querySelectorAll('.timeline li').length, events.length, file + ': entries');
+  console.log(`PASS ${file}: ${events.length} events, ${ranges.length} with a date range, ${links} links as in the TEI`);
 }
 
+// the language of a passage is that of the nearest xml:lang around it, a passage without one stands on both pages
+const language = (node) => (node.nodeType === 1 && node.getAttribute('xml:lang')) || (node.parentNode ? language(node.parentNode) : null);
+let themeLinks = 0;
 for (const n of [1, 2, 3, 4, 5, 6, 7, 8]) {
   const tei = read(`szd-Thema${n}.input.xml`, 'text/xml');
   for (const locale of ['de', 'en']) {
     const file = `szd-Thema${n}` + (locale === 'en' ? '.en' : '') + '.html';
-    const known = new Map([...tei.getElementsByTagName('name')].filter((e) => ['person', 'location'].includes(e.getAttribute('type')) && e.getAttribute('ref'))
-      .map((e) => [squash(e.textContent) + ' ' + e.getAttribute('ref').split('#')[1], e]));
+    const expected = [...tei.getElementsByTagName('name')].filter((e) => ['person', 'location'].includes(e.getAttribute('type')) && e.getAttribute('ref') && [null, locale].includes(language(e)))
+      .map((e) => {
+        const id = e.getAttribute('ref').split('#')[1];
+        return [squash(e.textContent), id.startsWith('SZDSTA') ? search('standort_search', 'o:szd.standorte', id) : search('person_search', 'o:szd.personen', id)];
+      });
     const got = [...read(file).querySelectorAll('a[href*="query:szd.person_search"], a[href*="query:szd.standort_search"]')].filter((a) => !a.closest('dl')); // the metadata of the shown objects come from the collections
-    for (const a of got) {
-      const id = target(a)?.split('#')[1];
-      assert.equal(target(a), id?.startsWith('SZDSTA') ? search('standort_search', 'o:szd.standorte', id) : search('person_search', 'o:szd.personen', id), file + ': ' + a.textContent);
-      assert.ok(known.has(squash(a.textContent) + ' ' + id), `${file}: "${squash(a.textContent)}" links ${id}, the TEI has no such name`);
-    }
+    assert.deepEqual(got.map((a) => [squash(a.textContent), target(a)]), expected, file);
+    themeLinks += got.length;
     console.log(`PASS ${file}: ${got.length} person and location links as in the TEI`);
   }
 }
+assert.ok(themeLinks, 'no person or location link on any theme page');

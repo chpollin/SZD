@@ -73,8 +73,8 @@
         <biblFull xml:id="SZDKOR.fritz.1">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Stefan Zweig an Fritz, [Date Unknown]</title>
-              <title xml:lang="en">Stefan Zweig to Fritz, [Date Unknown]</title>
+              <title xml:lang="de">Fritz Diettrich an Stefan Zweig, [Date Unknown]</title>
+              <title xml:lang="en">Fritz Diettrich to Stefan Zweig, [Date Unknown]</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -93,16 +93,15 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
+                <persName ref="http://d-nb.info/gnd/116116331">
+                  <surname>Diettrich</surname>
+                  <forename>Fritz</forename>
+                </persName>
+              </correspAction>
+              <correspAction type="received">
                 <persName ref="http://d-nb.info/gnd/118637479">
                   <surname>Zweig</surname>
                   <forename>Stefan</forename>
-                </persName>
-                <placeName ana="deduced">Salzburg</placeName>
-              </correspAction>
-              <correspAction type="received">
-                <persName>
-                  <surname>Fritz</surname> 
-                 <forename>Fritz</forename>
                 </persName>
               </correspAction>
             </correspDesc>

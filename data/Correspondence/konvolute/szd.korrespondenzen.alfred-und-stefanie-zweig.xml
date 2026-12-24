@@ -73,8 +73,8 @@
         <biblFull xml:id="SZDKOR.alfred-und-stefanie-zweig.1">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Stefan Zweig an Alfred Und Stefanie Zweig, [Date Unknown]</title>
-              <title xml:lang="en">Stefan Zweig to Alfred Und Stefanie Zweig, [Date Unknown]</title>
+              <title xml:lang="de">Stefan Zweig an Stefanie Zweig, [Date Unknown]</title>
+              <title xml:lang="en">Stefan Zweig to Stefanie Zweig, [Date Unknown]</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -100,9 +100,9 @@
                 <placeName ana="deduced">Salzburg</placeName>
               </correspAction>
               <correspAction type="received">
-                <persName ref="http://d-nb.info/gnd/1080333959">
+                <persName ref="#SZDPER.2239">
                   <surname>Zweig</surname>
-                  <forename>Alfred</forename>
+                  <forename>Stefanie</forename>
                 </persName>
               </correspAction>
             </correspDesc>

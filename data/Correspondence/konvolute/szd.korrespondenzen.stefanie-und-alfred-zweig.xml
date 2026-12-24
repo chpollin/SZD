@@ -73,8 +73,8 @@
         <biblFull xml:id="SZDKOR.stefanie-und-alfred-zweig.1">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Stefan Zweig an Stefanie Und Alfred Zweig, [Date Unknown]</title>
-              <title xml:lang="en">Stefan Zweig to Stefanie Und Alfred Zweig, [Date Unknown]</title>
+              <title xml:lang="de">Stefanie und Alfred Zweig an Friderike Zweig, [Date Unknown]</title>
+              <title xml:lang="en">Stefanie und Alfred Zweig to Friderike Zweig, [Date Unknown]</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -93,16 +93,21 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
-                <persName ref="http://d-nb.info/gnd/118637479">
-                  <surname>Zweig</surname>
-                  <forename>Stefan</forename>
-                </persName>
-                <placeName ana="deduced">Salzburg</placeName>
-              </correspAction>
-              <correspAction type="received">
                 <persName ref="#SZDPER.2239">
                   <surname>Zweig</surname>
                   <forename>Stefanie</forename>
+                </persName>
+              </correspAction>
+              <correspAction type="sent">
+                <persName ref="http://d-nb.info/gnd/1161770038">
+                  <surname>Zweig</surname>
+                  <forename>Alfred</forename>
+                </persName>
+              </correspAction>
+              <correspAction type="received">
+                <persName ref="http://d-nb.info/gnd/118637460">
+                  <surname>Zweig</surname>
+                  <forename>Friderike</forename>
                 </persName>
               </correspAction>
             </correspDesc>

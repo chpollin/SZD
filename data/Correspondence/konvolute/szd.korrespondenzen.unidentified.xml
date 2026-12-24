@@ -3131,8 +3131,8 @@
                 <persName>
                   <name>Unbekannt/Unidentified</name>
                 </persName>
-                <date when="2018-10-02" xml:lang="de">2. 10. 18</date>
-                <date when="2018-10-02" xml:lang="en">2. 10. 18</date>
+                <date when="1918-10-02" xml:lang="de">2. 10. 18</date>
+                <date when="1918-10-02" xml:lang="en">2. 10. 18</date>
               </correspAction>
               <correspAction type="received">
                 <persName ref="http://d-nb.info/gnd/118637479">
@@ -3206,8 +3206,8 @@
                 <persName>
                   <name>Unbekannt/Unidentified</name>
                 </persName>
-                <date when="2012-05-26" xml:lang="de">26. 5. 12</date>
-                <date when="2012-05-26" xml:lang="en">26. 5. 12</date>
+                <date when="1912-05-26" xml:lang="de">26. 5. 12</date>
+                <date when="1912-05-26" xml:lang="en">26. 5. 12</date>
               </correspAction>
               <correspAction type="received">
                 <persName ref="http://d-nb.info/gnd/118637479">
@@ -3783,8 +3783,8 @@
         <biblFull xml:id="SZDKOR.unidentified.114">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Brief an unbekannt ohne Datum</title>
-              <title xml:lang="en">Brief an unbekannt ohne Datum</title>
+              <title xml:lang="de">Brief an Unbekannt vom 5. Juni 1917</title>
+              <title xml:lang="en">Brief an Unbekannt vom 5. Juni 1917</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -3807,6 +3807,15 @@
           <profileDesc>
             <correspDesc type="fromZweig">
               <correspAction type="sent">
+                <persName ref="http://d-nb.info/gnd/118637479">
+                  <surname>Zweig</surname>
+                  <forename>Stefan</forename>
+                </persName>
+                <date when="1917-06-05" xml:lang="de">5. Juni 1917</date>
+                <date when="1917-06-05" xml:lang="en">5. Juni 1917</date>
+                <placeName xml:lang="de">Wien</placeName>
+              </correspAction>
+              <correspAction type="received">
                 <persName>
                   <name>Unbekannt</name>
                 </persName>
@@ -3841,6 +3850,12 @@
           <profileDesc>
             <correspDesc type="fromZweig">
               <correspAction type="sent">
+                <persName ref="http://d-nb.info/gnd/118637479">
+                  <surname>Zweig</surname>
+                  <forename>Stefan</forename>
+                </persName>
+              </correspAction>
+              <correspAction type="received">
                 <persName>
                   <name>Unbekannt</name>
                 </persName>
@@ -3875,6 +3890,12 @@
           <profileDesc>
             <correspDesc type="fromZweig">
               <correspAction type="sent">
+                <persName ref="http://d-nb.info/gnd/118637479">
+                  <surname>Zweig</surname>
+                  <forename>Stefan</forename>
+                </persName>
+              </correspAction>
+              <correspAction type="received">
                 <persName>
                   <name>Unbekannt</name>
                 </persName>
@@ -3909,6 +3930,12 @@
           <profileDesc>
             <correspDesc type="fromZweig">
               <correspAction type="sent">
+                <persName ref="http://d-nb.info/gnd/118637479">
+                  <surname>Zweig</surname>
+                  <forename>Stefan</forename>
+                </persName>
+              </correspAction>
+              <correspAction type="received">
                 <persName>
                   <name>Unbekannt</name>
                 </persName>
@@ -4055,8 +4082,8 @@
         <biblFull xml:id="SZDKOR.unidentified.106">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Brief an Unbekannt, o. D.</title>
-              <title xml:lang="en">Brief an Unbekannt, o. D.</title>
+              <title xml:lang="de">Brief an den Herbert Reichner Verlag, o. D.</title>
+              <title xml:lang="en">Brief an den Herbert Reichner Verlag, o. D.</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -4079,9 +4106,13 @@
           <profileDesc>
             <correspDesc type="fromZweig">
               <correspAction type="sent">
-                <persName>
-                  <name>Unbekannt</name>
+                <persName ref="http://d-nb.info/gnd/118637479">
+                  <surname>Zweig</surname>
+                  <forename>Stefan</forename>
                 </persName>
+              </correspAction>
+              <correspAction type="received">
+                <orgName ref="http://d-nb.info/gnd/10119809-7">Herbert Reichner Verlag</orgName>
               </correspAction>
             </correspDesc>
           </profileDesc>
@@ -4089,8 +4120,8 @@
         <biblFull xml:id="SZDKOR.unidentified.107">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Brief an Unbekannt, o. D.</title>
-              <title xml:lang="en">Brief an Unbekannt, o. D.</title>
+              <title xml:lang="de">Brief an Herbert Reichner, o. D.</title>
+              <title xml:lang="en">Brief an Herbert Reichner, o. D.</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -4113,8 +4144,15 @@
           <profileDesc>
             <correspDesc type="fromZweig">
               <correspAction type="sent">
-                <persName>
-                  <name>Unbekannt</name>
+                <persName ref="http://d-nb.info/gnd/118637479">
+                  <surname>Zweig</surname>
+                  <forename>Stefan</forename>
+                </persName>
+              </correspAction>
+              <correspAction type="received">
+                <persName ref="http://d-nb.info/gnd/116402873">
+                  <surname>Reichner</surname>
+                  <forename>Herbert</forename>
                 </persName>
               </correspAction>
             </correspDesc>
@@ -4147,6 +4185,12 @@
           <profileDesc>
             <correspDesc type="fromZweig">
               <correspAction type="sent">
+                <persName ref="http://d-nb.info/gnd/118637479">
+                  <surname>Zweig</surname>
+                  <forename>Stefan</forename>
+                </persName>
+              </correspAction>
+              <correspAction type="received">
                 <persName>
                   <name>Unbekannt</name>
                 </persName>
@@ -4181,6 +4225,12 @@
           <profileDesc>
             <correspDesc type="fromZweig">
               <correspAction type="sent">
+                <persName ref="http://d-nb.info/gnd/118637479">
+                  <surname>Zweig</surname>
+                  <forename>Stefan</forename>
+                </persName>
+              </correspAction>
+              <correspAction type="received">
                 <persName>
                   <name>Unbekannt</name>
                 </persName>
@@ -4191,8 +4241,8 @@
         <biblFull xml:id="SZDKOR.unidentified.112">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Brief an Unbekannt vom 30. November 1912</title>
-              <title xml:lang="en">Brief an Unbekannt vom 30. November 1912</title>
+              <title xml:lang="de">Brief an Richard Specht vom 30. November 1912</title>
+              <title xml:lang="en">Brief an Richard Specht vom 30. November 1912</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -4215,8 +4265,15 @@
           <profileDesc>
             <correspDesc type="fromZweig">
               <correspAction type="sent">
-                <persName>
-                  <name>Unbekannt</name>
+                <persName ref="http://d-nb.info/gnd/118637479">
+                  <surname>Zweig</surname>
+                  <forename>Stefan</forename>
+                </persName>
+              </correspAction>
+              <correspAction type="received">
+                <persName ref="http://d-nb.info/gnd/117481947">
+                  <surname>Specht</surname>
+                  <forename>Richard</forename>
                 </persName>
               </correspAction>
             </correspDesc>
@@ -4253,6 +4310,12 @@
                   <name>Unbekannt</name>
                 </persName>
               </correspAction>
+              <correspAction type="received">
+                <persName ref="http://d-nb.info/gnd/118637460">
+                  <surname>Zweig</surname>
+                  <forename>Friderike</forename>
+                </persName>
+              </correspAction>
             </correspDesc>
           </profileDesc>
         </biblFull>
@@ -4287,6 +4350,12 @@
                   <name>Unbekannt</name>
                 </persName>
               </correspAction>
+              <correspAction type="received">
+                <persName ref="http://d-nb.info/gnd/118637460">
+                  <surname>Zweig</surname>
+                  <forename>Friderike</forename>
+                </persName>
+              </correspAction>
             </correspDesc>
           </profileDesc>
         </biblFull>
@@ -4317,6 +4386,12 @@
           <profileDesc>
             <correspDesc type="fromZweig">
               <correspAction type="sent">
+                <persName ref="http://d-nb.info/gnd/118637479">
+                  <surname>Zweig</surname>
+                  <forename>Stefan</forename>
+                </persName>
+              </correspAction>
+              <correspAction type="received">
                 <persName>
                   <name>Unbekannt</name>
                 </persName>

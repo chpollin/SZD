@@ -37,3 +37,7 @@ record-fix,data/Library/SZDBIB.xml,SZDBIB.1101,86878,"<persName ref=""http://d-n
 record-fix,data/Library/SZDBIB.xml,SZDBIB.1102,86967,"<persName ref=""http://d-nb.info/gnd/1089561393"">","<persName ref=""http://d-nb.info/gnd/119512602"">"
 record-fix,data/Library/SZDBIB.xml,SZDBIB.1103,87056,"<persName ref=""http://d-nb.info/gnd/1089561393"">","<persName ref=""http://d-nb.info/gnd/119512602"">"
 title,data/Autograph/SZDAUT.xml,,6,>Autographensammmlung<,>Autographensammlung<
+date,data/Index/Person/SZDPER.xml,SZDPER.828,7855,"<death when=""1935-07-18""/>","<death when=""1925-07-18""/>"
+record-fix,data/Correspondence/SZDKOR.xml,SZDKOR.917,37242,"<persName ref=""http://d-nb.info/gnd/118634712"">","<persName ref=""http://d-nb.info/gnd/117759996"">"
+date,data/Biography/SZDBIO.xml,SZDBIO.5,129,"<span xml:lang=""de"">Wien, Juli 1900 </span>","<span xml:lang=""de"">Wien, <date when=""1900-07"">Juli 1900</date> </span>"
+record-fix,data/Correspondence/konvolute/szd.korrespondenzen.lilien-ephraim-mose.xml,SZDKOR.lilien-ephraim-mose.209,202,"<persName ref=""http://d-nb.info/gnd/116966378"">","<persName ref=""http://d-nb.info/gnd/112251008X"">"

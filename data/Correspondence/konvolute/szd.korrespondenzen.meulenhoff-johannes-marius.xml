@@ -284,12 +284,12 @@
             <correspDesc type="toZweig">
               <correspAction type="sent">
                 <persName ref="http://d-nb.info/gnd/119331314">
-                  <surname>Zweig</surname>
-                  <forename>Stefan</forename>
+                  <surname>Meulenhoff</surname>
+                  <forename>Johannes Marius</forename>
                 </persName>
+                <orgName ref="http://d-nb.info/gnd/142661-8">Meulenhoff &amp; Co.</orgName>
                 <date when="1938-07-22" xml:lang="de">22 Juli 1938.</date>
                 <date when="1938-07-22" xml:lang="en">22 Juli 1938.</date>
-                <orgName ref="http://d-nb.info/gnd/142661-8">Meulenhoff &amp; Co.</orgName>
                 <placeName xml:lang="de">Amsterdam</placeName>
                 <address>
                   <addrLine>London, 49 Hallam Street</addrLine>
@@ -368,17 +368,17 @@
                 <date when="1938-07-29" xml:lang="de">29. Juli 1938.</date>
                 <date when="1938-07-29" xml:lang="en">29. Juli 1938.</date>
                 <placeName ana="deduced">Salzburg</placeName>
-                <orgName ref="http://d-nb.info/gnd/119331314">Meulenhoff, Johannes Marius</orgName>
                 <placeName ana="deduced" xml:lang="de">London</placeName>
                 <address>
                   <addrLine>Amsterdam, Rokin 44</addrLine>
                 </address>
               </correspAction>
               <correspAction type="received">
-                <persName ref="http://d-nb.info/gnd/142661-8">
-                  <surname>Co.</surname>
-                  <forename>Meulenhoff &amp;</forename>
+                <persName ref="http://d-nb.info/gnd/119331314">
+                  <surname>Meulenhoff</surname>
+                  <forename>Johannes Marius</forename>
                 </persName>
+                <orgName ref="http://d-nb.info/gnd/142661-8">Meulenhoff &amp; Co.</orgName>
               </correspAction>
             </correspDesc>
           </profileDesc>

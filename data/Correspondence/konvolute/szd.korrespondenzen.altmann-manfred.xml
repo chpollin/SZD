@@ -128,13 +128,9 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
-                <persName ref="http://d-nb.info/gnd/118637479">
-                  <surname>Zweig</surname>
-                  <forename>Stefan</forename>
-                </persName>
+                <orgName ref="http://d-nb.info/gnd/2021755-9">Schweizerisches Vereinssortiment Olten</orgName>
                 <date when="1947-01-14" xml:lang="de">14. Januar 1947.</date>
                 <date when="1947-01-14" xml:lang="en">14. Januar 1947.</date>
-                <orgName ref="http://d-nb.info/gnd/2021755-9">Schweizerisches Vereinssortiment Olten</orgName>
                 <placeName xml:lang="de">Olten</placeName>
                 <address>
                   <addrLine>London, 352 Finchley Road</addrLine>
@@ -211,7 +207,7 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
-                <persName ref="http://d-nb.info/gnd/118637479">
+                <persName ref="#SZDPER.2106">
                   <surname>David</surname>
                   <forename>H.</forename>
                 </persName>
@@ -287,7 +283,7 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
-                <persName ref="http://d-nb.info/gnd/118637479">
+                <persName ref="#SZDPER.2106">
                   <surname>David</surname>
                   <forename>H.</forename>
                 </persName>
@@ -380,10 +376,6 @@
                 </address>
               </correspAction>
               <correspAction type="received">
-                <persName>
-                  <surname>Manfred</surname>
-                  <forename>Altmann</forename>
-                </persName>
                 <orgName ref="http://d-nb.info/gnd/2021755-9">Schweizerisches Vereinssortiment Olten</orgName>
               </correspAction>
             </correspDesc>
@@ -453,7 +445,7 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
-                <persName ref="http://d-nb.info/gnd/118637479">
+                <persName ref="#SZDPER.2106">
                   <surname>David</surname>
                   <forename>H.</forename>
                 </persName>
@@ -4497,12 +4489,12 @@
                 </persName>
               </correspAction>
               <correspAction type="received">
-                <persName>
+                <persName ref="#SZDPER.2290">
                   <surname>Mrs Rauman</surname>
                 </persName>
               </correspAction>
               <correspAction type="received">
-                <persName>
+                <persName ref="#SZDPER.2289">
                   <surname>Mr. Rauman</surname>
                 </persName>
               </correspAction>
@@ -4744,13 +4736,13 @@
                 </persName>
               </correspAction>
               <correspAction type="received">
-                <persName>
+                <persName ref="#SZDPER.2288">
                   <surname>Miller</surname>
                   <forename>Edward Leopold</forename>
                 </persName>
               </correspAction>
               <correspAction type="received">
-                <persName>
+                <persName ref="#SZDPER.2348">
                   <surname>Miller</surname>
                   <forename>Mrs</forename>
                 </persName>

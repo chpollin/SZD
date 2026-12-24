@@ -4,6 +4,7 @@ from __future__ import annotations
 import copy
 import json
 import re
+import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
@@ -31,11 +32,8 @@ def fresh(tmp_path_factory: pytest.TempPathFactory) -> Path:
 # Facsimile groups of the complete holdings whose records disagree on signature, date or
 # place. Read from the run of 2026-09-24; each needs an editorial look, not a merge.
 CONFLICTING_FACSIMILES = frozenset({
-    "o:szd.1233", "o:szd.1235", "o:szd.1236", "o:szd.1237", "o:szd.1239", "o:szd.1240",
-    "o:szd.1241", "o:szd.1242", "o:szd.1243", "o:szd.1244", "o:szd.1245", "o:szd.1246",
-    "o:szd.1250", "o:szd.1257", "o:szd.1259", "o:szd.1262", "o:szd.1387", "o:szd.1388",
-    "o:szd.1611", "o:szd.1614", "o:szd.1672", "o:szd.1733", "o:szd.3204", "o:szd.3317",
-    "o:szd.769", "o:szd.798", "o:szd.821", "o:szd.858", "o:szd.909",
+    "o:szd.1259", "o:szd.1262", "o:szd.1387", "o:szd.1388", "o:szd.1611", "o:szd.1614",
+    "o:szd.1733", "o:szd.3317", "o:szd.769", "o:szd.798", "o:szd.821", "o:szd.858",
 })
 # Index entries naming a Konvolut PID for which the import found no production object. Empty
 # since scripts/referenzen_2026_10_13 repointed SZDKOR.696 and SZDKOR.857 to the live objects.
@@ -60,9 +58,9 @@ def test_every_source_record_and_its_metadata_survive(corpus) -> None:
     assert len(pieces) == 2150
     assert len(represented) == len(before) == 2915
     assert canonical(represented) == canonical(before)
-    assert len(events) == 2491
-    assert len(report.merges) == 330
-    assert sum(len(merge["folded"]) for merge in report.merges) == 424
+    assert len(events) == 2472
+    assert len(report.merges) == 348
+    assert sum(len(merge["folded"]) for merge in report.merges) == 443
     conflicts = {p.split()[1].rstrip(":") for p in report.problems if p.startswith("facsimile ")}
     assert conflicts == CONFLICTING_FACSIMILES
     shared = [p for p in report.problems if "xml:id value(s)" in p]
@@ -133,6 +131,17 @@ def test_shared_xml_ids_are_suffixed_with_their_file(corpus) -> None:
     assert len(ids) == len(pieces)
 
 
+def test_organisation_is_the_partner_where_no_person_is_named(corpus) -> None:
+    index, _ = corpus
+    event = next(event for event in index if event["id"] == "SZDKOR.891")
+    assert event["persons"][0] == {"id": None, "name": "International Copyright Bureau Ltd."}
+    ns = lanes.TEI.strip("{}")
+    action = ET.fromstring(
+        f'<correspAction xmlns="{ns}"><persName><surname>Tal</surname></persName><orgName>E. P. Tal</orgName></correspAction>'
+    )
+    assert lanes.action_pers_name(action).tag == f"{lanes.TEI}persName"
+
+
 def test_partial_and_unrelated_bundle_records_remain(corpus) -> None:
     index, pieces = corpus
     events = lanes.merge_on_facsimile(index + pieces, lanes.Report())
@@ -183,10 +192,10 @@ def test_facsimile_merge_keeps_different_source_dates_and_links(corpus) -> None:
     index, pieces = corpus
     before = copy.deepcopy(index + pieces)
     events = lanes.merge_on_facsimile(index + pieces, lanes.Report())
-    merged = next(event for event in events if event["facsimile"] == "o:szd.1666")
-    assert merged["date"] == "1934-08-31"
-    assert merged["place"] == "Salzburg"
-    assert {event["date"] for event in merged["sources"]} == {None, "1934-08-31"}
+    merged = next(event for event in events if event["facsimile"] == "o:szd.1797")
+    assert merged["date"] == "1938-05-14"
+    assert merged["place"] == "Amsterdam"
+    assert {event["date"] for event in merged["sources"]} == {None, "1938-05-14"}
     assert len({event["href"] for event in merged["sources"]}) == 2
     assert index + pieces == before
 
@@ -198,7 +207,7 @@ def test_facsimile_merge_keeps_different_source_dates_and_links(corpus) -> None:
 )
 def test_conflicting_facsimile_records_remain_separate(corpus, field: str, value: str | None) -> None:
     _, pieces = corpus
-    original = next(event for event in pieces if event["facsimile"] == "o:szd.1666" and event["date"])
+    original = next(event for event in pieces if event["facsimile"] == "o:szd.1797" and event["date"])
     changed = copy.deepcopy(original)
     changed["id"] = "conflicting-source"
     changed["href"] += "-conflicting-source"
@@ -209,38 +218,9 @@ def test_conflicting_facsimile_records_remain_separate(corpus, field: str, value
     assert len(report.problems) == 1
 
 
-def test_post_1950_dates_are_preserved_from_tei(corpus) -> None:
+def test_no_letter_is_dated_after_zweigs_lifetime_by_a_century_error(corpus) -> None:
     _, pieces = corpus
-    # Each source text states a two-digit year that @when places in the 21st century; the
-    # lanes keep the TEI value until the data is corrected.
-    expected = {
-        "SZDKOR.bahr-hermann.B.1": "2023-09-21",
-        "SZDKOR.feld-leo.B.1": "2009-02-05",
-        "SZDKOR.freud-sigmund.1": "2020-11-03",
-        "SZDKOR.freud-sigmund.2": "2024-05-01",
-        "SZDKOR.freud-sigmund.3": "2024-05-01",
-        "SZDKOR.freud-sigmund.4": "2024-05-22",
-        "SZDKOR.freud-sigmund.5": "2025-04-15",
-        "SZDKOR.freud-sigmund.6": "2025-06-15",
-        "SZDKOR.freud-sigmund.7": "2026-09-08",
-        "SZDKOR.heidelbach-paul.B.1": "2008-11-22",
-        "SZDKOR.heidelbach-paul.B.2": "2008-11-23",
-        "SZDKOR.jeanrenaud.B.1": "2012-12-13",
-        "SZDKOR.kaemmerer-ami.B.1": "2012-08-18",
-        "SZDKOR.kaemmerer-ami.B.2": "2017-06-28",
-        "SZDKOR.kaemmerer-ami.B.3": "2017-05-05",
-        "SZDKOR.kaemmerer-ami.B.4": "2017-10-10",
-        "SZDKOR.kaemmerer-ami.B.5": "2017-12-09",
-        "SZDKOR.kaemmerer-ami.B.6": "2022-10-16",
-        "SZDKOR.kaemmerer-maria.B.1": "2026-09-28",
-        "SZDKOR.kubin-alfred.B.1": "2024-03-01",
-        "SZDKOR.mees-friedrich-siegbert.B.1": "2024-05-09",
-        "SZDKOR.unidentified.040": "2018-10-02",
-        "SZDKOR.unidentified.041": "2012-05-26",
-        "SZDKOR.winternitz-friderike-von.1": "2019-02-20",
-    }
-    actual = {event["id"]: event["date"] for event in pieces if event["date"] and event["date"][:4] > "1950"}
-    assert actual == expected
+    assert not {event["id"]: event["date"] for event in pieces if event["date"] and event["date"][:4] > "1950"}
 
 
 def test_generated_payload_matches_corpus(corpus, fresh: Path) -> None:
@@ -251,8 +231,8 @@ def test_generated_payload_matches_corpus(corpus, fresh: Path) -> None:
     assert actual == [lanes.slim(event) for event in expected]
     manifest = json.loads((fresh / "index.json").read_text(encoding="utf-8"))
     assert manifest["suppressedIndexEntries"] == 0
-    assert manifest["mergedDuplicates"] == 330
-    assert manifest["mergedRecords"] == 424
+    assert manifest["mergedDuplicates"] == 348
+    assert manifest["mergedRecords"] == 443
     lane = next(lane for lane in manifest["lanes"] if lane["lane"] == "correspondence")
     assert lane["events"] == len(actual)
     assert lane["datePrecision"] == dict(Counter(event["datePrecision"] for event in actual))

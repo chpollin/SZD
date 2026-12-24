@@ -4,6 +4,7 @@ from __future__ import annotations
 import io
 import tomllib
 import urllib.error
+from pathlib import PurePosixPath
 
 import build_staging_package as bsp
 import pytest
@@ -88,10 +89,13 @@ def test_redirects_decide_which_references_to_set(monkeypatch):
 def test_every_object_gets_the_stylesheet_the_instance_check_expects(head):
     """The package README tells the operator which stylesheet to set; gams-objects.toml is the checked list."""
     expected: dict[str, str] = {}
-    konvolut = ""
     for entry in tomllib.loads((bsp.ROOT / "local-test-build" / "gams-objects.toml").read_text(encoding="utf-8"))["objects"]:
         if "pids_from" in entry:
-            konvolut = entry["STYLESHEET"]
+            source = entry["pids_from"]
+            paths = [PurePosixPath(path) for path in head if path.startswith(source["dir"] + "/")]
+            pids = {source["prefix"] + path.stem for path in paths if path.match(source["glob"])}
+            assert pids
+            expected.update(dict.fromkeys(pids - set(entry.get("exclude", [])), entry["STYLESHEET"]))
         for pid in entry.get("pids", []):
             if "STYLESHEET" in entry:
                 expected[pid] = entry["STYLESHEET"]
@@ -104,5 +108,5 @@ def test_every_object_gets_the_stylesheet_the_instance_check_expects(head):
     groups, _ = bsp.package_groups(head)
     items = [(pid, stylesheet) for _, _, group in groups for pid, _, stylesheet in group]
     wrong = [(pid, stylesheet) for pid, stylesheet in items
-             if stylesheet not in {expected.get(pid, konvolut), wrappers.get(pid)}]
-    assert items and konvolut and not wrong
+             if stylesheet not in {expected.get(pid), wrappers.get(pid)}]
+    assert items and not wrong

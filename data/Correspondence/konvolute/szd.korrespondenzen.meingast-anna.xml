@@ -602,7 +602,7 @@
             <textClass>
               <keywords>
                 <term type="person">
-                  <persName>
+                  <persName ref="http://d-nb.info/gnd/118637460">
                     <surname>Zweig</surname>
                     <forename>Friderike</forename>
                   </persName>
@@ -871,7 +871,7 @@
             <textClass>
               <keywords>
                 <term type="person">
-                  <persName>
+                  <persName ref="http://d-nb.info/gnd/118637460">
                     <surname>Zweig</surname>
                     <forename>Friderike</forename>
                   </persName>
@@ -1790,7 +1790,7 @@
             <textClass>
               <keywords>
                 <term type="person">
-                  <persName>
+                  <persName ref="http://d-nb.info/gnd/118637460">
                     <surname>Zweig</surname>
                     <forename>Friderike</forename>
                   </persName>
@@ -2817,7 +2817,7 @@
             <textClass>
               <keywords>
                 <term type="person">
-                  <persName>
+                  <persName ref="http://d-nb.info/gnd/118637460">
                     <surname>Zweig</surname>
                     <forename>Friderike</forename>
                   </persName>
@@ -4401,7 +4401,7 @@
             <textClass>
               <keywords>
                 <term type="person">
-                  <persName>
+                  <persName ref="http://d-nb.info/gnd/118637460">
                     <surname>Zweig</surname>
                     <forename>Friderike</forename>
                   </persName>
@@ -5290,7 +5290,7 @@
             <textClass>
               <keywords>
                 <term type="person">
-                  <persName>
+                  <persName ref="http://d-nb.info/gnd/118637460">
                     <surname>Zweig</surname>
                     <forename>Friderike</forename>
                   </persName>
@@ -13487,8 +13487,8 @@
         <biblFull xml:id="SZDKOR.meingast-anna.B.168">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Cyril Clemens an Stefan Zweig, 07.09.1930</title>
-              <title xml:lang="en">Cyril Clemens to Stefan Zweig, 07.09.1930</title>
+              <title xml:lang="de">Kuvert an Stefan Zweig vom 20. September 1923</title>
+              <title xml:lang="en">Kuvert an Stefan Zweig vom 20. September 1923</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -13590,9 +13590,15 @@
           <profileDesc>
             <correspDesc type="fromZweig">
               <correspAction type="sent">
-                <persName>
+                <persName ref="http://d-nb.info/gnd/116538597">
+                  <surname>Rieger</surname>
+                  <forename>Erwin</forename>
+                </persName>
+              </correspAction>
+              <correspAction type="received">
+                <persName ref="http://d-nb.info/gnd/1080163751">
                   <surname>Meingast</surname>
-                  <forename>Erwin Rieger an Anna</forename>
+                  <forename>Anna</forename>
                 </persName>
               </correspAction>
             </correspDesc>
@@ -13624,9 +13630,15 @@
           <profileDesc>
             <correspDesc type="fromZweig">
               <correspAction type="sent">
-                <persName>
+                <persName ref="http://d-nb.info/gnd/116538597">
+                  <surname>Rieger</surname>
+                  <forename>Erwin</forename>
+                </persName>
+              </correspAction>
+              <correspAction type="received">
+                <persName ref="http://d-nb.info/gnd/1080163751">
                   <surname>Meingast</surname>
-                  <forename>Erwin Rieger an Anna</forename>
+                  <forename>Anna</forename>
                 </persName>
               </correspAction>
             </correspDesc>
@@ -13658,9 +13670,15 @@
           <profileDesc>
             <correspDesc type="fromZweig">
               <correspAction type="sent">
-                <persName>
+                <persName ref="http://d-nb.info/gnd/116538597">
+                  <surname>Rieger</surname>
+                  <forename>Erwin</forename>
+                </persName>
+              </correspAction>
+              <correspAction type="received">
+                <persName ref="http://d-nb.info/gnd/1080163751">
                   <surname>Meingast</surname>
-                  <forename>Erwin Rieger an Anna</forename>
+                  <forename>Anna</forename>
                 </persName>
               </correspAction>
             </correspDesc>

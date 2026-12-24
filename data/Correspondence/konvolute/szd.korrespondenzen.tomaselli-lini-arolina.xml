@@ -78,7 +78,7 @@
                   <repository ref="http://d-nb.info/gnd/1047605287">Literaturarchiv Salzburg</repository>
                   <idno type="signature">SZ-SAM/AK.193</idno>
                   <altIdentifier>
-                    <idno type="PID">o:szd.3204</idno>
+                    <idno type="PID">o:szd.480</idno>
                   </altIdentifier>
                   <altIdentifier>
                     <idno type="context"></idno>
@@ -117,7 +117,7 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
-                <persName>
+                <persName ref="#SZDPER.2212">
                   <surname>Tomaselli</surname>
                   <forename>Lini (Karolina)</forename>
                 </persName>

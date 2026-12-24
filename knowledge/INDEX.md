@@ -82,6 +82,7 @@ Every script folder has a README with procedure, options and log format, except 
 | [referenzen_2026_10_13/](../scripts/referenzen_2026_10_13/README.md) | Dead object references in the correspondence index, theme pages and news, repointed to the evidenced production objects |
 | [audit_2026_10_13_teil2/](../scripts/audit_2026_10_13_teil2/README.md) | Second batch of live-audit findings: theme page links, locale and typos, two catalogue values, the about page and Konvolut dates with a wrong century |
 | [register_2026_12_23/](../scripts/register_2026_12_23/README.md) | Person index entries, GND numbers and record corrections confirmed by the operator on 2026-12-23, read at the DNB |
+| [gnd_2026_12_24/](../scripts/gnd_2026_12_24/README.md) | Comparison of every GND number with the GND, wrong and redirected numbers, person references without number, senders and recipients confused, swapped names, firms recorded as persons, and new index entries |
 | [korrespondenz_titel/](../scripts/korrespondenz_titel/README.md) | Entry titles of the Konvolut files after the title and date convention |
 | [essay_klassifikation/](../scripts/essay_klassifikation/README.md) | Grouping keys of the Aufsatzablage and survey of the grouped lists |
 | [lebenskalender_lanes/](../scripts/lebenskalender_lanes/README.md) | Timeline lanes of the Lebenskalender from the TEI sources |

@@ -24,13 +24,35 @@ The entries come in two forms, kept in one chronological order since the merge o
 - Entries of the presentation layer, written in gams-www until 2026-10-28, follow the Promptotyping convention. Their heading carries the entry type, `integriert` for integrated knowledge, `verworfen` for a rejected point, `korrigiert` for a correction and `verdichtet` for a compaction of this journal, and their body names source, target and result. The Git history of gams-www keeps every earlier wording of these entries and of the presentation-layer knowledge up to the merge.
 - Entries of the data repository are work-diary entries, one per substantive session, whose heading carries the date after a comma and whose body is labelled Changed, Decided, Checked, Found, Integrated and Open. The entries up to the organisation places of 2026-09-24 were written in German and translated on 2026-09-24, and Git keeps their wording.
 
+## 2026-12-24 korrigiert senders, recipients, swapped names and firms of the Konvolute
+
+- Source: the facsimiles of the letters whose record contradicted its title, read by an agent at GAMS, and records of the same signature in other Konvolute. The operator commissioned the reading and the correction.
+- Target: the Konvolute, `SZDKOR.xml`, the person and organisation index, [gnd_2026_12_24](../scripts/gnd_2026_12_24/README.md), the timeline lanes, the [plan](plan.md#person-index).
+- Found: the images confirm the titles, the error lies in sender and recipient. An import had set Stefan Zweig as sender and the name of the Konvolut as recipient, often with forename and surname exchanged, and split names of firms into forename and surname.
+- Corrected: these roles and names, titles that contradict the image, and firms, which now stand as `orgName` and have an index entry. "R. Galatti" is the lawyer Rudolf Gallati of Glarus, Hedwig Braun the writer Hedwig Rossi, whose GND record names her birth name.
+- Changed: `build_lanes.py` names an organisation where no person is named, and records of one facsimile that contradicted each other now merge on the timeline. In gams-www the correspondence index lists a firm that only received letters.
+- Reviewed: an independent review looked at about fifty facsimiles and found roles still reversed, among them three letters by Romain Rolland and a card by Katharina Kippenberg to Friderike Zweig, and letters of the Konvolut `unidentified` that Stefan Zweig signed. They were checked on the image and corrected.
+- Corrected also: dates that an import had set in the 21st century although the source gives a two-digit year, and references with white space around the number. Every one of these letters was written before 1942, because Stefan Zweig is a party or the text and signature name the year.
+- Open: the cases the images do not settle ([plan](plan.md#person-index)).
+
+## 2026-12-24 korrigiert GND numbers and person references of all holdings
+
+- Source: a comparison of every GND number in the data with its record at lobid.org. The operator commissioned the research and its entry, the archive was not asked.
+- Target: `data/`, [gnd_2026_12_24](../scripts/gnd_2026_12_24/README.md), the timeline lanes, `check_data.py`, the [plan](plan.md#person-index).
+- Corrected: numbers that belonged to someone else, among them Stefan Zweig's own number at senders of the Konvolute, numbers the DNB has merged, and references that listed several persons of one surname. Persons without number refer to their index entry. Seven persons, the Musarion-Verlag and the British Museum have a new entry.
+- Corrected in gams-www: the correspondence index links the further persons of a record, and an index reference with leading whitespace gives a GND link.
+- Reviewed: an independent review found one wrong assignment and several letters with sender and recipient confused. Their references were not set, the roles stand in the [plan](plan.md#person-index).
+- Rejected: removing the numbers beside "Unidentified" participants. Several fit a second signatory, such as Ernst Lothar beside his brother Hans Müller-Einigen, so the name is missing and the number probably right.
+- Open: the bodies that stand as `persName`, swapped names, and the persons without a certain record ([plan](plan.md#person-index)).
+
 ## 2026-12-24 integriert tests of the links and of the index RDF, names in the data basket
 
 - Source: the test gaps of the evaluation of 2026-12-23, which found no test for person, location, work and menu links, and an independent review of the register changes of the day before.
 - Added: `entity-links`, `index-links`, `search-links`, `navigation-links` and `tordf-index` under `local-test-build/test/`. A skipped test now fails the run of `run-all.mjs`, except for the prototypes. Each new test was checked once against planted faults.
-- Corrected in gams-www: the data basket stored the identifier of the repository for search hits (`SZDSTA.42`) and no location and shelfmark for autographs, whose provenance keeps them in a `span`. It stores the first name of the location index and the values of the `span`. `databasket-entries` compares both and fails on the earlier stylesheet.
-- Found: the correspondence index prints further persons without a link ([plan](plan.md#known-findings-without-a-planned-fix)). `SZDBIO.5` is missing from the biography page, as [data](data.md) already states. Both stand in the tests as named exceptions.
-- Reviewed: every number of the register changes exists at the DNB and names the person of the entry. Four identifications rest on name and period only (`SZDPER.1817`, `SZDPER.2331`, `SZDPER.2333` and the sender of `SZDKOR.348`). Older wrong numbers outside the commission went into the [plan](plan.md#person-index).
+- Corrected in gams-www: the data basket stored the identifier of the repository for search hits (`SZDSTA.42`) and no location and shelfmark for autographs, whose provenance keeps them in a `span`. It stores the name of the location index in the language of the page and the values of the `span`. On the library page, entries with a later owner stored that owner as their location (`SZDBIB.339`) and now store the repository that holds the book. `databasket-entries` compares all three and fails on the earlier stylesheet.
+- Reviewed: every number of the register changes exists at the DNB and names the person of the entry. Six identifications rest on name and period only and stay open in the [plan](plan.md#person-index). Older wrong numbers outside the commission went into the [plan](plan.md#person-index).
+- Corrected with the operator's confirmation: `SZDKOR.917` names the jurist Hugo Wolf (117759996), `SZDKOR.lilien-ephraim-mose.209` has Lilien's number, and the German head line of `SZDBIO.5` has its date, so the event appears on the biography page. `SZDPER.828` (Lilien) has the year of death 1925 instead of 1935, as the DNB gives it. The lanes were rebuilt.
+- Not corrected: `SZDKOR.lilien-ephraim-mose.117`, because its date of 1933 rules Lilien out as sender ([plan](plan.md#person-index)).
 
 ## 2026-12-23 korrigiert knowledge base compared with code and data
 
@@ -39,7 +61,7 @@ The entries come in two forms, kept in one chronological order since the merge o
 - Corrected: `GetPersonlist` splits on whitespace, so a leading space in `@ref` loses no person in the RDF, only the GND link on the index page. The check scripts read identifiers with a letter suffix. The Aufsatzablage has its own renderer `szd-Essays.xsl`. A letter by Zweig without contributor appears in the catch-all group of the gallery instead of disappearing. Not every collection object has a facsimile. The paths of the CSV mapping lacked `sourceDesc/msDesc`.
 - Merged: identifiers in [data-model](data-model.md#identifiers), query objects in [search-architecture](search-architecture.md#query-objects), datastreams in [architecture](architecture.md#gams-concepts), the `TORDF` reference in [deployment-architecture](deployment-architecture.md#rdf-ingest-reference), unloaded files in [rendering-architecture](rendering-architecture.md#script-loading), timeline fields in [lebenskalender-lanes](lebenskalender-lanes.md).
 - Handoff point of 2026-10-31 on errors in the person and organisation indexes, from szd-teiCrafter: the shared GND 116402873 and `SZDORG.15` went into the [plan](plan.md#person-index). The superseded `SZDPER` identifiers stay, because the RDF emits them as `dcterms:replaces` and no TEI file refers to them.
-- Integrated from the operator's vault: the invariants of a facsimile delivery folder ([deployment-architecture](deployment-architecture.md#delivery-folders-of-the-facsimile-objects)), the classes of the archive checkup ([data-quality](data-quality.md#archive-checkup-september-2026)) and the three conditions of the Klawiter integration ([ontology](ontology.md#8-klawiter-integration)).
+- Integrated from project notes outside the repositories: the invariants of a facsimile delivery folder ([deployment-architecture](deployment-architecture.md#delivery-folders-of-the-facsimile-objects)), the classes of the archive checkup ([data-quality](data-quality.md#archive-checkup-september-2026)) and the three conditions of the Klawiter integration ([ontology](ontology.md#8-klawiter-integration)).
 - Checked: links and anchors of the documents, claims against the files. No page was rendered and no server was read.
 - Open: the location of the gams-www checkout and proposals for `CLAUDE.md`, both for the operator.
 
@@ -65,7 +87,7 @@ The entries come in two forms, kept in one chronological order since the merge o
 - Source: `gams-www-split` with the joint knowledge base, the test harness and the Klawiter bibliography, and `master` with the audit corrections of 2026-10-13.
 - Target: every document of this folder, [plan](plan.md), `data/`, `local-test-build/`.
 - Result: data and scripts merged without conflict. In the plan the open points of `master` stand in the structure of the branch. Points the data already settle left the plan, among them the entry `SZDPER.2329` for the biographer of theme page 8, the repointed Konvolut links of `SZDKOR.696` and `SZDKOR.857`, the double-encoded characters and the dead facsimile targets. The entries of 2026-10-13 moved to their place in the order of dates.
-- Checked: `check_data.py` without an unexpected finding. `pytest scripts` fails in three lane tests that need the generated files under `data/derived/lebenskalender/`, which are absent on this machine. The same three fail on both parents.
+- Checked: `check_data.py` without an unexpected finding. `pytest scripts` fails in three lane tests that need the generated files under `data/derived/lebenskalender/`, which are absent without a run of `build_lanes.py`. The same three fail on both parents.
 
 ## 2026-10-28 integriert knowledge bases of both repositories
 

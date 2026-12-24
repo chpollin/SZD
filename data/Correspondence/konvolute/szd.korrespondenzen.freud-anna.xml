@@ -73,8 +73,8 @@
         <biblFull xml:id="SZDKOR.freud-anna.1">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Stefan Zweig an Freud Anna, [Date Unknown]</title>
-              <title xml:lang="en">Stefan Zweig to Freud Anna, [Date Unknown]</title>
+              <title xml:lang="de">Stefan Zweig an Anna Freud, [Date Unknown]</title>
+              <title xml:lang="en">Stefan Zweig to Anna Freud, [Date Unknown]</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -103,9 +103,9 @@
                 <placeName ana="deduced">Salzburg</placeName>
               </correspAction>
               <correspAction type="received">
-                <persName>              
-    <surname>Anna</surname>
-                  <forename>Freud</forename>
+                <persName ref="http://d-nb.info/gnd/118535307">
+                  <surname>Freud</surname>
+                  <forename>Anna</forename>
                 </persName>
               </correspAction>
             </correspDesc>

@@ -73,8 +73,8 @@
         <biblFull xml:id="SZDKOR.low-hermann.1">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Stefan Zweig an Low Hermann, [Date Unknown]</title>
-              <title xml:lang="en">Stefan Zweig to Low Hermann, [Date Unknown]</title>
+              <title xml:lang="de">Hermann Löw an Herbert Reichner Verlag, [Date Unknown]</title>
+              <title xml:lang="en">Hermann Löw to Herbert Reichner Verlag, [Date Unknown]</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -124,7 +124,7 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
-                <persName ref="http://d-nb.info/gnd/118637479">
+                <persName ref="#SZDPER.2159">
                   <surname>Löw</surname>
                   <forename>Hermann</forename>
                 </persName>
@@ -134,10 +134,6 @@
                 <placeName xml:lang="de">Wien</placeName>
               </correspAction>
               <correspAction type="received">
-                <persName>
-                  <surname>Hermann</surname>
-                  <forename>Low</forename>
-                </persName>
                 <orgName ref="http://d-nb.info/gnd/10119809-7">Herbert Reichner Verlag</orgName>
               </correspAction>
             </correspDesc>
@@ -146,8 +142,8 @@
         <biblFull xml:id="SZDKOR.low-hermann.2">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Stefan Zweig an Low Hermann, [Date Unknown]</title>
-              <title xml:lang="en">Stefan Zweig to Low Hermann, [Date Unknown]</title>
+              <title xml:lang="de">Herbert Reichner an Hermann Löw, [Date Unknown]</title>
+              <title xml:lang="en">Herbert Reichner to Hermann Löw, [Date Unknown]</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>

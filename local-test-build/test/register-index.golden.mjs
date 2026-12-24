@@ -12,7 +12,7 @@ import { JSDOM } from 'jsdom';
 import { buildSnapshot, report } from '../snapshot.mjs';
 import { buildDir } from './paths.mjs';
 
-const rev = process.env.SZD_GOLDEN_REV || 'e2b13a5';
+const rev = process.env.SZD_GOLDEN_REV || 'e042948';
 const names = ['szd-Personenliste', 'szd-Standortliste', 'szd-Organisationen', 'szd-Werkliste'];
 const missing = names.flatMap((name) => [name + '.html', name + '.en.html']).filter((file) => !existsSync(resolve(buildDir, file)));
 if (missing.length) {

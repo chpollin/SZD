@@ -99,7 +99,7 @@
           <settlement>New York, NY</settlement>
         </org>
         <org xml:id="SZDORG.3">
-          <orgName ref="http://d-nb.info/gnd/1072986299">Antiquariat Leo Liepmannssohn, Berlin</orgName>
+          <orgName ref="http://d-nb.info/gnd/5035448-6">Antiquariat Leo Liepmannssohn, Berlin</orgName>
           <country>Deutschland</country>
           <settlement>Berlin</settlement>
         </org>
@@ -109,7 +109,7 @@
           <idno type="SZDPER" subtype="superseded">SZDPER.1673</idno>
         </org>
         <org corresp="https://stargardt.de" xml:id="SZDORG.5">
-          <orgName ref="http://d-nb.info/gnd/2140517-7">Autographenhandlung J. A. Stargardt</orgName>
+          <orgName ref="http://d-nb.info/gnd/31644-1">Autographenhandlung J. A. Stargardt</orgName>
           <country>Deutschland</country>
           <settlement>Berlin</settlement>
           <idno type="SZDSTA">SZDSTA.40</idno>
@@ -169,9 +169,7 @@
           <country>Deutschland</country>
         </org>
         <org corresp="https://lionheartautographs.com/about-us/about/" xml:id="SZDORG.15">
-          <orgName ref="http://d-nb.info/gnd/38379-X">David H. Lowenherz</orgName>
-          <orgName type="variant">The British Museum, London</orgName>
-          <orgName type="variant">The British Museum</orgName>
+          <orgName>David H. Lowenherz</orgName>
           <country>USA</country>
           <settlement>New York</settlement>
           <idno type="SZDSTA">SZDSTA.38</idno>
@@ -468,6 +466,57 @@
           <country>Schweiz</country>
           <settlement>Zürich</settlement>
           <idno type="SZDSTA">SZDSTA.22</idno>
+        </org>
+        <org xml:id="SZDORG.68">
+          <orgName ref="http://d-nb.info/gnd/55951-9">Musarion-Verlag</orgName>
+          <country>Deutschland</country>
+          <settlement>München</settlement>
+        </org>
+        <org xml:id="SZDORG.69">
+          <orgName ref="http://d-nb.info/gnd/38379-X">The British Museum</orgName>
+          <country>Großbritannien</country>
+          <settlement>London</settlement>
+          <idno type="SZDSTA">SZDSTA.37</idno>
+        </org>
+        <org xml:id="SZDORG.70">
+          <orgName ref="http://d-nb.info/gnd/1197651861">International Copyright Bureau Ltd.</orgName>
+          <country>Großbritannien</country>
+          <settlement>London</settlement>
+        </org>
+        <org xml:id="SZDORG.71">
+          <orgName ref="http://d-nb.info/gnd/510308-3">Theatre Guild</orgName>
+          <country>USA</country>
+          <settlement>New York</settlement>
+        </org>
+        <org xml:id="SZDORG.72">
+          <orgName ref="http://d-nb.info/gnd/2001535-5">Rascher und Cie.</orgName>
+          <country>Schweiz</country>
+          <settlement>Zürich</settlement>
+        </org>
+        <org xml:id="SZDORG.73">
+          <orgName ref="http://d-nb.info/gnd/2077551-9">Allert de Lange</orgName>
+          <country>Niederlande</country>
+          <settlement>Amsterdam</settlement>
+        </org>
+        <org xml:id="SZDORG.74">
+          <orgName ref="http://d-nb.info/gnd/6021166-0">Jüdischer Jugendverein (Düsseldorf)</orgName>
+          <country>Deutschland</country>
+          <settlement>Düsseldorf</settlement>
+        </org>
+        <org xml:id="SZDORG.75">
+          <orgName ref="http://d-nb.info/gnd/1240176-6">Kurverwaltung Bad Homburg</orgName>
+          <country>Deutschland</country>
+          <settlement>Bad Homburg vor der Höhe</settlement>
+        </org>
+        <org xml:id="SZDORG.76">
+          <orgName ref="http://d-nb.info/gnd/2136648-2">Kurverwaltung Bad Schallerbach</orgName>
+          <country>Österreich</country>
+          <settlement>Bad Schallerbach</settlement>
+        </org>
+        <org xml:id="SZDORG.77">
+          <orgName ref="http://d-nb.info/gnd/4420302-0">Stone and Blyth</orgName>
+          <country>Österreich</country>
+          <settlement>Wien</settlement>
         </org>
       </listOrg>
     </body>

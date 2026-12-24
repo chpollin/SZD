@@ -73,8 +73,8 @@
         <biblFull xml:id="SZDKOR.specht-richard.1">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Brief an Lotte Altmann [Date Unknown]</title>
-              <title xml:lang="en">Brief an Lotte Altmann [Date Unknown]</title>
+              <title xml:lang="de">Brief an Richard Specht [Date Unknown]</title>
+              <title xml:lang="en">Brief an Richard Specht [Date Unknown]</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -144,8 +144,8 @@
         <biblFull xml:id="SZDKOR.specht-richard.2">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Stefan Zweig an Specht Richard, [Date Unknown]</title>
-              <title xml:lang="en">Stefan Zweig to Specht Richard, [Date Unknown]</title>
+              <title xml:lang="de">Stefan Zweig an Richard Specht, [Date Unknown]</title>
+              <title xml:lang="en">Stefan Zweig to Richard Specht, [Date Unknown]</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -171,9 +171,9 @@
                 <placeName ana="deduced">Salzburg</placeName>
               </correspAction>
               <correspAction type="received">
-                <persName>
-                  <surname>Richard</surname>
-                  <forename>Specht</forename>
+                <persName ref="http://d-nb.info/gnd/117481947">
+                  <surname>Specht</surname>
+                  <forename>Richard</forename>
                 </persName>
               </correspAction>
             </correspDesc>

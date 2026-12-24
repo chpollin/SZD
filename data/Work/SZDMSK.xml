@@ -1810,7 +1810,7 @@
                                     ref="http://d-nb.info/gnd/118637479"
                                         ><surname>Zweig</surname><forename>Stefan</forename></persName></author>
                             <editor role="contributor"
-                                        ><persName><surname>Sobotka</surname><forename>Oscar</forename></persName></editor>
+                                        ><persName ref="http://d-nb.info/gnd/1160544751"><surname>Sobotka</surname><forename>Oscar</forename></persName></editor>
                         </titleStmt>
                         <publicationStmt>
                             <ab>Archivmaterial</ab>
@@ -7962,7 +7962,7 @@
                             <keywords>
                                 <term type="classification" xml:lang="de">Bühnenwerke/Filme</term>
                                 <term type="classification" xml:lang="en">Stage works/Films</term>
-                                <term ref="http://d-nb.info/gnd/118998750" type="person"
+                                <term ref="http://d-nb.info/gnd/118998749" type="person"
                                     >Thersites</term>
                                 <term type="work" ref="#SZDWRK.32">Tersites</term>
                             </keywords>
@@ -8040,7 +8040,7 @@
                             <keywords>
                                 <term type="classification" xml:lang="de">Bühnenwerke/Filme</term>
                                 <term type="classification" xml:lang="en">Stage works/Films</term>
-                                <term ref="http://d-nb.info/gnd/118998751" type="person"
+                                <term ref="http://d-nb.info/gnd/118998749" type="person"
                                     >Thersites</term>
                                 <term type="work" ref="#SZDWRK.32">Tersites</term>
                             </keywords>
@@ -8116,7 +8116,7 @@
                             <keywords>
                                 <term type="classification" xml:lang="de">Bühnenwerke/Filme</term>
                                 <term type="classification" xml:lang="en">Stage works/Films</term>
-                                <term ref="http://d-nb.info/gnd/118998752" type="person"
+                                <term ref="http://d-nb.info/gnd/118998749" type="person"
                                     >Thersites</term>
                                 <term type="work" ref="#SZDWRK.32">Tersites</term>
                             </keywords>
@@ -8192,7 +8192,7 @@
                             <keywords>
                                 <term type="classification" xml:lang="de">Bühnenwerke/Filme</term>
                                 <term type="classification" xml:lang="en">Stage works/Films</term>
-                                <term ref="http://d-nb.info/gnd/118998753" type="person"
+                                <term ref="http://d-nb.info/gnd/118998749" type="person"
                                     >Thersites</term>
                                 <term type="work" ref="#SZDWRK.32">Tersites</term>
                             </keywords>
@@ -8285,7 +8285,7 @@
                             <keywords>
                                 <term type="classification" xml:lang="de">Bühnenwerke/Filme</term>
                                 <term type="classification" xml:lang="en">Stage works/Films</term>
-                                <term ref="http://d-nb.info/gnd/118998754" type="person"
+                                <term ref="http://d-nb.info/gnd/118998749" type="person"
                                     >Thersites</term>
                                 <term type="work" ref="#SZDWRK.32">Tersites</term>
                             </keywords>
@@ -11770,9 +11770,9 @@
                 <biblFull ana="01_Castellio" xml:id="SZDMSK.120">
                     <fileDesc>
                         <titleStmt>
-                            <title ana="assigned" ref="http://d-nb.info/gnd/7846367-1 "
+                            <title ana="assigned" ref="http://d-nb.info/gnd/7846367-1"
                                 xml:lang="de">Recherchematerial „Castellio gegen Calvin“</title>
-                            <title ana="assigned" ref="http://d-nb.info/gnd/7846367-1 "
+                            <title ana="assigned" ref="http://d-nb.info/gnd/7846367-1"
                                 xml:lang="en">Research material for"Castellio gegen Calvin"</title>
                             <title type="Einheitssachtitel">Castellio gegen Calvin oder Ein Gewissen
                                 gegen die Gewalt</title>
@@ -11871,10 +11871,10 @@
                 <biblFull ana="02_Castellio" xml:id="SZDMSK.121">
                     <fileDesc>
                         <titleStmt>
-                            <title ana="assigned" ref="http://d-nb.info/gnd/7846367-1 "
+                            <title ana="assigned" ref="http://d-nb.info/gnd/7846367-1"
                                 xml:lang="de">Bibliotheks-Leihscheine „Castellio gegen
                                 Clavin“</title>
-                            <title ana="assigned" ref="http://d-nb.info/gnd/7846367-1 "
+                            <title ana="assigned" ref="http://d-nb.info/gnd/7846367-1"
                                 xml:lang="en">Library tickets for „Castellio gegen Clavin“</title>
                             <title type="Einheitssachtitel">Castellio gegen Calvin oder Ein Gewissen
                                 gegen die Gewalt</title>
@@ -16313,7 +16313,7 @@
                                     >Essays/Reden/Feuilletons</term>
                                 <term type="classification" xml:lang="en"
                                     >Essays/Speeches/Feuilletons</term>
-                                <term ref="http://d-nb.info/gnd/1150268573" type="person">Baxter,
+                                <term ref="http://d-nb.info/gnd/1042074003" type="person">Baxter,
                                     Beverly</term>
                                 <term type="work" ref="#SZDWRK.64">Memorandum für Beverly Baxter</term>
                             </keywords>
@@ -30716,7 +30716,7 @@
                             <keywords>
                                 <term type="classification" xml:lang="de">Gedichte</term>
                                 <term type="classification" xml:lang="en">Poetry</term>
-                                <term type="person" ref="http://d-nb.info/gnd/1030059489"
+                                <term type="person" ref="http://d-nb.info/gnd/117426350"
                                     >Wittkowski, Viktor</term>
                                 <term type="work" ref="#SZDWRK.210">Der Sechzigjährige dankt</term>
                             </keywords>
@@ -32935,7 +32935,7 @@
                             <author ref="#SZDPER.1560"><persName
                                 ref="http://d-nb.info/gnd/118637479"
                                 ><surname>Zweig</surname><forename>Stefan</forename></persName></author>
-                            <author ref="#SZDPER.1553"><persName
+                            <author ref="#SZDPER.2319"><persName
                                 ref="http://d-nb.info/gnd/1161770038"
                                 ><surname>Zweig</surname><forename>Alfred</forename></persName></author>
                         </titleStmt>

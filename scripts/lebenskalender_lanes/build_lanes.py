@@ -705,7 +705,9 @@ def piece_count(bibl_full: ET.Element) -> int:
 def action_person(
     action: ET.Element | None, by_gnd: dict[str, str], names: dict[str, str]
 ) -> dict[str, str | None] | None:
-    """The person of a correspAction, keyed by GND or by a direct SZDPER reference.
+    """The partner of a correspAction, keyed by GND or by a direct SZDPER reference.
+
+    An organisation has no entry in the person index and therefore no key.
 
     An empty persName carries no person, only the slot; such entries are dropped instead of
     becoming a nameless person.
@@ -722,12 +724,14 @@ def action_person(
 
 
 def action_pers_name(action: ET.Element | None) -> ET.Element | None:
+    """The persName of a correspAction, or its orgName where no person is named."""
     if action is None:
         return None
     pers_name = action.find(f"{TEI}persName")
-    if pers_name is None or not (text_of(pers_name) or pers_name.get("ref")):
-        return None
-    return pers_name
+    if pers_name is not None and (text_of(pers_name) or pers_name.get("ref")):
+        return pers_name
+    org_name = action.find(f"{TEI}orgName")
+    return org_name if text_of(org_name) else None
 
 
 def action_date(action: ET.Element | None) -> ET.Element | None:

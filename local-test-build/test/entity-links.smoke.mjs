@@ -59,14 +59,13 @@ function personElements(record, collection) {
   }
   if (collection === 'SZDAUT') { return [...authors, ...terms('person_affected'), ...terms('person')]; }
   if (collection === 'SZDKOR') {
-    // the page prints the further persons of a record, term[@type='person'], without a link (knowledge/plan.md)
     const actions = (desc, type) => path(record, 'profileDesc', 'correspDesc').filter((d) => !desc || typed(d, desc))
       .flatMap((d) => child(d, 'correspAction')).filter((a) => typed(a, type));
     const names = (a) => child(a, 'persName').length + child(a, 'name').length;
     const [sent, received] = [actions('toZweig', 'sent'), actions('fromZweig', 'received')];
-    if (sent.length && received.length) { return [...(sent.some(names) ? sent : []), ...actions('toZweig', 'received')]; }
-    const senders = sent.some(names) ? actions('', 'sent') : received.some((a) => child(a, 'persName').length) ? actions('fromZweig', 'sent') : [];
-    return [...senders, ...actions('', 'received')];
+    if (sent.length && received.length) { return [...(sent.some(names) ? sent : []), ...actions('toZweig', 'received'), ...terms('person')]; }
+    const senders = sent.some(names) ? actions('', 'sent') : received.some((a) => child(a, 'persName').length || child(a, 'orgName').length) ? actions('fromZweig', 'sent') : [];
+    return [...senders, ...actions('', 'received'), ...terms('person')];
   }
   return [...authors.filter((a) => !a.hasAttribute('type')), ...terms('person_affected'), ...editors.filter(role('contributor')), ...terms('person')];
 }

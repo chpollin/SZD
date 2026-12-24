@@ -22,15 +22,13 @@ const menu = [
 ];
 const files = readdirSync(buildDir).filter((name) => /\.html$/.test(name));
 assert.ok(files.length, 'no pages in ' + buildDir);
-let checked = 0;
-const without = [];
 for (const file of files) {
   const locale = /\.en\.html$/.test(file) ? 'en' : 'de';
   // only the head of the page is parsed, the menu stands before the content of pages of many megabytes
   const html = readFileSync(resolve(buildDir, file), 'utf8');
   const { document } = new JSDOM(html.slice(0, html.indexOf('</nav>') + 6)).window;
   const nav = document.querySelector('nav');
-  if (!nav) { without.push(file); continue; }
+  assert.ok(nav, file + ': no menu');
   const local = (a) => a.getAttribute('href').replace(/^https:\/\/(gams|gams-staging|stefanzweig)\.(uni-graz\.at|digital)(?=\/)/, '');
   const links = [...nav.querySelectorAll('a.dropdown-item, li.nav-item > a.navtext:not(.dropdown-toggle)')].map(local);
   const start = links.indexOf(menu[0].replace('LL', locale));
@@ -46,7 +44,5 @@ for (const file of files) {
     assert.equal(english, german.replace(/locale=de$/, 'locale=en'), file + ': EN leads to another page');
     assert.equal(languages.find((a) => a.getAttribute('aria-current') === 'page')?.getAttribute('hreflang'), locale, file + ': current language');
   }
-  checked++;
 }
-assert.ok(checked > files.length / 2, `only ${checked} of ${files.length} pages carry the menu`);
-console.log(`PASS ${checked} pages: ${menu.length} menu links and both language links${without.length ? `; without menu: ${without.join(', ')}` : ''}`);
+console.log(`PASS ${files.length} pages: ${menu.length} menu links and both language links`);

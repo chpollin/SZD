@@ -73,8 +73,8 @@
         <biblFull xml:id="SZDKOR.judischer-jugendverein.1">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Stefan Zweig an Judischer Jugendverein</title>
-              <title xml:lang="de">Stefan Zweig an Judischer Jugendverein</title>
+              <title xml:lang="de">Jüdischer Jugendverein (Düsseldorf) an Stefan Zweig, 1930-06-10</title>
+              <title xml:lang="de">Jüdischer Jugendverein (Düsseldorf) an Stefan Zweig, 1930-06-10</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -96,15 +96,12 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
-                <persName ref="http://d-nb.info/gnd/118637479">
-                  <surname>Zweig</surname>
-                  <forename>Stefan</forename>      
-          </persName>
-                <placeName ana="deduced">Salzburg</placeName>
+                <orgName ref="http://d-nb.info/gnd/6021166-0">Jüdischer Jugendverein (Düsseldorf)</orgName>
               </correspAction>
               <correspAction type="received">
-                <persName>
-                  <name>Jüdischer Jugendverein (Düsseldorf)</name>
+                <persName ref="http://d-nb.info/gnd/118637479">
+                  <surname>Zweig</surname>
+                  <forename>Stefan</forename>
                 </persName>
               </correspAction>
             </correspDesc>
@@ -136,9 +133,7 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
-                <persName>
-                  <name>Jüdischer Jugendverein (Düsseldorf)</name>
-                </persName>
+                <orgName ref="http://d-nb.info/gnd/6021166-0">Jüdischer Jugendverein (Düsseldorf)</orgName>
               </correspAction>
               <correspAction type="received">
                 <persName ref="http://d-nb.info/gnd/118637479">
@@ -152,8 +147,8 @@
         <biblFull xml:id="SZDKOR.judischer-jugendverein.3">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Jüdischer Jugendverein (Düsseldorf) an Stefan Zweig, 1903-08-24</title>
-              <title xml:lang="en">Jüdischer Jugendverein (Düsseldorf) an Stefan Zweig, 1903-08-24</title>
+              <title xml:lang="de">Ephraim Mose Lilien an Stefan Zweig, 1903-08-24</title>
+              <title xml:lang="en">Ephraim Mose Lilien an Stefan Zweig, 1903-08-24</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -175,8 +170,9 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
-                <persName>
-                  <name>Jüdischer Jugendverein (Düsseldorf)</name>
+                <persName ref="http://d-nb.info/gnd/118572938">
+                  <surname>Lilien</surname>
+                  <forename>Ephraim Mose</forename>
                 </persName>
               </correspAction>
               <correspAction type="received">

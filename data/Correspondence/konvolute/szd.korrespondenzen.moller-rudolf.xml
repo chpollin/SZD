@@ -106,9 +106,9 @@
                 <placeName ana="deduced">Salzburg</placeName>
               </correspAction>
               <correspAction type="received">
-                <persName>
-                  <surname>Rudolf</surname>
-                  <forename>Moller</forename>
+                <persName ref="#SZDPER.2172">
+                  <surname>Möller</surname>
+                  <forename>Rudolf</forename>
                 </persName>
               </correspAction>
             </correspDesc>
@@ -148,7 +148,7 @@
                 <date when="1930-11-28">28. November 1930</date>
               </correspAction>
               <correspAction type="received">
-                <persName>
+                <persName ref="#SZDPER.2172">
                   <surname>Möller</surname>
                   <forename>Rudolf</forename>
                 </persName>

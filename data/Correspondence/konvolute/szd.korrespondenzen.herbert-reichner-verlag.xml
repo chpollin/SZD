@@ -127,7 +127,7 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
-                <persName ref="http://d-nb.info/gnd/118637479">
+                <persName ref="#SZDPER.2159">
                   <surname>Löw</surname>
                   <forename>Hermann</forename>
                 </persName>
@@ -137,10 +137,6 @@
                 <placeName xml:lang="de">Wien</placeName>
               </correspAction>
               <correspAction type="received">
-                <persName>
-                  <surname>Verlag</surname>
-                  <forename>Herbert</forename>
-                </persName>
                 <orgName ref="http://d-nb.info/gnd/10119809-7">Herbert Reichner Verlag</orgName>
               </correspAction>
             </correspDesc>
@@ -220,10 +216,6 @@
                 </address>
               </correspAction>
               <correspAction type="received">
-                <persName>
-                  <surname>Verlag</surname>
-                  <forename>Herbert</forename>
-                </persName>
                 <orgName ref="http://d-nb.info/gnd/10119809-7">Herbert Reichner Verlag</orgName>
               </correspAction>
             </correspDesc>
@@ -286,7 +278,7 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
-                <persName ref="http://d-nb.info/gnd/118637479">
+                <persName ref="#SZDPER.1891">
                   <surname>Geiringer</surname>
                   <forename>Josef</forename>
                 </persName>
@@ -299,10 +291,6 @@
                 </address>
               </correspAction>
               <correspAction type="received">
-                <persName>
-                  <surname>Verlag</surname>
-                  <forename>Herbert</forename>
-                </persName>
                 <orgName ref="http://d-nb.info/gnd/10119809-7">Herbert Reichner Verlag</orgName>
               </correspAction>
             </correspDesc>
@@ -369,13 +357,9 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
-                <persName ref="http://d-nb.info/gnd/118637479">
-                  <surname>Zweig</surname>
-                  <forename>Stefan</forename>
-                </persName>
+                <orgName ref="http://d-nb.info/gnd/10119809-7">Herbert Reichner Verlag</orgName>
                 <date when="1937-09-18" xml:lang="de">18. September 1937</date>
                 <date when="1937-09-18" xml:lang="en">18. September 1937</date>
-                <orgName ref="http://d-nb.info/gnd/10119809-7">Herbert Reichner Verlag</orgName>
                 <placeName xml:lang="de">Wien</placeName>
                 <address>
                   <addrLine>London, 49 Hallam Street</addrLine>
@@ -464,10 +448,6 @@
                 </address>
               </correspAction>
               <correspAction type="received">
-                <persName>
-                  <surname>Verlag</surname>
-                  <forename>Herbert</forename>
-                </persName>
                 <orgName ref="http://d-nb.info/gnd/10119809-7">Herbert Reichner Verlag</orgName>
               </correspAction>
             </correspDesc>
@@ -540,10 +520,6 @@
                 <placeName ana="deduced" xml:lang="de">London</placeName>
               </correspAction>
               <correspAction type="received">
-                <persName>
-                  <surname>Verlag</surname>
-                  <forename>Herbert</forename>
-                </persName>
                 <orgName ref="http://d-nb.info/gnd/10119809-7">Herbert Reichner Verlag</orgName>
               </correspAction>
             </correspDesc>
@@ -619,10 +595,6 @@
                 </address>
               </correspAction>
               <correspAction type="received">
-                <persName>
-                  <surname>Verlag</surname>
-                  <forename>Herbert</forename>
-                </persName>
                 <orgName ref="http://d-nb.info/gnd/10119809-7">Herbert Reichner Verlag</orgName>
               </correspAction>
             </correspDesc>

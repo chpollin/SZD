@@ -142,12 +142,12 @@
                   <surname>Zweig</surname>
                   <forename>Stefan</forename>
                 </persName>
-                <date when="2012-12-13" xml:lang="de">13. 12. 12</date>
-                <date when="2012-12-13" xml:lang="en">13. 12. 12</date>
+                <date when="1912-12-13" xml:lang="de">13. 12. 12</date>
+                <date when="1912-12-13" xml:lang="en">13. 12. 12</date>
                 <placeName>Semmering</placeName>
               </correspAction>
               <correspAction type="received">
-                <persName>
+                <persName ref="#SZDPER.2142">
                   <name>Jeanrenaud</name>
                 </persName>
               </correspAction>
@@ -228,7 +228,7 @@
                 <placeName>Wien</placeName>
               </correspAction>
               <correspAction type="received">
-                <persName>
+                <persName ref="#SZDPER.2142">
                   <name>Jeanrenaud</name>
                 </persName>
               </correspAction>
@@ -309,7 +309,7 @@
                 <placeName>Wien</placeName>
               </correspAction>
               <correspAction type="received">
-                <persName>
+                <persName ref="#SZDPER.2142">
                   <name>Jeanrenaud</name>
                 </persName>
               </correspAction>

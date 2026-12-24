@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Write the person index entries, GND numbers and corrections confirmed on 2026-12-23.
+"""Write the person index entries, GND numbers and corrections approved on 2026-12-23 and 24.
 
-The operator confirmed every value in this file after a reading at the German National
-Library (DNB). The script holds them as a fixed table and takes nothing from the network.
+The operator approved every value in this file after a reading at the German National
+Library (DNB). Some identifications stay uncertain, the README names them. The script holds them as a fixed table and takes nothing from the network.
 
     add-gnd     an index entry without number receives the GND its records already carry
     new-person  a person the records name by GND receives the next free SZDPER number. Life
@@ -12,6 +12,7 @@ Library (DNB). The script holds them as a fixed table and takes nothing from the
     record-fix  a record carries a number the DNB does not hold, redirects or assigns to
                 another person, and takes the number of the index entry
     title       one typing error in the header title of the autographs
+    date        a year of death that contradicts the DNB, and an event without a date element
 
 Every change names the value it replaces. A place that holds neither the old nor the new
 value stops the run before anything is written.
@@ -45,6 +46,8 @@ PER = "data/Index/Person/SZDPER.xml"
 KOR = "data/Correspondence/SZDKOR.xml"
 BIB = "data/Library/SZDBIB.xml"
 AUT = "data/Autograph/SZDAUT.xml"
+BIO = "data/Biography/SZDBIO.xml"
+LIL = "data/Correspondence/konvolute/szd.korrespondenzen.lilien-ephraim-mose.xml"
 LOG_FIELDS = ["regel", "datei", "eintrag", "zeile", "alt", "neu"]
 
 
@@ -107,6 +110,12 @@ EDITS = [
     Edit("record-fix", BIB, "", gnd("127134786"), gnd("116401230"), count=6),
     Edit("record-fix", BIB, "", gnd("1089561393"), gnd("119512602"), count=3),
     Edit("title", AUT, "", ">Autographensammmlung<", ">Autographensammlung<"),
+    # Approved on 2026-12-24. The jurist Hugo Wolf, and Lilien instead of Otto Zarek.
+    Edit("record-fix", KOR, "SZDKOR.917", gnd("118634712"), gnd("117759996")),
+    Edit("record-fix", LIL, "SZDKOR.lilien-ephraim-mose.209", gnd("116966378"), gnd("118572938")),
+    Edit("date", PER, "SZDPER.828", '<death when="1935-07-18"/>', '<death when="1925-07-18"/>'),
+    Edit("date", BIO, "SZDBIO.5", '<span xml:lang="de">Wien, Juli 1900 </span>',
+         '<span xml:lang="de">Wien, <date when="1900-07">Juli 1900</date> </span>'),
 ]
 
 NEW_PERSONS = [
@@ -126,9 +135,9 @@ def line_of(text: str, pos: int) -> int:
 
 
 def entry_span(text: str, entry: str) -> tuple[int, int]:
-    """Start and end of the person or biblFull that carries the id."""
+    """Start and end of the person, event or biblFull that carries the id."""
     at = text.index(f'xml:id="{entry}"')
-    tag = "person" if entry.startswith("SZDPER") else "biblFull"
+    tag = {"SZDPER": "person", "SZDBIO": "event"}.get(entry.split(".")[0], "biblFull")
     return at, text.index(f"</{tag}>", at)
 
 
@@ -187,7 +196,7 @@ def add_persons(text: str, rows: list[dict]) -> str:
 def build(rows: list[dict]) -> dict[str, tuple[str, str]]:
     """{file: (text on disk, text with every change)}, checked well formed."""
     result = {}
-    for file in (PER, KOR, BIB, AUT):
+    for file in (PER, KOR, BIB, AUT, BIO, LIL):
         original = szd_io.read_text(REPO_ROOT / file)
         text = original
         for edit in EDITS:
@@ -213,7 +222,7 @@ def main() -> int:
         for row in rows:
             print(f"FAIL  {row['datei']} {row['eintrag']}: {row['regel']} not written")
         if not rows:
-            print("OK  every confirmed change is in the data and every file is well formed")
+            print("OK  every approved change is in the data and every file is well formed")
         return 1 if rows else 0
 
     for row in rows:

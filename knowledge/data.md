@@ -101,7 +101,7 @@ The timeline view is switched off since 2026-10-09, see [specification](specific
 ## Known data issues
 
 - The person index, the library, the works, the Lebenskalender, the glossary and theme page 5 write part of their names in decomposed Unicode (NFD) beside precomposed forms. The index sort compensates through `fn:filing-key`, other string comparisons do not. Normalising the sources to NFC is a decision for the data repository.
-- Some Konvolut letters carry a `@when` in the twenty-first century, see [data-quality](data-quality.md#century-error-in-two-digit-years).
+- An import had set the `@when` of some Konvolut letters in the twenty-first century, corrected since 2026-12-24, see [data-quality](data-quality.md#century-error-in-two-digit-years).
 - The data gaps and checkup results recorded on the data side are in [data-quality](data-quality.md), the open corrections in the [plan](plan.md#data-side).
 - The `dc:title` values of the Konvolut objects follow several patterns, see [correspondence-gallery-architecture](correspondence-gallery-architecture.md#metadata-quirks).
-- The Lebenskalender entry `SZDBIO.5` lacks its German `<date>` element and is therefore missing from the vertical view, which groups by the machine-readable date of the leading head line, while the lane derivation includes it.
+- The vertical view of the Lebenskalender groups by the machine-readable date of the leading head line, so an event whose German head line has no `<date>` element is missing there, while the lane derivation includes it. The last such entry, `SZDBIO.5`, received its element on 2026-12-24.

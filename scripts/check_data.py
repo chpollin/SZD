@@ -14,18 +14,18 @@ Checks, each finding keyed by (check, file, context, detail) so that it can be f
     konvolut-pid     a Konvolut file does not name o:<file name> as its PID      enforced
     konvolut-link    an SZDKOR konvolut pointer has no file in konvolute/        enforced
     nfc              text not in Unicode NFC                                     warn
-    ref-whitespace   @ref starts or ends with whitespace                         warn
+    ref-whitespace   @ref starts or ends with whitespace                         enforced
     after-1950       a correspondence date after 1950 (century error or late)    warn
 
 Fatal and enforced findings fail the run unless KNOWN_EXCEPTIONS lists them. Warn checks are
-the ones the operator has not decided (NFC normalisation, the century corrections, the ref
-whitespace); they are counted and never fail. A known exception that no longer occurs is
+the ones that wait for a decision (NFC normalisation) or may be right (a late date); they are
+counted and never fail. A known exception that no longer occurs is
 reported, so that the list can shrink with the data.
 
 GND_ID accepts the identifier forms of the GND, a record number of eight to ten characters
 ending in a check digit or X, and the older form of up to eight digits, a hyphen and a check
 character. The pattern is checked against the corpus only, where every number but the
-placeholders and one eleven-digit value fits; it is not verified against the DNB syntax rules.
+placeholders fits; it is not verified against the DNB syntax rules.
 
 Usage:
 
@@ -66,12 +66,12 @@ SZDKOR = "data/Correspondence/SZDKOR.xml"
 
 FATAL = frozenset({"wellformed"})
 ENFORCED = frozenset({
-    "mojibake", "duplicate-id", "dangling-ref", "ref-bare-id", "ref-separator", "gnd-form", "date-invalid",
-    "konvolut-pid", "konvolut-link",
+    "mojibake", "duplicate-id", "dangling-ref", "ref-bare-id", "ref-separator", "ref-whitespace", "gnd-form",
+    "date-invalid", "konvolut-pid", "konvolut-link",
 })
-WARN = frozenset({"nfc", "ref-whitespace", "after-1950"})
+WARN = frozenset({"nfc", "after-1950"})
 
-GND_ID = re.compile(r"(?:1[0123]?\d{7}[0-9X]|[47]\d{6}-\d|[1-9]\d{0,7}-[0-9X]|3\d{7}[0-9X])")
+GND_ID = re.compile(r"(?:1[0-4]?\d{7}[0-9X]|[47]\d{6}-\d|[1-9]\d{0,7}-[0-9X]|3\d{7}[0-9X])")
 DATE = re.compile(r"(-?)(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?(?:Z|[+-]\d{2}:\d{2})?")
 DATE_ATTRS = ("when", "from", "to", "notBefore", "notAfter")
 SZD_FRAGMENT = re.compile(r"#(SZD[A-Z]{3}\.[0-9A-Za-z_.\-]+)")
@@ -325,42 +325,14 @@ KNOWN_EXCEPTIONS: frozenset[tuple[str, str, str, str]] = frozenset({
     ("dangling-ref", "data/Library/SZDBIB.xml", "SZDBIB.884", "SZDPER.1026"),
     # date-invalid. 29 February 1934 does not exist, the source decides (plan, Konvolute).
     ("date-invalid", "data/Correspondence/konvolute/szd.korrespondenzen.reitter-eugenie.xml", "SZDKOR.reitter-eugenie.65", "@when='1934-02-29'"),
-    # gnd-form. gnd/placeholder in SZDKOR.xml (plan, Person index) and the eleven-digit number of
-    # SZDKOR.371 and SZDPER.1858 (plan, Reconciliation).
-    ("gnd-form", "data/Correspondence/SZDKOR.xml", "SZDKOR.371", "11055719711"),
-    ("gnd-form", "data/Correspondence/SZDKOR.xml", "SZDKOR.684", "placeholder"),
-    ("gnd-form", "data/Correspondence/SZDKOR.xml", "SZDKOR.687", "placeholder"),
-    ("gnd-form", "data/Correspondence/SZDKOR.xml", "SZDKOR.688", "placeholder"),
-    ("gnd-form", "data/Correspondence/SZDKOR.xml", "SZDKOR.689", "placeholder"),
-    ("gnd-form", "data/Correspondence/SZDKOR.xml", "SZDKOR.690", "placeholder"),
+    # gnd-form. gnd/placeholder in SZDKOR.xml (plan, Person index).
     ("gnd-form", "data/Correspondence/SZDKOR.xml", "SZDKOR.696", "placeholder"),
-    ("gnd-form", "data/Correspondence/SZDKOR.xml", "SZDKOR.705", "placeholder"),
-    ("gnd-form", "data/Correspondence/SZDKOR.xml", "SZDKOR.706", "placeholder"),
-    ("gnd-form", "data/Correspondence/SZDKOR.xml", "SZDKOR.724", "placeholder"),
-    ("gnd-form", "data/Correspondence/SZDKOR.xml", "SZDKOR.734", "placeholder"),
-    ("gnd-form", "data/Correspondence/SZDKOR.xml", "SZDKOR.761", "placeholder"),
-    ("gnd-form", "data/Correspondence/SZDKOR.xml", "SZDKOR.764", "placeholder"),
-    ("gnd-form", "data/Correspondence/SZDKOR.xml", "SZDKOR.792", "placeholder"),
-    ("gnd-form", "data/Correspondence/SZDKOR.xml", "SZDKOR.793", "placeholder"),
-    ("gnd-form", "data/Correspondence/SZDKOR.xml", "SZDKOR.794", "placeholder"),
-    ("gnd-form", "data/Correspondence/SZDKOR.xml", "SZDKOR.800", "placeholder"),
-    ("gnd-form", "data/Correspondence/SZDKOR.xml", "SZDKOR.803", "placeholder"),
-    ("gnd-form", "data/Correspondence/SZDKOR.xml", "SZDKOR.850", "placeholder"),
-    ("gnd-form", "data/Correspondence/SZDKOR.xml", "SZDKOR.864", "placeholder"),
-    ("gnd-form", "data/Correspondence/SZDKOR.xml", "SZDKOR.871", "placeholder"),
-    ("gnd-form", "data/Correspondence/SZDKOR.xml", "SZDKOR.891", "placeholder"),
-    ("gnd-form", "data/Correspondence/SZDKOR.xml", "SZDKOR.892", "placeholder"),
-    ("gnd-form", "data/Correspondence/SZDKOR.xml", "SZDKOR.902", "placeholder"),
-    ("gnd-form", "data/Correspondence/SZDKOR.xml", "SZDKOR.904", "placeholder"),
-    ("gnd-form", "data/Correspondence/SZDKOR.xml", "SZDKOR.908", "placeholder"),
-    ("gnd-form", "data/Index/Person/SZDPER.xml", "SZDPER.1858", "11055719711"),
     # konvolut-pid. The three defective production objects (plan, Konvolute).
     ("konvolut-pid", "data/Correspondence/konvolute/szd.korrespondenzen.judischer-jugendverein-dusseldorf.xml", "", "o:szd.korrespondenzen.judischer-jugendverein-(dusseldorf)"),
     ("konvolut-pid", "data/Correspondence/konvolute/szd.korrespondenzen.judischer-jugendverein.xml", "", "o:szd.korrespondenzen.judischer-jugendverein-(dusseldorf)"),
     ("konvolut-pid", "data/Correspondence/konvolute/szd.korrespondenzen.rascher-und-cie.xml", "", "o:szd.rascher-und-cie"),
     # ref-separator. Two GND numbers on one index person and a name written into @ref (plan, Person
     # index).
-    ("ref-separator", "data/Correspondence/konvolute/szd.korrespondenzen.zweig-friderike.xml", "SZDKOR.zweig-friderike.89", "Zweig, Friderike"),
     ("ref-separator", "data/Index/Person/SZDPER.xml", "SZDPER.1680", "http://d-nb.info/gnd/1037465881 / http://d-nb.info/gnd/1037465261"),
 })
 

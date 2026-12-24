@@ -73,8 +73,8 @@
         <biblFull xml:id="SZDKOR.rolland-romain.1">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Stefan Zweig an Rolland Romain, [Date Unknown]</title>
-              <title xml:lang="en">Stefan Zweig to Rolland Romain, [Date Unknown]</title>
+              <title xml:lang="de">Romain Rolland an Stefan Zweig, 12.11.1935</title>
+              <title xml:lang="en">Romain Rolland to Stefan Zweig, 12.11.1935</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -96,16 +96,18 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
+                <persName ref="http://d-nb.info/gnd/118602330">
+                  <surname>Rolland</surname>
+                  <forename>Romain</forename>
+                </persName>
+                <date when="1935-11-12" xml:lang="de">12 novembre 1935</date>
+                <date when="1935-11-12" xml:lang="en">12 novembre 1935</date>
+                <placeName xml:lang="de">Villeneuve</placeName>
+              </correspAction>
+              <correspAction type="received">
                 <persName ref="http://d-nb.info/gnd/118637479">
                   <surname>Zweig</surname>
                   <forename>Stefan</forename>
-                </persName>
-                <placeName ana="deduced">Salzburg</placeName>
-              </correspAction>
-              <correspAction type="received">
-                <persName>
-                  <surname>Romain</surname>
-                  <forename>Rolland</forename>
                 </persName>
               </correspAction>
             </correspDesc>
@@ -114,8 +116,8 @@
         <biblFull xml:id="SZDKOR.rolland-romain.2">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Stefan Zweig an Rolland Romain, [Date Unknown]</title>
-              <title xml:lang="en">Stefan Zweig to Rolland Romain, [Date Unknown]</title>
+              <title xml:lang="de">Romain Rolland an Stefan Zweig, 17.09.1935</title>
+              <title xml:lang="en">Romain Rolland to Stefan Zweig, 17.09.1935</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -137,16 +139,18 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
+                <persName ref="http://d-nb.info/gnd/118602330">
+                  <surname>Rolland</surname>
+                  <forename>Romain</forename>
+                </persName>
+                <date when="1935-09-17" xml:lang="de">17 septembre 35</date>
+                <date when="1935-09-17" xml:lang="en">17 septembre 35</date>
+                <placeName xml:lang="de">Villeneuve</placeName>
+              </correspAction>
+              <correspAction type="received">
                 <persName ref="http://d-nb.info/gnd/118637479">
                   <surname>Zweig</surname>
                   <forename>Stefan</forename>
-                </persName>
-                <placeName ana="deduced">Salzburg</placeName>
-              </correspAction>
-              <correspAction type="received">
-                <persName>
-                  <surname>Romain</surname>
-                  <forename>Rolland</forename>
                 </persName>
               </correspAction>
             </correspDesc>
@@ -155,8 +159,8 @@
         <biblFull xml:id="SZDKOR.rolland-romain.3">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Stefan Zweig an Rolland Romain, [Date Unknown]</title>
-              <title xml:lang="en">Stefan Zweig to Rolland Romain, [Date Unknown]</title>
+              <title xml:lang="de">Romain Rolland an Stefan Zweig, 09.12.1935</title>
+              <title xml:lang="en">Romain Rolland to Stefan Zweig, 09.12.1935</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -178,16 +182,18 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
+                <persName ref="http://d-nb.info/gnd/118602330">
+                  <surname>Rolland</surname>
+                  <forename>Romain</forename>
+                </persName>
+                <date when="1935-12-09" xml:lang="de">9 décembre 1935</date>
+                <date when="1935-12-09" xml:lang="en">9 décembre 1935</date>
+                <placeName xml:lang="de">Villeneuve</placeName>
+              </correspAction>
+              <correspAction type="received">
                 <persName ref="http://d-nb.info/gnd/118637479">
                   <surname>Zweig</surname>
                   <forename>Stefan</forename>
-                </persName>
-                <placeName ana="deduced">Salzburg</placeName>
-              </correspAction>
-              <correspAction type="received">
-                <persName>
-                  <surname>Romain</surname>
-                  <forename>Rolland</forename>
                 </persName>
               </correspAction>
             </correspDesc>

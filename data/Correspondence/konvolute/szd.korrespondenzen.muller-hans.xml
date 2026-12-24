@@ -73,8 +73,8 @@
         <biblFull xml:id="SZDKOR.muller-hans.1">
           <fileDesc>
             <titleStmt>
-              <title xml:lang="de">Stefan Zweig an Muller Hans, [Date Unknown]</title>
-              <title xml:lang="en">Stefan Zweig to Muller Hans, [Date Unknown]</title>
+              <title xml:lang="de">Hans Müller-Einigen an Stefan Zweig, [Date Unknown]</title>
+              <title xml:lang="en">Hans Müller-Einigen to Stefan Zweig, [Date Unknown]</title>
             </titleStmt>
             <publicationStmt>
               <ab>Einzelbrief</ab>
@@ -93,16 +93,15 @@
           <profileDesc>
             <correspDesc type="toZweig">
               <correspAction type="sent">
+                <persName ref="http://d-nb.info/gnd/119054329">
+                  <surname>Müller-Einigen</surname>
+                  <forename>Hans</forename>
+                </persName>
+              </correspAction>
+              <correspAction type="received">
                 <persName ref="http://d-nb.info/gnd/118637479">
                   <surname>Zweig</surname>
                   <forename>Stefan</forename>
-                </persName>
-                <placeName ana="deduced">Salzburg</placeName>
-              </correspAction>
-              <correspAction type="received">
-                <persName>       
-           <surname>Hans</surname>
-                  <forename>Muller</forename>
                 </persName>
               </correspAction>
             </correspDesc>

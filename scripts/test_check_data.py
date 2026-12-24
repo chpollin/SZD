@@ -71,18 +71,18 @@ def test_fatal_and_new_findings_fail():
     files = {
         "data/a.xml": b"<TEI><unclosed></TEI>",
         "data/b.xml": (TEI_HEAD + '<p xml:id="X.1"><persName ref="#SZDPER.999999 ; #X.1"/></p>'
-                       '<p xml:id="X.1"/>' + TEI_TAIL).encode(),
+                       '<p xml:id="X.1"><persName ref=" http://d-nb.info/gnd/118637479"/></p>' + TEI_TAIL).encode(),
     }
     report = cd.check(files)
     assert {f.check for f in report.unexpected()} == {
-        "wellformed", "dangling-ref", "ref-separator", "duplicate-id",
+        "wellformed", "dangling-ref", "ref-separator", "ref-whitespace", "duplicate-id",
     }
     assert cd.summarise(report, out=io.StringIO()) == 1
 
 
 def test_warn_findings_do_not_fail():
-    files = {"data/c.xml": (TEI_HEAD + '<p><persName ref=" http://d-nb.info/gnd/118637479">Ampère</persName></p>'
+    files = {"data/c.xml": (TEI_HEAD + '<p><persName ref="http://d-nb.info/gnd/118637479">Ampère</persName></p>'
                             + TEI_TAIL).encode()}
     report = cd.check(files)
-    assert {f.check for f in report.findings} == {"nfc", "ref-whitespace"}
+    assert {f.check for f in report.findings} == {"nfc"}
     assert cd.summarise(report, out=io.StringIO()) == 0
