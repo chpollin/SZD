@@ -40,7 +40,7 @@ The entries come in two forms, kept in one chronological order since the merge o
 - Corrected: data-quality called a date after 1942 on a piece with Zweig as recipient impossible. The facsimile of `SZDKOR.cohen-betty.1` carries 27 June 1944. The writer had read "The World of Yesterday" and seems not to have known of his death (reading of an agent). The rule now holds for pieces by Zweig alone.
 - Changed: `set_direction.py` finds Zweig in every form of reference, does not treat a record that names him without number as one between third parties, and writes files in one step. The gap was found by the review of the other session. On the present data the result is the same as before.
 - Evidence: `test_set_direction.py`, `pytest scripts`, `ruff` and `set_direction.py --verify` pass, and the link check finds no dead link.
-- Open: adoption of the proposals by the operator. The complete harness run on `9352e81` was still running when this entry was written. Not grounded against outside sources.
+- Open: adoption of the proposals by the operator. The complete harness run on `9352e81` ended after this entry. All unit, page and RDF tests passed against the corrected data, which do not yet carry `thirdParty`. Two prototype tests were skipped, because their pages are built by hand. Not grounded against outside sources.
 
 ## 2026-12-24 verdichtet estate ontology boundary and RDF projection requirements (`distill`)
 
