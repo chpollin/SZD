@@ -106,6 +106,18 @@ A Beilage object follows the Works pattern, a separate object that keeps the mai
 
 On 16 September 2026 the archive delivered a defect list for all catalogue views, compiled against the productive instance. The list was verified item by item on 17 September 2026 against the working tree, the productive datastreams and the presentation layer. The verification notes are archive-internal and stay outside the repository.
 
+Each finding received one class, which names where its cause lies and who can settle it. The script READMEs use these names.
+
+- `confirmed-data`, the cause lies in the TEI source and is corrected in this repository.
+- `confirmed-link`, the cause lies in the connection of TEI and GAMS, such as a missing PID, a missing context membership or an unreadable manifest, and is corrected in Cirilo or by a new ingest.
+- `confirmed-xslt`, the cause lies in the presentation layer.
+- `already-fixed-locally`, corrected in the local state, with the ingest outstanding.
+- `not-reproduced`, no longer visible in the current state.
+- `needs-archive`, only the archive knows the matter, for instance a scan, a date, a sender or a page number.
+- `needs-operator`, a decision on vocabulary or editorial practice is required.
+
+Every line of a verification report cites file and line or the URL that was read.
+
 Almost every reported symptom traces back to one of five causes.
 
 - Aggregate index entries of the SZ-AAL/B ingest (`SZDKOR.928` to `SZDKOR.970`) carried no signature, named Stefan Zweig in a fixed counter-role whether or not a piece involves him, and added the suffix "u. a." or "aus dem Nachlass Stefan Zweigs" to every title. This one generator defect produced the duplicate correspondent headings, the wrong piece counts, the contradictions between overview and entry page and the unjustified "u. a.".

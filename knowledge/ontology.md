@@ -328,6 +328,12 @@ The Klawiter bibliography adds the reception and publication history and connect
 
 `scripts/reconcile_klawiter.py` matches Klawiter entries to SZDWRK by exact, normalised and fuzzy title matching and writes the links to `ontology/reconciliation.ttl` (`szdo:hasManifestation` for primary works, `szdo:isSubjectOf` for secondary literature). The match report is `scripts/reconciliation_report.md`.
 
+Three conditions apply to a full semantic integration of the bibliography. They were formulated in the operator's vault and taken over here on 2026-12-23. How the present RDF of `o:szd.klawiter` maps entries and roles is described in [rdf-mapping](rdf-mapping.md#klawiter-bibliography).
+
+- Expression level. SZDO follows LRM with work, expression, manifestation and item, while the Klawiter data link a work directly to a publication. Where the same translated text was reprinted in many editions, an expression between work and publication is needed to keep the translated text apart from the single edition.
+- Level of the match. The printed volumes number single editions and contributions, while the wiki dump of 2021 mostly has pages that collect several editions. Equivalences between the sources and the reconciliation with SZDWRK therefore have to start from the single publication (`#entry=<id>&pub=<n>`) and not from the page.
+- Roles. Secondary literature and works by others that Zweig edited, introduced or translated need an explicit role in place of a general `schema:author`, in line with the participation roles of SZDO.
+
 ## 9. Data sources
 
 | TEI file | PID | SZDO class | GAMS class (v0.x) |

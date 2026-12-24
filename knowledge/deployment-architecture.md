@@ -98,6 +98,19 @@ A new object takes its datastream references from the content model object `ciri
 
 Facsimiles are separate `cm:dfgMETS` book objects (`o:szd.<number>`) whose IIIF manifests feed the Mirador viewer. Catalogue entries link them through `altIdentifier/idno[@type="PID"]`, see [collections.md](collections.md#rendering-contract-grouped-lists).
 
+### Delivery folders of the facsimile objects
+
+Cirilo creates one GAMS object from each subfolder of a facsimile delivery. An object folder is ready for ingest when it holds only the viewer XML and the page images this file references. The format of the viewer XML, the `book` element in the namespace `http://gams.uni-graz.at/viewer`, is shown in the README of the [Processing Pipeline](../scripts/Processing%20Pipeline/README.md#output). These invariants hold for every object folder.
+
+- The viewer XML names the metadata and the page structure of the object.
+- The page images follow the naming used in the XML and are numbered with three digits without gaps, whatever the logical division into `div` elements is.
+- Every reference in the XML has an image file, and every image is referenced by the XML.
+- Lightroom catalogues, databases, raw images, previews and other working files stay outside the folder.
+- An object with missing pages or without viewer XML is taken out before the ingest.
+- Structure labels contain no straight quotation marks, because they make the IIIF manifest unreadable ([collections](collections.md#rendering-contract-correspondence-facsimile-gallery)).
+
+After the import the number of objects Cirilo reports is compared with the delivery. The new objects then still need their [context membership](#context-membership-of-the-facsimile-objects).
+
 ## Cirilo references
 
 Three kinds of settings in Cirilo decide whether a page renders on an instance as intended. [local-test-build/gams-objects.toml](../local-test-build/gams-objects.toml) records the expected values in machine-readable form for a read-only check against staging or production. Deviations read on staging are listed in [plan](plan.md#staging-reading-of-2026-09-24).
