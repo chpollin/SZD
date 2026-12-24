@@ -38,6 +38,7 @@ Which stylesheet renders which page, how the central template library, the two l
 | `szd-Personenliste.xsl`, `szd-Standortliste.xsl`, `szd-Werkliste.xsl`, `szd-Organisationen.xsl` | include `szd-Index.xsl` for references set earlier in Cirilo | TEI |
 | `szd-context.xsl` | start and static pages by `mode` (home, `about`, `imprint`, `miscellaneous`, `databasket`, `memory`) | context datastreams |
 | `szd-Suche.xsl` | search results | SPARQL result from Blazegraph |
+| `szd-klawiter.xsl` | Klawiter bibliography by category, see [Klawiter bibliography](#klawiter-bibliography) | TEI (`biblStruct` in the body, Klawiter's entries in `standOff`) |
 
 The menu item of `mode=miscellaneous` reads "Aktuelles", in English "News". Its content comes from the datastream `MISCELLANEOUS` of `context:szd`, which `szd-static.xsl` renders through the template for `t:div[@type='miscellaneous']`. Images in this datastream and in theme pages load host-relatively, so staging shows the images of its own objects.
 
@@ -45,7 +46,7 @@ A gallery reads object metadata from Mulgara and can therefore show only what ex
 
 ## The template library
 
-`szd-Templates.xsl` consists of named templates and three functions, `fn:query-href`, `fn:filing-key` and `fn:filing-letter`.
+`szd-Templates.xsl` consists of named templates, a few match templates and the functions `fn:query-href`, `fn:filing-key`, `fn:filing-letter` and `fn:correspondents`.
 
 ### Page frame
 
@@ -131,6 +132,12 @@ The multi-holding timeline is implemented in the template `contentTimeline`, the
 - Stylesheet, module, CSS and the five JSON files form one deliverable state and are deployed together.
 - [lebenskalender-timeline.smoke.mjs](../local-test-build/test/lebenskalender-timeline.smoke.mjs) checks the view against the rendered page and the JSON files and counts as skipped while the switch is off.
 
+## Klawiter bibliography
+
+`szd-klawiter.xsl` renders `o:szd.klawiter`, which the top navigation and the menu "Index" link. The page follows the category tree of Klawiter's wiki. Because GAMS passes only `locale` and `mode` to the stylesheet, the chosen category travels in `mode`, as `kla.<genre>` for the subtypes of a genre and as `kla.<genre>.<subtype>.<language>` for a list of entries, with `0` for an empty part. Without such a mode the page lists the genres. A sidebar shows the tree with a live filter, a breadcrumb stands in the sticky header, and the jump bar appears only on a list of entries.
+
+Three deliberate shortcuts are marked in the file with their upgrade path. The labels are literal German and English pairs instead of i18n keys, and the styles and the script that fills the entry footer stand inline instead of in `css/szd.css` and a `js/klawiter.js`.
+
 ## Frontend
 
 The frontend is procedural jQuery and plain JavaScript without a build step for the project scripts.
@@ -144,6 +151,7 @@ The frontend is procedural jQuery and plain JavaScript without a build step for 
 - Only at `mode=memory` does `szd-context.xsl` load `memory.js` and `css/memory.css`, the memory game with Zweig's self-portraits from `img/memory/`.
 - `cslink.js` (a webpack bundle of Vue 2 with Font Awesome) and `gamsTemplate.js` (a webpack bundle with hash jumps under a sticky navbar, language and HTTPS handling and a small-device warning) are included by no stylesheet. GAMS datastreams outside gams-www may use them, so they are verified before any change or deletion.
 - The vendored `js/popper.min.js` is Popper 2, which Bootstrap 4.5 cannot use, and is not loaded.
+- DataTables with Buttons and pdfmake (`datatable.js`, `dataTables.buttons.min.js`, `buttons.html5.min.js`, `pdfmake.min.js`, `vfs_fonts.js`, `css/dataTables.css`) are not loaded since the data basket rebuild of 2026-10-21. Their deletion is listed in the [plan](plan.md#phase-3-dependency-removal).
 
 ### Project scripts
 
@@ -176,8 +184,9 @@ These functions are called from inline attributes or inline scripts of the gener
 - `css/navbar.css` styles the top navigation, `css/lebenskalender.css` the vertical biography, `css/lebenskalender-timeline.css` the timeline, `css/cards-gallery.css` the card gallery and `css/memory.css` the memory game.
 - `css/print.css` is the print stylesheet, included with `media="print"`.
 - The data basket styles live in the components layer of `szd.css`, its print layout in `print.css`. The named page `databasket` (A4 landscape) is declared at the end of `szd.css`, because Chrome applied the `@page` size of the Bootstrap import to it while the rule stood in `print.css`. Browsers without named pages print the basket upright.
+
 ## Asset releases and download origins
 
-The shared shell builds project CSS and JavaScript links with `fn:asset-url` and `$asset-version`. The lazy download dependencies and timeline JSON inherit this release value. The explicitly versioned tokens stylesheet follows `szd.css`; its older import remains for cached HTML compatibility. The deployment and response-header policy lives in [deployment architecture](deployment-architecture.md#asset-releases-and-cache-headers).
+Links to project CSS and JavaScript are built with `fn:asset-url` in `szd-static.xsl`, which appends the release value `$asset-version`. How that value is maintained and cached is described in [deployment-architecture](deployment-architecture.md#asset-releases-and-cache-headers).
 
 On the two production SZD aliases, the image downloader resolves raw `https://gams.uni-graz.at/o:szd.<id>/<datastream>` resources through the current origin. The public alias serves these paths directly, while the raw GAMS image responses lack CORS permission. External image services and staging addresses retain the manifest URL, including its query and fragment.

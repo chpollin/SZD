@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2026-06-16
-updated: 2026-10-28
+updated: 2026-12-23
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [rendering-architecture, data, deployment-architecture, konvolut-title-curation, plan]
@@ -64,7 +64,7 @@ Compared with the curated `konvolut` references, the B shelfmark mostly maps one
 
 ## Person view
 
-The default view groups by `creator` and `contributor` except Zweig. Pieces with Zweig as creator and no bound contributor fall into a catch-all group "Ohne Korrespondenzpartner" ("Without correspondent"), so that no piece is lost. A letter appears under sender and receiver with the same `pid`.
+The default view groups by `creator` and `contributor` except Zweig. Pieces with Zweig as creator and no bound contributor fall into a catch-all group "Ohne Korrespondenzpartner" ("Without correspondent"), so that no piece is lost. Pieces whose creator is "Unidentified" form a group of their own before it. A letter appears under sender and receiver with the same `pid`.
 
 The stack icon of a person heading links to the Personen-Konvolut. `fn:bundle-pid` reads the correspondence index once and assigns the PID from the explicit `idno[@type='konvolut']` reference of the exactly normalised partner name. Only a unique, syntactically valid PID produces a link, and a missing or ambiguous assignment produces none. Links keep the current host and language. The former name-based slug (`fn:konvolut-slug`) remains for stable heading anchors. PIDs such as `o:szd.korrespondenzen.birman-c.` keep their final dot.
 
@@ -85,7 +85,7 @@ The second mode groups the same cards by B shelfmark. It runs on the client in `
 
 A card embeds an IIIF derivative from the image server of `gams.uni-graz.at`, `…/iiif/<pid>/IMG.1/full/400,/0/default.jpg` as `src` with a `srcset` of 400 and 800 pixels width, `sizes` matching the column grid, `loading="lazy"` and `decoding="async"`. The master datastream `IMG.1` is too large for a card and `THUMBNAIL` too small, and the IIIF path is not reachable under `stefanzweig.digital`, so the cards address the GAMS host directly. The card is the same in every facsimile gallery.
 
-The card text consists of date and shelfmark. The date comes from the Dublin Core of the object, mostly in German day notation and in single records as a machine date. A shared template brings both forms into the notation of the page language, the dotted day form in German and the form of the Lebenskalender in English ("7 January 1933"), and passes everything else, such as an inferred date in square brackets, unchanged. The shelfmark is printed only when the title really ends with one.
+The card text consists of date and shelfmark. The date comes from the Dublin Core of the object, mostly in German day notation and in single records as a machine date. A shared template brings both forms into the notation of the page language, the dotted day form in German and the form of the Lebenskalender in English ("7 January 1933"), formats a machine date without a day as month and year, and passes everything else, such as an inferred date in square brackets, unchanged. The shelfmark is printed only when the title really ends with one.
 
 ## Metadata quirks
 
@@ -97,7 +97,7 @@ The facsimile metadata stay untouched by project decision, and the frontend comp
 
 ## Coupled Konvolut view
 
-A local prototype in [local-test-build/proto/](../local-test-build/proto/README.md#coupled-konvolut-view) groups the gallery by Personen-Konvolut without a GAMS change. It assigns a piece to a Konvolut through the person heading, because the index carries the `konvolut` reference at Konvolut level only, so a piece with two partners lands in both Konvolute and the coupling depends on matching names. A production version needs the Konvolut PID per piece in the gallery result, that is an extension of the context query. Whether that reference reaches the Dublin Core in Mulgara at all or exists only in the `szd:` RDF in Blazegraph is not yet clarified.
+A local prototype in [local-test-build/proto/](../local-test-build/proto/README.md#coupled-konvolut-view) groups the gallery by Personen-Konvolut without a GAMS change. It assigns a piece to a Konvolut through the person heading, because the index carries the `konvolut` reference at Konvolut level only, so a piece with two partners lands in both Konvolute and the coupling depends on matching names. A production version needs the Konvolut PID per piece in the gallery result, that is an extension of the context query. The `szd:` RDF in Blazegraph links each piece to its Konvolut (`szd:isPartOfKonvolut`) and to its facsimile object (`szd:pid`), see [rdf-mapping](rdf-mapping.md#mapping-from-tei), but the gallery query runs against Mulgara. Whether the reference also reaches the Dublin Core there is not yet clarified.
 
 ## Checks
 

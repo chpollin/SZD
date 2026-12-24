@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2025-10-23
-updated: 2026-10-28
+updated: 2026-12-23
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [project, data, rdf-mapping, rendering-architecture, search-architecture, deployment-architecture]
@@ -53,7 +53,7 @@ gams-www alone therefore does not run. The harness in [local-test-build/](../loc
 
 - The PID is the persistent identifier of an object, `o:szd.*` for data objects, `context:szd.*` for context and static pages, `query:szd.*` for search objects. The PID is the central control value, and most templates branch on it.
 - A disseminator is a service method `sdef:…/get` that transforms an object into an output format. SZD uses `sdef:TEI/get?locale=…` for the HTML view of a TEI object, `sdef:Context/get?…&mode=…` for context and static pages, `sdef:SKOS/get` for the glossary, `sdef:Query/get?params=…` for the searches, `sdef:IIIF/getMirador` and `sdef:IIIF/getManifest` for the facsimile viewer and the IIIF manifest, and `sdef:Ontology/get` and the raw datastreams for downloads.
-- Every object has named datastreams at `…/archive/objects/<PID>/datastreams/<DSID>/content`, for instance `DC`, `RELS-EXT`, `METADATA`, `QUERY`, `TEI_SOURCE`, `STYLESHEET`, `TORDF` and `RDF`. The `SELECT` variables of the `QUERY` datastream of a context object fix the result schema the page stylesheet receives.
+- Every object has named datastreams at `…/archive/objects/<PID>/datastreams/<DSID>/content`, for instance `DC`, `RELS-EXT`, `METADATA` (the SPARQL result of a context object), `QUERY`, `TEI_SOURCE`, `STYLESHEET`, `TORDF` and `RDF`. The `SELECT` variables of the `QUERY` datastream of a context object fix the result schema the page stylesheet receives.
 - GAMS runs two triplestores. Mulgara is the Fedora resource index with the administrative metadata of every object, Dublin Core, content model `cm:…` and collection and context membership. It feeds the metadata-driven lists such as the facsimile galleries. Blazegraph holds the project-specific `szd:` RDF that the ingest transformation produces, and it is the basis of the content search. A metadata-driven list therefore cannot use an `szd:` property, because that property lies in the other store.
 - In Blazegraph the `szd:` RDF of every object lands in a graph whose URI is its PID, and a query addresses it with `FROM <o:szd.…>`.
 
@@ -65,9 +65,6 @@ Everything starts from the curated TEI source of a holding.
 curated TEI source (ingested into GAMS)
    │
    ├─ INGEST LAYER ─→ szd-TORDF.xsl        → RDF (szd: ontology) → Blazegraph   search basis
-   │                  szd-TOMETS.xsl       → METS/MODS                           facsimile viewer
-   │                  szd-MODStoDC_MAPPING → OAI Dublin Core                     harvesting
-   │                  szd-tei-hssf.xsl     → Gnumeric spreadsheet                editorial checks
    │
    └─ PRESENTATION LAYER (sdef:TEI/get?locale=…)
           szd-static.xsl     page shell: head, navbar, footer
@@ -76,7 +73,7 @@ curated TEI source (ingested into GAMS)
         → XHTML with Bootstrap 4 classes
 ```
 
-The ingest layer of the diagram names the four stylesheets as gams-www held them before October 2026. The reading of the Cirilo datastreams on 2026-10-28 shows that only `szd-TORDF.xsl` is read from gams-www, that METS comes from the inline datastream `cirilo:szd/TOMETS`, and that neither instance references `szd-MODStoDC_MAPPING.xsl` or `szd-tei-hssf.xsl`, see [deployment-architecture](deployment-architecture.md#ingest-stylesheets-in-cirilo). Copies of the latter three lie in [gams/](../gams/).
+The METS of the facsimile viewer comes from a stylesheet kept inside Cirilo. Which ingest stylesheets each instance runs, and what became of the three that gams-www held until October 2026, is recorded in [deployment-architecture](deployment-architecture.md#ingest-stylesheets-in-cirilo), and their output is described in [data](data.md#derived-datastreams).
 
 Independently of the `szd:` RDF, the object metadata of every object lie in the Mulgara resource index and feed the metadata-driven galleries.
 
@@ -90,7 +87,7 @@ Every page stylesheet includes the same two building blocks and supplies only th
 <xsl:template name="content"> … </xsl:template>   <!-- the <main> area only -->
 ```
 
-Among the presentation stylesheets, `szd-static.xsl` alone has a `match="/"` template. It renders the whole page shell and calls `<xsl:call-template name="content"/>` in the middle. Every page stylesheet, for instance `szd-Werke.xsl`, defines the `content` template and fills only `<main>`. A new page is therefore one stylesheet with the two includes and a `content` template, and a new PID needs its branch in the PID case distinctions of `szd-Templates.xsl`. The four index include files are the exception, they include `szd-Index.xsl` only.
+Among the presentation stylesheets, `szd-static.xsl` alone has a `match="/"` template. It builds the page through the named template `page`, which renders the whole page shell and calls `<xsl:call-template name="content"/>` in the middle, and then copies the result once in the mode `no-self-closing`. This copy puts an empty comment into every empty non-void element, because GAMS serialises such an element as `<div/>` and an HTML parser reads that as an open tag. Every page stylesheet, for instance `szd-Werke.xsl`, defines the `content` template and fills only `<main>`. A new page is therefore one stylesheet with the two includes and a `content` template, and a new PID needs its branch in the PID case distinctions of `szd-Templates.xsl`. The four index include files are the exception, they include `szd-Index.xsl` only.
 
 ## Global parameters
 
@@ -116,7 +113,7 @@ Derived from them or from the input are `$PID` (from the SKOS `@rdf:about` or `t
 - `$gamsdev` in `szd-static.xsl` is the base path of the project's own assets (`…/css/`, `…/js/`, `…/icons/`, `…/img/`, `…/data/`). It is taken from the URL of the stylesheet itself with the host removed, so assets come from the gamsdev mirror on staging and from `/szd` in production. Without an http URL, as in a local run, it falls back to `/szd`.
 - `$server` is empty, so all asset URLs are host-relative.
 - GAMS serves the third-party libraries under `/lib/`, namely jQuery 3.5.1 and the Bootstrap 4.5.0 JavaScript bundle with Popper 1 (`/lib/2.0/`), the Bootstrap CSS, which `css/szd.css` imports into the cascade layer `legacy`, Font Awesome (`/lib/2.0/fa/`) and fancybox 2.1.5 (`/lib/1.0/plugins/`).
-- `js/` holds the project scripts and vendored libraries, among them Popper 2 (no longer loaded), FileSaver, jszip, DataTables with Buttons and pdfmake with `vfs_fonts` (no longer loaded since the data basket rebuild of 2026-10-21, to be deleted), and two webpack bundles that no stylesheet includes, `cslink.js` and `gamsTemplate.js`. Their loading conditions are listed in [rendering-architecture](rendering-architecture.md#script-loading).
+- `js/` holds the project scripts, vendored libraries and files that no stylesheet loads any more. The loading conditions and the unloaded files are listed in [rendering-architecture](rendering-architecture.md#script-loading).
 - Colour and size tokens live in `css/tokens.css`, imported by `szd.css`.
 
 ## Derived timeline assets

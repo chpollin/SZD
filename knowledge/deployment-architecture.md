@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2026-10-09
-updated: 2026-10-28
+updated: 2026-12-23
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [architecture, governance, testing, search-architecture, rdf-mapping]
@@ -63,6 +63,8 @@ The first versioned release escapes pre-existing unversioned CSS/JS caches. Head
 
 ## Staging workflow
 
+Staging is not reachable for development since 2026-10-13. What takes the place of the staging review is laid down in [testing](testing.md#rule).
+
 1. Check the change locally as [testing](testing.md#rule) requires and commit it on `develop` of gams-www.
 2. Push to `origin`.
 3. Synchronise the gamsdev mirror with the two commands above.
@@ -92,7 +94,7 @@ Every TEI document of the data repository, holdings, indexes, Konvolute and them
 
 Context objects, query objects, the SKOS glossary and the facsimile book objects have content models of their own and do not go through this dialog.
 
-A new object takes its datastream references from the content model object `cirilo:TEI.szd`. Its `TORDF` points to the gamsdev mirror and its `STYLESHEET` to the generic GAMS TEI stylesheet, which every Konvolut created by the staging ingest of 2026-09-24 received, so a newly created Konvolut needs `szd-Konvolut.xsl` set afterwards. Setting the `STYLESHEET` of `cirilo:TEI.szd` to `szd-Konvolut.xsl` before a folder of new Konvolute would give them the right reference at creation, an inference from this inheritance that no ingest has tested yet. An updated object keeps the references it already has. Cirilo logs an object as refreshed even when its `TORDF` reference is unusable, and the RDF of such objects on staging then differs from the RDF the current stylesheet builds locally, so the log proves the TEI update, not the RDF.
+A new object takes its datastream references from the content model object `cirilo:TEI.szd`. Its `TORDF` is usable as inherited, see [RDF ingest reference](#rdf-ingest-reference). Its `STYLESHEET` is the generic GAMS TEI stylesheet, which every Konvolut created by the staging ingest of 2026-09-24 received, so a newly created Konvolut needs `szd-Konvolut.xsl` set afterwards. Setting the `STYLESHEET` of `cirilo:TEI.szd` to `szd-Konvolut.xsl` before a folder of new Konvolute would give them the right reference at creation, an inference from this inheritance that no ingest has tested yet. An updated object keeps the references it already has. Cirilo logs an object as refreshed even when its `TORDF` reference is unusable, and the RDF of such objects on staging then differs from the RDF the current stylesheet builds locally, so the log proves the TEI update, not the RDF.
 
 Facsimiles are separate `cm:dfgMETS` book objects (`o:szd.<number>`) whose IIIF manifests feed the Mirador viewer. Catalogue entries link them through `altIdentifier/idno[@type="PID"]`, see [collections.md](collections.md#rendering-contract-grouped-lists).
 
@@ -138,15 +140,7 @@ The galleries list the METS objects whose datastream `RELS-EXT` carries an `isMe
 
 The result schema of a gallery is fixed by the SPARQL query in the datastream `QUERY` of its context object. The correspondence gallery needs `creator`, `contributor` and `date` in the result, see [correspondence-gallery-architecture](correspondence-gallery-architecture.md#data-flow). The production query is the template and lies at `https://gams.uni-graz.at/archive/objects/context:szd.facsimiles.korrespondenzen/datastreams/QUERY/content`. The other galleries run with the GAMS default query.
 
-The content search runs through the `QUERY` datastreams of the five query objects. The operator copies a changed template from [gams/query/](../gams/query/README.md) of this repository into the datastream, as done for all five in production on 2026-10-09. GAMS never reads the templates from a repository, neither formerly from `query/` of gams-www nor now from `gams/query/`.
-
-| Query object | Datastream `QUERY` from |
-|---|---|
-| `query:szd.person_search` | `gams/query/person_search.sparql` |
-| `query:szd.fulltext` | `gams/query/fulltext_search.sparql` |
-| `query:szd.category_search` | `gams/query/category_search.sparql` |
-| `query:szd.standort_search` | `gams/query/standort_search.sparql` |
-| `query:szd.work_search` | `gams/query/work_search.sparql` |
+The content search runs through the `QUERY` datastreams of the five query objects. The operator copies a changed template from [gams/query/](../gams/query/README.md) of this repository into the datastream, as done for all five in production on 2026-10-09. GAMS never reads the templates from a repository, neither formerly from `query/` of gams-www nor now from `gams/query/`. The table in [search-architecture](search-architecture.md#query-objects) names the template of each query object.
 
 ### RDF ingest reference
 
@@ -158,11 +152,10 @@ The ingest resolves person, repository and organisation references against the i
 
 A reading of the Cirilo datastreams on staging and production on 2026-10-28 established which ingest stylesheets each instance runs.
 
-- `cirilo:TEI.szd/TORDF` redirects to the served copy of `szd-TORDF.xsl` of its instance, the gamsdev mirror on staging and `https://gams.uni-graz.at/szd/szd-TORDF.xsl` in production, so that file must stay in gams-www.
+- `cirilo:TEI.szd/TORDF` redirects to the served copy of `szd-TORDF.xsl`, see [RDF ingest reference](#rdf-ingest-reference).
 - `cirilo:szd/TOMETS` is an inline value on both instances. The production value equals the former gams-www `szd-TOMETS.xsl` plus one `xsl:value-of select="vi:category"`, and [gams/szd-TOMETS.xsl](../gams/szd-TOMETS.xsl) is a byte copy of the production datastream as served on 2026-10-28. The staging value differs from both.
 - `cirilo:szd/DC_MAPPING` is a short generic mm:metadata-mapping, identical on staging and production. Neither instance references `szd-MODStoDC_MAPPING.xsl`, which [gams/szd-MODStoDC_MAPPING.xsl](../gams/szd-MODStoDC_MAPPING.xsl) keeps as a documented copy.
 - `HSSF_STYLESHEET` and `TEItoHSSF` of `cirilo:szd` are generic inline Gnumeric templates on staging, and `HSSF_STYLESHEET` answers 404 on production. Neither instance references `szd-tei-hssf.xsl`, which [gams/szd-tei-hssf.xsl](../gams/szd-tei-hssf.xsl) keeps as an editorial export tool.
-- The operator copies the five query templates into the `QUERY` datastreams, see [Query datastreams](#query-datastreams). GAMS never reads them from gams-www.
 
 Because GAMS serves none of these files from gams-www, the three stylesheets and the query templates moved into [gams/](../gams/) of the data repository in October 2026, while `szd-TORDF.xsl` stays in gams-www.
 
@@ -176,6 +169,6 @@ After a change, call the page at `https://<host>/<pid>/sdef:TEI/get?locale=de`, 
 | heading "A TEI Project" | generic GAMS stylesheet instead of the project stylesheet |
 | empty gallery | missing context membership or a `QUERY` without the grouping fields |
 
-Every object exposes its datastreams at `https://<host>/archive/objects/<PID>/datastreams/<DSID>/content`, among them `DC`, `RELS-EXT`, `QUERY`, `METADATA` (the SPARQL result of a context object), `TEI_SOURCE`, `STYLESHEET`, `TORDF` and `RDF`. Comparing these datastreams between staging and production is the quickest diagnosis of a deviating page.
+Every object exposes its datastreams at the address given in [architecture](architecture.md#gams-concepts). Comparing them between staging and production is the quickest diagnosis of a deviating page.
 
 `local-test-build/check-instance.py` reads the references, the queries, the `RDF` presence and, with `--data`, the currency of every `TEI_SOURCE` against the data repository for a whole instance and ends with the operator checklist, see the [harness README](../local-test-build/README.md#instance-check). Use it for instance configuration changes and before and after an ingest. Frontend-only releases use the page, asset and download checks in [testing](testing.md#rule).
