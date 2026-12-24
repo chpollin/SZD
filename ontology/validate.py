@@ -607,7 +607,7 @@ def stage_competency_questions(g, result, verbose=False):
                 ASK {
                     szdo:Expression a owl:Class .
                     szdo:isTranslationOf a owl:ObjectProperty .
-                    szdo:language a owl:DatatypeProperty .
+                    szdo:language a rdf:Property .
                 }
             """,
             "expected": True,

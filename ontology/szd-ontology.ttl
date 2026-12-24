@@ -785,9 +785,9 @@ szdo:seeAlso
 szdo:partyInvolved
     a owl:ObjectProperty ;
     rdfs:label "hat beteiligten Akteur"@de , "has participating agent"@en ;
-    rdfs:comment "Generische Obereigenschaft für alle Personen/Organisationen, die aktiv an einem Objekt oder Werk beteiligt sind."@de ,
-                 "Generic superproperty for all persons/organisations actively involved in an object or work."@en ;
-    rdfs:domain szdo:Record ;
+    rdfs:comment "Generische Obereigenschaft für alle Personen/Organisationen, die aktiv an einem Objekt, einer Expression oder einer Manifestation beteiligt sind."@de ,
+                 "Generic superproperty for all persons/organisations actively involved in a record, expression or manifestation."@en ;
+    rdfs:domain rdfs:Resource ;
     rdfs:range szdo:Agent ;
     rdfs:subPropertyOf rico:hasOrHadContributor .
 
@@ -803,14 +803,16 @@ szdo:editor
     rdfs:subPropertyOf szdo:partyInvolved ;
     rdfs:label "hat Herausgeber"@de , "has editor"@en ;
     rdfs:domain szdo:Manifestation ;
-    rdfs:range szdo:Person .
+    rdfs:range szdo:Agent .
 
 szdo:translator
     a owl:ObjectProperty ;
     rdfs:subPropertyOf szdo:partyInvolved ;
     rdfs:label "hat Übersetzer"@de , "has translator"@en ;
-    rdfs:domain szdo:Expression ;
-    rdfs:range szdo:Person .
+    rdfs:comment "Übersetzer (Person oder Organisation) einer Expression oder Manifestation."@de ,
+                 "Translator (person or organisation) of an expression or manifestation."@en ;
+    rdfs:domain rdfs:Resource ;
+    rdfs:range szdo:Agent .
 
 szdo:composer
     a owl:ObjectProperty ;
@@ -824,7 +826,7 @@ szdo:illustrator
     rdfs:subPropertyOf szdo:partyInvolved ;
     rdfs:label "hat Illustrator"@de , "has illustrator"@en ;
     rdfs:domain szdo:Manifestation ;
-    rdfs:range szdo:Person .
+    rdfs:range szdo:Agent .
 
 szdo:writerForeword
     a owl:ObjectProperty ;
@@ -1020,7 +1022,7 @@ szdo:correspondsToPID
 szdo:title
     a owl:DatatypeProperty ;
     rdfs:label "Titel"@de , "Title"@en ;
-    rdfs:range rdf:langString .
+    rdfs:range rdfs:Literal .
 
 szdo:originaltitle
     a owl:DatatypeProperty ;
@@ -1195,10 +1197,10 @@ szdo:note
     rdfs:range rdf:langString .
 
 szdo:language
-    a owl:DatatypeProperty ;
+    a rdf:Property ;
     rdfs:label "Sprache"@de , "Language"@en ;
-    rdfs:comment "Sprache des Inhalts (ISO 639-3, z.B. ger, eng, fre)."@de ;
-    rdfs:range xsd:string .
+    rdfs:comment "Sprache des Inhalts, bevorzugt als ISO-639-2-Ressource (http://id.loc.gov/vocabulary/iso639-2/...), sonst als Sprachbezeichnung."@de ,
+                 "Language of the content, preferably as an ISO 639-2 resource (http://id.loc.gov/vocabulary/iso639-2/...), else as a language literal."@en .
 
 szdo:timePeriod
     a owl:DatatypeProperty ;

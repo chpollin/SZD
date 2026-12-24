@@ -65,7 +65,7 @@ WHERE
   
 	#OPTIONAL{?re szd:partyInvolved|szd:illustrator|szd:translator|szd:writerForeword|szd:writerAfterword ?pi.}
     OPTIONAL{?re szd:title ?t.}
-    OPTIONAL{?re szd:when|szd:publicationStmt/szd:pubDate ?d.}
+    OPTIONAL{?re szd:when|szd:publicationStmt/szd:pubDate|szd:dateOfPublication ?d.}
     OPTIONAL{?re szd:publicationStmt/szd:text ?ps.}
     #OPTIONAL{?re szd:series ?se.}
     OPTIONAL{?re szd:signature ?si.}
