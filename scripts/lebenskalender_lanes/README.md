@@ -45,7 +45,7 @@ The run reports on `stderr` the date texts it could not resolve, the irregularit
 
 ## Tests
 
-The generator parses all sources and reports unresolvable dates. The corpus tests also check that all correspondence records including their metadata and permalinks are preserved. They cover incomplete konvolute, shared signatures, contradictory facsimile metadata, ids unique across all lanes, the dates after 1950 and the Konvolut links, repositories and extents of the index entries. They further check the deterministic export and the identical copy below `docs/`.
+The generator parses all sources and reports unresolvable dates. The corpus tests also check that all correspondence records including their metadata and permalinks are preserved. They cover incomplete konvolute, shared signatures, contradictory facsimile metadata, ids unique across all lanes, the dates after 1950 and the Konvolut links, repositories and extents of the index entries. They further check the deterministic export and that the committed copy below `docs/` matches the current sources. The tests generate into a temporary folder and write neither `data/derived/` nor `docs/`, so they need no earlier run, and a failure of `test_committed_docs_copy_is_current` names the outdated events.
 
 ```
 python -m pytest scripts/lebenskalender_lanes/test_build_lanes.py -q

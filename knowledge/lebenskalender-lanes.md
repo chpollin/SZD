@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2026-09-11
-updated: 2026-10-28
+updated: 2026-12-23
 version: 1.1.0
 tags: [data, lebenskalender, timeline, derived]
 ---
@@ -135,13 +135,13 @@ python scripts/lebenskalender_lanes/build_lanes.py
 
 The lane files and `index.json` land in `data/derived/lebenskalender/`, a folder ignored by Git that the generator reproduces at any time. The same run puts a copy into `docs/lebenskalender/lanes/`, because GitHub Pages serves this repository from the `docs/` folder of the `master` branch and files outside it are not reachable there. It is a copy rather than a symlink, because the prototype in the same folder already handles `SZDBIO.xml` that way and a symlink is unreliable under Windows and Git. A build step is out of the question as long as the repository's only workflow generates the ontology documentation and the Pages delivery otherwise works without a build. Pages serves the copy only after the maintainer's push.
 
-The lane files are byte-identical across two runs. The generation time lives only in the field `generated` of `index.json`, so that a comparison can leave it out. The corpus tests of the generator check the preservation of all source records, conflict handling and deterministic output.
+The lane files are byte-identical across two runs. The generation time lives only in the field `generated` of `index.json`, so that a comparison can leave it out. The corpus tests of the generator check the preservation of all source records, conflict handling and deterministic output. They generate the lanes into a temporary folder and fail when the committed copy below `docs/` no longer matches the sources.
 
 The GAMS presentation layer holds a further copy of all lane files and `index.json` under `ZIMLAB/szd/data/lebenskalender/`. This copy is refreshed explicitly when the data changes, and the generator does not write it. `szd-Lebenskalender.xsl` passes the asset base from `$server` and `$gamsdev` to the client, so lane files and frontend follow the same staging and production path. The deferred Cirilo assignments are documented in the README of the frontend repository.
 
 ## Delivery State
 
-Frontend commit `b616496` with the timeline and the lane copies was pushed to `ZIMLAB/szd` on 11 September 2026, and the following commit `3cb6596` fixes the filter links for GAMS. Filters live in the URL fragment, because GAMS rejects additional query parameters with HTTP 404. Both states are on staging, and the frontend copy was regenerated from the data state of 23 September 2026 (`ZIMLAB/szd` `f70882d`). A server mirror comparison, HTTP checks of scripts, stylesheets and JSON files against the local content and a browser check of the previously shared Fancy URL in German and English confirmed the delivery. On 24 September 2026 the lane files from the complete Konvolute, with the fields `konvolut`, `repository` and `extent`, were copied into `ZIMLAB/szd/data/lebenskalender/`.
+Frontend commit `b616496` with the timeline and the lane copies was pushed to `ZIMLAB/szd` on 11 September 2026, and the following commit `3cb6596` fixes the filter links for GAMS. Filters live in the URL fragment, because GAMS rejects additional query parameters with HTTP 404. Both states are on staging, and the frontend copy was regenerated from the data state of 23 September 2026 (`ZIMLAB/szd` `f70882d`). A server mirror comparison, HTTP checks of scripts, stylesheets and JSON files against the local content and a browser check of the previously shared Fancy URL in German and English confirmed the delivery. On 24 September 2026 the lane files from the complete Konvolute, with the fields `konvolut`, `repository` and `extent`, were copied into `ZIMLAB/szd/data/lebenskalender/`. Both copies were regenerated on 23 December 2026 after the data corrections of 13 October 2026.
 
 The message about the new view went to the Literaturarchiv Salzburg on 11 September 2026, as confirmed by the operator. Partner review, acceptance and production publication are pending.
 

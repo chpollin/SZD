@@ -298,6 +298,25 @@ test('CSV: Werte, die eine Tabellenformel beginnen, werden entschärft', () => {
 	assert.equal(line, `"";"'=HYPERLINK(""x"")";"'+1";"'@a";"-12";"u"`);
 });
 
+test('Titel: englischer Datenkorb und englische CSV zeigen den englischen Titel', () => {
+	const cb = makeEntry('SZDKOR.1', { uri: 'u1', title: '1 Korrespondenzstück', 'title-en': '1 Piece of Correspondence', author: 'Adelt, Leonhard' });
+	cb.checked = true;
+	window.add_DB('SZDKOR.1');
+	const items = [...basket(), { uri: 'u2', title: 'Nur deutsch' }];
+	const titles = (lang) => window.basketToCsv(items, lang).split('\r\n').slice(1, 3).map((line) => line.split(';')[1]);
+	assert.deepEqual(titles('de'), ['"1 Korrespondenzstück"', '"Nur deutsch"']);
+	assert.deepEqual(titles('en'), ['"1 Piece of Correspondence"', '"Nur deutsch"']);
+	const tb = basketPage(items);
+	document.documentElement.lang = 'en';
+	try {
+		window.showData();
+		assert.deepEqual(cells(tb, 'title'), ['1 Piece of Correspondence', 'Nur deutsch']);
+		assert.equal(window.filterBasket(items, 'piece').length, 1, 'the filter reads the title shown');
+	} finally { document.documentElement.removeAttribute('lang'); }
+	window.showData();
+	assert.deepEqual(cells(tb, 'title'), ['1 Korrespondenzstück', 'Nur deutsch']);
+});
+
 test('CSV: sprechender Dateiname mit Datum', () => {
 	assert.equal(window.basketCsvName(new Date(2026, 9, 21), 'de'), 'szd-datenkorb-2026-10-21.csv');
 	assert.equal(window.basketCsvName(new Date(2026, 0, 5), 'en'), 'szd-databasket-2026-01-05.csv');
