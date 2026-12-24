@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2026-10-09
-updated: 2026-10-28
+updated: 2026-12-23
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [project, architecture, rendering-architecture, governance, plan, journal]
@@ -29,6 +29,7 @@ The site offers, in German and English:
 - the content search over full text, persons and organisations, repositories, glossary categories and works
 - facsimile galleries with IIIF thumbnails, the Mirador viewer and a ZIP download of the images of an object
 - the Lebenskalender as vertical biography
+- the Klawiter bibliography with a page of its own, also covered by the full-text search
 - curated theme pages and the SKOS glossary
 - the data basket, a bookmark list kept in the browser with export
 - start page, About, Imprint and the news page "Aktuelles" from the datastreams of `context:szd`

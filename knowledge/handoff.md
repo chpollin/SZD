@@ -9,7 +9,7 @@ method:
 status: active
 language: en
 created: 2026-09-24
-updated: 2026-10-31
+updated: 2026-12-23
 ---
 
 # Handoff
@@ -24,6 +24,7 @@ The inbox for points handed over from other sessions, lanes or repositories, amo
 - Source: szd-teiCrafter, LLM annotation run of 2026-10-31, checked against `data/register/szd-persons.json` and the GAMS TEI_SOURCE of `o:szd.organisation`
 - Target: `data/Index/Person/SZDPER.xml`, `data/Index/Organisation/SZDORG.xml`, [data-quality](data-quality.md)
 - Context: `SZDPER.2226` (Weisflog, Heinrich) carries GND 116402873, which is the GND of Herbert Reichner (`SZDPER.2188`). `SZDORG.15` has a private autograph dealer as main name and „The British Museum“ as its variants, which looks like a merge error. Seventeen organisation entries record superseded `SZDPER` identifiers in `idno[@subtype="superseded"]`; none of them is still in the person index, so references to them are stale.
+- State on 2026-12-23: The shared GND and `SZDORG.15` stand in the [plan](plan.md#person-index), the second under the [organisation and location index](plan.md#organisation-and-location-index). The superseded identifiers are kept on purpose, because the RDF emits them as `dcterms:replaces` ([collections](collections.md#organisation-index-szdorg)), and no TEI file refers to them. The point can leave this inbox with its record in the journal.
 
 ### The project ODD has to allow agent provenance
 

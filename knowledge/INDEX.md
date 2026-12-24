@@ -10,7 +10,7 @@ status: complete
 language: en
 version: 1.1
 created: 2025-10-23
-updated: 2026-10-28
+updated: 2026-12-23
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [project, specification, architecture, governance, plan, journal, handoff]
@@ -64,7 +64,7 @@ The knowledge base follows the Promptotyping convention for knowledge documents 
 
 ## Scripts
 
-Every script folder has a README with procedure, options and log format. Scripts that rewrite files under `data/` read and write through [scripts/_szd_io.py](../scripts/_szd_io.py), which keeps each file's line endings and writes only after a well-formedness check, and they append every change to a CSV log beside them. The same module holds the TEI namespaces, the person id and GND patterns, the UTF-8 console setup and the reads from `HEAD` that the newer scripts share. The finished `checkup_2026_09_*` scripts keep their own copies as the record of the changes they made.
+Every script folder has a README with procedure, options and log format, except `staging_package/`, `datenkorrektur_2026_09_29/` and `SZ-AAL-Pipeline/`, whose scripts describe themselves in their docstrings. Scripts that rewrite files under `data/` read and write through [scripts/_szd_io.py](../scripts/_szd_io.py), which keeps each file's line endings and writes only after a well-formedness check, and they append every change to a CSV log beside them. The same module holds the TEI namespaces, the GND pattern and the person id pattern, which covers ids with a letter suffix such as `SZDPER.2080a`, the UTF-8 console setup and the reads from `HEAD` that the newer scripts share. The finished `checkup_2026_09_*` scripts keep their own copies as the record of the changes they made.
 
 | Path | Purpose |
 |---|---|
@@ -76,6 +76,7 @@ Every script folder has a README with procedure, options and log format. Scripts
 | [checkup_2026_09_index/](../scripts/checkup_2026_09_index/README.md) | Person duplicates, reference form, essay author references and further IIIF label repairs, the survey of unlinked persons (`find_unlinked_persons.py`), and the check and removal of certainly unreferenced persons (`verify_orphan_persons.py`, `remove_orphan_persons.py`, removed entries kept in `removed_persons.xml`) |
 | [organisationen_index/](../scripts/organisationen_index/README.md) | Build (historical) and maintenance of the organisation index, country and place from the GND (`reconcile_org_places.py`) |
 | [personen_ohne_verweis/](../scripts/personen_ohne_verweis/README.md) | Person entries the RDF mapping finds no reference to |
+| [datenkorrektur_2026_09_29/](../scripts/datenkorrektur_2026_09_29/) | Deterministic corrections of 2026-09-29: double-encoded umlauts, separators in multi-valued `@ref`, empty `date/@when` |
 | [datenkorrektur_2026_10_13/](../scripts/datenkorrektur_2026_10_13/README.md) | Data findings of the live audit of 2026-10-13: news numbering, an empty provenance, an empty essay identifier, an empty Wikidata element |
 | [encoding_reparatur_2026_10_13/](../scripts/encoding_reparatur_2026_10_13/README.md) | Run-wise repair of double-encoded UTF-8 in the Konvolut files, including mixed text nodes |
 | [referenzen_2026_10_13/](../scripts/referenzen_2026_10_13/README.md) | Dead object references in the correspondence index, theme pages and news, repointed to the evidenced production objects |
@@ -88,6 +89,7 @@ Every script folder has a README with procedure, options and log format. Scripts
 | [szaal_lebensdokumente/](../scripts/szaal_lebensdokumente/README.md) | SZ-AAL personal documents CSV to `SZDLEB.xml` |
 | [Mets Import QA Pipeline/](../scripts/Mets%20Import%20QA%20Pipeline/README.md) | Pre-ingest validation of book sources |
 | [Processing Pipeline/](../scripts/Processing%20Pipeline/README.md) | Scan exports to METS viewer XML for GAMS |
+| [SZ-AAL-Pipeline/](../scripts/SZ-AAL-Pipeline/) | Second, diverging version of the pipeline for the SZ-AAL holding, whose future is open in the [plan](plan.md#scripts-and-documentation) |
 | [reconcile_klawiter.py](../scripts/reconcile_klawiter.py) | Klawiter links in `ontology/reconciliation.ttl` by title matching, with [reconciliation_report.md](../scripts/reconciliation_report.md) and `reconciliation_results.json` |
 | [generate_instances.py](../scripts/generate_instances.py) | Sample instances `ontology/sample-instances.ttl` from the TEI for the SHACL validation |
 

@@ -21,6 +21,7 @@ The [data/](data/) directory contains the TEI-XML sources of the catalogue.
 - Personal Documents (SZDLEB), life documents
 - Biography (SZDBIO), the Lebenskalender timeline
 - Themes, curated thematic pages in `data/Issue/`
+- Klawiter bibliography (SZDKLA), delivered by [klawiter-rescue](https://github.com/chpollin/klawiter-rescue) in `data/Klawiter/`
 - Indices for persons (SZDPER), corporate bodies (SZDORG), repositories (SZDSTA) and works (SZDWRK), and the glossary
 
 Files, PIDs and encoding are described in [knowledge/collections.md](knowledge/collections.md). The presentation layer that GAMS applies to these sources, the page stylesheets, the RDF transformation `szd-TORDF.xsl`, JavaScript, CSS, fonts, icons, images and the generated timeline data, lives in the ZimLab repository gams-www (https://zimlab.uni-graz.at/gams/projects/szd/gams-www), which holds only the files GAMS serves. Its documentation, tests and the other ingest material live here.
@@ -43,7 +44,7 @@ The [szd-zenodo-backup/](szd-zenodo-backup/) directory holds the archival pipeli
 
 ### Scripts
 
-The [scripts/](scripts/) directory contains the data processing, repair, import and reconciliation scripts, each folder with its own README, and the generator of the staging ingest package. The overview is in [knowledge/INDEX.md](knowledge/INDEX.md#scripts). `python -m pytest -q scripts` runs their tests.
+The [scripts/](scripts/) directory contains the data processing, repair, import and reconciliation scripts and the generator of the staging ingest package. The overview is in [knowledge/INDEX.md](knowledge/INDEX.md#scripts). `python -m pytest -q scripts` runs their tests.
 
 ### Estate ontology (SZDO)
 
