@@ -1,6 +1,8 @@
 // Golden comparison of the four indexes. The golden pages are not stored: the snapshot
-// driver renders them from the stylesheets of a named commit (SZD_GOLDEN_REV, default
-// HEAD) with the same data, and the candidates are the full-page builds of the working
+// driver renders them from the stylesheets of a named commit of gams-www (SZD_GOLDEN_REV)
+// with the same data. The default is a fixed commit and not HEAD, because against HEAD every
+// fault passes as soon as it is committed. An intended change of the index pages moves the
+// default to the commit that brings it. The candidates are the full-page builds of the working
 // tree (SZD_TEST_BUILD_DIR). Apart from asset release metadata, pages must be byte-identical. All failures are
 // collected; for a differing page the entry ids and the order are compared as well, so
 // the report says whether entries went missing or only moved.
@@ -10,7 +12,7 @@ import { JSDOM } from 'jsdom';
 import { buildSnapshot, report } from '../snapshot.mjs';
 import { buildDir } from './paths.mjs';
 
-const rev = process.env.SZD_GOLDEN_REV || 'HEAD';
+const rev = process.env.SZD_GOLDEN_REV || 'e2b13a5';
 const names = ['szd-Personenliste', 'szd-Standortliste', 'szd-Organisationen', 'szd-Werkliste'];
 const missing = names.flatMap((name) => [name + '.html', name + '.en.html']).filter((file) => !existsSync(resolve(buildDir, file)));
 if (missing.length) {

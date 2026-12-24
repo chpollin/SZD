@@ -9,7 +9,7 @@ method:
 status: active
 language: en
 created: 2026-09-18
-updated: 2026-12-23
+updated: 2026-12-24
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [plan, handoff, specification]
@@ -23,6 +23,14 @@ The entries come in two forms, kept in one chronological order since the merge o
 
 - Entries of the presentation layer, written in gams-www until 2026-10-28, follow the Promptotyping convention. Their heading carries the entry type, `integriert` for integrated knowledge, `verworfen` for a rejected point, `korrigiert` for a correction and `verdichtet` for a compaction of this journal, and their body names source, target and result. The Git history of gams-www keeps every earlier wording of these entries and of the presentation-layer knowledge up to the merge.
 - Entries of the data repository are work-diary entries, one per substantive session, whose heading carries the date after a comma and whose body is labelled Changed, Decided, Checked, Found, Integrated and Open. The entries up to the organisation places of 2026-09-24 were written in German and translated on 2026-09-24, and Git keeps their wording.
+
+## 2026-12-24 integriert tests of the links and of the index RDF, names in the data basket
+
+- Source: the test gaps of the evaluation of 2026-12-23, which found no test for person, location, work and menu links, and an independent review of the register changes of the day before.
+- Added: `entity-links`, `index-links`, `search-links`, `navigation-links` and `tordf-index` under `local-test-build/test/`. A skipped test now fails the run of `run-all.mjs`, except for the prototypes. Each new test was checked once against planted faults.
+- Corrected in gams-www: the data basket stored the identifier of the repository for search hits (`SZDSTA.42`) and no location and shelfmark for autographs, whose provenance keeps them in a `span`. It stores the first name of the location index and the values of the `span`. `databasket-entries` compares both and fails on the earlier stylesheet.
+- Found: the correspondence index prints further persons without a link ([plan](plan.md#known-findings-without-a-planned-fix)). `SZDBIO.5` is missing from the biography page, as [data](data.md) already states. Both stand in the tests as named exceptions.
+- Reviewed: every number of the register changes exists at the DNB and names the person of the entry. Four identifications rest on name and period only (`SZDPER.1817`, `SZDPER.2331`, `SZDPER.2333` and the sender of `SZDKOR.348`). Older wrong numbers outside the commission went into the [plan](plan.md#person-index).
 
 ## 2026-12-23 korrigiert knowledge base compared with code and data
 

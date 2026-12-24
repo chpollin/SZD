@@ -43,13 +43,15 @@ The tests under `local-test-build/test/` run with jsdom against the built HTML, 
 | `npm run test:unit` | data basket |
 | `npm run test:ui` | navigation, language switch, IIIF download with simulated responses |
 | `npm run test:lists` | autographs, library, work index in both languages |
-| `npm run test:register` | the four indexes on `szd-Index.xsl`, smoke and golden against a snapshot of `HEAD` |
+| `npm run test:register` | the four indexes on `szd-Index.xsl`, smoke and golden against a snapshot of a fixed commit |
 | `npm run test:rdf` | RDF ingest, golden against the baseline and smoke per holding |
-| `npm run test:rdf-strict` | RDF byte-identical to the stylesheet of `HEAD`, for refactorings |
+| `npm run test:rdf-strict` | RDF byte-identical to the stylesheet of a fixed commit, for refactorings |
+| `npm run test:rdf-index` | names, GND and life dates of the persons and the authors of the works in the RDF |
+| `npm run test:links` | person, location and work links against the TEI, every event of the biography, hits and filters of the person search, menu and language links |
 | `npm run test:rdf-fallback` | RDF of correspondence and library unchanged while production lacks the organisation index |
 | `npm run test:rdf-thema` | every person a theme page marks with `name/@ref` on `SZDPER` stands as `szd:connectedWithPerson` |
 | `npm run test:rdf-staging` | triples of the local RDF against the `RDF` datastreams on staging, read-only and outside `npm test` |
-| `npm run test:pages` | gallery, Konvolut mode, list switch, stack links, Konvolut dates, the data basket fields of the correspondence and of the search hits, the timeline, whose test counts as skipped while the timeline is switched off, and the full-text result page with an organisation hit |
+| `npm run test:pages` | gallery, Konvolut mode, list switch, stack links, Konvolut dates, the data basket fields of the correspondence, the location and shelfmark of the autographs and the locations of the search hits, the timeline, or while it is switched off its absence, and the full-text result page with an organisation hit |
 | `npm run test:hygiene` | every snapshot page: page links without locale, dead jump links, search links without an existing index entry, person names run together, duplicate ids, self-closed non-void elements, placeholder alt texts, empty metadata values, retired hosts, entries missing in one language; part of `npm test` |
 | `npm run check:production`, `npm run check:staging` | the Cirilo settings of an instance against `gams-objects.toml` and the `TEI_SOURCE` of every object against the data repository, read-only and outside `npm test` |
 | `npm run test:proto` | the prototypes under `proto/` |
@@ -64,9 +66,11 @@ The build places the input as `<page>.input.xml` next to the output, so a test r
 
 ## Kinds of checks
 
+A new test is accepted once it has failed on a planted fault of the kind it is meant to find. A test that is skipped fails the run, except in the `proto` suite, whose pages are built by hand.
+
 Smoke tests check structure and operation of a built page, unique `id` values, existing jump targets, focusable switches and links, `dt`/`dd` pairs and both languages, and for pages with scripts the behaviour with the real JavaScript from `js/`, for instance switching and switching back with a preserved DOM.
 
-Golden tests compare an output with the output of a named commit, rendered anew from the same data instead of stored. They demand byte identity where nothing should change and name the intended deviations where a change is meant to be visible. The index golden test renders the four indexes from `HEAD` and reports for a differing page the entries that disappeared, appeared or moved. For RDF, unaffected holdings stay byte-identical, and affected holdings may only gain lines of the expected form. The tolerant RDF golden test allows only added reference lines to a person or organisation against the baseline `faa784a`, plus the named corrections of refactoring phase 1, each of which pairs a removed baseline line with the line that replaces it, the strict mode demands byte identity with the stylesheet of `HEAD`, and the triple diff compares two outputs against a named list of expected added and removed triples.
+Golden tests compare an output with the output of a named commit, rendered anew from the same data instead of stored. They demand byte identity where nothing should change and name the intended deviations where a change is meant to be visible. The fixed commit is not `HEAD`, because against `HEAD` a fault passes as soon as it is committed. An intended change moves the default in the test. The index golden test renders the four indexes and reports for a differing page the entries that disappeared, appeared or moved. For RDF, unaffected holdings stay byte-identical, and affected holdings may only gain lines of the expected form. The tolerant RDF golden test allows only added reference lines to a person or organisation against the baseline `faa784a`, plus the named corrections of refactoring phase 1, each of which pairs a removed baseline line with the line that replaces it, the strict mode demands byte identity with the stylesheet of a fixed commit, and the triple diff compares two outputs against a named list of expected added and removed triples.
 
 Structural checks of the RDF make sure that every output is well-formed and parses as RDF/XML, that every `rdf:about` stays unique apart from known old cases, that no empty resource and no link to a superseded identifier arises and that the number of error comments of the stylesheet does not grow.
 

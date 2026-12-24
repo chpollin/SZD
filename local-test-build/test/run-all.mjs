@@ -8,7 +8,8 @@ import { buildDir, rdfDir, rdfBaselineDir } from './paths.mjs';
 
 // Runs every suite of the harness: builds the working-tree snapshot of all pages and the RDF
 // it needs, then each test, and prints passed, failed and skipped. A test that exits with 2
-// counts as skipped.
+// counts as skipped. A skipped test is a gap in the check, so it fails the run like a failed one,
+// except in the proto suite, whose pages are built by hand (proto/README.md).
 //   node test/run-all.mjs [--suite unit,proto,pages,rdf] [--no-build]
 const argv = process.argv.slice(2);
 const suiteArg = argv.includes('--suite') ? (argv[argv.indexOf('--suite') + 1] || '').split(',') : null;
@@ -17,6 +18,8 @@ const baselineRev = process.env.SZD_RDF_BASELINE_REV || 'faa784a';
 const rdfSources = ['data/Index/Location/SZDSTA.xml', 'data/Index/Organisation/SZDORG.xml', 'data/Correspondence/SZDKOR.xml',
   'data/Library/SZDBIB.xml', 'data/Autograph/SZDAUT.xml', 'data/PersonalDocument/SZDLEB.xml',
   'data/Correspondence/konvolute/szd.korrespondenzen.meiler-friedrich.xml'].map((file) => resolve(dataRoot, file));
+// files the smoke tests read beside the golden set; the baseline of tordf.golden.mjs does not cover them
+const rdfExtra = ['data/Index/Person/SZDPER.xml', 'data/Work/SZDMSK.xml', 'data/Aufsatzablage/SZDESS.xml'].map((file) => resolve(dataRoot, file));
 const issueDir = resolve(dataRoot, 'data/Issue');
 const themes = existsSync(issueDir) ? readdirSync(issueDir, { withFileTypes: true }).filter((entry) => entry.isDirectory())
   .flatMap((entry) => readdirSync(resolve(issueDir, entry.name)).filter((name) => /^szd-thema.*\.xml$/.test(name)).map((name) => resolve(issueDir, entry.name, name))) : [];
@@ -32,8 +35,9 @@ const suites = {
   pages: ['test/asset-version.smoke.mjs', 'test/extended-list-views.smoke.mjs', 'test/list-views.smoke.mjs', 'test/register-index.smoke.mjs',
     'test/register-index.golden.mjs', 'test/konvolut.smoke.mjs', 'test/stack-link.smoke.mjs',
     'test/konvolut-datum.smoke.mjs', 'test/databasket-entries.smoke.mjs', 'test/lebenskalender-timeline.smoke.mjs', ['test/full-pages.smoke.mjs', ...fullPages],
-    'test/search-results.smoke.mjs', 'test/page-hygiene.smoke.mjs'],
-  rdf: ['test/tordf.golden.mjs', 'test/tordf.smoke.mjs', 'test/tordf-org-fallback.smoke.mjs', 'test/tordf-thema.smoke.mjs', 'test/tordf.strict.mjs']
+    'test/search-results.smoke.mjs', 'test/search-links.smoke.mjs', 'test/entity-links.smoke.mjs', 'test/index-links.smoke.mjs',
+    'test/navigation-links.smoke.mjs', 'test/page-hygiene.smoke.mjs'],
+  rdf: ['test/tordf.golden.mjs', 'test/tordf.smoke.mjs', 'test/tordf-org-fallback.smoke.mjs', 'test/tordf-thema.smoke.mjs', 'test/tordf-index.smoke.mjs', 'test/tordf.strict.mjs']
 };
 if (suiteArg && suiteArg.some((name) => !Object.hasOwn(suites, name))) {
   console.error('Invalid --suite: expected a comma-separated selection of ' + Object.keys(suites).join(', '));
@@ -63,7 +67,7 @@ const buildRdf = async () => {
       return ['RDF baseline ' + baselineRev, result];
     }));
   }
-  steps.push(run(['build-rdf.mjs', ...rdfSources]).then((result) => ['RDF current', result]));
+  steps.push(run(['build-rdf.mjs', ...rdfSources, ...rdfExtra]).then((result) => ['RDF current', result]));
   steps.push(run(['build-rdf.mjs', '--label', 'thema', ...themes]).then((result) => ['RDF theme pages', result]));
   const failed = (await Promise.all(steps)).filter(([, result]) => result.status !== 0);
   for (const [label, result] of failed) { console.log(`BUILD FAILED ${label}\n${result.log.slice(-3000)}`); }
@@ -106,4 +110,4 @@ for (const suite of chosen) {
 const count = (outcome) => results.filter(([, o]) => o === outcome).length;
 console.log(`\n${count('passed')} passed, ${count('failed')} failed, ${count('skipped')} skipped (${Math.round((Date.now() - started) / 1000)} s)`);
 for (const [name, outcome, note] of results.filter(([, o]) => o !== 'passed')) { console.log(`  ${outcome} ${name}: ${note}`); }
-process.exit(count('failed') ? 1 : 0);
+process.exit(results.some(([name, outcome]) => outcome === 'failed' || (outcome === 'skipped' && !name.startsWith('proto:'))) ? 1 : 0);

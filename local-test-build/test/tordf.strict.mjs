@@ -6,10 +6,12 @@ import { rdfDir } from './paths.mjs';
 
 // Strict RDF comparison for refactorings of szd-TORDF.xsl that must not change the output:
 // the serialisation of every file built with the working-tree stylesheet must equal, byte
-// for byte, the one built with the stylesheet of SZD_RDF_STRICT_REV (default HEAD).
+// for byte, the one built with the stylesheet of SZD_RDF_STRICT_REV. The
+// default is a fixed commit of gams-www and not HEAD, because against HEAD every fault passes as
+// soon as it is committed. An intended change of the RDF moves the default to the commit that brings it.
 // tordf.golden.mjs stays the tolerant check that allows added reference lines.
 //   node test/tordf.strict.mjs [<tei.xml> ...]   (default: the golden set without the autographs)
-const rev = process.env.SZD_RDF_STRICT_REV || 'HEAD';
+const rev = process.env.SZD_RDF_STRICT_REV || 'e2b13a5';
 const hash = execFileSync('git', ['rev-parse', '--short', rev + '^{commit}'], { cwd: root, encoding: 'utf8' }).trim();
 export const strictSources = [
   'data/Index/Location/SZDSTA.xml', 'data/Index/Organisation/SZDORG.xml', 'data/Correspondence/SZDKOR.xml',

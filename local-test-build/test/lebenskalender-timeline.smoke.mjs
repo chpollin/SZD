@@ -7,10 +7,19 @@ import { join, resolve } from 'node:path';
 import { buildDir as build } from './paths.mjs';
 
 const read = (path) => readFileSync(resolve(root, path), 'utf8');
-// the timeline is unpublished while szd-static.xsl sets timelineView to false(); exit 2 counts as skipped
+// The timeline is unpublished while szd-static.xsl sets timelineView to false(). Its address then has to
+// show the biography like the plain page, without the application and its scripts.
 if (/name="timelineView" select="false\(\)"/.test(read('szd-static.xsl'))) {
-  console.log('skipped: timeline view disabled in szd-static.xsl');
-  process.exit(2);
+  for (const locale of ['', '.en']) {
+    const [plain, timeline] = ['', '.timeline'].map((mode) => new JSDOM(readFileSync(join(build, `szd-Lebenskalender${mode}${locale}.html`), 'utf8')).window.document);
+    assert.equal(timeline.getElementById('zl-app'), null, 'the timeline is switched off but on the page');
+    assert.ok(![...timeline.querySelectorAll('script[src]')].some((script) => script.getAttribute('src').includes('lebenskalender-timeline')), 'script of the switched-off timeline');
+    const events = (document) => [...document.querySelectorAll('.timeline li[id]')].map((event) => event.id);
+    assert.ok(events(plain).length, 'the biography shows no event');
+    assert.deepEqual(events(timeline), events(plain), 'mode=timeline shows other events than the biography');
+  }
+  console.log('PASS timeline switched off in szd-static.xsl: mode=timeline shows the biography in both languages');
+  process.exit(0);
 }
 const js = read('js/lebenskalender-timeline.js');
 const html = readFileSync(process.env.TIMELINE_HTML || join(build, 'szd-Lebenskalender.timeline.html'), 'utf8');

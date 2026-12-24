@@ -9,7 +9,7 @@ method:
 status: active
 language: en
 created: 2026-09-24
-updated: 2026-12-23
+updated: 2026-12-24
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [specification, journal, governance, deployment-architecture]
@@ -96,9 +96,16 @@ The lanes are generated from the complete Konvolute, and the corpus tests pin th
   - `SZDBIB.1176` S. I. Bernshtein, `SZDPER.108` instead of `SZDPER.107` (P. S.)
   - `SZDBIB.1193` P. S. Bernshtein as editor and as translator, `SZDPER.107` instead of `SZDPER.108` (Sergej I.)
 - Person references in `SZDKOR.xml` that carry `gnd/placeholder`, and persons and bodies of the correspondence and the Konvolute without any index entry. A proposal list goes to the operator, and nothing is entered before the decision.
-- Index entries that share one GND, `SZDPER.124` and `SZDPER.125` with `SZDPER.1680`, `SZDPER.306` with `SZDPER.1921`, `SZDPER.1189` with `SZDPER.2309`, `SZDPER.2165` with `SZDPER.2262`, and `SZDPER.1645`, `SZDPER.2188` and `SZDPER.2226`. A reference by GND cannot decide between them, so the pages print the name without a link until the index holds one entry per GND. GND 116402873, which the last three carry, belongs to Herbert Reichner (`SZDPER.2188`) according to the annotation run of szd-teiCrafter of 2026-10-31 of 2026-10-31.
+- Index entries that share one GND, `SZDPER.124` and `SZDPER.125` with `SZDPER.1680`, `SZDPER.306` with `SZDPER.1921`, `SZDPER.1189` with `SZDPER.2309`, `SZDPER.2165` with `SZDPER.2262`, and `SZDPER.1645`, `SZDPER.2188` and `SZDPER.2226`. A reference by GND cannot decide between them, so the pages print the name without a link until the index holds one entry per GND. GND 116402873, which the last three carry, belongs to Herbert Reichner (`SZDPER.2188`) according to the annotation run of szd-teiCrafter of 2026-10-31.
 - The news in `webpage/MISCELLANEOUS.xml` name `SZDPER.1649` and `SZDPER.1651`, which the person index does not hold.
 - `SZDPER.1680` carries two GND numbers on one `persName`, separated by " / ", and `SZDKOR.zweig-friderike.89` has the name "Zweig, Friderike" in `@ref` instead of a reference. `SZDKOR.371` and `SZDPER.1858` carry the eleven-digit number 11055719711, which fits no GND form.
+- GND numbers found wrong by the independent review of 2026-12-24, outside the changes confirmed until then. Each correction waits for the operator.
+  - `SZDKOR.917`, a card by Zweig of 1919 to Hugo Wolf, carries the number of the composer, who died in 1903. The Konvolut `wolf-hugo` has the jurist's 117759996 (`SZDPER.2336`). Until the correction, the card leads to `SZDPER.1531`.
+  - The Konvolut `lilien-ephraim-mose` gives the sender 116966378 (Otto Zarek) twice, index and correspondence have 112251008X.
+  - In `SZDESS.xml` one contributor Erwin Rieger carries 118535579 (Richard Friedenthal).
+  - Erwin Kerber has 1161313577 in `SZDPER.1776` and in `SZDKOR.xml`, which fails the check digit. 116131357 is the likely number.
+  - In the Konvolut `brody-armand` an unidentified participant "Melli" carries the number of Camill Hoffmann.
+  - The character Thersites carries 118998750 to 118998754 in `SZDMSK.xml`, a series that fails the check digit.
 - Several `@ref` values in `SZDKOR.xml`, `SZDPER.xml`, `SZDMSK.xml`, `SZDAUT.xml` and the Konvolut `kaemmerer-ami` begin or end with whitespace. The RDF mapping (`GetPersonlist`) and the person links of the pages read the person references among them correctly. On the person index page the entry `SZDPER.2143` (Kaemmerer, Ami) still renders an empty GND link, because `indexGndLink` in `szd-Index.xsl` takes the part before the first space. Trimming is deterministic, but the operator has not yet decided it.
 
 ### Organisation and location index
@@ -197,6 +204,7 @@ The script defects, the shared helpers in `_szd_io.py`, the read-only check `che
 
 ### Known findings without a planned fix
 
+- The correspondence index prints the further persons of a record (`term[@type='person']`, label "Beteiligte Person") without a search link, while the other collections link them. The branch in `szd-Templates.xsl` calls `printAuthor` instead of `PersonSearch`. `entity-links.smoke.mjs` leaves these names out until the branch links them.
 - The open findings in [rdf-mapping](rdf-mapping.md#open-findings) need a golden comparison and a renewed ingest each.
 - The findings in the [search renderer](search-architecture.md#open-findings-in-the-renderer) and the [assessment of the queries](search-architecture.md#assessment-of-the-queries) wait on the operator question on the search queries.
 

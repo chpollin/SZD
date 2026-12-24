@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import io
+import tomllib
 import urllib.error
 
 import build_staging_package as bsp
@@ -82,3 +83,26 @@ def test_redirects_decide_which_references_to_set(monkeypatch):
 
     monkeypatch.setattr(bsp.OPENER, "open", redirect)
     assert bsp.staging_state("o:szd.x", "szd-Konvolut.xsl") == ("update", ["TORDF"])
+
+
+def test_every_object_gets_the_stylesheet_the_instance_check_expects(head):
+    """The package README tells the operator which stylesheet to set; gams-objects.toml is the checked list."""
+    expected: dict[str, str] = {}
+    konvolut = ""
+    for entry in tomllib.loads((bsp.ROOT / "local-test-build" / "gams-objects.toml").read_text(encoding="utf-8"))["objects"]:
+        if "pids_from" in entry:
+            konvolut = entry["STYLESHEET"]
+        for pid in entry.get("pids", []):
+            if "STYLESHEET" in entry:
+                expected[pid] = entry["STYLESHEET"]
+    # the include wrappers render through szd-Index.xsl and are what Cirilo references today
+    wrappers = {
+        "o:szd.personen": "szd-Personenliste.xsl",
+        "o:szd.standorte": "szd-Standortliste.xsl",
+        "o:szd.organisation": "szd-Organisationen.xsl",
+    }
+    groups, _ = bsp.package_groups(head)
+    items = [(pid, stylesheet) for _, _, group in groups for pid, _, stylesheet in group]
+    wrong = [(pid, stylesheet) for pid, stylesheet in items
+             if stylesheet not in {expected.get(pid, konvolut), wrappers.get(pid)}]
+    assert items and konvolut and not wrong
