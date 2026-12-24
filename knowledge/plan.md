@@ -48,7 +48,7 @@ Staging is not reachable for development since 2026-10-13, as the presentation s
 
 The corrections reach production only after the archive has approved them on staging, in the same order as on staging. Until then `o:szd.personen` in production keeps the persons removed from the repository on 2026-09-24, and the production Konvolute keep the defects corrected here. Partner review and publication of the timeline are pending as well, see [lebenskalender-lanes](lebenskalender-lanes.md#delivery-state). The production readings of October 2026 are in [Production](#production) on the presentation side.
 
-For the corrections of 2026-12-23 the person index goes first, because the holdings resolve persons against it at ingest time. Then follow `o:szd.korrespondenzen`, `o:szd.bibliothek`, `o:szd.autographen` and `o:szd.aufsatzablage`, whose RDF gains or changes person links, and the Konvolute that name one of the new entries.
+The corrections of 2026-12-23 and 2026-12-24 ([register_2026_12_23](../scripts/register_2026_12_23/README.md), [gnd_2026_12_24](../scripts/gnd_2026_12_24/README.md)) are in the repository and not ingested. The person and the organisation index go first, because the holdings resolve persons and bodies against them at ingest time. Then follow the holdings and the changed Konvolute. By operator decision of 2026-12-24 this ingest waits until the frontend state described under [Pending frontend release](#pending-frontend-release) can be released as well.
 
 ### Konvolute
 
@@ -65,7 +65,7 @@ For the corrections of 2026-12-23 the person index goes first, because the holdi
 
 The lanes are generated from the complete Konvolute, and the corpus tests pin that state. The run messages leave editorial work in the Konvolut data.
 
-- Facsimile groups whose records conflict and therefore stay separate, listed in `CONFLICTING_FACSIMILES` of the test. About half concern places that the Konvolut `zweig-friderike` gives as Salzburg against the sender's place in `fleischer-victor` and `fleischer-max`. Others involve the pairs `glucksmann-heinrich` and `gluecksmann-heinrich` or `meulenhoff` and `meulenhoff-johannes-marius`, which look like duplicate objects, and coarser dates in `reichner-herbert` and `meingast-anna` against day dates of the partner's record. `o:szd.3317` stands at records with different signatures and dates.
+- Facsimile groups whose records conflict and therefore stay separate, listed in `CONFLICTING_FACSIMILES` of the test. Most are coarser dates in `reichner-herbert` and `meingast-anna` against the day dates of the partner's record. Different places stand for one letter in `fleischer-max` and `zweig-friderike` (`SZ-LAS/B3.75`, Wien and Salzburg) and in the pair `glucksmann-heinrich` and `gluecksmann-heinrich`. `o:szd.3317` stands at two records with different signatures and dates.
 - Konvolut files that reuse the `xml:id` values of another Konvolut, which the run lists and the lanes resolve with a file suffix. The largest group is `friedenthal-richard`, `masereel-frans` and `reichner-herbert`, the others involve `czech-suzanne`, `suzanne-czech`, `international-copyright-bureau-ltd.-the`, `heilbron-george`, `fleischer-max`, `fleischer-victor` and `max-und-victor-fleischer`, and the pairs `judischer-jugendverein` and `judischer-jugendverein-dusseldorf`, `meulenhoff` and `meulenhoff-johannes-marius`, `muller` and `muller-einigen-hans`, `weisflog` and `weisflog-heinrich`. Correcting the ids in the Konvolut files is editorial work.
 
 ### Person index
@@ -95,7 +95,6 @@ The lanes are generated from the complete Konvolute, and the corpus tests pin th
   - `SZDPER.1817` 129160784, `SZDPER.2331` 127371354 and `SZDPER.2333` 135246024, the last with life dates (1880-07-31 to 1946-12) taken from this uncertain record.
   - `SZDPER.1884` 128492600 (Paul Colin, 1890–1943) fits the letter of 1920 in `SZDKOR.77`, and `SZDPER.1709` 1012761371 (Alfred Wolf, rabbi, 1915–2004) fits the letters of 1937 to 1939 in `SZDKOR.469`. The index entries hold no life dates to confirm either.
   - The sender of `SZDKOR.348` with 128463848.
-- Several `@ref` values in `SZDKOR.xml`, `SZDPER.xml`, `SZDMSK.xml`, `SZDAUT.xml` and the Konvolut `kaemmerer-ami` begin or end with whitespace. The RDF mapping (`GetPersonlist`) and the person links of the pages read the person references among them correctly. Trimming is deterministic, but the operator has not yet decided it.
 
 ### Organisation and location index
 
@@ -112,12 +111,16 @@ The lanes are generated from the complete Konvolute, and the corpus tests pin th
 
 - The harness, several scripts and `CLAUDE.md` expect the gams-www checkout at `ZIMLAB/szd` beside this repository. A checkout under the name of the repository, `gams-www`, is not found and needs `SZD_WWW`. Either the documented path stays or the default changes in all these places.
 - `reconcile_klawiter.py` and `generate_instances.py` with `reconciliation_report.md` and `reconciliation_results.json` stay at the top level of `scripts/`. They belong with the ontology, and a move changes the generator comments of `ontology/reconciliation.ttl` and `ontology/sample-instances.ttl`, `ontology/README.md` and [ontology](ontology.md), so it goes together with the next ontology regeneration.
-- `scripts/check_data.py` runs before every staging package. Its checks for NFC, for correspondence dates after 1950 and for whitespace in `@ref` only warn until the operator decides NFC normalisation, the century corrections and the trimming. A decided check then moves into the enforced set with its remaining findings as known exceptions. The known exceptions of the enforced checks are the open findings listed in this plan.
-- `scripts/checkup_2026_09_konvolute/fix_konvolut_defects.py --verify` finds, for several of its entries, neither the old nor the new value any more. Which later change replaced them is not yet traced.
+- `scripts/check_data.py` runs before every staging package. Its check for NFC only warns until the operator decides the normalisation. The check for correspondence dates after 1950 still warns as well, although the century corrections are done. Its one finding is the publication date in the header of `SZDKOR.xml`, so the check can move into the enforced set once it reads the letters alone. The known exceptions of the enforced checks are the open findings listed in this plan.
+- `scripts/checkup_2026_09_konvolute/fix_konvolut_defects.py --verify` finds, for several of its entries, neither the old nor the new value any more. For `SZDKOR.reichner-herbert.B.271`, `.B.272`, `SZDKOR.moller-rudolf.1` and `.2` the corrections of 2026-12-24 touched the same records and probably replaced the text. The others, among them `SZDKOR.reichner-herbert.B.50`, `SZDKOR.hirschfeld-eugenie.B.19` and `SZDKOR.fleischer-victor.B.201` and `.B.202`, are not traced.
 - The Python tooling of the repository (`pyproject.toml`, `uv`, `ruff` configuration, pre-commit) is an operator decision. Until then the scripts touched in September 2026 are checked with the `ruff` rule set of the house style from the command line, and the formatter has not been run over the holdings.
 - `scripts/SZ-AAL-Pipeline/` holds a second, diverging `szd_pipeline.py` beside `scripts/Processing Pipeline/` and has no README. Which one stays?
 
 ## Presentation side
+
+### Pending frontend release
+
+The branch `frontend-final` of gams-www (`b0aab9b`, based on `e2b13a5`) passed the harness against the corrected data on 2026-12-24 and is not pushed, because the ZimLab was not reachable. It is kept as a Git bundle outside the repository. It names further correspondents and organisations on the correspondence index, prints persons without an index entry as plain text, completes the fields of the data basket and refreshes the timeline lanes. The knowledge documents already describe this state, so production differs from them until the release. Local `develop` holds `041254c` on the same base. It changes `szd-TORDF.xsl` alone, which the branch leaves untouched, so both can be merged without a conflict, and `041254c` waits for its own decision ([ontology](ontology.md#12-known-gaps)).
 
 ### Cache and image download deployment
 
@@ -206,7 +209,6 @@ The script defects, the shared helpers in `_szd_io.py`, the read-only check `che
 - Editorial rulings from the archive checkup. Whether an index entry counts an archival bundle or a correspondence relationship, what bracketed title dates mean, one notation for unidentified senders, and the classification vocabulary of the Aufsatzablage.
 - Archive questions on missing scans and on dates only the originals can supply.
 - NFC. The person index writes a large part of its names decomposed, and a few further files carry single decomposed characters. Should the data repository normalise all its TEI sources to precomposed Unicode (NFC), or leave the form as delivered? The presentation side asks the same question, because the index sort compensates through `fn:filing-key` while other string comparisons do not ([data](data.md#known-data-issues)).
-- Century corrections. Should the Konvolut dates after 1950 that read two-digit years as twenty-first century be corrected in the TEI sources? The open cases are listed under [Konvolute](#konvolute).
 - The root file `mail.md`, a mail text of July 2026 on the SZ-AAL/B correspondence, has no function in the repository. Remove it?
 - Project lead. The former data-repository knowledge named the Literaturarchiv Salzburg as project lead, the former presentation-layer knowledge, following the About and Imprint datastreams, DHCraft since 2022 ([project](project.md#10-participants)). Which statement holds? This question arose from the merge of the two knowledge bases on 2026-10-28.
 

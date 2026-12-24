@@ -24,6 +24,15 @@ The entries come in two forms, kept in one chronological order since the merge o
 - Entries of the presentation layer, written in gams-www until 2026-10-28, follow the Promptotyping convention. Their heading carries the entry type, `integriert` for integrated knowledge, `verworfen` for a rejected point, `korrigiert` for a correction and `verdichtet` for a compaction of this journal, and their body names source, target and result. The Git history of gams-www keeps every earlier wording of these entries and of the presentation-layer knowledge up to the merge.
 - Entries of the data repository are work-diary entries, one per substantive session, whose heading carries the date after a comma and whose body is labelled Changed, Decided, Checked, Found, Integrated and Open. The entries up to the organisation places of 2026-09-24 were written in German and translated on 2026-09-24, and Git keeps their wording.
 
+## 2026-12-24 korrigiert plan and timeline documents after the data corrections of the day
+
+- Source: operator commission to curate, the documents compared with `data/`, the check scripts, a run of the lane generator and the local gams-www.
+- Target: [plan](plan.md), [data-quality](data-quality.md), [lebenskalender-lanes](lebenskalender-lanes.md).
+- Corrected: the plan still listed the century corrections and the white space in references as open questions, although both were corrected in the data. The conflicting facsimile groups of the timeline mostly concern coarser dates and no longer the places of the letters to the Fleischer brothers. The timeline document described letters dated after 1950 that no longer exist.
+- Added: the [pending frontend release](plan.md#pending-frontend-release), which no document recorded although the documents already describe its state, and the order of the ingest that waits for it.
+- Checked: `check_data.py` without unexpected findings, its one finding after 1950 is the publication date in the header of `SZDKOR.xml`. Most register entries and letters named in the plan were read in the TEI and still stand as described. Links and anchors resolve.
+- Not done: no grounding against sources outside the project, no review by a fresh reader, no page rendered and no server read.
+
 ## 2026-12-24 integriert Klawiter delivery, SZDO alignment, fulltext query date and TORDF typing
 
 - Source: Klawiter-Rescue data quality and RDF alignment pass on 2026-12-24 (`klawiter-rescue` `949eea4`) and independent fresh-context knowledge review.

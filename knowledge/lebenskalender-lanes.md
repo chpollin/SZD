@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2026-09-11
-updated: 2026-12-23
+updated: 2026-12-24
 version: 1.1.0
 tags: [data, lebenskalender, timeline, derived]
 ---
@@ -123,7 +123,7 @@ The correspondence index carries no facsimile PIDs and therefore takes no part i
 
 An earlier version of the generator suppressed index entries whose signature occurred among the single letters. The check of 11 September 2026 showed that most of these entries pointed to a curated konvolut object then missing from the local single-letter holdings and that others were only partly represented. Since 24 September 2026 every production Konvolut is in the repository, and the lanes are generated from the complete holdings. For `SZDKOR.680`, five pieces in the index face two matching records in the linked Alfred Zweig object. For `SZDKOR.858` and `SZDKOR.899`, the person data of the only matching single record contradicts the index. An automatic suppression cannot be derived from such comparisons, and every lane file therefore holds all source records, directly or in `sources`.
 
-`index.json` holds `mergedDuplicates` as the number of merged facsimile groups, `mergedRecords` as the number of additionally merged records, and the compatibility field `suppressedIndexEntries` with the numeric value `0`. The sources stay unchanged. Dates after 1950 are output as in the source and need scholarly review. In the Konvolute taken over from production the display text of these records states a two-digit year, which `@when` places in the twenty-first century. The corpus tests pin the affected records.
+`index.json` holds `mergedDuplicates` as the number of merged facsimile groups, `mergedRecords` as the number of additionally merged records, and the compatibility field `suppressedIndexEntries` with the numeric value `0`. The sources stay unchanged. Dates are output as in the source. The Konvolute taken over from production had carried two-digit years that `@when` placed in the twenty-first century, corrected on 2026-12-24 ([data-quality](data-quality.md#century-error-in-two-digit-years)), and a corpus test now fails on any letter dated after 1950.
 
 Defective production objects do not affect the links. The files `szd.korrespondenzen.judischer-jugendverein.xml` and `szd.korrespondenzen.judischer-jugendverein-dusseldorf.xml` name the same obsolete PID in their `teiHeader`, and `szd.korrespondenzen.rascher-und-cie.xml` names `o:szd.rascher-und-cie`. Their records link to the objects named by the file, see the [import README](../scripts/konvolute_import/README.md#known-defects-of-production-objects) for the defects themselves.
 
@@ -141,7 +141,7 @@ The GAMS presentation layer holds a further copy of all lane files and `index.js
 
 ## Delivery State
 
-Frontend commit `b616496` with the timeline and the lane copies was pushed to `ZIMLAB/szd` on 11 September 2026, and the following commit `3cb6596` fixes the filter links for GAMS. Filters live in the URL fragment, because GAMS rejects additional query parameters with HTTP 404. Both states are on staging, and the frontend copy was regenerated from the data state of 23 September 2026 (`ZIMLAB/szd` `f70882d`). A server mirror comparison, HTTP checks of scripts, stylesheets and JSON files against the local content and a browser check of the previously shared Fancy URL in German and English confirmed the delivery. On 24 September 2026 the lane files from the complete Konvolute, with the fields `konvolut`, `repository` and `extent`, were copied into `ZIMLAB/szd/data/lebenskalender/`. Both copies were regenerated on 23 December 2026 after the data corrections of 13 October and of the same day. The view has been switched off since 9 October 2026, so no page loads the files.
+Frontend commit `b616496` with the timeline and the lane copies was pushed to `ZIMLAB/szd` on 11 September 2026, and the following commit `3cb6596` fixes the filter links for GAMS. Filters live in the URL fragment, because GAMS rejects additional query parameters with HTTP 404. Both states are on staging, and the frontend copy was regenerated from the data state of 23 September 2026 (`ZIMLAB/szd` `f70882d`). A server mirror comparison, HTTP checks of scripts, stylesheets and JSON files against the local content and a browser check of the previously shared Fancy URL in German and English confirmed the delivery. On 24 September 2026 the lane files from the complete Konvolute, with the fields `konvolut`, `repository` and `extent`, were copied into `ZIMLAB/szd/data/lebenskalender/`. The copy in this repository was regenerated on 24 December 2026 after the corrections of that day. The copy for gams-www from the same data lies in the branch that waits for its push ([plan](plan.md#pending-frontend-release)). The view has been switched off since 9 October 2026, so no page loads the files.
 
 The message about the new view went to the Literaturarchiv Salzburg on 11 September 2026, as confirmed by the operator. Partner review, acceptance and production publication are pending.
 
