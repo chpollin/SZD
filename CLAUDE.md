@@ -33,7 +33,7 @@ Arbeitsregeln für Agenten im Datenrepository von Stefan Zweig Digital. Beschrei
 - Die letzte Prüfung vor einem Release ist der lokale Build im Browser in beiden Sprachen, nach dem Release `check-instance.py` gegen Produktion und ein Blick auf die geänderten Seiten dort.
 - In gams-www wird auf `develop` gearbeitet. `main` trägt den veröffentlichten Stand und wird nie umgeschrieben.
 - Push nach `origin` und das Nachziehen des gamsdev-Spiegels nur auf ausdrückliches Go. Der Spiegel wird mit `git fetch` und `git reset --hard origin/develop` nachgezogen und nie bearbeitet.
-- Merge nach `main`, Push von `main`, das GAMS-Update der Produktion, jede Cirilo-Einstellung und jeder Ingest liegen beim Operator. Zielwerte stehen in der Deployment-Dokumentation unter `knowledge/` und werden über die Datenstrom-URLs gelesen.
+- Merge nach `main`, Push von `main`, das GAMS-Update der Produktion und jede Cirilo-Einstellung liegen beim Operator. Ingests führt der Operator aus, reguläre Datenimporte auch das Archiv. Agenten ingestieren nie. Zielwerte stehen in der Deployment-Dokumentation unter `knowledge/` und werden über die Datenstrom-URLs gelesen.
 - Alles, was nach `main` gemergt ist, ist unter `https://gams.uni-graz.at/szd/` öffentlich. Dritte stehen mit Rolle und Institution, ohne E-Mail-Adressen, Telefonnummern, Geldbeträge oder Zugangsdaten.
 
 ## Sprache
@@ -45,11 +45,12 @@ Arbeitsregeln für Agenten im Datenrepository von Stefan Zweig Digital. Beschrei
 
 ## Daten
 
-- Einträge der gruppierten Listen (Werke, Lebensdokumente, Aufsatzablage) folgen dem Render-Vertrag in [collections](knowledge/collections.md#rendering-contract-grouped-lists), weil ein Eintrag ohne Gruppierungsschlüssel ingestiert, aber nirgends gerendert wird. Die Navbar-Kategorien sind ein geschlossenes Set, bestehende Werte von `classification` und `Einheitssachtitel` werden wörtlich wiederverwendet.
-- Ein von Zweig verfasster Brief trägt in seiner `<book>`-Quelle den Empfänger als `<contributor>`, sonst fehlt er in der Korrespondenz-Faksimile-Galerie ([collections](knowledge/collections.md#rendering-contract-correspondence-facsimile-gallery)).
+- Einträge der gruppierten Listen (Werke, Lebensdokumente, Aufsatzablage) folgen dem Render-Vertrag in [collections](knowledge/collections.md#rendering-contract-grouped-lists), weil ein Eintrag ohne Gruppierungsschlüssel ingestiert, aber nicht angezeigt wird. Bei Werken und Lebensdokumenten fehlt ein Eintrag ohne `classification` in der Seitensprache, in der Aufsatzablage ein Eintrag ohne `Einheitssachtitel` in der Seitensprache oder ohne Sprachangabe. Die Navbar-Kategorien sind ein geschlossenes Set, bestehende Werte von `classification` und `Einheitssachtitel` werden wörtlich wiederverwendet.
+- Ein von Zweig verfasster Brief trägt in seiner `<book>`-Quelle den Empfänger als `<contributor>`, sonst steht er in der Korrespondenz-Faksimile-Galerie unter „Ohne Korrespondenzpartner“ und fehlt beim Empfänger ([collections](knowledge/collections.md#rendering-contract-correspondence-facsimile-gallery)).
 - Kennungen von SZDPER, SZDORG und SZDSTA sind Teil der RDF-URIs. Sie werden nie umnummeriert und nie neu vergeben, auch nach dem Entfernen oder Zusammenführen eines Eintrags nicht. Ein neuer Eintrag erhält die nächste freie Nummer.
 - Datenänderungen laufen als Skript mit Trockenlauf, einem schreibenden Lauf und, wo vorgesehen, `--verify`. Sie lesen und schreiben über `scripts/_szd_io.py` und protokollieren jede Änderung im CSV-Log neben dem Skript. `_szd_io.py` bleibt in `scripts/`, weil die Skripte es über seinen Pfad laden.
 - Werte werden nie geraten. GND, Wikidata, Datum und Ort kommen aus der Quelle, einem Normdatensatz oder einem belegten Befund. Ein mehrdeutiger Fall bleibt unverändert und kommt in den Plan.
+- `data/Klawiter/` ist eine Lieferung aus klawiter-rescue und wird hier nicht bearbeitet. Korrekturen gehören dorthin.
 - Archivinterne Prüfnotizen, Prüflisten und Operator-Berichte des Checkups liegen unter `Documents/PROJECTS/szd/checkup-2026-09/` außerhalb des Repositories und werden nie committet. Im Repository steht nur das dauerhafte Ergebnis.
 
 ## Prüfen
@@ -63,7 +64,7 @@ Arbeitsregeln für Agenten im Datenrepository von Stefan Zweig Digital. Beschrei
 
 - Branch `master`. Vor größerer Arbeit wird `origin` abgeholt und abgeglichen.
 - Gestaget werden nur konkrete Pfade, nie `git add -A`, weil parallele Instanzen im selben Working Tree arbeiten.
-- Commits entstehen nach jeder abgeschlossenen, geprüften Einheit. Gepusht wird nur auf ausdrückliches Go des Operators.
+- Commits entstehen in diesem Repository nach jeder abgeschlossenen, geprüften Einheit, in gams-www nur auf ausdrücklichen Auftrag des Operators. Gepusht wird nur auf ausdrückliches Go des Operators.
 - Der Staging-Ingest läuft über ein Paket von `scripts/staging_package/build_staging_package.py --out <Ordner außerhalb des Repositories>`. Der Operator spielt es mit Cirilo in der Ordnerreihenfolge ein, Indizes vor Beständen vor Konvoluten.
 - Die Verweise `STYLESHEET` und `TORDF` zeigen auf den gamsdev-Spiegel und enden unmittelbar mit `.xsl`. Ein Zeichen danach macht den Verweis unbrauchbar.
 - Cirilo-Einstellungen setzt der Operator. Agenten lesen Datenströme nur über die Datenstrom-URLs von Staging und Produktion, nacheinander und mit Pause.
