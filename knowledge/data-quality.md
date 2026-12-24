@@ -42,6 +42,22 @@ Since then the collections carry machine-readable dates almost throughout. The r
 
 A correspondence partner can have several signatures, for instance a bundle and single letters, and therefore several index entries. Undated pieces (`n. d.`) can be dated only by archival research. Some TEI signatures have no counterpart in the archive catalogue and need either a new catalogue entry or a mark as uncatalogued.
 
+### Import errors in the Konvolut records
+
+The comparison of all GND numbers and the reading of facsimiles on 2026-12-24 showed errors that recur by pattern, because they come from the import. They are corrected in the repository as far as the sources decide ([gnd_2026_12_24](../scripts/gnd_2026_12_24/README.md)). A new import can bring them back, and the table says how they are recognised.
+
+| Error | Recognised by | Decided by | Covered by `check_data.py` |
+|---|---|---|---|
+| Zweig set as sender and the name of the Konvolut as recipient | title and `correspAction` contradict each other | the facsimile | no |
+| forename and surname exchanged | the name read backwards has an index entry | index entry, facsimile | no |
+| a firm split into forename and surname | the parts form the name of a firm | facsimile, GND record | no |
+| the number of someone else, often of Zweig or of the Konvolut's namesake | the name of the GND record differs from the name in the TEI | GND record | no, the check reads only the form of the number |
+| a number the DNB has merged | the record redirects | GND record | no |
+| several numbers in one reference | separators in `@ref` | the person named | yes |
+| two-digit year in the wrong century | a letter dated after 1950 | display text of the date | yes, as a warning |
+
+The facsimile is the strongest evidence, since titles were partly generated from the same faulty fields. A record without facsimile was corrected after a record of the same signature that has one. The person who signed can differ from the person the catalogue names, and an unsigned letter stays open. The readings are those of an agent, checked by a second one in part, and the archive has not confirmed them.
+
 ### Century error in two-digit years
 
 For the picture postcards of the signature group `SZ-SAM/AK` in the konvolut objects, an earlier import expanded the two-digit year of the source (`20. 2. 21`) into the 2000s and set `when="2021-02-20"` instead of `1921-02-20`. The display text of the `date` element and, where present, the date in the former title carry the right value. Where the title proved the year, `@when` has been corrected from it ([scripts/korrespondenz_titel/](../scripts/korrespondenz_titel/README.md)). On 2026-10-13 the values from 2027 on were corrected from their display text ([scripts/audit_2026_10_13_teil2/](../scripts/audit_2026_10_13_teil2/README.md)). The remaining values were corrected on 2026-12-24 from the two-digit year of the display text ([scripts/gnd_2026_12_24/](../scripts/gnd_2026_12_24/README.md)). A `@when` after 1942 on a piece with Zweig as sender or recipient is impossible and serves as the search criterion, while the family correspondence of the konvolute reaches beyond 1942. Since that correction no letter in the repository is dated after 1950.

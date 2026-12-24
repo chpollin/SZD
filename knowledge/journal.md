@@ -24,6 +24,14 @@ The entries come in two forms, kept in one chronological order since the merge o
 - Entries of the presentation layer, written in gams-www until 2026-10-28, follow the Promptotyping convention. Their heading carries the entry type, `integriert` for integrated knowledge, `verworfen` for a rejected point, `korrigiert` for a correction and `verdichtet` for a compaction of this journal, and their body names source, target and result. The Git history of gams-www keeps every earlier wording of these entries and of the presentation-layer knowledge up to the merge.
 - Entries of the data repository are work-diary entries, one per substantive session, whose heading carries the date after a comma and whose body is labelled Changed, Decided, Checked, Found, Integrated and Open. The entries up to the organisation places of 2026-09-24 were written in German and translated on 2026-09-24, and Git keeps their wording.
 
+## 2026-12-24 verdichtet findings of the data corrections as rules for later imports
+
+- Source: operator commission to distil, the script READMEs and journal entries of 2026-12-23 and 24, and a count over all `correspDesc` before (`93b38780`) and after the corrections.
+- Purpose: a later import or correction of letters starts from what these corrections showed.
+- Target: [collections](collections.md#sender-and-recipient-of-a-letter), [data-model](data-model.md#authority-references), [data-quality](data-quality.md#import-errors-in-the-konvolut-records), [specification](specification.md#persons-and-organisations-on-the-pages), [plan](plan.md#konvolute). No document was added, because each finding had a responsible one.
+- Corrected: collections stated that `correspDesc/@type` follows the sender. In the Konvolut files it does not, before the corrections as well as after them. The data were not changed.
+- Open: the values of `@type`, the visibility of uncertain identifications and two further checks, all in the plan. The requirements in the specification are proposals until the operator adopts them.
+
 ## 2026-12-24 korrigiert plan and timeline documents after the data corrections of the day
 
 - Source: operator commission to curate, the documents compared with `data/`, the check scripts, a run of the lane generator and the local gams-www.

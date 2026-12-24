@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2025-10-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Data Model
@@ -56,6 +56,10 @@ User-facing content is encoded in German and English with `xml:lang`, either as 
 - `idno[@type="wikidata"]` in the person index carries the Wikidata entity (`http://www.wikidata.org/entity/<Q-id>`).
 
 References from the holdings to the indices take the forms `ref="#SZDPER.<n>"`, the GND of the index entry, or for bodies without GND `https://gams.uni-graz.at/o:szd.organisation#SZDORG.<n>` and `https://gams.uni-graz.at/o:szd.standorte#SZDSTA.<n>`. How the RDF transformation resolves them is described per index in [collections.md](collections.md).
+
+A person or body is named by the GND of its index entry. A person whose entry has no number is named by `#SZDPER.<n>`. A reference names one entry, and the bearer of a name without an index entry needs the entry first, because page and RDF resolve only what the index holds.
+
+A matching name does not identify a person, as the corrections of 2026-12-24 showed with namesakes in both the GND and the index. The numbers entered then rest on the name together with a second indication, such as life dates that allow the letter, profession, place or the index entry other records of the correspondence use. Where only name and period agree, the identification is listed as uncertain in the [plan](plan.md#person-index). Where nothing decides, the entry stays without a number. The DNB also holds undifferentiated name records, which stand for no single person and are not entered.
 
 The spelling of the GND prefix is not uniform across the files. Headers carry `d-nb.info/gnd/…` without scheme, the holdings `http://d-nb.info/gnd/…`, and some values `https://`. A comparison of GND values therefore normalises scheme and trailing slash, or it matches character for character and inherits this variation.
 

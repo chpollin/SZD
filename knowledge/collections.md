@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2025-10-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Collections
@@ -124,9 +124,23 @@ A letter in a konvolut object:
 </biblFull>
 ```
 
-`correspDesc/@type` is `fromZweig` when Zweig is the sender and `toZweig` otherwise. It drives the sender display in the konvolut and the index renderer. The gallery links of the presentation layer use the curated `idno[@type="konvolut"]` values of the index. A partner heading receives a link only when its normalised person or organisation name identifies one unambiguous PID, and name-derived slugs remain local gallery anchors.
+In the correspondence index `correspDesc/@type` separates the two directions of a bundle, `fromZweig` for letters by Zweig and `toZweig` for letters to him. In the Konvolut files the attribute does not follow the sender. Many letters by Zweig and letters between third parties carry `toZweig`, and a few records carry no `@type`. Whoever needs the direction of a letter reads the names in `correspAction`. The page names the sender from `correspAction` where the attribute has either value, also the wrong one. Where the attribute is missing it prints the sender as "unbekannt", although the record names one (rendered locally on 2026-12-24 for `weisflog`, `david-h.`, `somlo-bela` and `dykhoffz`). The correction is open in the [plan](plan.md#konvolute). The gallery links of the presentation layer use the curated `idno[@type="konvolut"]` values of the index. A partner heading receives a link only when its normalised person or organisation name identifies one unambiguous PID, and name-derived slugs remain local gallery anchors.
 
 The SZ-AAL/B correspondence was catalogued in June 2026 as person konvolute generated from per-letter CSVs joined to the live facsimile PIDs. The derived timeline keeps both catalogue levels, see [lebenskalender-lanes.md](lebenskalender-lanes.md#duplicates-and-coverage-of-the-correspondence).
+
+### Sender and recipient of a letter
+
+The Konvolut files have followed these forms since the corrections of 2026-12-24 ([gnd_2026_12_24](../scripts/gnd_2026_12_24/README.md)).
+
+| Case | Encoding |
+|---|---|
+| one person | one `persName` with `surname`, `forename` and `@ref` in the `correspAction` |
+| two persons in one role | two `correspAction` elements of the same `@type`, because pages and RDF read one `persName` per element |
+| a firm or authority | `orgName` with `@ref`, without a person name made from parts of the firm's name |
+| a person writing for a firm | `persName` and `orgName` in the same `correspAction` |
+| a person not identified | `persName` with "Unbekannt/Unidentified" or "Unidentified" and without `@ref` |
+
+The name of the Konvolut says whose correspondence the file collects. It does not say who sent a letter, because a Konvolut also holds letters by Zweig and letters between third parties.
 
 ### Entry title and date convention (konvolut objects)
 

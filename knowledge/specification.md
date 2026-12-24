@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2026-10-09
-updated: 2026-12-23
+updated: 2026-12-24
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [project, architecture, rendering-architecture, governance, plan, journal]
@@ -82,6 +82,15 @@ These principles of the frontend overhaul of September 2026 apply to every chang
 ### Indexes and sorting
 
 - Index letter groups and order follow German library filing (DIN 5007-1). Letters with diacritics file under their base letter, ß as ss, Æ and Œ as AE and OE (operator decision of 2026-09-28).
+
+### Persons and organisations on the pages
+
+These requirements were derived from the corrections of December 2026 (proposal, agent, 2026-12-24). They are met by the state described under [Pending frontend release](plan.md#pending-frontend-release), and the operator decides on them with its release.
+
+- A reader sees every person the data name. A person without exactly one index entry appears as plain text without a link. Acceptance: a library entry whose editor has no index entry shows the name, and no link leads to an empty search.
+- An organisation that wrote or received a letter appears in the correspondence index as a person does. Acceptance: a firm that only received letters has a heading of its own.
+- An entry stored in the data basket names sender, recipient, repository and shelfmark as its page does, whichever page it was stored from. Acceptance: the same piece stored from the search and from its catalogue page shows the same repository.
+- Identifications that rest on name and period only are not marked on the pages. Whether readers should see this uncertainty is open in the [plan](plan.md#presentation-questions).
 
 ### Theme pages and search
 
