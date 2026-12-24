@@ -44,11 +44,12 @@ A correspondence partner can have several signatures, for instance a bundle and 
 
 ### Import errors in the Konvolut records
 
-The comparison of all GND numbers and the reading of facsimiles on 2026-12-24 showed errors that recur by pattern, because they come from the import. They are corrected in the repository as far as the sources decide ([gnd_2026_12_24](../scripts/gnd_2026_12_24/README.md)). A new import can bring them back, and the table says how they are recognised.
+The comparison of all GND numbers and the reading of facsimiles on 2026-12-24 showed errors that recur by pattern, because they come from the import. They are corrected in the repository as far as the sources decide ([gnd_2026_12_24](../scripts/gnd_2026_12_24/README.md), [richtung_2026_12_24](../scripts/richtung_2026_12_24/README.md)). A new import can bring them back, and the table says how they are recognised.
 
 | Error | Recognised by | Decided by | Covered by `check_data.py` |
 |---|---|---|---|
 | Zweig set as sender and the name of the Konvolut as recipient | title and `correspAction` contradict each other | the facsimile | no |
+| `toZweig` on a letter by Zweig, or no direction | `correspDesc/@type` contradicts the names in `correspAction` | the names, by `set_direction.py --verify` | no |
 | forename and surname exchanged | the name read backwards has an index entry | index entry, facsimile | no |
 | a firm split into forename and surname | the parts form the name of a firm | facsimile, GND record | no |
 | the number of someone else, often of Zweig or of the Konvolut's namesake | the name of the GND record differs from the name in the TEI | GND record | no, the check reads only the form of the number |

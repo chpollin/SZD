@@ -10,7 +10,7 @@ status: complete
 language: en
 version: 1.1
 created: 2025-10-23
-updated: 2026-12-23
+updated: 2026-12-24
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [project, specification, architecture, governance, plan, journal, handoff]
@@ -83,6 +83,7 @@ Every script folder has a README with procedure, options and log format, except 
 | [audit_2026_10_13_teil2/](../scripts/audit_2026_10_13_teil2/README.md) | Second batch of live-audit findings: theme page links, locale and typos, two catalogue values, the about page and Konvolut dates with a wrong century |
 | [register_2026_12_23/](../scripts/register_2026_12_23/README.md) | Person index entries, GND numbers and record corrections confirmed by the operator on 2026-12-23, read at the DNB |
 | [gnd_2026_12_24/](../scripts/gnd_2026_12_24/README.md) | Comparison of every GND number with the GND, wrong and redirected numbers, person references without number, senders and recipients confused, swapped names, firms recorded as persons, and new index entries |
+| [richtung_2026_12_24/](../scripts/richtung_2026_12_24/README.md) | Direction of the letters in `correspDesc/@type`, set from sender and recipient, with the list of the open cases |
 | [korrespondenz_titel/](../scripts/korrespondenz_titel/README.md) | Entry titles of the Konvolut files after the title and date convention |
 | [essay_klassifikation/](../scripts/essay_klassifikation/README.md) | Grouping keys of the Aufsatzablage and survey of the grouped lists |
 | [lebenskalender_lanes/](../scripts/lebenskalender_lanes/README.md) | Timeline lanes of the Lebenskalender from the TEI sources |

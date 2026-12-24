@@ -24,6 +24,14 @@ The entries come in two forms, kept in one chronological order since the merge o
 - Entries of the presentation layer, written in gams-www until 2026-10-28, follow the Promptotyping convention. Their heading carries the entry type, `integriert` for integrated knowledge, `verworfen` for a rejected point, `korrigiert` for a correction and `verdichtet` for a compaction of this journal, and their body names source, target and result. The Git history of gams-www keeps every earlier wording of these entries and of the presentation-layer knowledge up to the merge.
 - Entries of the data repository are work-diary entries, one per substantive session, whose heading carries the date after a comma and whose body is labelled Changed, Decided, Checked, Found, Integrated and Open. The entries up to the organisation places of 2026-09-24 were written in German and translated on 2026-09-24, and Git keeps their wording.
 
+## 2026-12-24 korrigiert direction of the letters by and to Zweig
+
+- Source: operator approval of 2026-12-24 to correct the clear cases only, relayed by the coordinating session.
+- Target: `correspDesc/@type` in the Konvolute, [richtung_2026_12_24](../scripts/richtung_2026_12_24/README.md), [collections](collections.md#two-level-architecture), [data-quality](data-quality.md#import-errors-in-the-konvolut-records), [plan](plan.md#konvolute).
+- Rejected: `toZweig` as value for letters between third parties, proposed earlier the same day, because it states something false.
+- Evidence: a comparison with the state before shows that only the start tags of `correspDesc` changed. `set_direction.py --verify` reports the contradictions on the old state and none on the new one, `check_data.py` passes. All changed Konvolute were rendered locally before and after. Four pages now name senders they printed as "unbekannt", the others are unchanged. `SZDKOR.meyer-richard.1` was taken out again, because its page became worse.
+- Open: the records listed in `open_cases.csv`.
+
 ## 2026-12-24 korrigiert estate ontology to OWL 2 DL (`nachlass:` 0.3.0, `szdo:` 2.1.0) and upgraded validation
 
 - Source: three-subagent ontology and RDF audit (estate ontology, live GAMS `szd-TORDF.xsl`, and `klawiter-rescue` vocabularies), operator go to execute Step 1 (sanitising the estate ontology core), and an independent read-only Semantic Web review.
