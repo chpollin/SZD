@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2026-10-09
-updated: 2026-12-24
+updated: 2026-12-25
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [project, architecture, rendering-architecture, governance, plan, journal]
@@ -17,7 +17,7 @@ related: [project, architecture, rendering-architecture, governance, plan, journ
 
 # Specification
 
-What the presentation layer of Stefan Zweig Digital has to do, under which constraints, and which standing decisions govern it. Stylesheets, scripts, styles and assets named in code formatting without a link lie in gams-www (https://zimlab.uni-graz.at/gams/projects/szd/gams-www). A decision keeps its date where the date is the ground of the rule. Its provenance is recorded in the [journal](journal.md), open decisions stand in the [plan](plan.md#operator-questions).
+What the presentation layer of Stefan Zweig Digital has to do, under which constraints, and which standing decisions govern it. Stylesheets, scripts, styles and assets named in code formatting without a link lie in gams-www (https://zimlab.uni-graz.at/gams/projects/szd/gams-www). A decision keeps its date where the date is the ground of the rule. Its provenance is recorded in the [journal](journal.md), open decisions stand in the [plan](plan.md#operator-questions). The scholarly needs the site answers stand under [Epics and user stories](#epics-and-user-stories). Their statement on what the site does today is checked again with every release of gams-www.
 
 ## Functional scope
 
@@ -35,6 +35,236 @@ The site offers, in German and English:
 - start page, About, Imprint and the news page "Aktuelles" from the datastreams of `context:szd`
 
 Where each of these is rendered is listed in [rendering-architecture](rendering-architecture.md#page-types).
+
+## Epics and user stories
+
+The stories were written by an agent on 2026-12-25 from the aim and the collections of the project ([project](project.md#aim)), the competency questions of the [ontology](ontology.md#10-competency-questions), the feedback of the archive staff and the known defects of the data. No researcher has confirmed a wording. No occasion for their adoption is documented, unless a story names one.
+
+"Today" describes gams-www at the local `develop` (`041254c`) on 2026-12-25, established by reading stylesheets, scripts and the documents of this knowledge base. No page was opened in production and no test was run for it. Where the [pending frontend release](plan.md#pending-frontend-release) changes the answer, the story says so on the word of the plan.
+
+The kinds of researcher follow from the holdings and from the audience named in the About text, which addresses people interested in literature and its scholarship ([context fixture](../local-test-build/fixtures/)). No document of this repository records a named research project that uses the site.
+
+Researcher on Zweig's works. This scholar follows how a text came about and compares manuscripts, typescripts, notebooks and proofs that exile and dispersal have spread over several institutions. Evidence: [the estate](project.md#the-estate-of-stefan-zweig), competency questions 2, 4, 5 and 8.
+
+Researcher on correspondence and biography. This scholar reconstructs relationships and phases of life from letters, diaries and personal documents. Evidence: [correspondence](collections.md#correspondence-szdkor), competency questions 10 to 12.
+
+Researcher on Zweig as reader and collector. This scholar works on the reconstructed library and the autograph collection and asks where a piece came from and where it went. Evidence: [collections](project.md#2-collections), competency question 3.
+
+### What survives of a work
+
+The question is which witnesses of a work exist and what they show of its genesis. The site describes the witnesses and shows their images. The text of the witnesses belongs to the digital edition.
+
+#### US-01 The witnesses of one work
+
+*As a researcher on Zweig's works, I want to see all recorded manuscripts, typescripts, notebooks and proofs of one work across the holding institutions, so that I know which material a study of its genesis has to consider.*
+
+Acceptance criterion: starting from the work index, the researcher finds every catalogue entry linked to the work, each with kind of material, holding institution and shelfmark.
+
+Status: proposal (agent), 2026-12-25. Occasion open.
+
+Today: met for witnesses linked to the work index. Each entry of the index leads to the work search (`szd-Index.xsl`, template `WorkSearch` in `szd-Templates.xsl`). A witness without this link is not found that way.
+
+Derivation:
+- [Functional scope](#functional-scope), work index and content search
+- Competency questions 2 and 5
+
+#### US-02 A witness in the image
+
+*As a researcher on Zweig's works, I want to examine a witness page by page in the image and learn when no image exists, so that I can check the description and know when I have to travel to the archive.*
+
+Acceptance criterion: for any witness the researcher either opens its images or reads on its entry that none are available.
+
+Status: proposal (agent), 2026-12-25. Occasion open.
+
+Today: partly. An entry with facsimile leads to the viewer (`szd-Werke.xsl`, `szd-Templates.xsl`). An entry without one shows no symbol and says nothing about the reason.
+
+Derivation:
+- [Functional scope](#functional-scope), facsimile galleries
+
+#### US-03 The order of the witnesses in time
+
+*As a researcher on Zweig's works, I want to see the witnesses of a work in the order in which they came about, so that I can place revisions and phases of work.*
+
+Acceptance criterion: for a work with several witnesses the researcher sees them in order of their dates, and undated ones are named as undated.
+
+Status: proposal (agent), 2026-12-25. Occasion open.
+
+Today: partly. The works can be arranged by year, but most of them have no date of origin in the data ([dates](data-quality.md#dates)). The search result of a work is not ordered by date (`szd-Suche.xsl`).
+
+Derivation:
+- [Visible design](#visible-design-2026-09-11-with-later-changes), switch between category and year
+- Competency question 8
+
+### Who wrote to whom
+
+The question is with whom Zweig exchanged letters, when and about what the archive holds. Direction, partner and date of a letter come from a catalogue with known import errors ([data-quality](data-quality.md#import-errors-in-the-konvolut-records)).
+
+#### US-04 The exchange with one partner
+
+*As a researcher on correspondence, I want to read the surviving letters between Zweig and one partner in the order of their dates and in both directions, so that I can follow the relationship and see its gaps.*
+
+Acceptance criterion: for one partner the researcher finds all catalogued pieces on one page in sequence, each with direction, date and shelfmark, and no piece twice.
+
+Status: proposal (agent), 2026-12-25. Occasion open.
+
+Today: partly. The page of a Personen-Konvolut sorts the pieces by date and puts undated ones last (`szd-Konvolut.xsl`). Some partners have two objects with the same letters, and some Konvolute are linked from no index entry ([unlinked and duplicate Konvolute](data-quality.md#unlinked-and-duplicate-konvolute)).
+
+Derivation:
+- [Functional scope](#functional-scope), one page per Personen-Konvolut
+- Competency question 11
+
+#### US-05 Letters found through the person
+
+*As a researcher on correspondence, I want to find the letters of a person without knowing how the archive has bundled them, so that the history of the holding does not decide what I find.*
+
+Acceptance criterion: a researcher who knows only the name reaches all letters by and to that person, whatever shelfmarks they have.
+
+Status: requested in substance by the archive staff in June 2026, who said that the holding prefix of a shelfmark is no ordering category for users ([Grouping and Konvolute](#grouping-and-konvolute)). Wording proposal (agent), 2026-12-25, occasion open.
+
+Today: partly. The gallery has a view by person (`szd-Facsimiles.xsl`), and the person search gathers letters from all Konvolute. A piece without a linked partner stands under "Without correspondent" or is missing from the search.
+
+Derivation:
+- [Grouping and Konvolute](#grouping-and-konvolute)
+- [Persons and organisations on the pages](#persons-and-organisations-on-the-pages), organisations as correspondents
+
+#### US-06 Letters between others
+
+*As a researcher on correspondence, I want to recognise whether a letter is by Zweig, to him or between other people, so that I do not attribute to him what a publisher or a relative wrote.*
+
+Acceptance criterion: on five letters of different direction the researcher names sender and recipient from the page alone, and each agrees with the image.
+
+Status: proposal (agent), 2026-12-25. Occasion: the operator's decision with the [pending frontend release](plan.md#pending-frontend-release).
+
+Today: partly. The stylesheets of `develop` distinguish letters by Zweig and to him (`szd-Korrespondenzen.xsl`). Letters between third parties are not recognisable as such, because their value is neither in the data nor known to the stylesheets, and some records without a direction show "unbekannt" as sender ([plan](plan.md#konvolute)). According to the plan the branch `frontend-final` shows all three cases once the data are ingested.
+
+Derivation:
+- Requirements on sender and direction in [Persons and organisations on the pages](#persons-and-organisations-on-the-pages)
+
+### What Zweig read and collected
+
+The question is where the books and autographs came from and what their marks say about reading, ownership and loss. Both holdings are catalogued almost entirely without images, so the description has to answer it.
+
+#### US-07 Books with the same mark
+
+*As a researcher on Zweig as reader and collector, I want to find all books of his library with the same provenance feature, so that I can reconstruct groups of books and the way they went.*
+
+Acceptance criterion: from one book with a stamp, a bookplate or a dedication the researcher learns what the feature means and reaches the other books that have it.
+
+Status: proposal (agent), 2026-12-25. Occasion open.
+
+Today: met. The feature on the entry leads to its definition in the glossary (`szd-Templates.xsl`), and the glossary leads to the category search (`szd-Glossar.xsl`).
+
+Derivation:
+- [Functional scope](#functional-scope), glossary and search for its categories
+- Competency question 3
+
+#### US-08 The way of an autograph
+
+*As a researcher on Zweig as reader and collector, I want to read when Zweig acquired an autograph, from whom, and where it is held today, so that I can describe how the collection grew and was dispersed.*
+
+Acceptance criterion: for one autograph the researcher reads acquisition, provenance and present location or learns that nothing is recorded, and can view the acquisitions of one year together.
+
+Status: proposal (agent), 2026-12-25. Occasion open.
+
+Today: partly. The entry prints what is recorded, and the autographs can be arranged by year of acquisition (`MetadataProvenance` and `MetadataAcquisition` in `szd-Templates.xsl`, `szd-Autographen.xsl`). An entry without a record of provenance leaves the line out, and the search does not know the provenance of autographs ([open findings](rdf-mapping.md#open-findings)).
+
+Derivation:
+- [Visible design](#visible-design-2026-09-11-with-later-changes), year view of the autographs
+- Competency question 3
+
+### Life and estate together
+
+The question is how letters, documents, readings and works belong to one life. The holdings are described separately, and only persons, works and dates connect them.
+
+#### US-09 One person in all holdings
+
+*As a researcher on biography, I want to find a person in every holding, as correspondent, author, dedicator or subject, so that I can judge the relationship from more than the letters.*
+
+Acceptance criterion: from one entry of the person index the researcher reaches all linked mentions in works, letters, library, autographs and personal documents, and a form of the name used at the time also leads to the person.
+
+Status: proposal (agent), 2026-12-25. Occasion open.
+
+Today: partly. The person search covers all holdings (`szd-Index.xsl`, `szd-Suche.xsl`). Persons without a link in the data are missing ([person index](plan.md#person-index)), and name variants do not reach the full text of the holdings ([open findings](rdf-mapping.md#open-findings)).
+
+Derivation:
+- [Functional scope](#functional-scope), search for persons and organisations
+- [Theme pages and search](#theme-pages-and-search)
+
+#### US-10 Sources beside the events of a life
+
+*As a researcher on biography, I want to see which letters, documents and acquisitions date from the time of an event in Zweig's life, so that I can check the event against sources and find material for a period.*
+
+Acceptance criterion: for one year the researcher sees the events of the Lebenskalender together with the dated pieces of the estate and opens a piece from there.
+
+Status: proposal (agent), 2026-12-25. Occasion: the partner review of the timeline ([delivery state](lebenskalender-lanes.md#delivery-state)).
+
+Today: not met on the site. The view exists in the code and is switched off (`timelineView` in `szd-static.xsl`). The public Lebenskalender shows the events as biography.
+
+Derivation:
+- [Lebenskalender](#lebenskalender)
+- Competency questions 10 and 12
+
+### What can be relied on and cited
+
+The question is how certain a statement of the catalogue is and how it enters scholarly work.
+
+#### US-11 A lasting reference to one piece
+
+*As a researcher who publishes on Zweig, I want to cite one piece with its holding institution, shelfmark and a lasting address, so that readers reach the same piece.*
+
+Acceptance criterion: the suggested citation of an entry names author, title, institution and shelfmark, and its address opens the page at this entry.
+
+Status: proposal (agent), 2026-12-25. Occasion open.
+
+Today: met for catalogue entries (template `getFooter` in `szd-Templates.xsl`). Pairs of objects for one partner still have two addresses for the same letter, see US-04.
+
+Derivation:
+- [Constraints](#constraints), permalinks on the public domain
+- [Functional scope](#functional-scope), permalink and citation per entry
+
+#### US-12 Certain and inferred statements
+
+*As a researcher who publishes on Zweig, I want to see which date, place or person the catalogue has inferred, so that I do not present a conjecture as a finding.*
+
+Acceptance criterion: on an entry with an inferred date and on one with an uncertain person the researcher names, from the page alone, which statement is inferred.
+
+Status: proposal (agent), 2026-12-25. Occasion: the open question in [presentation questions](plan.md#presentation-questions).
+
+Today: partly. The pages of the Konvolute mark assigned dates and deduced places (`FillbiblFull_SZDKOR-Konvolut` in `szd-Templates.xsl`). Identifications that rest on name and period only look like every other person.
+
+Derivation:
+- [Persons and organisations on the pages](#persons-and-organisations-on-the-pages), uncertain identifications
+- Competency question 17
+
+#### US-13 A selection for one's own work
+
+*As a researcher preparing a visit to an archive or a study, I want to gather pieces from several holdings and take the list along with institution and shelfmark, so that I can order the originals and continue in my own tools.*
+
+Acceptance criterion: the researcher gathers one piece each from works, letters and library and opens a table in which every row names title, institution, shelfmark and address.
+
+Status: proposal (agent), 2026-12-25. Occasion open.
+
+Today: partly. The data basket exports a table with these columns (`js/databasket.js`). According to the plan some fields are completed only by the pending frontend release, and the table holds no date.
+
+Derivation:
+- [Functional scope](#functional-scope), data basket with export
+- Requirement on the data basket in [Persons and organisations on the pages](#persons-and-organisations-on-the-pages)
+
+### Stories that stand elsewhere
+
+The following needs belong to neighbouring projects and are not repeated here. Each is named by repository, file and identifier.
+
+| Need | Place |
+|---|---|
+| read transcription and image side by side, distinguish layers of correction, recognise uncertain passages and the state of review | `szd-digital-edition`, `knowledge/specification.md`, 1.1 to 1.4 |
+| search the text of the transcriptions and follow persons, places and organisations into it | `szd-digital-edition`, `knowledge/specification.md`, 2.2 and 2.3 |
+| reach the archival description on this site from the edition | `szd-digital-edition`, `knowledge/specification.md`, 2.4 |
+| proofread and release a transcription | `szd-htr-ocr-pipeline`, `knowledge/specification.md`, "Transkription gegenlesen und freigeben" (no identifier) |
+| find translations, cite an edition, follow the reception | `klawiter-rescue`, `knowledge/specification.md`, T1, T2 and T11 |
+| reach the printed editions of a work from the work index | `klawiter-rescue`, `knowledge/specification.md`, T16 |
+| find contributions in the Klawiter bibliography under the name of their author | `klawiter-rescue`, `knowledge/specification.md`, R18, and the proposal under [Estate ontology](#estate-ontology-and-live-rdf-projection-distilled-2026-12-24) |
+
+The other proposals under [Estate ontology](#estate-ontology-and-live-rdf-projection-distilled-2026-12-24) concern maintenance, reuse of the ontology and its documentation site. They stay in their section, because no research question on the estate depends on them directly.
 
 ## Constraints
 

@@ -9,7 +9,7 @@ method:
 status: active
 language: en
 created: 2026-09-18
-updated: 2026-12-24
+updated: 2026-12-25
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [plan, handoff, specification]
@@ -23,6 +23,13 @@ The entries come in two forms, kept in one chronological order since the merge o
 
 - Entries of the presentation layer, written in gams-www until 2026-10-28, follow the Promptotyping convention. Their heading carries the entry type, `integriert` for integrated knowledge, `verworfen` for a rejected point, `korrigiert` for a correction and `verdichtet` for a compaction of this journal, and their body names source, target and result. The Git history of gams-www keeps every earlier wording of these entries and of the presentation-layer knowledge up to the merge.
 - Entries of the data repository are work-diary entries, one per substantive session, whose heading carries the date after a comma and whose body is labelled Changed, Decided, Checked, Found, Integrated and Open. The entries up to the organisation places of 2026-09-24 were written in German and translated on 2026-09-24, and Git keeps their wording.
+
+## 2026-12-25 integriert epics and user stories of the site
+
+- Source: operator instruction of 2026-12-25 that the specification of every project holds epics and user stories in the sense of Scholar-Centred Design. The content comes from the aim and collections of the project, the competency questions of the ontology, the feedback of the archive staff and the known data defects. The specifications of `szd-digital-edition`, `szd-htr-ocr-pipeline` and `klawiter-rescue` were read, and needs already described there are linked.
+- Target: [specification](specification.md#epics-and-user-stories), existing requirements unchanged.
+- Result: three kinds of researcher, five research questions and their stories, each with an acceptance criterion and a statement on what the site does today. Not met are sources beside the events of a life (US-10), whose view is switched off. Letters between third parties (US-06) wait for the pending frontend release.
+- Open: every wording is an agent's proposal, no researcher has confirmed one. The statements on the present state rest on reading gams-www at the local `develop` (`041254c`), no page was opened and no test was run.
 
 ## 2026-12-24 integriert session handoff for estate ontology, Klawiter delivery and curation (`handoff`)
 
