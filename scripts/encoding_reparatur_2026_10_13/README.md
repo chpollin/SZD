@@ -35,3 +35,9 @@ The check fails when a file in scope is not well-formed, a repairable cluster re
 - `data/Issue/` and `data/Correspondence/SZDKOR.xml` are scanned and reported, never written.
 - Reading and writing go through [`_szd_io.py`](../_szd_io.py), so line terminators, the XML declaration and all text outside the repaired runs stay byte for byte.
 - The run of 2026-10-13 repaired `freud-sigmund`, `unidentified` and `rascher-und-cie`. The repair of the Rascher file touches only its header text; the question of its content and PID stays in the [plan](../../knowledge/plan.md#konvolute).
+
+## Tests
+
+```
+python -m pytest -q scripts/encoding_reparatur_2026_10_13/test_fix_double_encoding.py
+```

@@ -1,12 +1,12 @@
 {
   "layers": {
-    "archival": {"label": "Archivschicht", "color": "#1a6b47"},
-    "digital": {"label": "Digitale Objekte", "color": "#2c7da0"},
-    "work": {"label": "Werkschicht", "color": "#2c5aa0"},
-    "agent": {"label": "Akteure", "color": "#e67e22"},
-    "biography": {"label": "Biographie & Ereignisse", "color": "#8b5e3c"},
-    "place": {"label": "Orte", "color": "#6a5acd"},
-    "provenance": {"label": "Provenienz", "color": "#9b3a4e"}
+    "archival": {"label": "Archivschicht", "label_en": "Archival layer", "color": "#1a6b47"},
+    "digital": {"label": "Digitale Objekte", "label_en": "Digital objects", "color": "#2c7da0"},
+    "work": {"label": "Werkschicht", "label_en": "Work layer", "color": "#2c5aa0"},
+    "agent": {"label": "Akteure", "label_en": "Agents", "color": "#e67e22"},
+    "biography": {"label": "Biographie & Ereignisse", "label_en": "Biography & events", "color": "#8b5e3c"},
+    "place": {"label": "Orte", "label_en": "Places", "color": "#6a5acd"},
+    "provenance": {"label": "Provenienz", "label_en": "Provenance", "color": "#9b3a4e"}
   },
   "classToLayer": {
     "Estate": "archival",
@@ -47,13 +47,13 @@
     "DramaticWork": "work",
     "PoeticWork": "work",
     "CollectedWork": "work",
-    "TranslationWork": "work",
     "ForewordAfterword": "work",
     "SecondaryLiterature": "work",
     "Agent": "agent",
     "Person": "agent",
     "Organisation": "agent",
     "Event": "biography",
+    "Location": "agent",
     "BiographicalEvent": "biography",
     "Birth": "biography",
     "Death": "biography",
@@ -65,8 +65,6 @@
     "ScholarlyEvent": "biography",
     "Place": "place",
     "GeographicalPlace": "place",
-    "Location": "place",
-    "PlaceOfOrigin": "place",
     "ProvenanceEvent": "provenance",
     "ProvenanceFeatureInstance": "provenance"
   },

@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2026-09-20
-updated: 2026-12-24
+updated: 2026-12-27
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [architecture, deployment-architecture, rdf-mapping, specification]
@@ -84,7 +84,8 @@ Outside `local-test-build/`, the data repository runs four separate checks from 
 
 - `python scripts/check_data.py` — read-only TEI check over all holdings (well-formedness, encoding, dangling references, GND form, dates, Konvolut PIDs; does not yet check trailing whitespace in `xml:id` values or `correspDesc/@type` direction, which `set_direction.py --verify` checks).
 - `python -m pytest -q scripts` — unit tests for shared helpers (`_szd_io.py`), data checks and timeline lanes, and for the rules of `set_direction.py`.
-- `python ontology/validate.py` — 7-stage validation of `nachlass-ontology.ttl`, `szd-ontology.ttl`, `szd-shapes.ttl` and `sample-instances.ttl` (syntax, alignment, SHACL, strict OWL 2 DL profile + `owlrl` OWL 2 RL ABox closure over sample instances, OntoClean, 21 TBox/ABox competency questions, glossary diagnostics; see [ontology](ontology.md#14-validation)).
+- `python ontology/validate.py` runs the eight-stage validation of the ontologies, shapes, sample instances and assertions described in [ontology](ontology.md#14-validation).
+- `python ontology/check_alignment_owlrl.py --fetch` checks the ontologies against the full RiC-O 1.1, LRMer and CIDOC CRM vocabularies, after a change of an alignment, a domain or a range.
 - `klawiter-rescue` `pipeline/szd_preflight.py` — validates `data/Klawiter/SZDKLA.xml`, renders DE/EN HTML via `szd-klawiter.xsl`, and runs `szd-TORDF.xsl` + SHACL (`data/schema/szd-pilot-shapes.ttl`) for `o:szd.klawiter`, which is not covered by `local-test-build/`'s `npm run test:rdf`.
 
 - For pages, the snapshot of the commit before the refactoring is compared with the snapshot of the working tree, `node snapshot.mjs --rev HEAD --compare worktree`.

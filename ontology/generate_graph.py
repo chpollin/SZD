@@ -3,17 +3,21 @@ SZDO Ontology Graph Data Generator
 ====================================
 
 Extracts nodes (classes) and edges (properties, subClassOf) from
-szd-ontology.ttl and outputs a JSON file for D3.js visualization.
+szd-ontology.ttl and outputs a JSON file for the D3.js visualization.
+Title and version come from the ontology header, layer labels and colours
+from graph-config.json, which generate_docs.py also reads for its sections.
+
+Regime: flat script pipeline (rdflib only).
 
 Usage:
     python ontology/generate_graph.py
 """
 
-import sys
-import os
 import json
+import sys
 from pathlib import Path
-from rdflib import Graph, Namespace, RDF, RDFS, OWL, URIRef, Literal, BNode
+
+from rdflib import OWL, RDF, RDFS, BNode, Graph, Literal, Namespace, URIRef
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -21,40 +25,34 @@ if sys.platform == "win32":
 ONTOLOGY_FILE = Path(__file__).parent / "szd-ontology.ttl"
 OUTPUT_FILE = Path(__file__).parent.parent / "docs" / "ontology" / "szd-graph.json"
 CONFIG_FILE = Path(__file__).parent / "graph-config.json"
+ONTOLOGY_IRI = URIRef("https://gams.uni-graz.at/o:szd.ontology")
 
 SZDO = Namespace("https://gams.uni-graz.at/o:szd.ontology#")
 RICO = Namespace("https://www.ica.org/standards/RiC/ontology#")
-LRM  = Namespace("http://iflastandards.info/ns/lrm/lrmer/")
-CRM  = Namespace("http://www.cidoc-crm.org/cidoc-crm/")
+LRM = Namespace("http://iflastandards.info/ns/lrm/lrmer/")
+CRM = Namespace("http://www.cidoc-crm.org/cidoc-crm/")
 
 
-def load_config():
-    """Load layer configuration from graph-config.json."""
-    with open(CONFIG_FILE, "r", encoding="utf-8") as f:
-        config = json.load(f)
-
-    layer_colors = {key: val["color"] for key, val in config["layers"].items()}
-    layer_labels = {key: val["label"] for key, val in config["layers"].items()}
-    class_to_layer = config["classToLayer"]
-    default_color = config.get("defaultColor", "#7A1B2D")
-
-    return class_to_layer, layer_colors, layer_labels, default_color
+def load_config() -> dict:
+    """Return graph-config.json: layers (label, label_en, color), classToLayer, defaultColor."""
+    with CONFIG_FILE.open(encoding="utf-8") as f:
+        return json.load(f)
 
 
-def local_name(uri):
+def local_name(uri: object) -> str:
     s = str(uri)
     return s.split("#")[-1] if "#" in s else s.split("/")[-1]
 
 
-def is_szdo(uri):
+def is_szdo(uri: object) -> bool:
     return str(uri).startswith(str(SZDO))
 
 
-def is_deprecated(g, uri):
+def is_deprecated(g: Graph, uri: object) -> bool:
     return (uri, OWL.deprecated, Literal(True)) in g
 
 
-def _get_lang_dict(g, uri, predicate):
+def _get_lang_dict(g: Graph, uri: object, predicate: URIRef) -> dict[str, str]:
     """Extract a {language: text} dict for a given predicate on uri."""
     result = {}
     for obj in g.objects(uri, predicate):
@@ -63,14 +61,18 @@ def _get_lang_dict(g, uri, predicate):
     return result
 
 
-def read_ontology_version(g):
+def read_ontology_version(g: Graph) -> str:
     """Read owl:versionInfo from the ontology URI in the graph."""
-    onto_uri = URIRef("https://gams.uni-graz.at/o:szd.ontology")
-    version_info = list(g.objects(onto_uri, OWL.versionInfo))
+    version_info = list(g.objects(ONTOLOGY_IRI, OWL.versionInfo))
     return str(version_info[0]) if version_info else "unknown"
 
 
-def collect_nodes(g, class_to_layer, layer_colors):
+def read_ontology_titles(g: Graph) -> dict[str, str]:
+    """Read the language-tagged dcterms:title values of the ontology header."""
+    return _get_lang_dict(g, ONTOLOGY_IRI, URIRef("http://purl.org/dc/terms/title"))
+
+
+def collect_nodes(g: Graph, class_to_layer: dict, layer_colors: dict) -> tuple[list[dict], set[str]]:
     """Collect non-deprecated SZDO classes as node dicts.
 
     Returns a tuple (nodes, node_ids) where nodes is a list of dicts
@@ -78,6 +80,7 @@ def collect_nodes(g, class_to_layer, layer_colors):
     """
     nodes = []
     node_ids = set()
+    properties = set(g.subjects(RDF.type, OWL.ObjectProperty)) | set(g.subjects(RDF.type, OWL.DatatypeProperty))
 
     for cls in g.subjects(RDF.type, OWL.Class):
         if not is_szdo(cls) or is_deprecated(g, cls):
@@ -90,7 +93,7 @@ def collect_nodes(g, class_to_layer, layer_colors):
 
         # Count properties where this class is domain
         prop_count = 0
-        for prop in set(g.subjects(RDF.type, OWL.ObjectProperty)) | set(g.subjects(RDF.type, OWL.DatatypeProperty)):
+        for prop in properties:
             if is_deprecated(g, prop):
                 continue
             for dom in g.objects(prop, RDFS.domain):
@@ -113,11 +116,8 @@ def collect_nodes(g, class_to_layer, layer_colors):
     return nodes, node_ids
 
 
-def collect_edges(g, node_ids, class_to_layer, layer_colors, default_color):
-    """Collect subClassOf and ObjectProperty edges.
-
-    Returns a list of edge dicts.
-    """
+def collect_edges(g: Graph, node_ids: set[str], class_to_layer: dict, layer_colors: dict, default_color: str) -> list[dict]:
+    """Collect subClassOf and ObjectProperty edges as a list of edge dicts."""
     edges = []
 
     # SubClassOf edges
@@ -163,17 +163,23 @@ def collect_edges(g, node_ids, class_to_layer, layer_colors, default_color):
     return edges
 
 
-def main():
+def main() -> None:
     print("SZDO Graph Data Generator")
     print("=" * 40)
 
-    class_to_layer, layer_colors, layer_labels, default_color = load_config()
+    config = load_config()
+    layer_colors = {key: val["color"] for key, val in config["layers"].items()}
+    layer_labels = {key: val["label"] for key, val in config["layers"].items()}
+    layer_labels_en = {key: val.get("label_en", val["label"]) for key, val in config["layers"].items()}
+    class_to_layer = config["classToLayer"]
+    default_color = config.get("defaultColor", "#7A1B2D")
 
     g = Graph()
     g.parse(str(ONTOLOGY_FILE), format="turtle")
     print(f"Loaded {len(g)} triples.")
 
     version = read_ontology_version(g)
+    titles = read_ontology_titles(g)
     print(f"Ontology version: {version}")
 
     nodes, node_ids = collect_nodes(g, class_to_layer, layer_colors)
@@ -183,13 +189,15 @@ def main():
         "nodes": nodes,
         "edges": edges,
         "layers": layer_labels,
+        "layersEn": layer_labels_en,
         "layerColors": layer_colors,
         "meta": {
-            "title": "Stefan Zweig Digital Nachlass-Ontologie",
+            "title": titles.get("en") or titles.get("de") or "",
+            "titles": titles,
             "version": version,
             "nodeCount": len(nodes),
             "edgeCount": len(edges),
-        }
+        },
     }
 
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)

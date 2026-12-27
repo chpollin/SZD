@@ -1,4 +1,5 @@
 @prefix szdo:    <https://gams.uni-graz.at/o:szd.ontology#> .
+@prefix nachlass: <https://w3id.org/nachlass#> .
 @prefix szdg:    <https://gams.uni-graz.at/o:szd.glossar#> .
 @prefix gams:    <https://gams.uni-graz.at/> .
 @prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
@@ -10,7 +11,7 @@
 # Comprehensive Sample Instance Data for SHACL, OWL-RL, and CQ Validation
 # Covers all ontology layers (Estate, Collections, Records, Digital Objects,
 # WEMI Work/Expression/Manifestation/Item, Agents, Places, Events, Provenance,
-# Extent, Enclosure, Date Evidence, and Klawiter Manifestation blank nodes).
+# Extent, Enclosure, and Klawiter Manifestation blank nodes).
 # =============================================================================
 
 # --- Estate (fonds) and Collections ---
@@ -28,13 +29,13 @@ gams:o:szd.korrespondenzen a szdo:CorrespondenceCollection ;
 gams:o:szd.bibliothek a szdo:LibraryCollection ;
     szdo:title "Bibliothek"@de , "Library"@en .
 
-# --- Places and Repositories (non-disjoint GeographicalPlace + PlaceOfOrigin) ---
+# --- Repositories (agents) and places ---
 
 <https://gams.uni-graz.at/o:szd.standorte#SZDSTA.1> a szdo:Location ;
     szdo:name "Literaturarchiv Salzburg"@de , "Literature Archive Salzburg"@en ;
     szdo:gndIdentifier "http://d-nb.info/gnd/1047605287"^^xsd:anyURI .
 
-<https://sws.geonames.org/2766824/> a szdo:GeographicalPlace , szdo:PlaceOfOrigin ;
+<https://sws.geonames.org/2766824/> a szdo:GeographicalPlace ;
     szdo:name "Salzburg"@de , "Salzburg"@en ;
     szdo:geonamesIdentifier "https://sws.geonames.org/2766824/"^^xsd:anyURI .
 
@@ -144,7 +145,7 @@ gams:o:szd.bibliothek a szdo:LibraryCollection ;
 <https://gams.uni-graz.at/o:szd.klawiter#SZDKLA.sample-sec> a szdo:SecondaryLiterature ;
     szdo:title "Studien zu Stefan Zweigs Montaigne"@de .
 
-# --- Works collection (Records + Extent + Enclosure + DigitalObject + DateEvidence) ---
+# --- Works collection (Records + Instantiation + Extent + Enclosure + DigitalObject) ---
 
 <https://gams.uni-graz.at/o:szd.werke#SZDMSK.2> a szdo:Manuscript ;
     szdo:title "Clarissa"@de ;
@@ -162,16 +163,18 @@ gams:o:szd.bibliothek a szdo:LibraryCollection ;
     szdo:title "Montaigne"@de ;
     szdo:signature "SZ-AAP/W4.1" ;
     szdo:author <https://gams.uni-graz.at/o:szd.personen#SZDPER.1560> ;
-    szdo:scribalHand <https://gams.uni-graz.at/o:szd.personen#SZDPER.1560> ;
+    nachlass:hasInstantiation <https://gams.uni-graz.at/o:szd.werke#SZDMSK.6-carrier> ;
     szdo:location <https://gams.uni-graz.at/o:szd.standorte#SZDSTA.1> ;
     szdo:hasPlaceOfOrigin <https://sws.geonames.org/2766824/> ;
     szdo:relationToWork <https://gams.uni-graz.at/o:szd.werkindex#SZDWRK.4> ;
     szdo:when "1941" ;
-    szdo:dateEvidence szdg:AusDokument ;
     szdo:extent <https://gams.uni-graz.at/o:szd.werke#SZDMSK.6-extent> ;
     szdo:enclosures <https://gams.uni-graz.at/o:szd.werke#SZDMSK.6-enclosure> ;
     szdo:hasDigitalObject gams:o:szd.271 ;
     szdo:isPartOf gams:o:szd.werke .
+
+<https://gams.uni-graz.at/o:szd.werke#SZDMSK.6-carrier> a nachlass:Instantiation ;
+    szdo:scribalHand <https://gams.uni-graz.at/o:szd.personen#SZDPER.1560> .
 
 <https://gams.uni-graz.at/o:szd.werke#SZDMSK.6-extent> a szdo:Extent ;
     szdo:leafCount 42 ;
@@ -180,7 +183,12 @@ gams:o:szd.bibliothek a szdo:LibraryCollection ;
 <https://gams.uni-graz.at/o:szd.werke#SZDMSK.6-enclosure> a szdo:Enclosure ;
     szdo:description "Eingelegter Notizzettel"@de .
 
-gams:o:szd.271 a szdo:METSObject ;
+<https://gams.uni-graz.at/o:szd.werke#SZDMSK.8> a szdo:Ensemble ;
+    szdo:title "Montaigne"@de ;
+    szdo:signature "SZ-AAP/W4.3" ;
+    szdo:isPartOf gams:o:szd.werke .
+
+gams:o:szd.271 a szdo:DigitalObject ;
     szdo:gamsIdentifier "o:szd.271" ;
     szdo:hasFacsimile <https://gams.uni-graz.at/o:szd.271/IMAGE.1> .
 
@@ -257,5 +265,6 @@ gams:o:szd.271 a szdo:METSObject ;
 
 # --- Glossary concepts referenced in sample instances ---
 
-szdg:Stamp a skos:Concept .
+szdg:Stamp a skos:Concept ;
+    skos:broader szdg:ProvenanceFeature .
 szdg:AusDokument a skos:Concept .

@@ -12,8 +12,8 @@
 @prefix dcterms:  <http://purl.org/dc/terms/> .
 
 # =============================================================================
-# SHACL Shapes for the Stefan Zweig Digital Estate Ontology (SZDO v2.1.0)
-# and Generic Estate Ontology (nachlass: v0.3.0)
+# SHACL Shapes for the Stefan Zweig Digital Estate Ontology (SZDO v2.2.0)
+# and Generic Estate Ontology (nachlass: v0.4.0)
 # Validates structural constraints, naming conventions, and instance data.
 # =============================================================================
 
@@ -172,17 +172,17 @@ szdo:EstateInstanceShape
     ] .
 
 # -----------------------------------------------------------------------------
-# Shape 6: A record must belong to a collection
+# Shape 6: A record, ensemble or bundle must belong to a record set
 # -----------------------------------------------------------------------------
 
 szdo:RecordInstanceShape
     a sh:NodeShape ;
-    sh:targetClass szdo:Record ;
+    sh:targetClass szdo:Record , szdo:Ensemble , szdo:BundleOfCorrespondence ;
     sh:property [
         sh:path szdo:isPartOf ;
         sh:minCount 1 ;
-        sh:class szdo:Collection ;
-        sh:message "Every Record must be part of a Collection."@en ;
+        sh:class rico:RecordSet ;
+        sh:message "Every Record, Ensemble and BundleOfCorrespondence must be part of a record set (Collection, Ensemble or BundleOfCorrespondence)."@en ;
     ] ;
     # Warning rather than violation: books in private ownership (SZDBIB, holder
     # SZDSTA.12) carry inventory numbers rather than archival shelfmarks.
@@ -321,16 +321,9 @@ szdo:OrphanClassShape
         """ ;
     ] .
 
-# -----------------------------------------------------------------------------
-# Shape 14: dateEvidence must reference a SKOS concept IRI
-# -----------------------------------------------------------------------------
-
-szdo:DateEvidenceShape
-    a sh:NodeShape ;
-    sh:targetObjectsOf szdo:dateEvidence ;
-    sh:nodeKind sh:IRI ;
-    sh:class skos:Concept ;
-    sh:message "dateEvidence must reference a skos:Concept IRI (expected under szdg:DatumEvidenz)."@en .
+# Shape 14 is retired. szdo:dateEvidence is deprecated since 2.2.0: date
+# evidence is a grounds:evidence of an assertion, and grounds-shapes.ttl
+# rejects the object-level property on data.
 
 # -----------------------------------------------------------------------------
 # Shape 15: Manifestation instance constraints (Klawiter & published editions)
@@ -414,4 +407,19 @@ szdo:ProvenanceFeatureInstanceShape
         sh:nodeKind sh:IRI ;
         sh:class skos:Concept ;
         sh:message "Every ProvenanceFeatureInstance must carry a szdo:hasFeatureType skos:Concept IRI (under szdg:ProvenanceFeature)."@en ;
+    ] .
+
+# -----------------------------------------------------------------------------
+# Shape 17: a feature type sits below szdg:ProvenanceFeature in the glossary
+# (load the SZD glossary with the data)
+# -----------------------------------------------------------------------------
+
+szdo:FeatureTypeConceptShape
+    a sh:NodeShape ;
+    sh:targetObjectsOf szdo:hasFeatureType ;
+    sh:property [
+        sh:path [ sh:oneOrMorePath skos:broader ] ;
+        sh:hasValue <https://gams.uni-graz.at/o:szd.glossar#ProvenanceFeature> ;
+        sh:severity sh:Warning ;
+        sh:message "hasFeatureType should reference a SKOS concept narrower than szdg:ProvenanceFeature (load the SZD glossary with the data)."@en ;
     ] .

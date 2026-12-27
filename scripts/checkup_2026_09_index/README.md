@@ -127,3 +127,9 @@ A name that the holdings carry only in another spelling, transliteration or infl
 - Anything the report classifies `needs-archive` or `needs-operator` stays open, above all
   whether unlinked index entries are removed at all.
 - The derived data under `data/derived/` is reproduced by its own generator.
+
+## Tests
+
+```
+python -m pytest -q scripts/checkup_2026_09_index/test_find_unlinked_persons.py
+```

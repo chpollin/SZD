@@ -11,6 +11,7 @@
 @prefix owl:      <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
 @prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
 
 # =============================================================================
@@ -28,9 +29,9 @@
 
 <https://gams.uni-graz.at/o:szd.ontology>
     a owl:Ontology ;
-    owl:versionInfo "2.1.0" ;
-    owl:versionIRI <https://gams.uni-graz.at/o:szd.ontology/2.1.0> ;
-    owl:priorVersion <https://gams.uni-graz.at/o:szd.ontology/2.0.0> ;
+    owl:versionInfo "2.2.0" ;
+    owl:versionIRI <https://gams.uni-graz.at/o:szd.ontology/2.2.0> ;
+    owl:priorVersion <https://gams.uni-graz.at/o:szd.ontology/2.1.0> ;
     owl:incompatibleWith <https://gams.uni-graz.at/o:szd.ontology/1.2.0> ;
     dcterms:title "Stefan Zweig Digital Nachlass-Ontologie"@de ,
                   "Stefan Zweig Digital Estate Ontology"@en ;
@@ -39,15 +40,15 @@
         "Formal OWL 2 DL ontology for describing the digital estate of Stefan Zweig as a specialization of the generic Estate Ontology (nachlass:). Models archival, bibliographic, and biographical entities and provenance on top of RiC-O, IFLA LRM-ER, and CIDOC-CRM."@en ;
     dcterms:creator "Christopher Pollin, Digital Humanities Craft OG" ;
     dcterms:created "2026-03-29" ;
-    dcterms:modified "2026-12-24" ;
+    dcterms:modified "2026-12-27" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     owl:imports <https://www.ica.org/standards/RiC/ontology> ,
                <https://w3id.org/nachlass> ;
     rdfs:isDefinedBy <https://chpollin.github.io/SZD/ontology/> ;
     rdfs:seeAlso <https://stefanzweig.digital> ;
     rdfs:comment
-        "Versionierung: Version 2.1.0 schließt an 2.0.0 an, bringt aber gezielte OWL-2-DL-Korrekturen (szdo:language als ObjectProperty mit szdo:languageLabel, Extent/Enclosure außerhalb von Record, PublicationEvent/ScholarlyEvent unter Event, RiC-O 1.0 subPropertyOf und IFLA LRM-ER E2–E5 / R2–R4) sowie vollständige Anbindung aller aktiven Klassen und Properties an nachlass: v0.3.0. Die in szd-TORDF.xsl erzeugte produktive GAMS-Suchprojektion teilt denselben Namensraum, nutzt aber historisch bedingt v0.x-Wrapper und veraltete Terme (PART 10) und entspricht daher keiner vollständigen v2.x-Konformität. Die deutschen Bezeichner von v1.2.0 sind in ontology/migration-v2.csv dokumentiert."@de ,
-        "Versioning: Version 2.1.0 succeeds 2.0.0 with targeted OWL 2 DL remediation (szdo:language as ObjectProperty paired with szdo:languageLabel, Extent/Enclosure moved out of Record, PublicationEvent/ScholarlyEvent under Event, RiC-O 1.0 subPropertyOf and IFLA LRM-ER E2–E5 / R2–R4) and complete alignment of all active classes and properties to nachlass: v0.3.0. The live GAMS search projection emitted by szd-TORDF.xsl shares this namespace but relies on legacy v0.x wrapper patterns and deprecated terms (PART 10) and is therefore a search projection rather than full v2.x OWL/SHACL conformance. Retired German identifiers from v1.2.0 are mapped in ontology/migration-v2.csv."@en .
+        "Versionierung: Version 2.2.0 übernimmt die OWL-2-DL-Korrekturen von 2.1.0 und die Anbindung an RiC-O 1.1, LRMer und CIDOC CRM 7.1.3 aus nachlass: 0.4.0. Kein Bezeichner entfällt. szdo:Location ist ein Verwahrer (Agent) und kein Ort mehr, szdo:Ensemble und szdo:BundleOfCorrespondence sind Verzeichnungseinheiten mehrerer Objekte (rico:RecordSet), szdo:Book ist zugleich LRM-Exemplar, METS- und IIIF-Dokumente beschreiben Digitalisate und sind selbst keine. Objekttypen sind nicht mehr disjunkt. szdo:PlaceOfOrigin, szdo:TranslationWork, szdo:certainty und szdo:dateEvidence sind veraltet, die beiden letzten zugunsten der Aussageschicht (https://w3id.org/grounds#). Die in szd-TORDF.xsl erzeugte produktive GAMS-Suchprojektion teilt den Namensraum, nutzt aber v0.x-Wrapper und veraltete Terme (PART 10) und ist daher nicht vollständig v2.x-konform. Die deutschen Bezeichner von v1.2.0 sind in ontology/migration-v2.csv dokumentiert."@de ,
+        "Versioning: Version 2.2.0 keeps the OWL 2 DL repairs of 2.1.0 and takes over the alignment to RiC-O 1.1, LRMer and CIDOC CRM 7.1.3 from nachlass: 0.4.0. No identifier is removed. szdo:Location is a holder (agent) and no longer a place, szdo:Ensemble and szdo:BundleOfCorrespondence are record sets, szdo:Book is also an LRM item, and METS and IIIF documents describe digital surrogates without being ones. Record types are no longer disjoint. szdo:PlaceOfOrigin, szdo:TranslationWork, szdo:certainty and szdo:dateEvidence are deprecated, the last two in favour of the assertion layer (https://w3id.org/grounds#). The live GAMS search projection emitted by szd-TORDF.xsl shares this namespace but relies on v0.x wrapper patterns and deprecated terms (PART 10) and is therefore not fully v2.x conformant. Retired German identifiers from v1.2.0 are mapped in ontology/migration-v2.csv."@en .
 
 # -----------------------------------------------------------------------------
 # External vocabulary declarations (OWL 2 DL §5.8.1)
@@ -90,6 +91,29 @@ lrm:R2 a owl:ObjectProperty .
 lrm:R3 a owl:ObjectProperty .
 lrm:R4 a owl:ObjectProperty .
 
+crm:E25_Human-Made_Feature a owl:Class .
+rico:Extent a owl:Class .
+lrm:R12i a owl:ObjectProperty .
+lrm:R18 a owl:ObjectProperty .
+lrm:R18i a owl:ObjectProperty .
+lrm:R22 a owl:ObjectProperty .
+lrm:R24 a owl:ObjectProperty .
+lrm:R27i a owl:ObjectProperty .
+lrm:R6 a owl:ObjectProperty .
+lrm:R7 a owl:ObjectProperty .
+crm:P22_transferred_title_to a owl:ObjectProperty .
+crm:P23_transferred_title_from a owl:ObjectProperty .
+crm:P2_has_type a owl:ObjectProperty .
+crm:P56_bears_feature a owl:ObjectProperty .
+rico:hasAddressee a owl:ObjectProperty .
+rico:hasCreator a owl:ObjectProperty .
+rico:hasExtent a owl:ObjectProperty .
+rico:hasOrHadDigitalInstantiation a owl:ObjectProperty .
+rico:hasOrHadHolder a owl:ObjectProperty .
+rico:hasOrHadPart a owl:ObjectProperty .
+rico:hasSender a owl:ObjectProperty .
+skos:scopeNote a owl:AnnotationProperty .
+
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
 dcterms:creator a owl:AnnotationProperty .
@@ -97,6 +121,7 @@ dcterms:created a owl:AnnotationProperty .
 dcterms:modified a owl:AnnotationProperty .
 dcterms:license a owl:AnnotationProperty .
 skos:example a owl:AnnotationProperty .
+
 
 
 # =============================================================================
@@ -123,11 +148,10 @@ szdo:Estate
 
 szdo:Collection
     a owl:Class ;
-    rdfs:subClassOf rico:RecordSet , nachlass:Collection ;
+    rdfs:subClassOf nachlass:Collection , rico:RecordSet ;
     rdfs:label "Sammlung"@de , "Collection"@en ;
-    rdfs:comment
-        "Teilbestand des Nachlasses, organisiert nach Materialtyp oder Provenienz."@de ,
-        "Sub-collection of the estate, organized by material type or provenance."@en .
+    rdfs:comment "Teilbestand des Nachlasses, organisiert nach Materialtyp oder Provenienz."@de ,
+                 "Sub-collection of the estate, organized by material type or provenance. Its basis (transmitted order, archival arrangement, thematic view) is stated with nachlass:recordSetBasis."@en .
 
 szdo:WorksCollection
     a owl:Class ;
@@ -185,11 +209,10 @@ szdo:EssayCollection
 
 szdo:ThematicCollection
     a owl:Class ;
-    rdfs:subClassOf szdo:Collection ;
+    rdfs:subClassOf szdo:Collection , [ a owl:Restriction ; owl:hasValue nachlass:thematicView ; owl:onProperty nachlass:recordSetBasis ] ;
     rdfs:label "Thematische Sammlung"@de , "Thematic Collection"@en ;
-    rdfs:comment
-        "Kuratierte, themenbasierte Zusammenstellung aus verschiedenen Beständen."@de ,
-        "Curated, theme-based compilation from various holdings."@en ;
+    rdfs:comment "Kuratierte, themenbasierte Zusammenstellung aus verschiedenen Beständen."@de ,
+                 "Curated, theme-based compilation from various holdings: a thematic view (nachlass:thematicView). Its records keep their membership in the provenance-based collections."@en ;
     skos:example "Wie Stefan Zweig schreibt (o:szd.thema.2), Marie Antoinette (o:szd.thema.1)" .
 
 # -----------------------------------------------------------------------------
@@ -198,19 +221,17 @@ szdo:ThematicCollection
 
 szdo:Record
     a owl:Class ;
-    rdfs:subClassOf rico:Record , nachlass:Record ;
+    rdfs:subClassOf nachlass:Record , rico:Record ;
     rdfs:label "Nachlassobjekt"@de , "Estate Object"@en ;
-    rdfs:comment
-        "Einzelnes physisches Objekt im Nachlass."@de ,
-        "Individual physical object in the estate."@en .
+    rdfs:comment "Einzelne Verzeichnungseinheit des Nachlasses: der Record als Informationsinhalt. Seine physischen oder digitalen Textzeugen sind nachlass:Instantiation."@de ,
+                 "Single described unit of the estate: the record as information content (rico:Record). Its physical or digital witnesses are nachlass:Instantiation. Physical-description properties stated on the record are a documented shortcut and describe its carrier."@en .
 
 szdo:Manuscript
     a owl:Class ;
-    rdfs:subClassOf szdo:Record , nachlass:Manuscript ;
+    rdfs:subClassOf nachlass:Manuscript , szdo:Record ;
     rdfs:label "Manuskript"@de , "Manuscript"@en ;
-    rdfs:comment
-        "Handschriftliches Werkmanuskript."@de ,
-        "Handwritten work manuscript."@en .
+    rdfs:comment "Handschriftliches Werkmanuskript."@de ,
+                 "Handwritten work manuscript."@en .
 
 szdo:Typescript
     a owl:Class ;
@@ -238,11 +259,10 @@ szdo:Notebook
 
 szdo:Ensemble
     a owl:Class ;
-    rdfs:subClassOf szdo:Record , nachlass:Ensemble ;
+    rdfs:subClassOf nachlass:Ensemble , rico:RecordSet ;
     rdfs:label "Konvolut"@de , "Ensemble"@en ;
-    rdfs:comment
-        "Zusammengestelltes Ensemble aus mehreren Dokumententypen (z.B. Typoskript + Durchschlag + Umschlag)."@de ,
-        "Assembled ensemble of multiple document types (e.g., typescript + carbon copy + wrapper)."@en .
+    rdfs:comment "Zusammengestelltes Ensemble aus mehreren Dokumententypen (z.B. Typoskript + Durchschlag + Umschlag)."@de ,
+                 "Assembled ensemble of multiple document types (e.g., typescript + carbon copy + wrapper). An aggregation, therefore a record set at file level (RiC record set type https://www.ica.org/standards/RiC/vocabularies/recordSetTypes#File), not a single record."@en .
 
 szdo:GalleyProof
     a owl:Class ;
@@ -262,11 +282,10 @@ szdo:CorrespondenceItem
 
 szdo:BundleOfCorrespondence
     a owl:Class ;
-    rdfs:subClassOf szdo:Record , nachlass:BundleOfCorrespondence ;
+    rdfs:subClassOf nachlass:BundleOfCorrespondence , rico:RecordSet ;
     rdfs:label "Korrespondenzkonvolut"@de , "Bundle of Correspondence"@en ;
-    rdfs:comment
-        "Bündel von Korrespondenzstücken zwischen Stefan Zweig und einem Korrespondenzpartner."@de ,
-        "Bundle of correspondence pieces between Stefan Zweig and a correspondence partner."@en .
+    rdfs:comment "Bündel von Korrespondenzstücken zwischen Stefan Zweig und einem Korrespondenzpartner."@de ,
+                 "Bundle of correspondence pieces between Stefan Zweig and a correspondence partner. An aggregation of letters, therefore a record set at file level (RiC record set type https://www.ica.org/standards/RiC/vocabularies/recordSetTypes#File), not a single record."@en .
 
 szdo:Autograph
     a owl:Class ;
@@ -278,11 +297,10 @@ szdo:Autograph
 
 szdo:Book
     a owl:Class ;
-    rdfs:subClassOf szdo:Record , nachlass:Book ;
+    rdfs:subClassOf nachlass:Book , szdo:Item , szdo:Record ;
     rdfs:label "Buch"@de , "Book"@en ;
-    rdfs:comment
-        "Buch aus Stefan Zweigs rekonstruierter Privatbibliothek."@de ,
-        "Book from Stefan Zweig's reconstructed personal library."@en .
+    rdfs:comment "Buch aus Stefan Zweigs rekonstruierter Privatbibliothek."@de ,
+                 "Book from Stefan Zweig's reconstructed personal library: an exemplar (LRM-E5 Item) and physical carrier (nachlass:Book / rico:Instantiation) of a published manifestation. Keeps rdfs:subClassOf szdo:Record as a GAMS-level compatibility bridge for o:szd.bibliothek (where live entries use szdo:isPartOf and szdo:RecordInstanceShape); the generic RiC-O extension (nachlass:Book) separates carrier (rico:Instantiation + lrm:E5) from record content (rico:Record)."@en .
 
 szdo:PersonalDocument
     a owl:Class ;
@@ -298,27 +316,24 @@ szdo:PersonalDocument
 
 szdo:DigitalObject
     a owl:Class ;
-    rdfs:subClassOf rico:Instantiation , nachlass:DigitalObject ;
+    rdfs:subClassOf nachlass:DigitalObject , rico:Instantiation ;
     rdfs:label "Digitales Objekt"@de , "Digital Object"@en ;
-    rdfs:comment
-        "Digitale Repräsentation eines physischen Nachlassobjekts."@de ,
-        "Digital representation of a physical estate object."@en .
+    rdfs:comment "Digitale Repräsentation eines physischen Nachlassobjekts."@de ,
+                 "Digital instantiation of an estate record."@en .
 
 szdo:METSObject
     a owl:Class ;
-    rdfs:subClassOf szdo:DigitalObject , nachlass:METSObject ;
+    rdfs:subClassOf nachlass:METSObject ;
     rdfs:label "METS-Objekt"@de , "METS Object"@en ;
-    rdfs:comment
-        "METS-Container mit strukturellen Metadaten und Seitenverweisen (DFG-METS)."@de ,
-        "METS container with structural metadata and page references (DFG-METS)."@en .
+    rdfs:comment "METS-Container mit strukturellen Metadaten und Seitenverweisen (DFG-METS)."@de ,
+                 "METS container with structural metadata and page references (DFG-METS). A digital surrogate document that packages the facsimiles of a record, not itself an instantiation of the record."@en .
 
 szdo:IIIFManifest
     a owl:Class ;
-    rdfs:subClassOf szdo:DigitalObject , nachlass:IIIFManifest ;
+    rdfs:subClassOf nachlass:IIIFManifest ;
     rdfs:label "IIIF-Manifest"@de , "IIIF Manifest"@en ;
-    rdfs:comment
-        "IIIF Presentation API Manifest für die Darstellung in Viewern (z.B. Mirador)."@de ,
-        "IIIF Presentation API manifest for rendering in viewers (e.g., Mirador)."@en .
+    rdfs:comment "IIIF Presentation API Manifest für die Darstellung in Viewern (z.B. Mirador)."@de ,
+                 "IIIF Presentation API manifest for rendering in viewers (e.g., Mirador). A digital surrogate document, not itself an instantiation of the record."@en .
 
 szdo:Facsimile
     a owl:Class ;
@@ -344,21 +359,9 @@ szdo:Facsimile
         szdo:ThematicCollection
     ) .
 
-# Record types are disjoint
-[] a owl:AllDisjointClasses ;
-    owl:members (
-        szdo:Manuscript
-        szdo:Typescript
-        szdo:CarbonCopyTypescript
-        szdo:Notebook
-        szdo:Ensemble
-        szdo:GalleyProof
-        szdo:CorrespondenceItem
-        szdo:BundleOfCorrespondence
-        szdo:Autograph
-        szdo:Book
-        szdo:PersonalDocument
-    ) .
+# Record types are not declared disjoint: they mix carrier form (notebook,
+# galley proof) and writing technique (manuscript, typescript), so one
+# record can fall under several of them.
 
 # Digital object types are disjoint
 [] a owl:AllDisjointClasses ;
@@ -394,6 +397,7 @@ szdo:Person owl:disjointWith szdo:Organisation .
     ) .
 
 
+
 # =============================================================================
 # PART 2: WORK LAYER
 # Foundation: IFLA Library Reference Model (LRM-ER)
@@ -405,37 +409,34 @@ szdo:Person owl:disjointWith szdo:Organisation .
 
 szdo:WorkIndexEntry
     a owl:Class ;
+    rdfs:subClassOf nachlass:Work , lrm:E2 ;
     rdfs:label "Werk"@de , "Work"@en ;
-    rdfs:comment
-        "Abstraktes intellektuelles Werk (IFLA LRM-ER E2), unabhängig von physischen Trägern. Entspricht SZDWRK-Einträgen im Werkindex."@de ,
-        "Abstract intellectual work (IFLA LRM-ER E2), independent of physical carriers. Corresponds to SZDWRK entries in the work index."@en ;
-    rdfs:subClassOf lrm:E2 , nachlass:Work ;
+    rdfs:comment "Abstraktes intellektuelles Werk (IFLA LRM-ER E2), unabhängig von physischen Trägern. Entspricht SZDWRK-Einträgen im Werkindex."@de ,
+                 "Abstract intellectual work (IFLA LRM-ER E2), independent of physical carriers. Corresponds to SZDWRK entries in the work index."@en ;
+    skos:scopeNote "The SZDWRK IRI denotes the work itself (LRM-E2); the entry in the work index is a description of that work, not a separate resource."@en ;
     szdo:correspondsToPID "o:szd.werkindex" .
 
 szdo:Expression
     a owl:Class ;
+    rdfs:subClassOf nachlass:Expression , lrm:E3 ;
     rdfs:label "Werkexpression"@de , "Work Expression"@en ;
-    rdfs:comment
-        "Sprachliche oder mediale Realisierung eines Werks (IFLA LRM-ER E3): Originaltext, Übersetzung, Verfilmung, Vertonung."@de ,
-        "Linguistic or medial realization of a work (IFLA LRM-ER E3): original text, translation, film adaptation, musical setting."@en ;
-    rdfs:subClassOf lrm:E3 , nachlass:Expression .
+    rdfs:comment "Sprachliche oder mediale Realisierung eines Werks (IFLA LRM-ER E3): Originaltext, Übersetzung, Verfilmung, Vertonung."@de ,
+                 "Linguistic or medial realization of a work: original text, translation, film adaptation, musical setting (LRM-E3). A translation is an expression of the translated work, linked with szdo:isTranslationOf and szdo:translator; its category can be stated with lrm:E3A1 (has category of expression)."@en .
 
 szdo:Manifestation
     a owl:Class ;
+    rdfs:subClassOf nachlass:Manifestation , lrm:E4 ;
     rdfs:label "Manifestation"@de , "Manifestation"@en ;
-    rdfs:comment
-        "Publizierte Ausgabe eines Werks (IFLA LRM-ER E4): Erstausgabe, Neuauflage, Übersetzungsausgabe. Brücke zu Klawiter-Einträgen (o:szd.klawiter)."@de ,
-        "Published edition of a work (IFLA LRM-ER E4): first edition, reprint, translation edition. Bridge to Klawiter entries (o:szd.klawiter)."@en ;
-    rdfs:subClassOf lrm:E4 , nachlass:Manifestation ;
+    rdfs:comment "Publizierte Ausgabe eines Werks (IFLA LRM-ER E4): Erstausgabe, Neuauflage, Übersetzungsausgabe. Brücke zu Klawiter-Einträgen (o:szd.klawiter)."@de ,
+                 "Published edition of a work: first edition, reprint, translation edition (LRM-E4). Klawiter bibliography records are descriptions of manifestations, expressions or works, not the manifestations themselves; they are linked with nachlass:hasBibliographicRecord. Their identifiers use the namespace https://chpollin.github.io/klawiter-rescue/id/ (prefix klawiter:), which replaces the non-resolving https://klawiter-rescue.github.io/vocab/."@en ;
     szdo:correspondsToPID "o:szd.klawiter" .
 
 szdo:Item
     a owl:Class ;
+    rdfs:subClassOf nachlass:Item , lrm:E5 ;
     rdfs:label "Exemplar"@de , "Item"@en ;
-    rdfs:comment
-        "Konkretes physisches Exemplar einer Manifestation (IFLA LRM-ER E5). Brücke zu szdo:Record (z.B. ein bestimmtes Buch in Zweigs Bibliothek)."@de ,
-        "Concrete physical copy of a manifestation (IFLA LRM-ER E5). Bridge to szdo:Record (e.g., a specific book in Zweig's library)."@en ;
-    rdfs:subClassOf lrm:E5 , nachlass:Item .
+    rdfs:comment "Konkretes physisches Exemplar einer Manifestation (IFLA LRM-ER E5). Brücke zu szdo:Record (z.B. ein bestimmtes Buch in Zweigs Bibliothek)."@de ,
+                 "Concrete physical copy of a manifestation (LRM-E5). Bridge to szdo:Record: szdo:Book is both (e.g., a specific book in Zweig's library)."@en .
 
 # -----------------------------------------------------------------------------
 # 2.2 Work types (by content; intentionally non-disjoint so works like
@@ -489,10 +490,11 @@ szdo:CollectedWork
 
 szdo:TranslationWork
     a owl:Class ;
-    rdfs:subClassOf szdo:WorkIndexEntry ;
+    owl:deprecated true ;
     rdfs:label "Übersetzungswerk"@de , "Translation Work"@en ;
     rdfs:comment "Zweigs Übersetzungen von Werken anderer Autoren (Verlaine, Verhaeren, etc.)."@de ,
-                 "Zweig's translations of works by other authors (Verlaine, Verhaeren, etc.)."@en .
+                 "Deprecated: a translation is not a work of its own but an expression of the translated work. Successor: szdo:Expression, linked to the original expression with szdo:isTranslationOf and to Zweig with szdo:translator. Zweig's translations of works by other authors (Verlaine, Verhaeren, etc.)."@en ;
+    rdfs:seeAlso szdo:Expression .
 
 szdo:ForewordAfterword
     a owl:Class ;
@@ -507,11 +509,11 @@ szdo:ForewordAfterword
 
 szdo:SecondaryLiterature
     a owl:Class ;
-    rdfs:subClassOf schema:CreativeWork , nachlass:SecondaryLiterature ;
+    rdfs:subClassOf nachlass:SecondaryLiterature , schema:CreativeWork ;
     rdfs:label "Sekundärliteratur"@de , "Secondary Literature"@en ;
-    rdfs:comment
-        "Wissenschaftliche oder publizistische Arbeiten (Aufsätze, Monographien, Rezensionen) über Stefan Zweig und sein Werk. Nicht Teil des Nachlasses, aber des Forschungskontexts (primär aus der Klawiter-Bibliographie)."@de ,
-        "Scholarly or journalistic works (articles, monographs, reviews) about Stefan Zweig and his oeuvre. Not part of the estate, but of the research context (primarily from the Klawiter bibliography)."@en .
+    rdfs:comment "Wissenschaftliche oder publizistische Arbeiten (Aufsätze, Monographien, Rezensionen) über Stefan Zweig und sein Werk. Nicht Teil des Nachlasses, aber des Forschungskontexts (primär aus der Klawiter-Bibliographie)."@de ,
+                 "Scholarly or journalistic works (articles, monographs, reviews) about Stefan Zweig and his oeuvre. Not part of the estate, but of the research context (primarily from the Klawiter bibliography)."@en .
+
 
 
 # =============================================================================
@@ -542,6 +544,7 @@ szdo:Organisation
         "Institution, Verlag, Archiv, Bibliothek. Entspricht den Einträgen des Organisationsindex SZDORG."@de ,
         "Institution, publisher, archive, library. Corresponds to the entries of the organisation index SZDORG."@en ;
     szdo:correspondsToPID "o:szd.organisation" .
+
 
 
 # =============================================================================
@@ -606,7 +609,7 @@ szdo:ExileEvent
 
 szdo:PublicationEvent
     a owl:Class ;
-    rdfs:subClassOf szdo:Event , nachlass:PublicationEvent ;
+    rdfs:subClassOf nachlass:PublicationEvent , szdo:Event ;
     rdfs:label "Publikationsereignis"@de , "Publication Event"@en ;
     rdfs:comment "Veröffentlichung eines Werks (zu Lebzeiten oder postum)."@de ,
                  "Publication of a work (lifetime or posthumous)."@en .
@@ -619,39 +622,41 @@ szdo:ScholarlyEvent
                  "Symposia, conferences, exhibitions about Stefan Zweig."@en .
 
 
+
 # =============================================================================
 # PART 5: PLACE LAYER
 # =============================================================================
 
 szdo:Place
     a owl:Class ;
+    rdfs:subClassOf nachlass:Place , crm:E53_Place , rico:Place ;
     rdfs:label "Ort"@de , "Place"@en ;
-    rdfs:comment "Geographischer oder institutioneller Ort."@de ,
-                 "Geographical or institutional place."@en ;
-    rdfs:subClassOf rico:Place , crm:E53_Place , nachlass:Place .
+    rdfs:comment "Geographischer Ort."@de ,
+                 "Geographical place. Repositories (szdo:Location) are agents, not places."@en .
 
 szdo:GeographicalPlace
     a owl:Class ;
-    rdfs:subClassOf szdo:Place , nachlass:GeographicalPlace ;
+    rdfs:subClassOf nachlass:GeographicalPlace , szdo:Place ;
     rdfs:label "Geographischer Ort"@de , "Geographical Place"@en ;
     rdfs:comment "Stadt, Land, Region (GeoNames-verknüpft)."@de ,
                  "City, country, region (GeoNames-linked)."@en .
 
 szdo:Location
     a owl:Class ;
-    rdfs:subClassOf szdo:Place , nachlass:Repository ;
+    rdfs:subClassOf nachlass:Repository , szdo:Agent ;
     rdfs:label "Aufbewahrungsort"@de , "Repository"@en ;
-    rdfs:comment
-        "Standort eines Archivs, einer Bibliothek, eines Museums oder einer Privatsammlung als Aufbewahrungsort von Nachlassobjekten. Entspricht den Einträgen der Standortliste SZDSTA."@de ,
-        "Site of an archive, library, museum, or private holding as repository for estate objects. Corresponds to the entries of the repository list SZDSTA."@en ;
+    rdfs:comment "Archiv, Bibliothek, Museum oder Privatbesitz als Verwahrer von Nachlassobjekten. Entspricht den Einträgen der Standortliste SZDSTA."@de ,
+                 "Archive, library, museum or private owner holding estate objects. Corresponds to the entries of the repository list SZDSTA. A holder in the sense of rico:hasOrHadHolder, hence an agent and not a place; its city is linked with rico:agentHasOrHadLocation."@en ;
     szdo:correspondsToPID "o:szd.standorte" .
 
 szdo:PlaceOfOrigin
     a owl:Class ;
-    rdfs:subClassOf szdo:Place , nachlass:PlaceOfOrigin ;
+    owl:deprecated true ;
+    rdfs:subClassOf nachlass:PlaceOfOrigin , szdo:Place ;
     rdfs:label "Entstehungsort"@de , "Place of Origin"@en ;
-    rdfs:comment "Rollenklasse für einen Ort, an dem ein Objekt oder Werk geschaffen wurde (nicht disjunkt mit GeographicalPlace)."@de ,
-                 "Role-like subclass for a place where an object or work was created (not disjoint with GeographicalPlace)."@en .
+    rdfs:comment "Ort, an dem ein Objekt oder Werk geschaffen wurde."@de ,
+                 "Deprecated: being a place of origin is a role of a place, not a kind of place. Use szdo:hasPlaceOfOrigin with a szdo:Place."@en .
+
 
 
 # =============================================================================
@@ -660,35 +665,34 @@ szdo:PlaceOfOrigin
 
 szdo:ProvenanceEvent
     a owl:Class ;
+    rdfs:subClassOf nachlass:ProvenanceEvent , szdo:Event , crm:E7_Activity ;
     rdfs:label "Provenienzereignis"@de , "Provenance Event"@en ;
-    rdfs:comment
-        "Ereignis in der Besitz-, Verwahrungs- oder Überlieferungsgeschichte eines Objekts (Erwerbung, Leihgabe, Depositum, Beschlagnahme)."@de ,
-        "Event in the ownership, custody, or transmission history of an object (acquisition, loan, deposit, confiscation)."@en ;
-    rdfs:subClassOf szdo:Event , crm:E7_Activity , nachlass:ProvenanceEvent ;
-    rdfs:seeAlso crm:E8_Acquisition , crm:E10_Transfer_of_Custody .
+    rdfs:comment "Ereignis in der Besitz-, Verwahrungs- oder Überlieferungsgeschichte eines Objekts (Erwerbung, Leihgabe, Depositum, Beschlagnahme)."@de ,
+                 "Event in the ownership, custody, or transmission history of an object (acquisition, loan, deposit, confiscation)."@en ;
+    rdfs:seeAlso crm:E10_Transfer_of_Custody , crm:E8_Acquisition .
 
 szdo:ProvenanceFeatureInstance
     a owl:Class ;
-    rdfs:subClassOf crm:E26_Physical_Feature , nachlass:ProvenanceFeatureInstance ;
-    rdfs:seeAlso crm:E37_Mark ;
+    rdfs:subClassOf nachlass:ProvenanceFeatureInstance , crm:E25_Human-Made_Feature ;
     rdfs:label "Provenienzmerkmalsinstanz"@de , "Provenance Feature Instance"@en ;
-    rdfs:comment
-        "Konkretes physisches Provenienzmerkmal an einem Objekt (Stempel, Exlibris, Marginalie, etc.). Über szdo:hasFeatureType mit einem SKOS-Konzept unter szdg:ProvenanceFeature verknüpft."@de ,
-        "Concrete physical provenance feature on an object (stamp, bookplate, marginalia, etc.). Linked via szdo:hasFeatureType to a SKOS concept under szdg:ProvenanceFeature."@en .
+    rdfs:comment "Konkretes physisches Provenienzmerkmal an einem Objekt (Stempel, Exlibris, Marginalie, etc.). Über szdo:hasFeatureType mit einem SKOS-Konzept unter szdg:ProvenanceFeature verknüpft."@de ,
+                 "Concrete physical provenance feature on an object (stamp, bookplate, marginalia, etc.), modelled as crm:E25_Human-Made_Feature (such as crm:E37_Mark) on layer A and linked to a narrower concept of szdg:ProvenanceFeature (SKOS). Attribution and interpretation acts (who placed it, what it proves) belong to the assertion layer (https://w3id.org/grounds#)."@en ;
+    rdfs:seeAlso crm:E37_Mark .
 
 szdo:Extent
     a owl:Class ;
-    rdfs:subClassOf crm:E54_Dimension , nachlass:Extent ;
+    rdfs:subClassOf nachlass:Extent , crm:E54_Dimension , rico:Extent ;
     rdfs:label "Umfang"@de , "Extent"@en ;
     rdfs:comment "Umfangsangabe eines Nachlassobjekts (Blatt, Seiten, Stücke)."@de ,
                  "Extent statement of an estate object (leaves, pages, pieces)."@en .
 
 szdo:Enclosure
     a owl:Class ;
-    rdfs:subClassOf rico:RecordPart , nachlass:Enclosure ;
+    rdfs:subClassOf nachlass:Enclosure , rico:RecordPart ;
     rdfs:label "Beilage"@de , "Enclosure"@en ;
     rdfs:comment "Physische Beilage oder Zusatzmaterial zu einem Nachlassobjekt (Kuvert, Deckblatt, Flügelmappe)."@de ,
-                 "Physical enclosure or supplementary material of an estate object (envelope, cover sheet, flap binder)."@en .
+                 "Enclosure or supplementary material of an estate object (envelope, cover sheet, flap binder), modelled as a rico:RecordPart of the record it accompanies."@en .
+
 
 
 # =============================================================================
@@ -701,43 +705,46 @@ szdo:Enclosure
 
 szdo:contains
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:contains , rico:includesOrIncluded ;
     rdfs:label "enthält"@de , "contains"@en ;
-    rdfs:comment "Der Nachlass enthält untergeordnete Sammlungen."@de ;
-    rdfs:domain szdo:Estate ;
-    rdfs:range szdo:Collection ;
-    rdfs:subPropertyOf nachlass:contains , rico:includesOrIncluded .
+    rdfs:comment "Der Nachlass enthält untergeordnete Sammlungen."@de ,
+                 "A record set (the estate or a collection) contains a collection."@en ;
+    rdfs:domain rico:RecordSet ;
+    rdfs:range szdo:Collection .
 
 szdo:isPartOf
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:isPartOf , rico:isOrWasIncludedIn ;
     rdfs:label "ist Teil von"@de , "is part of"@en ;
-    rdfs:comment "Ein Nachlassobjekt gehört zu einer Sammlung."@de ;
-    rdfs:domain szdo:Record ;
-    rdfs:range szdo:Collection ;
-    owl:inverseOf szdo:containsRecord ;
-    rdfs:subPropertyOf nachlass:isPartOf , rico:isOrWasIncludedIn .
+    rdfs:comment "Ein Nachlassobjekt gehört zu einer Sammlung oder einem Konvolut."@de ,
+                 "A record or record set belongs to a record set (collection, bundle, ensemble). A record may belong to several record sets, for example to its provenance-based collection and to a thematic collection."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:Record rico:RecordSet ) ] ;
+    rdfs:range rico:RecordSet ;
+    owl:inverseOf szdo:containsRecord .
 
 szdo:containsRecord
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:containsRecord , rico:includesOrIncluded ;
     rdfs:label "enthält Objekt"@de , "contains object"@en ;
-    rdfs:domain szdo:Collection ;
-    rdfs:range szdo:Record ;
-    owl:inverseOf szdo:isPartOf ;
-    rdfs:subPropertyOf nachlass:containsRecord , rico:includesOrIncluded .
+    rdfs:domain rico:RecordSet ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( rico:Record rico:RecordSet ) ] ;
+    owl:inverseOf szdo:isPartOf .
 
 szdo:hasDigitalObject
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:hasDigitalObject , rico:hasOrHadDigitalInstantiation , rico:hasOrHadInstantiation ;
     rdfs:label "hat digitales Objekt"@de , "has digital object"@en ;
-    rdfs:comment "Verknüpft ein physisches Nachlassobjekt mit seiner digitalen Repräsentation."@de ;
-    rdfs:domain szdo:Record ;
-    rdfs:range szdo:DigitalObject ;
-    rdfs:subPropertyOf nachlass:hasDigitalObject , rico:hasOrHadInstantiation .
+    rdfs:comment "Verknüpft ein Nachlassobjekt mit seiner digitalen Repräsentation."@de ,
+                 "Links a record resource to a digital instantiation of it."@en ;
+    rdfs:domain rico:RecordResource ;
+    rdfs:range szdo:DigitalObject .
 
 szdo:hasFacsimile
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:hasFacsimile ;
     rdfs:label "hat Faksimile"@de , "has facsimile"@en ;
-    rdfs:domain szdo:DigitalObject ;
-    rdfs:range szdo:Facsimile ;
-    rdfs:subPropertyOf nachlass:hasFacsimile .
+    rdfs:domain [ a owl:Class ; owl:unionOf ( szdo:DigitalObject szdo:IIIFManifest szdo:METSObject ) ] ;
+    rdfs:range szdo:Facsimile .
 
 # -----------------------------------------------------------------------------
 # 7.2 Work-record relations (LRM-ER bridge)
@@ -745,31 +752,31 @@ szdo:hasFacsimile
 
 szdo:relationToWork
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:isManifestationOf ;
     rdfs:label "bezeugt Werk"@de , "witnesses work"@en ;
-    rdfs:comment
-        "Verbindet ein physisches Nachlassobjekt (SZDMSK) mit dem abstrakten Werk (SZDWRK), dessen Textzeuge es ist."@de ,
-        "Connects a physical estate object (SZDMSK) with the abstract work (SZDWRK) it witnesses."@en ;
-    rdfs:domain szdo:Record ;
+    rdfs:comment "Verbindet ein Nachlassobjekt (SZDMSK) mit dem abstrakten Werk (SZDWRK), dessen Textzeuge es ist."@de ,
+                 "Connects an estate record or record set (SZDMSK) with the abstract work (SZDWRK) it witnesses. Despite the label, the record is not an LRM manifestation."@en ;
+    rdfs:domain rico:RecordResource ;
     rdfs:range szdo:WorkIndexEntry ;
-    owl:inverseOf szdo:hasManuscriptWitness ;
-    rdfs:subPropertyOf nachlass:isManifestationOf .
+    owl:inverseOf szdo:hasManuscriptWitness .
 
 szdo:hasManuscriptWitness
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:hasManuscriptWitness ;
     rdfs:label "hat Manuskriptzeugen"@de , "has manuscript witness"@en ;
     rdfs:comment "Vom Werk zu seinen physischen Textzeugen im Nachlass."@de ;
     rdfs:domain szdo:WorkIndexEntry ;
-    rdfs:range szdo:Record ;
-    owl:inverseOf szdo:relationToWork ;
-    rdfs:subPropertyOf nachlass:hasManuscriptWitness .
+    rdfs:range rico:RecordResource ;
+    owl:inverseOf szdo:relationToWork .
 
 szdo:hasManifestation
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:hasManifestation ;
     rdfs:label "hat Manifestation"@de , "has manifestation"@en ;
-    rdfs:comment "Vom Werk zu einer publizierten Ausgabe (Erstausgabe, Übersetzung, etc.)."@de ;
+    rdfs:comment "Vom Werk zu einer publizierten Ausgabe (Erstausgabe, Übersetzung, etc.)."@de ,
+                 "Shortcut from a work to a published edition, equivalent to the LRM path lrm:R2 (is realized through) followed by lrm:R3 (is embodied in)."@en ;
     rdfs:domain szdo:WorkIndexEntry ;
-    rdfs:range szdo:Manifestation ;
-    rdfs:subPropertyOf nachlass:hasManifestation .
+    rdfs:range szdo:Manifestation .
 
 szdo:hasExpression
     a owl:ObjectProperty ;
@@ -797,59 +804,61 @@ szdo:hasItem
 
 szdo:hasPart
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:hasPart , lrm:R18 ;
     rdfs:label "hat Teil"@de , "has part"@en ;
-    rdfs:comment "Sammelwerk enthält Einzelwerke."@de ;
-    rdfs:domain szdo:CollectedWork ;
+    rdfs:comment "Werk enthält Teilwerke."@de ,
+                 "A work has a part work (LRM-R18). Not restricted to szdo:CollectedWork."@en ;
+    rdfs:domain szdo:WorkIndexEntry ;
     rdfs:range szdo:WorkIndexEntry ;
-    owl:inverseOf szdo:isPartOfWork ;
-    rdfs:subPropertyOf nachlass:hasPart .
+    owl:inverseOf szdo:isPartOfWork .
 
 szdo:isPartOfWork
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:isPartOfWork , lrm:R18i ;
     rdfs:label "ist Teil von Werk"@de , "is part of work"@en ;
     rdfs:domain szdo:WorkIndexEntry ;
-    rdfs:range szdo:CollectedWork ;
-    owl:inverseOf szdo:hasPart ;
-    rdfs:subPropertyOf nachlass:isPartOfWork .
+    rdfs:range szdo:WorkIndexEntry ;
+    owl:inverseOf szdo:hasPart .
 
 szdo:isSubjectOf
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:isSubjectOf , lrm:R12i ;
     rdfs:label "wird behandelt in"@de , "is subject of"@en ;
     rdfs:comment "Verknüpft ein Werk mit Sekundärliteratur darüber."@de ;
     rdfs:domain szdo:WorkIndexEntry ;
-    rdfs:range szdo:SecondaryLiterature ;
-    rdfs:subPropertyOf nachlass:isSubjectOf .
+    rdfs:range szdo:SecondaryLiterature .
 
 szdo:isTranslationOf
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:isTranslationOf , lrm:R24 ;
     rdfs:label "ist Übersetzung von"@de , "is translation of"@en ;
     rdfs:domain szdo:Expression ;
-    rdfs:range szdo:Expression ;
-    rdfs:subPropertyOf nachlass:isTranslationOf .
+    rdfs:range szdo:Expression .
 
 szdo:isReprintOf
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:isReprintOf , lrm:R27i ;
     rdfs:label "ist Nachdruck von"@de , "is reprint of"@en ;
     rdfs:domain szdo:Manifestation ;
-    rdfs:range szdo:Manifestation ;
-    rdfs:subPropertyOf nachlass:isReprintOf .
+    rdfs:range szdo:Manifestation .
 
 szdo:isAdaptationOf
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:isAdaptationOf , lrm:R22 ;
     rdfs:label "ist Adaption von"@de , "is adaptation of"@en ;
-    rdfs:comment "Verfilmung, Vertonung, Dramatisierung eines Werks."@de ;
-    rdfs:domain szdo:Expression ;
-    rdfs:range szdo:WorkIndexEntry ;
-    rdfs:subPropertyOf nachlass:isAdaptationOf .
+    rdfs:comment "Verfilmung, Vertonung, Dramatisierung als abgeleitetes Werk eines Vorlagewerks."@de ,
+                 "Links an adapting work (film, setting, dramatisation) to the adapted work, aligned to lrm:R22 (is a transformation of)."@en ;
+    rdfs:domain szdo:WorkIndexEntry ;
+    rdfs:range szdo:WorkIndexEntry .
 
 szdo:seeAlso
     a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:subPropertyOf nachlass:seeAlso ;
     rdfs:label "siehe auch"@de , "see also"@en ;
     rdfs:comment "Allgemeine Querverknüpfung zwischen verwandten Ressourcen."@de ,
                  "General cross-reference between related resources."@en ;
     rdfs:domain owl:Thing ;
-    rdfs:range owl:Thing ;
-    rdfs:subPropertyOf nachlass:seeAlso .
+    rdfs:range owl:Thing .
 
 # -----------------------------------------------------------------------------
 # 7.3 Agent roles
@@ -857,48 +866,48 @@ szdo:seeAlso
 
 szdo:partyInvolved
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:partyInvolved ;
     rdfs:label "hat beteiligten Akteur"@de , "has participating agent"@en ;
     rdfs:comment "Generische Obereigenschaft für alle Personen oder Organisationen, die aktiv an einem Objekt, Werk, einer Expression oder einer Manifestation beteiligt sind."@de ,
-                 "Generic superproperty for all persons or organisations actively involved in a record, work, expression, or manifestation."@en ;
-    rdfs:domain owl:Thing ;
-    rdfs:range szdo:Agent ;
-    rdfs:subPropertyOf nachlass:partyInvolved .
+                 "Generic superproperty for all persons/organisations actively involved in a record resource, an instantiation, a work, an expression or a manifestation."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( lrm:E2 lrm:E3 lrm:E4 rico:Instantiation rico:RecordResource ) ] ;
+    rdfs:range szdo:Agent .
 
 szdo:author
     a owl:ObjectProperty ;
-    rdfs:subPropertyOf szdo:partyInvolved , nachlass:author ;
+    rdfs:subPropertyOf nachlass:author , szdo:partyInvolved ;
     rdfs:label "hat Autor"@de , "has author"@en ;
     rdfs:comment "Urheber (Person oder Organisation) eines Werks, Objekts oder einer Ausgabe."@de ,
                  "Creator (person or organisation) of a work, record, or publication."@en ;
-    rdfs:domain owl:Thing ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( lrm:E2 lrm:E3 lrm:E4 rico:Instantiation rico:RecordResource ) ] ;
     rdfs:range szdo:Agent .
 
 szdo:editor
     a owl:ObjectProperty ;
-    rdfs:subPropertyOf szdo:partyInvolved , nachlass:editor ;
+    rdfs:subPropertyOf nachlass:editor , szdo:partyInvolved ;
     rdfs:label "hat Herausgeber"@de , "has editor"@en ;
     rdfs:domain szdo:Manifestation ;
     rdfs:range szdo:Agent .
 
 szdo:translator
     a owl:ObjectProperty ;
-    rdfs:subPropertyOf szdo:partyInvolved , nachlass:translator ;
+    rdfs:subPropertyOf nachlass:translator , szdo:partyInvolved ;
     rdfs:label "hat Übersetzer"@de , "has translator"@en ;
     rdfs:comment "Übersetzer (Person oder Organisation) einer Expression oder Manifestation."@de ,
                  "Translator (person or organisation) of an expression or manifestation."@en ;
-    rdfs:domain owl:Thing ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( lrm:E2 lrm:E3 lrm:E4 rico:Instantiation rico:RecordResource ) ] ;
     rdfs:range szdo:Agent .
 
 szdo:composer
     a owl:ObjectProperty ;
-    rdfs:subPropertyOf szdo:partyInvolved , nachlass:composer ;
+    rdfs:subPropertyOf nachlass:composer , szdo:partyInvolved , lrm:R6 ;
     rdfs:label "hat Komponist"@de , "has composer"@en ;
     rdfs:domain szdo:Expression ;
     rdfs:range szdo:Agent .
 
 szdo:illustrator
     a owl:ObjectProperty ;
-    rdfs:subPropertyOf szdo:partyInvolved , nachlass:illustrator ;
+    rdfs:subPropertyOf nachlass:illustrator , szdo:partyInvolved ;
     rdfs:label "hat Illustrator"@de , "has illustrator"@en ;
     rdfs:domain szdo:Manifestation ;
     rdfs:range szdo:Agent .
@@ -919,35 +928,37 @@ szdo:writerAfterword
 
 szdo:sender
     a owl:ObjectProperty ;
-    rdfs:subPropertyOf szdo:partyInvolved , nachlass:sender ;
+    rdfs:subPropertyOf nachlass:sender , szdo:partyInvolved , rico:hasSender ;
     rdfs:label "hat Absender"@de , "has sender"@en ;
-    rdfs:domain szdo:Record ;
+    rdfs:comment "Agent that sent the correspondence; persons and organisations alike."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( szdo:BundleOfCorrespondence szdo:Record ) ] ;
     rdfs:range szdo:Agent .
 
 szdo:receiver
     a owl:ObjectProperty ;
-    rdfs:subPropertyOf szdo:partyInvolved , nachlass:receiver ;
+    rdfs:subPropertyOf nachlass:receiver , szdo:partyInvolved , rico:hasAddressee ;
     rdfs:label "hat Empfänger"@de , "has receiver"@en ;
-    rdfs:domain szdo:Record ;
+    rdfs:comment "Agent to whom the correspondence is addressed; persons and organisations alike."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( szdo:BundleOfCorrespondence szdo:Record ) ] ;
     rdfs:range szdo:Agent .
 
 szdo:scribalHand
     a owl:ObjectProperty ;
-    rdfs:subPropertyOf szdo:partyInvolved , nachlass:scribalHand ;
+    rdfs:subPropertyOf nachlass:scribalHand , szdo:partyInvolved , rico:hasCreator ;
     rdfs:label "hat Schreiberhand"@de , "has scribal hand"@en ;
-    rdfs:comment "Person, deren Handschrift auf dem Dokument identifiziert wurde."@de ,
-                 "Person whose handwriting has been identified on the document."@en ;
-    rdfs:domain szdo:Record ;
+    rdfs:comment "Person, deren Handschrift auf dem Textzeugen identifiziert wurde."@de ,
+                 "Person whose handwriting has been identified on a physical or digital instantiation, a contributor to the production of its carrier in the sense of rico:hasCreator."@en ;
+    rdfs:domain rico:Instantiation ;
     rdfs:range szdo:Person .
 
 szdo:affectedPerson
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:affectedPerson , rico:hasOrHadSubject ;
     rdfs:label "hat betroffene Person"@de , "has affected person"@en ;
     rdfs:comment "Person, die im Objekt thematisch erwähnt oder behandelt wird und kein aktiver Beteiligter ist."@de ,
                  "Person mentioned or discussed in the object rather than acting as a participant."@en ;
-    rdfs:domain szdo:Record ;
-    rdfs:range szdo:Person ;
-    rdfs:subPropertyOf nachlass:affectedPerson , rico:hasOrHadSubject .
+    rdfs:domain rico:RecordResource ;
+    rdfs:range szdo:Person .
 
 # -----------------------------------------------------------------------------
 # 7.4 Provenance relations
@@ -955,41 +966,41 @@ szdo:affectedPerson
 
 szdo:hasProvenance
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:hasProvenance ;
     rdfs:label "hat Provenienz"@de , "has provenance"@en ;
-    rdfs:domain szdo:Record ;
-    rdfs:range szdo:ProvenanceEvent ;
-    rdfs:subPropertyOf nachlass:hasProvenance .
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:Instantiation rico:RecordResource ) ] ;
+    rdfs:range szdo:ProvenanceEvent .
 
 szdo:previousOwner
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:previousOwner , crm:P23_transferred_title_from ;
     rdfs:label "hat Vorbesitzer"@de , "has previous owner"@en ;
     rdfs:domain szdo:ProvenanceEvent ;
-    rdfs:range szdo:Agent ;
-    rdfs:subPropertyOf nachlass:previousOwner .
+    rdfs:range szdo:Agent .
 
 szdo:subsequentOwner
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:subsequentOwner , crm:P22_transferred_title_to ;
     rdfs:label "hat Nachbesitzer"@de , "has subsequent owner"@en ;
     rdfs:domain szdo:ProvenanceEvent ;
-    rdfs:range szdo:Agent ;
-    rdfs:subPropertyOf nachlass:subsequentOwner .
+    rdfs:range szdo:Agent .
 
 szdo:hasProvenanceFeature
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:hasProvenanceFeature , crm:P56_bears_feature ;
     rdfs:label "hat Provenienzmerkmal"@de , "has provenance feature"@en ;
     rdfs:comment "Verknüpft ein Objekt mit einer konkreten Provenienzmerkmalsinstanz."@de ;
-    rdfs:domain szdo:Record ;
-    rdfs:range szdo:ProvenanceFeatureInstance ;
-    rdfs:subPropertyOf nachlass:hasProvenanceFeature .
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:Instantiation rico:RecordResource ) ] ;
+    rdfs:range szdo:ProvenanceFeatureInstance .
 
 szdo:hasFeatureType
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:hasFeatureType , crm:P2_has_type ;
     rdfs:label "hat Merkmaltyp"@de , "has feature type"@en ;
     rdfs:comment "Verknüpft eine Provenienzmerkmalsinstanz mit einem SKOS-Konzept unter szdg:ProvenanceFeature im SZD-Glossar."@de ,
-                 "Links a provenance feature instance to a SKOS concept under szdg:ProvenanceFeature in the SZD Glossary."@en ;
+                 "Links a provenance feature instance to a SKOS concept of the SZD glossary narrower than szdg:ProvenanceFeature. szdg:ProvenanceFeature is a concept, not a class, hence the range skos:Concept; szd-shapes.ttl checks the broader relation."@en ;
     rdfs:domain szdo:ProvenanceFeatureInstance ;
-    rdfs:range skos:Concept ;
-    rdfs:subPropertyOf nachlass:hasFeatureType .
+    rdfs:range skos:Concept .
 
 # -----------------------------------------------------------------------------
 # 7.5 Place relations
@@ -997,18 +1008,19 @@ szdo:hasFeatureType
 
 szdo:location
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:isHeldAt , rico:hasOrHadHolder ;
     rdfs:label "wird aufbewahrt in"@de , "is held at"@en ;
-    rdfs:domain szdo:Record ;
+    rdfs:comment "Links a record resource or instantiation to the agent (institution or private owner) that holds it."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:Instantiation rico:RecordResource ) ] ;
     rdfs:range szdo:Location ;
-    rdfs:subPropertyOf nachlass:isHeldAt , rico:hasOrHadLocation ;
     rdfs:seeAlso rico:hasOrHadHolder .
 
 szdo:hasPlaceOfOrigin
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:hasPlaceOfOrigin ;
     rdfs:label "hat Entstehungsort"@de , "has place of origin"@en ;
-    rdfs:domain szdo:Record ;
-    rdfs:range szdo:Place ;
-    rdfs:subPropertyOf nachlass:hasPlaceOfOrigin .
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:Instantiation rico:RecordResource ) ] ;
+    rdfs:range szdo:Place .
 
 szdo:hasPublicationPlace
     a owl:ObjectProperty ;
@@ -1019,10 +1031,10 @@ szdo:hasPublicationPlace
 
 szdo:hasPublisher
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:hasPublisher , lrm:R7 ;
     rdfs:label "hat Verlag"@de , "has publisher"@en ;
     rdfs:domain szdo:Manifestation ;
-    rdfs:range szdo:Organisation ;
-    rdfs:subPropertyOf nachlass:hasPublisher .
+    rdfs:range szdo:Organisation .
 
 # -----------------------------------------------------------------------------
 # 7.6 Event, extent, enclosure, language and date-evidence relations
@@ -1030,49 +1042,52 @@ szdo:hasPublisher
 
 szdo:hasPlace
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:hasPlace ;
     rdfs:label "hat Ort"@de , "has place"@en ;
     rdfs:domain szdo:Event ;
-    rdfs:range szdo:Place ;
-    rdfs:subPropertyOf nachlass:hasPlace .
+    rdfs:range szdo:Place .
 
 szdo:concernsPerson
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:concernsPerson ;
     rdfs:label "betrifft Person"@de , "concerns person"@en ;
     rdfs:domain szdo:Event ;
-    rdfs:range szdo:Person ;
-    rdfs:subPropertyOf nachlass:concernsPerson .
+    rdfs:range szdo:Person .
 
 szdo:enclosures
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:hasEnclosure , rico:hasOrHadPart ;
     rdfs:label "hat Beilage"@de , "has enclosure"@en ;
-    rdfs:domain szdo:Record ;
-    rdfs:range szdo:Enclosure ;
-    rdfs:subPropertyOf nachlass:hasEnclosure .
+    rdfs:domain rico:RecordResource ;
+    rdfs:range szdo:Enclosure .
 
 szdo:extent
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:hasExtent , rico:hasExtent ;
     rdfs:label "hat Umfang"@de , "has extent"@en ;
-    rdfs:domain szdo:Record ;
-    rdfs:range szdo:Extent ;
-    rdfs:subPropertyOf nachlass:hasExtent .
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:Instantiation rico:RecordResource ) ] ;
+    rdfs:range szdo:Extent .
 
 szdo:dateEvidence
     a owl:ObjectProperty ;
+    owl:deprecated true ;
+    rdfs:subPropertyOf nachlass:dateEvidence ;
     rdfs:label "Datum-Evidenz"@de , "date evidence"@en ;
     rdfs:comment "Qualifiziert die Quelle einer Datierung (aus Dokument, aus Kontext, aus externer Quelle, unbekannt) über ein SKOS-Konzept unter szdg:DatumEvidenz im SZD-Glossar."@de ,
-                 "Qualifies the source of a date assignment (from document, from context, from external source, unknown) via a SKOS concept under szdg:DatumEvidenz in the SZD Glossary."@en ;
+                 "Moved to the assertion layer: use grounds:Assertion with grounds:certainty and grounds:evidence (https://w3id.org/grounds#)."@en ,
+                 "Qualifies the source of a date assignment (from document, from context, from external source, unknown). Points to SKOS concepts narrower than szdg:DatumEvidenz in the SZD Glossary; szdg:DatumEvidenz is a concept, not a class, hence the range skos:Concept."@en ;
     rdfs:domain owl:Thing ;
-    rdfs:range skos:Concept ;
-    rdfs:subPropertyOf nachlass:dateEvidence .
+    rdfs:range skos:Concept .
 
 szdo:language
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf nachlass:language ;
     rdfs:label "Sprache"@de , "Language"@en ;
     rdfs:comment "Sprache des Inhalts als ISO-639-2-Ressource (http://id.loc.gov/vocabulary/iso639-2/...). Für uncodierte Sprachbezeichnungen dient szdo:languageLabel; die produktive GAMS-Projektion nutzt szd:language pragmatisch für beide Formen."@de ,
                  "Language of the content as an ISO 639-2 resource (http://id.loc.gov/vocabulary/iso639-2/...). Use szdo:languageLabel for uncoded literal fallbacks; the live GAMS projection pragmatically uses szd:language for both."@en ;
     rdfs:domain owl:Thing ;
-    rdfs:range owl:Thing ;
-    rdfs:subPropertyOf nachlass:language .
+    rdfs:range owl:Thing .
+
 
 
 # =============================================================================
@@ -1085,11 +1100,11 @@ szdo:language
 
 szdo:signature
     a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nachlass:shelfmark ;
     rdfs:label "Signatur"@de , "Shelfmark"@en ;
     rdfs:comment "Archivsignatur des Objekts (z.B. SZ-AAP/W4.1)."@de ;
-    rdfs:domain szdo:Record ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf nachlass:shelfmark .
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:Instantiation rico:RecordResource ) ] ;
+    rdfs:range xsd:string .
 
 szdo:gamsIdentifier
     a owl:DatatypeProperty ;
@@ -1118,9 +1133,9 @@ szdo:viafIdentifier
 
 szdo:geonamesIdentifier
     a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nachlass:geonamesIdentifier ;
     rdfs:label "GeoNames-Identifikator"@de , "GeoNames Identifier"@en ;
-    rdfs:range xsd:anyURI ;
-    rdfs:subPropertyOf nachlass:geonamesIdentifier .
+    rdfs:range xsd:anyURI .
 
 szdo:correspondsToPID
     a owl:AnnotationProperty ;
@@ -1133,15 +1148,15 @@ szdo:correspondsToPID
 
 szdo:title
     a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nachlass:title ;
     rdfs:label "Titel"@de , "Title"@en ;
-    rdfs:range rdfs:Literal ;
-    rdfs:subPropertyOf nachlass:title .
+    rdfs:range rdfs:Literal .
 
 szdo:originaltitle
     a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nachlass:originalTitle ;
     rdfs:label "Originaltitel"@de , "Original Title"@en ;
-    rdfs:range rdfs:Literal ;
-    rdfs:subPropertyOf nachlass:originalTitle .
+    rdfs:range rdfs:Literal .
 
 szdo:incipit
     a owl:DatatypeProperty ;
@@ -1187,35 +1202,39 @@ szdo:nameVariant
 
 szdo:writingMaterial
     a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nachlass:writingMaterial ;
     rdfs:label "Beschreibstoff"@de , "Writing Material"@en ;
-    rdfs:comment "Material des Schriftträgers (z.B. Notizbuch, liniertes Papier, Durchschlagpapier)."@de ;
-    rdfs:domain szdo:Record ;
-    rdfs:range rdfs:Literal ;
-    rdfs:subPropertyOf nachlass:writingMaterial .
+    rdfs:comment "Material des Schriftträgers (z.B. Notizbuch, liniertes Papier, Durchschlagpapier)."@de ,
+                 "Describes the carrier (instantiation); on a record it is a shortcut for the carrier of that record."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:Instantiation rico:RecordResource ) ] ;
+    rdfs:range rdfs:Literal .
 
 szdo:writingInstrument
     a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nachlass:writingInstrument ;
     rdfs:label "Schreibstoff"@de , "Writing Instrument"@en ;
-    rdfs:comment "Schreibwerkzeug/-mittel (z.B. violette Tinte, Bleistift, blauer Buntstift)."@de ;
-    rdfs:domain szdo:Record ;
-    rdfs:range rdfs:Literal ;
-    rdfs:subPropertyOf nachlass:writingInstrument .
+    rdfs:comment "Schreibwerkzeug/-mittel (z.B. violette Tinte, Bleistift, blauer Buntstift)."@de ,
+                 "Describes the carrier (instantiation); on a record it is a shortcut for the carrier of that record."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:Instantiation rico:RecordResource ) ] ;
+    rdfs:range rdfs:Literal .
 
 szdo:identifyingInscription
     a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nachlass:identifyingInscription ;
     rdfs:label "Aufschrift"@de , "Identifying Inscription"@en ;
-    rdfs:comment "Titelaufschrift oder identifizierende Beschriftung auf dem Objekt."@de ;
-    rdfs:domain szdo:Record ;
-    rdfs:range rdfs:Literal ;
-    rdfs:subPropertyOf nachlass:identifyingInscription .
+    rdfs:comment "Titelaufschrift oder identifizierende Beschriftung auf dem Objekt."@de ,
+                 "Describes the carrier (instantiation); on a record it is a shortcut for the carrier of that record."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:Instantiation rico:RecordResource ) ] ;
+    rdfs:range rdfs:Literal .
 
 szdo:format
     a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nachlass:format ;
     rdfs:label "Format"@de , "Format"@en ;
-    rdfs:comment "Physisches Format/Maße (z.B. 23x17 cm)."@de ;
-    rdfs:domain szdo:Record ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf nachlass:format .
+    rdfs:comment "Physisches Format/Maße (z.B. 23x17 cm)."@de ,
+                 "Describes the carrier (instantiation); on a record it is a shortcut for the carrier of that record."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:Instantiation rico:RecordResource ) ] ;
+    rdfs:range xsd:string .
 
 szdo:leafCount
     a owl:DatatypeProperty ;
@@ -1241,18 +1260,18 @@ szdo:piecesOfCorrespondence
 
 szdo:binding
     a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nachlass:binding ;
     rdfs:label "Bindung"@de , "Binding"@en ;
     rdfs:domain szdo:Book ;
-    rdfs:range rdfs:Literal ;
-    rdfs:subPropertyOf nachlass:binding .
+    rdfs:range rdfs:Literal .
 
 szdo:objectType
     a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nachlass:objectType ;
     rdfs:label "Objekttyp"@de , "Object Type"@en ;
     rdfs:comment "Typologische Bezeichnung (z.B. Manuskript, Typoskript mit Korrekturen)."@de ;
-    rdfs:domain szdo:Record ;
-    rdfs:range rdfs:Literal ;
-    rdfs:subPropertyOf nachlass:objectType .
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:Instantiation rico:RecordResource ) ] ;
+    rdfs:range rdfs:Literal .
 
 # -----------------------------------------------------------------------------
 # 8.4 Temporal properties
@@ -1260,62 +1279,69 @@ szdo:objectType
 
 szdo:when
     a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nachlass:date ;
     rdfs:label "Datum"@de , "Date"@en ;
     rdfs:comment "ISO-8601-Datum (YYYY, YYYY-MM oder YYYY-MM-DD)."@de ,
-                 "ISO 8601 date (YYYY, YYYY-MM, or YYYY-MM-DD)."@en ;
-    rdfs:range rdfs:Literal ;
-    rdfs:subPropertyOf nachlass:date .
+                 "ISO 8601 or EDTF date string; partial dates such as 1892-04 are allowed, hence the range rdfs:Literal."@en ;
+    rdfs:range rdfs:Literal .
 
 szdo:notBefore
     a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nachlass:notBefore ;
     rdfs:label "frühestens"@de , "not before"@en ;
-    rdfs:comment "Frühestmögliches Datum (TEI @notBefore)."@de ;
-    rdfs:range rdfs:Literal ;
-    rdfs:subPropertyOf nachlass:notBefore .
+    rdfs:comment "Frühestmögliches Datum (TEI @notBefore)."@de ,
+                 "Lower bound of an uncertain date (TEI @notBefore), as an ISO 8601 or EDTF string; partial dates allowed."@en ;
+    rdfs:range rdfs:Literal .
 
 szdo:notAfter
     a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nachlass:notAfter ;
     rdfs:label "spätestens"@de , "not after"@en ;
-    rdfs:comment "Spätestmögliches Datum (TEI @notAfter)."@de ;
-    rdfs:range rdfs:Literal ;
-    rdfs:subPropertyOf nachlass:notAfter .
+    rdfs:comment "Spätestmögliches Datum (TEI @notAfter)."@de ,
+                 "Upper bound of an uncertain date (TEI @notAfter), as an ISO 8601 or EDTF string; partial dates allowed."@en ;
+    rdfs:range rdfs:Literal .
 
 szdo:certainty
     a owl:DatatypeProperty ;
+    owl:deprecated true ;
+    rdfs:subPropertyOf nachlass:certainty ;
     rdfs:label "Sicherheitsgrad"@de , "Certainty"@en ;
-    rdfs:comment "Grad der Datensicherheit (TEI @cert: low, medium, high)."@de ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf nachlass:certainty .
+    rdfs:comment "Grad der Datensicherheit (TEI @cert: low, medium, high)."@de ,
+                 "Moved to the assertion layer: use grounds:Assertion with grounds:certainty and grounds:evidence (https://w3id.org/grounds#)."@en ;
+    rdfs:range xsd:string .
 
 szdo:birth
     a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nachlass:dateOfBirth ;
     rdfs:label "Geburtsdatum"@de , "Date of Birth"@en ;
+    rdfs:comment "ISO 8601 or EDTF date string; partial dates such as 1892-04 are allowed, hence the range rdfs:Literal."@en ;
     rdfs:domain szdo:Person ;
-    rdfs:range rdfs:Literal ;
-    rdfs:subPropertyOf nachlass:dateOfBirth .
+    rdfs:range rdfs:Literal .
 
 szdo:death
     a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nachlass:dateOfDeath ;
     rdfs:label "Todesdatum"@de , "Date of Death"@en ;
+    rdfs:comment "ISO 8601 or EDTF date string; partial dates such as 1892-04 are allowed, hence the range rdfs:Literal."@en ;
     rdfs:domain szdo:Person ;
-    rdfs:range rdfs:Literal ;
-    rdfs:subPropertyOf nachlass:dateOfDeath .
+    rdfs:range rdfs:Literal .
 
 szdo:dateOfPublication
     a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nachlass:dateOfPublication ;
     rdfs:label "Publikationsdatum"@de , "Publication Date"@en ;
     rdfs:comment "Publikationsjahr oder ISO-8601-Datum (bevorzugt YYYY)."@de ,
-                 "Publication year or ISO 8601 date (preferably YYYY)."@en ;
+                 "ISO 8601 or EDTF date string; partial dates such as 1892-04 are allowed, hence the range rdfs:Literal."@en ;
     rdfs:domain szdo:Manifestation ;
-    rdfs:range rdfs:Literal ;
-    rdfs:subPropertyOf nachlass:dateOfPublication .
+    rdfs:range rdfs:Literal .
 
 szdo:dateOfCreation
     a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nachlass:dateOfCreation ;
     rdfs:label "Entstehungsdatum"@de , "Date of Creation"@en ;
+    rdfs:comment "ISO 8601 or EDTF date string; partial dates allowed."@en ;
     rdfs:domain owl:Thing ;
-    rdfs:range rdfs:Literal ;
-    rdfs:subPropertyOf nachlass:dateOfCreation .
+    rdfs:range rdfs:Literal .
 
 # -----------------------------------------------------------------------------
 # 8.5 Content properties
@@ -1323,21 +1349,21 @@ szdo:dateOfCreation
 
 szdo:description
     a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nachlass:description ;
     rdfs:label "Beschreibung"@de , "Description"@en ;
-    rdfs:range rdfs:Literal ;
-    rdfs:subPropertyOf nachlass:description .
+    rdfs:range rdfs:Literal .
 
 szdo:summary
     a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nachlass:summary ;
     rdfs:label "Zusammenfassung"@de , "Summary"@en ;
-    rdfs:range rdfs:Literal ;
-    rdfs:subPropertyOf nachlass:summary .
+    rdfs:range rdfs:Literal .
 
 szdo:note
     a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nachlass:note ;
     rdfs:label "Anmerkung"@de , "Note"@en ;
-    rdfs:range rdfs:Literal ;
-    rdfs:subPropertyOf nachlass:note .
+    rdfs:range rdfs:Literal .
 
 szdo:languageLabel
     a owl:DatatypeProperty ;
@@ -1361,6 +1387,7 @@ szdo:category
     rdfs:subPropertyOf nachlass:category .
 
 
+
 # =============================================================================
 # PART 9: KLAWITER INTEGRATION
 # Seam between the estate ontology (szdo:) and Klawiter (klawiter-rescue)
@@ -1381,6 +1408,7 @@ szdo:category
 # draft (scripts/reconcile_klawiter.py) pending operator disposition.
 
 
+
 # =============================================================================
 # PART 10: LEGACY GAMS TERMS (v0.x)
 # =============================================================================
@@ -1398,10 +1426,10 @@ szdo:category
 
 szdo:Work
     a owl:Class ;
-    rdfs:subClassOf szdo:Record ;
     owl:deprecated true ;
+    rdfs:subClassOf rico:RecordResource ;
     rdfs:label "Work (GAMS v0.x)"@en ;
-    rdfs:comment "GAMS class for the physical items of the works collection (SZDMSK), not for the abstract work, which is szdo:WorkIndexEntry. Canonical modelling types these items with subclasses of szdo:Record (szdo:Manuscript, szdo:Typescript, etc.)."@en ;
+    rdfs:comment "GAMS class for the physical items of the works collection (SZDMSK), not for the abstract work, which is szdo:WorkIndexEntry. GAMS types every SZDMSK entry with it, Konvolute included, so it implies only rico:RecordResource: single items are typed with the subclasses of szdo:Record (szdo:Manuscript, szdo:Typescript, etc.), Konvolute with szdo:Ensemble, a record set. Until v2.0.0 it was a subclass of szdo:Record, which made every live Konvolut a record."@en ;
     rdfs:isDefinedBy <https://gams.uni-graz.at/o:szd.ontology/0.x> .
 
 szdo:Enclosur
@@ -1414,10 +1442,10 @@ szdo:Enclosur
 
 szdo:PublicationStmt
     a owl:Class ;
-    rdfs:subClassOf szdo:Manifestation ;
     owl:deprecated true ;
     rdfs:label "PublicationStmt (GAMS v0.x)"@en ;
-    rdfs:comment "GAMS class for publication metadata. Subsumed by szdo:Manifestation."@en ;
+    rdfs:comment "GAMS class for a publication statement, a description of a publication rather than the published manifestation itself; hence no subclass axiom. Successor: the properties of szdo:Manifestation (szdo:hasPublisher, szdo:hasPublicationPlace, szdo:dateOfPublication)."@en ;
+    rdfs:seeAlso szdo:Manifestation ;
     rdfs:isDefinedBy <https://gams.uni-graz.at/o:szd.ontology/0.x> .
 
 szdo:ProvenanceCharacteristic
@@ -1430,10 +1458,10 @@ szdo:ProvenanceCharacteristic
 
 szdo:OriginalShelfmark
     a owl:Class ;
-    rdfs:subClassOf szdo:Record ;
     owl:deprecated true ;
     rdfs:label "OriginalShelfmark (GAMS v0.x)"@en ;
-    rdfs:comment "GAMS class for original shelfmarks. Modelled as the property szdo:signature."@en ;
+    rdfs:comment "GAMS class for original shelfmarks. A shelfmark is an identifier of a record, not a record, hence no subclass axiom. Successor: the property szdo:signature."@en ;
+    rdfs:seeAlso szdo:signature ;
     rdfs:isDefinedBy <https://gams.uni-graz.at/o:szd.ontology/0.x> .
 
 # -----------------------------------------------------------------------------
@@ -1535,10 +1563,10 @@ szdo:provenanceCharacteristic
 
 szdo:facsimile
     a owl:DatatypeProperty ;
-    rdfs:seeAlso szdo:hasDigitalObject ;
     owl:deprecated true ;
     rdfs:label "facsimile (GAMS v0.x)"@en ;
-    rdfs:comment "GAMS PID of the digital facsimile as a literal. Canonical modelling uses szdo:hasDigitalObject with szdo:METSObject."@en ;
+    rdfs:comment "GAMS PID of the digital facsimile as a literal. Canonical modelling links digital instantiations with szdo:hasDigitalObject (szdo:Facsimile); the METS document that packages them is a szdo:METSObject."@en ;
+    rdfs:seeAlso szdo:hasDigitalObject ;
     rdfs:isDefinedBy <https://gams.uni-graz.at/o:szd.ontology/0.x> .
 
 szdo:hasContentRelation
@@ -1634,3 +1662,4 @@ szdo:piecesOfEnclosures
     owl:deprecated true ;
     rdfs:label "piecesOfEnclosures (GAMS v0.x)"@en ;
     rdfs:isDefinedBy <https://gams.uni-graz.at/o:szd.ontology/0.x> .
+

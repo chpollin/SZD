@@ -2,16 +2,20 @@
 Stefan Zweig Digital Estate Ontology -- Validation Pipeline
 ==============================================================
 
-Runs a 7-stage validation of szd-ontology.ttl and nachlass-ontology.ttl:
+Runs an 8-stage validation of szd-ontology.ttl, nachlass-ontology.ttl and grounds.ttl:
   1. Syntax check (rdflib parse of both ontologies, shapes, sample instances)
   2. Structural metrics and two-layer alignment (szdo: -> nachlass:)
-  3. SHACL validation (szd-shapes.ttl) + non-vacuous instance-shape coverage
+  3. SHACL validation (szd-shapes.ttl) + non-vacuous instance-shape coverage +
+     mis-typed cases of instance-negative-fixtures.ttl
   4. OWL 2 DL profile checks + OWL 2 RL deductive closure (owlrl) with
      RiC-O / CRM / LRM-ER external axioms + retired v1.2.0 identifier guard
   5. OntoClean rigidity and taxonomic category checks (over transitive subClassOf)
   6. Competency question SPARQL tests (both TBox schema and ABox data queries
      over the OWL-RL-inferred sample instance graph)
-  7. Glossary health diagnostics (non-blocking) and explicit validation scope
+  7. Assertion layer: SHACL validation of the assertion files against
+     grounds-shapes.ttl, the positive and negative cases of
+     assertion-fixtures.ttl, and the projection materialise-confirmed.rq
+  8. Glossary health diagnostics (non-blocking) and explicit validation scope
 
 Usage:
     python ontology/validate.py
@@ -30,7 +34,7 @@ if sys.platform == "win32":
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
     os.environ.setdefault("PYTHONIOENCODING", "utf-8")
 
-from rdflib import Graph, Literal, Namespace, OWL, RDF, RDFS, URIRef
+from rdflib import OWL, RDF, RDFS, Graph, Literal, Namespace, URIRef
 from rdflib.collection import Collection
 from rdflib.namespace import SKOS
 
@@ -46,19 +50,26 @@ CRM = Namespace("http://www.cidoc-crm.org/cidoc-crm/")
 GAMS = Namespace("https://gams.uni-graz.at/o:gams-ontology#")
 DCTERMS = Namespace("http://purl.org/dc/terms/")
 SH = Namespace("http://www.w3.org/ns/shacl#")
+GROUNDS = Namespace("https://w3id.org/grounds#")
 
 ONTOLOGY_DIR = Path(__file__).parent
 ONTOLOGY_FILE = ONTOLOGY_DIR / "szd-ontology.ttl"
 NACHLASS_FILE = ONTOLOGY_DIR / "nachlass-ontology.ttl"
 SHAPES_FILE = ONTOLOGY_DIR / "szd-shapes.ttl"
 SAMPLE_FILE = ONTOLOGY_DIR / "sample-instances.ttl"
-RECONCILIATION_FILE = ONTOLOGY_DIR / "reconciliation.ttl"
+INSTANCE_NEG_FIXTURES = ONTOLOGY_DIR / "instance-negative-fixtures.ttl"
+ASSERTION_FILE = ONTOLOGY_DIR / "grounds.ttl"
+ASSERTION_SHAPES_FILE = ONTOLOGY_DIR / "grounds-shapes.ttl"
+ASSERTION_DATA_FILE = ONTOLOGY_DIR / "klawiter-assertions.ttl"
+ANCHOR_ASSERTIONS = ONTOLOGY_DIR / "szd-anchor-assertions.ttl"
+ASSERTION_FIXTURES = ONTOLOGY_DIR / "assertion-fixtures.ttl"
+MATERIALISE_QUERY = ONTOLOGY_DIR / "materialise-confirmed.rq"
 MIGRATION_FILE = ONTOLOGY_DIR / "migration-v2.csv"
 GLOSSARY_FILE = ONTOLOGY_DIR.parent / "data" / "Glossary" / "szd-Glossary.xml"
 
-INSTANCE_FILES = [SAMPLE_FILE, RECONCILIATION_FILE]
+INSTANCE_FILES = [SAMPLE_FILE, ASSERTION_DATA_FILE, ANCHOR_ASSERTIONS]
 
-# Minimal external RiC-O 1.0 / LRM-ER / CRM axioms relevant to our alignments,
+# Minimal external RiC-O / LRM-ER / CRM axioms relevant to our alignments,
 # so OWL 2 RL deductive closure catches real cross-ontology contradictions
 # without requiring live network downloads.
 EXTERNAL_AXIOMS_TTL = """
@@ -120,6 +131,7 @@ crm:E5_Event a owl:Class .
 crm:E7_Activity a owl:Class ; rdfs:subClassOf crm:E5_Event .
 crm:E13_Attribute_Assignment a owl:Class ; rdfs:subClassOf crm:E7_Activity .
 crm:E26_Physical_Feature a owl:Class .
+crm:E25_Human-Made_Feature a owl:Class ; rdfs:subClassOf crm:E26_Physical_Feature .
 crm:E39_Actor a owl:Class .
 crm:E21_Person a owl:Class ; rdfs:subClassOf crm:E39_Actor .
 crm:E74_Group a owl:Class ; rdfs:subClassOf crm:E39_Actor .
@@ -194,6 +206,9 @@ OWL2_STRUCTURAL_PREDICATES = {
     OWL.members,
     OWL.imports,
     OWL.versionIRI,
+    OWL.unionOf,
+    OWL.onProperty,
+    OWL.hasValue,
 }
 
 CQ_PREFIX_BLOCK = """
@@ -321,7 +336,7 @@ def collect_disjoint_pairs(g):
 # ---------------------------------------------------------------------------
 
 def stage_syntax(result, verbose=False):
-    print("\n[1/7] Syntax Check ...")
+    print("\n[1/8] Syntax Check ...")
     g = Graph()
     for path in (ONTOLOGY_FILE, NACHLASS_FILE):
         if not path.exists():
@@ -355,7 +370,7 @@ def stage_syntax(result, verbose=False):
 # ---------------------------------------------------------------------------
 
 def stage_metrics(g, result, verbose=False):
-    print("[2/7] Structural Metrics & Layer Alignment ...")
+    print("[2/8] Structural Metrics & Layer Alignment ...")
 
     classes = set(g.subjects(RDF.type, OWL.Class))
     obj_props = set(g.subjects(RDF.type, OWL.ObjectProperty))
@@ -449,8 +464,24 @@ def stage_metrics(g, result, verbose=False):
 # Stage 3: SHACL Validation + Non-Vacuous Instance-Shape Coverage
 # ---------------------------------------------------------------------------
 
+def _shacl_violations(data: Graph, shapes_file: Path) -> list[tuple[URIRef, str]]:
+    """Run pyshacl with inference='none' and return violations as (focus, message) pairs."""
+    from pyshacl import validate
+    _, report, _ = validate(
+        data_graph=data,
+        shacl_graph=str(shapes_file),
+        inference="none",
+        abort_on_first=False,
+    )
+    found = []
+    for node in report.subjects(RDF.type, SH.ValidationResult):
+        if report.value(node, SH.resultSeverity) == SH.Violation:
+            found.append((report.value(node, SH.focusNode), str(report.value(node, SH.resultMessage))))
+    return found
+
+
 def stage_shacl(g, result, verbose=False):
-    print("[3/7] SHACL Validation ...")
+    print("[3/8] SHACL Validation ...")
 
     data = Graph()
     data += g
@@ -466,7 +497,7 @@ def stage_shacl(g, result, verbose=False):
         conforms, results_graph, results_text = validate(
             data_graph=data,
             shacl_graph=str(SHAPES_FILE),
-            inference="rdfs",
+            inference="none",
             abort_on_first=False,
         )
     except Exception as e:
@@ -492,7 +523,7 @@ def stage_shacl(g, result, verbose=False):
     if conforms:
         result.add_info(
             "SHACL",
-            f"All SHACL shapes conform (with RDFS inference; {warning_count} warnings).",
+            f"All SHACL shapes conform ({warning_count} warnings).",
         )
     elif verbose:
         print(results_text[:2000])
@@ -527,6 +558,31 @@ def stage_shacl(g, result, verbose=False):
         result.error("SHACL", f"Vacuous instance shapes with 0 matched sample nodes: {', '.join(vacuous)}")
     else:
         result.add_info("SHACL", "All instance SHACL shapes executed against >=1 sample node.")
+
+    # Stage 3b: negative instance fixtures proving RDFS-range masking is gone.
+    if INSTANCE_NEG_FIXTURES.exists():
+        neg_ns = "https://example.org/szd-instance-negative-fixture/"
+        neg_graph = Graph()
+        neg_graph += g
+        neg_graph.parse(str(INSTANCE_NEG_FIXTURES), format="turtle")
+        neg_violations = _shacl_violations(neg_graph, SHAPES_FILE)
+        expects = {s: str(o) for s, o in neg_graph.subject_objects(URIRef(neg_ns + "expects"))}
+        if not expects:
+            result.error("SHACL", f"{INSTANCE_NEG_FIXTURES.name} defines no expected violations")
+        for node, expected in sorted(expects.items()):
+            if not any(focus == node and expected in message for focus, message in neg_violations):
+                got = [m for f, m in neg_violations if f == node] or ["no violation"]
+                result.error("SHACL", f"Negative fixture {local_name(node)} expected '{expected}', got {got}")
+        for focus, message in neg_violations:
+            if focus not in expects:
+                result.error("SHACL", f"Negative fixture {local_name(focus)} unexpectedly violates: {message}")
+        result.add_info(
+            "SHACL",
+            f"Negative instance fixtures ({INSTANCE_NEG_FIXTURES.name}): "
+            f"{len(expects)} mis-typed cases rejected under inference='none'",
+        )
+    else:
+        result.error("SHACL", f"Negative instance fixtures not found: {INSTANCE_NEG_FIXTURES.name}")
 
 
 # ---------------------------------------------------------------------------
@@ -639,6 +695,9 @@ def _check_owl2_dl_profile(g, sample_g, result):
     for s, p, o in g:
         if p in OWL2_STRUCTURAL_PREDICATES or p in declared_ann_props:
             continue
+        # Object property assertions on the module's own SKOS concepts and schemes.
+        if p in declared_obj_props and {SKOS.Concept, SKOS.ConceptScheme} & set(g.objects(s, RDF.type)):
+            continue
         result.error("OWL2-DL", f"Undeclared annotation predicate in ontology: {p} (on {s})")
 
     # Full DFS cycle detection across all rdfs:subClassOf edges
@@ -716,7 +775,7 @@ def _run_owlrl_consistency(g, sample_g, extra_axioms_ttl=None):
 
 
 def stage_owl_checks(g, result, verbose=False):
-    print("[4/7] OWL 2 DL Profile & OWL 2 RL Reasoner Consistency ...")
+    print("[4/8] OWL 2 DL Profile & OWL 2 RL Reasoner Consistency ...")
     sample_g = Graph()
     sample_g.parse(str(SAMPLE_FILE), format="turtle")
 
@@ -741,12 +800,12 @@ def stage_owl_checks(g, result, verbose=False):
         )
 
     # Self-test guard: verify our reasoner actually catches a RiC-O contradiction
-    # if someone reintroduces owl:equivalentProperty on szdo:location.
+    # if szdo:location (range szdo:Location, an agent) is made a place property again.
     planted = """
         @prefix szdo: <https://gams.uni-graz.at/o:szd.ontology#> .
         @prefix rico: <https://www.ica.org/standards/RiC/ontology#> .
-        @prefix owl:  <http://www.w3.org/2002/07/owl#> .
-        szdo:location owl:equivalentProperty rico:hasOrHadHolder .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        szdo:location rdfs:subPropertyOf rico:hasOrHadLocation .
     """
     planted_issues, _ = _run_owlrl_consistency(g, sample_g, extra_axioms_ttl=planted)
     if not planted_issues:
@@ -762,7 +821,7 @@ def stage_owl_checks(g, result, verbose=False):
 # ---------------------------------------------------------------------------
 
 def stage_ontoclean(g, result, verbose=False):
-    print("[5/7] OntoClean Taxonomy & Category Checks ...")
+    print("[5/8] OntoClean Taxonomy & Category Checks ...")
 
     # Rigid (+R) entity classes vs anti-rigid (~R) role classes
     rigid_classes = {
@@ -781,6 +840,8 @@ def stage_ontoclean(g, result, verbose=False):
         NACHLASS.GeographicalPlace, NACHLASS.Repository, NACHLASS.Event,
         NACHLASS.ProvenanceEvent, NACHLASS.ProvenanceFeatureInstance,
     }
+    # Deprecated since 2.2.0 / 0.4.0, kept as tagged classes so that no rigid
+    # class is placed below them again.
     anti_rigid_classes = {
         SZDO.PlaceOfOrigin,
         NACHLASS.PlaceOfOrigin,
@@ -829,7 +890,7 @@ def stage_ontoclean(g, result, verbose=False):
 # ---------------------------------------------------------------------------
 
 def stage_competency_questions(g, expanded_g, result, verbose=False):
-    print("[6/7] Competency Question Tests (TBox + ABox Data) ...")
+    print("[6/8] Competency Question Tests (TBox + ABox Data) ...")
 
     tbox_cqs = [
         ("CQ-T01", "WEMI uses official IFLA LRM-ER IRIs (E2-E5) and R2/R3/R4", """
@@ -843,12 +904,13 @@ def stage_competency_questions(g, expanded_g, result, verbose=False):
                 szdo:hasItem rdfs:subPropertyOf lrm:R4 .
             }
         """),
-        ("CQ-T02", "RiC-O 1.0 alignments use subPropertyOf (not conflicting equivalentProperty)", """
+        ("CQ-T02", "RiC-O alignments use subPropertyOf (not conflicting equivalentProperty)", """
             ASK {
                 szdo:contains rdfs:subPropertyOf rico:includesOrIncluded .
                 szdo:isPartOf rdfs:subPropertyOf rico:isOrWasIncludedIn .
                 szdo:hasDigitalObject rdfs:subPropertyOf rico:hasOrHadInstantiation .
-                szdo:location rdfs:subPropertyOf rico:hasOrHadLocation .
+                szdo:location rdfs:subPropertyOf rico:hasOrHadHolder .
+                FILTER NOT EXISTS { szdo:location rdfs:subPropertyOf rico:hasOrHadLocation }
                 FILTER NOT EXISTS { szdo:contains owl:equivalentProperty rico:includesOrIncluded }
                 FILTER NOT EXISTS { szdo:isPartOf owl:equivalentProperty rico:isOrWasIncludedIn }
                 FILTER NOT EXISTS { szdo:location owl:equivalentProperty rico:hasOrHadHolder }
@@ -869,6 +931,12 @@ def stage_competency_questions(g, expanded_g, result, verbose=False):
         ("CQ-T05", "szdo:EssayCollection carries live PID o:szd.aufsatzablage", """
             ASK {
                 szdo:EssayCollection szdo:correspondsToPID "o:szd.aufsatzablage" .
+            }
+        """),
+        ("CQ-T07", "Date evidence and certainty moved from the object to the assertion layer", """
+            ASK {
+                szdo:dateEvidence owl:deprecated true . szdo:certainty owl:deprecated true .
+                nachlass:dateEvidence owl:deprecated true . nachlass:certainty owl:deprecated true .
             }
         """),
         ("CQ-T06", "SZDO imports nachlass: and aligns core properties", """
@@ -909,13 +977,15 @@ def stage_competency_questions(g, expanded_g, result, verbose=False):
                 ?pf a crm:E26_Physical_Feature ; szdo:hasFeatureType ?ft .
             }
         """),
-        ("CQ-A06", "Scribal hand and repository location with shelfmark on a record", """
+        ("CQ-A06", "Scribal hand on the carrier of a record, its holder (an agent) and shelfmark", """
             ASK {
                 ?r a szdo:Record ;
-                   szdo:scribalHand ?p ;
-                   szdo:location ?loc ;
+                   nachlass:hasInstantiation ?carrier ;
+                   szdo:location ?holder ;
                    szdo:signature ?sig .
-                ?loc a rico:Place .
+                ?carrier szdo:scribalHand ?p .
+                ?holder a rico:Agent .
+                FILTER NOT EXISTS { ?holder a rico:Place }
             }
         """),
         ("CQ-A07", "Klawiter Manifestation with language URI and typed Person blank node via szdo:name", """
@@ -935,8 +1005,11 @@ def stage_competency_questions(g, expanded_g, result, verbose=False):
                 ?m a szdo:Manifestation ; szdo:hasPublisher ?org .
             }
         """),
-        ("CQ-A09", "Date evidence on a record points to a SKOS concept IRI", """
-            ASK { ?r a szdo:Record ; szdo:dateEvidence ?ev . FILTER(isIRI(?ev)) }
+        ("CQ-A09", "A correspondence bundle is a record set and not itself a record", """
+            ASK {
+                ?b a szdo:BundleOfCorrespondence , rico:RecordSet .
+                FILTER NOT EXISTS { ?b a szdo:Record }
+            }
         """),
         ("CQ-A10", "Extent and Enclosure exist without being typed as archival Records", """
             ASK {
@@ -946,8 +1019,8 @@ def stage_competency_questions(g, expanded_g, result, verbose=False):
                 FILTER NOT EXISTS { ?enc a szdo:Record }
             }
         """),
-        ("CQ-A11", "GeographicalPlace can also serve as PlaceOfOrigin", """
-            ASK { ?p a szdo:GeographicalPlace , szdo:PlaceOfOrigin . }
+        ("CQ-A11", "Where was a record written? The place of origin is a plain geographical place", """
+            ASK { ?r a szdo:Record ; szdo:hasPlaceOfOrigin ?p . ?p a szdo:GeographicalPlace . }
         """),
         ("CQ-A12", "ScholarlyEvent is an Event without being a BiographicalEvent", """
             ASK {
@@ -1012,11 +1085,228 @@ def stage_competency_questions(g, expanded_g, result, verbose=False):
 
 
 # ---------------------------------------------------------------------------
-# Stage 7: Glossary Health Check (Non-Blocking) & Explicit Validation Scope
+# Stage 7: Assertion layer
+# ---------------------------------------------------------------------------
+
+_EWA_NON_ASSERTION_TURTLE = """
+@prefix grounds:      <https://w3id.org/grounds#> .
+@prefix nachlass: <https://w3id.org/nachlass#> .
+@prefix szdo:     <https://gams.uni-graz.at/o:szd.ontology#> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ewa:      <https://example.org/ewa-non-assertion-test/> .
+
+ewa:ArchivalGap a owl:Class ;
+    rdfs:subClassOf grounds:Gap .
+
+ewa:person a prov:Person ; rdfs:label "EWA reviewer" .
+ewa:llm a grounds:LLMAgent ; rdfs:label "EWA LLM agent" .
+ewa:unvalidated-rule a grounds:RuleProgram ; rdfs:label "EWA unvalidated matcher" .
+
+ewa:llm-run a grounds:Run ; prov:wasAssociatedWith ewa:llm .
+ewa:rule-run a grounds:Run ; prov:wasAssociatedWith ewa:unvalidated-rule .
+
+# 1. Object proposal
+ewa:prop-obj a grounds:Assertion ;
+    grounds:about ewa:rec-1 ; grounds:property nachlass:hasBibliographicRecord ; grounds:object ewa:bib-1 ;
+    grounds:status grounds:status-proposal ; prov:wasGeneratedBy ewa:llm-run .
+
+# 2. Literal proposal
+ewa:prop-lit a grounds:Assertion ;
+    grounds:about ewa:rec-1 ; grounds:property szdo:when ; grounds:value "1937-10-26" ;
+    grounds:status grounds:status-proposal ; prov:wasGeneratedBy ewa:llm-run .
+
+# 3. Doubted assertion (reviewed by person with doubts)
+ewa:doubted-1 a grounds:Assertion ;
+    grounds:about ewa:rec-2 ; grounds:property szdo:when ; grounds:value "1934-02-29" ;
+    grounds:status grounds:status-doubted ; prov:wasGeneratedBy ewa:llm-run .
+ewa:rev-doubted a grounds:Review ; grounds:reviews ewa:doubted-1 ; grounds:verdict grounds:doubts ;
+    prov:wasAssociatedWith ewa:person .
+
+# 4. Rejected assertion (reviewed by person with rejects)
+ewa:rejected-1 a grounds:Assertion ;
+    grounds:about ewa:rec-2 ; grounds:property szdo:when ; grounds:value "1934-03-01" ;
+    grounds:status grounds:status-rejected ; prov:wasGeneratedBy ewa:llm-run .
+ewa:rev-rejected a grounds:Review ; grounds:reviews ewa:rejected-1 ; grounds:verdict grounds:rejects ;
+    prov:wasAssociatedWith ewa:person .
+
+# 5. Gaps: notChecked, noResult, absenceStated (proposal + confirmed), plus Gap subclass
+ewa:gap-not-checked a grounds:Gap ;
+    grounds:about ewa:rec-3 ; grounds:property szdo:previousOwner ;
+    grounds:gapKind grounds:gapKind-notChecked ;
+    grounds:status grounds:status-proposal ; prov:wasGeneratedBy ewa:rule-run .
+
+ewa:gap-no-result a grounds:Gap ;
+    grounds:about ewa:rec-3 ; grounds:property szdo:when ;
+    grounds:gapKind grounds:gapKind-noResult ;
+    grounds:status grounds:status-proposal ; prov:wasGeneratedBy ewa:rule-run .
+
+ewa:gap-absence-proposal a grounds:Gap ;
+    grounds:about ewa:rec-3 ; grounds:property szdo:enclosures ;
+    grounds:gapKind grounds:gapKind-absenceStated ;
+    grounds:status grounds:status-proposal ; prov:wasGeneratedBy ewa:llm-run .
+
+ewa:gap-absence-confirmed a grounds:Gap ;
+    grounds:about ewa:rec-4 ; grounds:property szdo:enclosures ;
+    grounds:gapKind grounds:gapKind-absenceStated ;
+    grounds:status grounds:status-confirmed ; prov:wasGeneratedBy ewa:llm-run .
+ewa:rev-gap-confirmed a grounds:Review ; grounds:reviews ewa:gap-absence-confirmed ; grounds:verdict grounds:supports ;
+    prov:wasAssociatedWith ewa:person .
+
+ewa:gap-subclass-confirmed a ewa:ArchivalGap ;
+    grounds:about ewa:rec-4 ; grounds:property szdo:when ;
+    grounds:gapKind grounds:gapKind-absenceStated ;
+    grounds:status grounds:status-confirmed ; prov:wasGeneratedBy ewa:llm-run .
+ewa:rev-gap-sub-confirmed a grounds:Review ; grounds:reviews ewa:gap-subclass-confirmed ; grounds:verdict grounds:supports ;
+    prov:wasAssociatedWith ewa:person .
+
+# 6. Unvalidated RuleProgram proposal
+ewa:unvalidated-rule-prop a grounds:Assertion ;
+    grounds:about ewa:rec-5 ; grounds:property nachlass:hasBibliographicRecord ; grounds:object ewa:bib-2 ;
+    grounds:status grounds:status-proposal ; prov:wasGeneratedBy ewa:rule-run .
+
+# 7. LLM-reviewed-only proposals (supports, doubts, rejects)
+ewa:llm-sup a grounds:Assertion ;
+    grounds:about ewa:rec-6 ; grounds:property szdo:when ; grounds:value "1938-01" ;
+    grounds:status grounds:status-proposal ; prov:wasGeneratedBy ewa:llm-run .
+ewa:rev-llm-sup a grounds:Review ; grounds:reviews ewa:llm-sup ; grounds:verdict grounds:supports ;
+    prov:wasAssociatedWith ewa:llm .
+
+ewa:llm-dbt a grounds:Assertion ;
+    grounds:about ewa:rec-6 ; grounds:property szdo:when ; grounds:value "1938-02" ;
+    grounds:status grounds:status-proposal ; prov:wasGeneratedBy ewa:llm-run .
+ewa:rev-llm-dbt a grounds:Review ; grounds:reviews ewa:llm-dbt ; grounds:verdict grounds:doubts ;
+    prov:wasAssociatedWith ewa:llm .
+
+ewa:llm-rej a grounds:Assertion ;
+    grounds:about ewa:rec-6 ; grounds:property szdo:when ; grounds:value "1938-03" ;
+    grounds:status grounds:status-proposal ; prov:wasGeneratedBy ewa:llm-run .
+ewa:rev-llm-rej a grounds:Review ; grounds:reviews ewa:llm-rej ; grounds:verdict grounds:rejects ;
+    prov:wasAssociatedWith ewa:llm .
+
+# 8. Confirmed date range (earliest + latest)
+ewa:confirmed-range a grounds:Assertion ;
+    grounds:about ewa:rec-7 ; grounds:property szdo:when ;
+    grounds:earliest "1937-10-01" ; grounds:latest "1937-10-31" ;
+    grounds:status grounds:status-confirmed ; prov:wasGeneratedBy ewa:llm-run .
+ewa:rev-range a grounds:Review ; grounds:reviews ewa:confirmed-range ; grounds:verdict grounds:supports ;
+    prov:wasAssociatedWith ewa:person .
+"""
+
+
+def _stage_non_assertion_regression(module: Graph, query: str, result: ValidationResult) -> None:
+    """7d: EWA/Conjectures zero-leak non-assertion regression test."""
+    ewa = Graph()
+    ewa += module
+    ewa.parse(data=_EWA_NON_ASSERTION_TURTLE, format="turtle")
+    violations = _shacl_violations(ewa, ASSERTION_SHAPES_FILE)
+    for focus, message in violations:
+        result.error("ASSERT", f"7d EWA regression SHACL violation on {local_name(focus)}: {message}")
+    projected = list(ewa.query(query))
+    if projected:
+        result.error(
+            "ASSERT",
+            f"7d EWA regression leak: expected 0 projected triples, got {len(projected)}: {projected[:3]}",
+        )
+    if not violations and not projected:
+        result.add_info(
+            "ASSERT",
+            "7d EWA/Conjectures non-assertion regression: 0 SHACL violations, 0 triples projected",
+        )
+
+
+def stage_assertions(g, result, verbose=False):
+    print("[7/8] Assertion layer ...")
+    for f in (ASSERTION_FILE, ASSERTION_SHAPES_FILE, ASSERTION_DATA_FILE,
+              ANCHOR_ASSERTIONS, ASSERTION_FIXTURES, MATERIALISE_QUERY):
+        if not f.exists():
+            result.error("ASSERT", f"File not found: {f.name}")
+            return
+    module = Graph()
+    module.parse(str(ASSERTION_FILE), format="turtle")
+    module += g
+    query = MATERIALISE_QUERY.read_text(encoding="utf-8")
+
+    # 7a: the generated Klawiter assertions and the sample instances conform,
+    # and 0 triples project into layer A (none are confirmed).
+    data = Graph()
+    data += module
+    data.parse(str(ASSERTION_DATA_FILE), format="turtle")
+    if SAMPLE_FILE.exists():
+        data.parse(str(SAMPLE_FILE), format="turtle")
+    violations = _shacl_violations(data, ASSERTION_SHAPES_FILE)
+    for focus, message in violations:
+        result.error("ASSERT", f"{local_name(focus)}: {message}")
+    n_assert = len(set(data.subjects(RDF.type, URIRef(GROUNDS + "Assertion"))))
+    n_gap = len(set(data.subjects(RDF.type, URIRef(GROUNDS + "Gap"))))
+    n_projected = len(data.query(query))
+    if n_projected != 0:
+        result.error("ASSERT", f"{ASSERTION_DATA_FILE.name}: expected 0 projected triples, got {n_projected}")
+    result.add_info("ASSERT", f"{ASSERTION_DATA_FILE.name}: {n_assert} assertions, {n_gap} gaps, "
+                              f"{len(violations)} violations")
+    result.add_info("ASSERT", f"{ASSERTION_DATA_FILE.name}: {n_projected} triples projected into layer A (asserted == 0)")
+
+    # 7b: each fx:invalid-* raises the violation its fx:expects names, and
+    # nothing else raises one.
+    fx_ns = "https://example.org/grounds-fixture/"
+    fx = Graph()
+    fx += module
+    fx.parse(str(ASSERTION_FIXTURES), format="turtle")
+    violations = _shacl_violations(fx, ASSERTION_SHAPES_FILE)
+    expects = {s: str(o) for s, o in fx.subject_objects(URIRef(fx_ns + "expects"))}
+    if not expects:
+        result.error("ASSERT", "Fixtures define no expected violations")
+    for node, expected in sorted(expects.items()):
+        if not any(focus == node and expected in message for focus, message in violations):
+            got = [m for f, m in violations if f == node] or ["no violation"]
+            result.error("ASSERT", f"Fixture {local_name(node)} expected '{expected}', got {got}")
+    for focus, message in violations:
+        if focus not in expects:
+            result.error("ASSERT", f"Fixture {local_name(focus)} unexpectedly violates: {message}")
+
+    # 7c: projection over the conforming fixtures, compared with full IRIs.
+    valid = Graph()
+    for t in fx:
+        if t[0] not in expects:
+            valid.add(t)
+    projected = {f"{s} {p} {o}" for s, p, o in valid.query(query)}
+    expected = {str(o) for o in fx.objects(URIRef(fx_ns + "projects"), RDFS.comment)}
+    if projected != expected:
+        result.error("ASSERT", f"Projection of fixtures: missing {sorted(expected - projected)}, "
+                               f"unexpected {sorted(projected - expected)}")
+    else:
+        result.add_info("ASSERT", f"Fixtures: {len(expects)} invalid cases rejected as specified, "
+                                  f"{len(expected)} triples projected")
+
+    # 7d: EWA/Conjectures zero-leak non-assertion regression test.
+    _stage_non_assertion_regression(module, query, result)
+
+    # 7e: real-data SZD anchor assertions conform and project 0 triples.
+    anchors = Graph()
+    anchors += module
+    anchors.parse(str(ANCHOR_ASSERTIONS), format="turtle")
+    anchor_violations = _shacl_violations(anchors, ASSERTION_SHAPES_FILE)
+    for focus, message in anchor_violations:
+        result.error("ASSERT", f"{ANCHOR_ASSERTIONS.name} {local_name(focus)}: {message}")
+    anchor_projected = len(anchors.query(query))
+    if anchor_projected != 0:
+        result.error("ASSERT", f"{ANCHOR_ASSERTIONS.name}: expected 0 projected triples, got {anchor_projected}")
+    n_anchor_a = len(set(anchors.subjects(RDF.type, URIRef(GROUNDS + "Assertion"))))
+    n_anchor_g = len(set(anchors.subjects(RDF.type, URIRef(GROUNDS + "Gap"))))
+    result.add_info(
+        "ASSERT",
+        f"{ANCHOR_ASSERTIONS.name}: {n_anchor_a} assertions, {n_anchor_g} gaps, "
+        f"{len(anchor_violations)} violations, {anchor_projected} triples projected (asserted == 0)",
+    )
+
+
+# ---------------------------------------------------------------------------
+# Stage 8: Glossary Health Check (Non-Blocking) & Explicit Validation Scope
 # ---------------------------------------------------------------------------
 
 def stage_glossary_and_scope(result, verbose=False):
-    print("[7/7] Glossary Diagnostics & Scope ...")
+    print("[8/8] Glossary Diagnostics & Scope ...")
 
     if GLOSSARY_FILE.exists():
         try:
@@ -1040,11 +1330,11 @@ def stage_glossary_and_scope(result, verbose=False):
 
     result.add_info(
         "SCOPE",
-        "Validated: nachlass-ontology.ttl, szd-ontology.ttl, szd-shapes.ttl, sample-instances.ttl (strict OWL 2 DL profile + OWL 2 RL ABox closure over sample instances with RiC-O 1.0/LRM-ER/CRM axioms; uninstantiated TBox classes are not tableau-checked).",
+        "Validated: nachlass-ontology.ttl, szd-ontology.ttl, grounds.ttl, szd-shapes.ttl, grounds-shapes.ttl, sample-instances.ttl and the assertion files (strict OWL 2 DL profile + OWL 2 RL ABox closure over sample instances with RiC-O/LRM-ER/CRM axioms; uninstantiated TBox classes are not tableau-checked).",
     )
     result.add_info(
         "SCOPE",
-        "Not claimed: live GAMS szd-TORDF.xsl output is a legacy v0.x search projection tested by local-test-build/test/tordf.*.mjs; ontology/reconciliation.ttl is an unconfirmed draft.",
+        "Not claimed: live GAMS szd-TORDF.xsl output is a legacy v0.x search projection tested by local-test-build/test/tordf.*.mjs; no assertion is confirmed by a person yet.",
     )
 
 
@@ -1065,6 +1355,7 @@ def main():
     expanded_g = stage_owl_checks(g, result, args.verbose)
     stage_ontoclean(g, result, args.verbose)
     stage_competency_questions(g, expanded_g, result, args.verbose)
+    stage_assertions(g, result, args.verbose)
     stage_glossary_and_scope(result, args.verbose)
 
     ok = result.print_report()

@@ -3,11 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Project — Stefan Zweig Digital</title>
-  <meta name="description" content="Stefan Zweig Digital — Research project on digital estate reconstruction from a DH and research data perspective.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+  <title>Project | Stefan Zweig Digital</title>
+  <meta name="description" content="Stefan Zweig Digital: research project on the digital reconstruction of Stefan Zweig's estate from a Digital Humanities and research data perspective.">
   <link rel="stylesheet" href="../css/szd-ontology.css">
   <script type="application/ld+json">
   {
@@ -16,11 +13,12 @@
     "name": "Stefan Zweig Digital",
     "description": "Digital estate reconstruction of Stefan Zweig",
     "url": "https://stefanzweig.digital",
-    "funder": {"@type": "Organization", "name": "Literaturarchiv Salzburg, Paris Lodron Universität Salzburg"},
+    "contributor": {"@type": "Organization", "name": "Literaturarchiv Salzburg, Paris Lodron Universität Salzburg"},
     "member": [
-      {"@type": "Person", "name": "Christopher Pollin", "sameAs": "https://orcid.org/0000-0002-4879-129X"},
+      {"@type": "Person", "name": "Oliver Matuschek"},
       {"@type": "Person", "name": "Lina Maria Zangerl", "sameAs": "https://orcid.org/0000-0001-9709-3669"},
-      {"@type": "Person", "name": "Julia Rebecca Glunk", "sameAs": "https://orcid.org/0000-0001-6647-9729"}
+      {"@type": "Person", "name": "Julia Rebecca Glunk", "sameAs": "https://orcid.org/0000-0001-6647-9729"},
+      {"@type": "Person", "name": "Christopher Pollin", "sameAs": "https://orcid.org/0000-0002-4879-129X"}
     ]
   }
   </script>
@@ -29,9 +27,9 @@
   <nav class="verbund-bar" aria-label="Zweig Digital Research Network">
     <span class="verbund-mark">&rsaquo;</span>
     <a href="https://stefanzweig.digital" target="_blank" rel="noopener">Stefan Zweig Digital</a>
-    <span class="verbund-sep">&middot;</span>
+    <span class="verbund-sep">/</span>
     <a href="https://chpollin.github.io/klawiter-rescue/">Klawiter Bibliography</a>
-    <span class="verbund-sep">&middot;</span>
+    <span class="verbund-sep">/</span>
     <span class="verbund-active">Ontology &amp; Data</span>
   </nav>
 
@@ -41,8 +39,8 @@
         <img src="../img/SZlogo.png" alt="SZD Logo" class="header-logo">
         <span class="header-title">Stefan Zweig Digital</span>
       </a>
-      <nav class="header-nav">
-        <a href=".">Project</a>
+      <nav class="header-nav" aria-label="Site">
+        <a href="." aria-current="page">Project</a>
         <a href="../ontology/">Ontology</a>
         <a href="../ontology/visualize.html">Visualize</a>
         <a href="../downloads/">Downloads</a>
@@ -56,14 +54,14 @@
   <main class="landing">
     <section class="landing-hero">
       <h1>Stefan Zweig Digital</h1>
-      <p class="landing-subtitle">Digital Estate Reconstruction — Research Project</p>
+      <p class="landing-subtitle">Research project on the digital reconstruction of an estate</p>
     </section>
 
     <!-- Project Description -->
     <section class="landing-about">
       <h2>The Estate of Stefan Zweig</h2>
       <p>Stefan Zweig (1881–1942) is one of the most widely read and translated German-language authors of the 20th century. His literary estate is dispersed across several public and private collections worldwide due to exile, flight, and posthumous scattering.</p>
-      <p><strong>Stefan Zweig Digital</strong> aims to reunite the globally dispersed estate in the digital space and make it accessible to a scholarly audience. In collaboration with the Literaturarchiv Salzburg, a digital estate reconstruction is being created that is available to users regardless of time and location.</p>
+      <p>Stefan Zweig Digital aims to reunite the globally dispersed estate in the digital space and make it accessible to a scholarly audience. In collaboration with the Literaturarchiv Salzburg, a digital estate reconstruction is being created that is available to users regardless of time and location.</p>
     </section>
 
     <!-- Collections -->
@@ -71,18 +69,18 @@
       <h2>Collections</h2>
       <div class="table-scroll">
         <table class="prop-table">
-          <tr><th>Collection</th><th>Description</th></tr>
+          <tr><th scope="col">Collection</th><th scope="col">Description</th></tr>
           <tr><td><strong>Works</strong></td><td>Manuscripts, typescripts, notebooks, galley proofs</td></tr>
           <tr><td><strong>Correspondence</strong></td><td>Letters to and from Stefan Zweig</td></tr>
           <tr><td><strong>Autographs</strong></td><td>Zweig's collection of handwritten documents by third parties</td></tr>
           <tr><td><strong>Library</strong></td><td>Reconstructed private library with provenance features</td></tr>
           <tr><td><strong>Life Documents</strong></td><td>Contracts, certificates, diaries, ephemera</td></tr>
-          <tr><td><strong>Essays</strong></td><td>Journalistic and academic contributions</td></tr>
+          <tr><td><strong>Essays</strong></td><td>Zweig's essay filing (Aufsatzablage)</td></tr>
           <tr><td><strong>Person Index</strong></td><td>Authority data linking (GND, Wikidata)</td></tr>
           <tr><td><strong>Life Calendar</strong></td><td>Biographical timeline (1881–1942)</td></tr>
         </table>
       </div>
-      <p class="section-note"><strong>Digital Facsimiles:</strong> High-resolution images of all digitized objects, browsable via IIIF/Mirador viewer.</p>
+      <p class="section-note">High-resolution facsimiles of the digitised objects can be browsed through IIIF in the Mirador viewer.</p>
     </section>
 
     <!-- Methodology -->
@@ -91,18 +89,18 @@
       <div class="landing-cards badge-row">
         <div class="card card-static">
           <h2>Archival Science</h2>
-          <p>Cataloguing according to RNA and international archival standards. Modelling based on Records in Context (RiC-O).</p>
-          <span class="card-meta">RNA · RiC-O · ISAD(G)</span>
+          <p>Cataloguing according to the Regeln zur Erschließung von Nachlässen und Autographen (RNA) and international archival standards. Modelling based on Records in Contexts (RiC-O).</p>
+          <span class="card-meta">RNA, RiC-O, ISAD(G)</span>
         </div>
         <div class="card card-static">
           <h2>Semantic Modelling</h2>
-          <p>Formal OWL ontology (SZDO v1.2.0) with alignments to IFLA LRM and CIDOC-CRM. SKOS-controlled vocabularies.</p>
-          <span class="card-meta">OWL 2 · SKOS · Linked Data</span>
+          <p>Formal OWL ontology (SZDO) on a generic RiC-O extension for literary and personal archives, aligned with IFLA LRM and CIDOC CRM. A separate assertion layer records producer, evidence and status of uncertain statements. SKOS-controlled vocabularies.</p>
+          <span class="card-meta">OWL 2, SKOS, Linked Data</span>
         </div>
         <div class="card card-static">
           <h2>Long-Term Preservation</h2>
-          <p>OAIS-compliant storage in GAMS with persistent identifiers. Zenodo backup with DOI versioning.</p>
-          <span class="card-meta">GAMS · Zenodo · FAIR-compliant</span>
+          <p>Storage in GAMS with persistent identifiers. Zenodo backup with DOI versioning.</p>
+          <span class="card-meta">GAMS, Zenodo, FAIR</span>
         </div>
       </div>
     </section>
@@ -111,7 +109,7 @@
     <section class="landing-about">
       <h2>FAIR Compliance</h2>
       <table class="prop-table">
-        <tr><th>Principle</th><th>Measures</th></tr>
+        <tr><th scope="col">Principle</th><th scope="col">Measures</th></tr>
         <tr><td><strong>Findable</strong></td><td>DOI, ORCID, GND, Wikidata, PIDs</td></tr>
         <tr><td><strong>Accessible</strong></td><td>Open Access, OAI-PMH, GAMS, Zenodo</td></tr>
         <tr><td><strong>Interoperable</strong></td><td>TEI P5, METS/MODS, RDF/SPARQL, SKOS</td></tr>
@@ -122,14 +120,14 @@
     <!-- Ontology -->
     <section class="landing-about">
       <h2>Estate Ontology (SZDO)</h2>
-      <p>The <a href="../ontology/">Stefan Zweig Digital Estate Ontology</a> (v1.2.0) formalizes the project's data model:</p>
+      <p>The <a href="../ontology/">Stefan Zweig Digital Estate Ontology</a> (version 2.2.0) formalises the project's data model in three parts:</p>
       <ul class="list-indented">
-        <li>72 classes · 130 properties · two-layer architecture (generic nachlass: + SZD-specific)</li>
-        <li>Alignments: Records in Context (archival), IFLA LRM (work), CIDOC-CRM (events)</li>
-        <li>GAMS compatibility layer (v0.x → v1.2.0)</li>
-        <li>6-stage validation pipeline with 22 competency questions</li>
+        <li>The generic layer <code>nachlass:</code> (0.4.0), <em>Nachlass Ontology: A RiC-O Extension for Literary and Personal Archives</em>, which any estate project can reuse, and the SZD-specific layer <code>szdo:</code> on top of it.</li>
+        <li>An assertion layer <code>grounds:</code> (0.2.0) for statements about estate resources, each with its producer, evidence, status and kind of not-knowing. Only statements confirmed by a person, or by a rule that a person validated, reach the object layer.</li>
+        <li>English identifiers throughout. Where the GAMS vocabulary already had an English term of the same meaning, that term is canonical. The RDF in production on GAMS remains an earlier search vocabulary in the same namespace.</li>
       </ul>
-      <p><a href="../ontology/">→ Go to Ontology Documentation</a></p>
+      <p>The alignments are Records in Contexts 1.1 for the archival structure, IFLA LRM (as LRMer) for the work layer and CIDOC CRM for events and provenance. An eight-stage validation (syntax, alignment, SHACL, OWL 2 checks, OntoClean, competency questions, assertion layer, glossary) and an OWL-RL check against the three vocabularies verify the ontology.</p>
+      <p><a href="../ontology/">→ Go to Ontology Documentation</a>. Further pages: <a href="../ontology/nachlass-ontology.html">Nachlass Ontology, a RiC-O extension</a> and <a href="../ontology/grounds.html">Assertion layer</a>.</p>
     </section>
 
     <!-- Network -->
@@ -138,13 +136,13 @@
       <div class="landing-cards badge-row">
         <a href="https://chpollin.github.io/klawiter-rescue/" class="card" target="_blank" rel="noopener">
           <h2>Klawiter Bibliography</h2>
-          <p>Comprehensive bibliographic entries on Stefan Zweig's works, translations, and secondary literature. Linked via the SZDO work layer.</p>
-          <span class="card-meta">JSON-LD · Schema.org · 40+ Languages</span>
+          <p>Bibliographic entries on Stefan Zweig's works, translations and secondary literature. Their links to the SZDO work index are proposals in the assertion layer, awaiting confirmation by a person.</p>
+          <span class="card-meta">JSON-LD, Schema.org</span>
         </a>
         <a href="https://gams.uni-graz.at/context:szd" class="card" target="_blank" rel="noopener">
           <h2>GAMS Repository</h2>
           <p>Production system with all research data, SPARQL endpoint, METS/MODS metadata, and IIIF facsimiles.</p>
-          <span class="card-meta">Fedora Commons · Blazegraph · IIIF</span>
+          <span class="card-meta">Fedora Commons, Blazegraph, IIIF</span>
         </a>
       </div>
     </section>
@@ -153,14 +151,16 @@
     <section class="landing-about">
       <h2>Project Timeline</h2>
       <table class="prop-table">
-        <tr><th>Date</th><th>Milestone</th></tr>
-        <tr><td>2014</td><td>Literaturarchiv Salzburg acquires Stefan Zweig holdings</td></tr>
-        <tr><td>June 2018</td><td>Launch of Version 1 (stefanzweig.digital)</td></tr>
-        <tr><td>December 2019</td><td>Version 2 — English version</td></tr>
-        <tr><td>July 2020</td><td>Version 3 — Autograph collection, expanded data</td></tr>
-        <tr><td>October 2025</td><td>Zenodo archival (2,107 objects, 22.3 GB)</td></tr>
-        <tr><td>March 2026</td><td>SZDO v1.0.0 — Formal estate ontology, GitHub Pages</td></tr>
-        <tr><td>March 2026</td><td>SZDO v1.2.0 — Generic Nachlass-Ontologie, two-layer architecture, TEI date normalization</td></tr>
+        <tr><th scope="col">Date</th><th scope="col">Milestone</th></tr>
+        <tr><td>2014</td><td>The Literaturarchiv Salzburg acquires Stefan Zweig holdings. The catalogue records the material of the Archiv Atrium Press (shelfmark group SZ-AAP) as purchased at Christie's London in 2014.</td></tr>
+        <tr><td>June 2018</td><td>Launch of version 1 (stefanzweig.digital)</td></tr>
+        <tr><td>December 2019</td><td>Version 2 with the English version</td></tr>
+        <tr><td>July 2020</td><td>Version 3 with the autograph collection and extended data</td></tr>
+        <tr><td>October 2025</td><td>Zenodo archive of the digitised objects (2,107 objects, 22.3 GB)</td></tr>
+        <tr><td>March 2026</td><td>SZDO v1.0.0, formal estate ontology and GitHub Pages</td></tr>
+        <tr><td>March 2026</td><td>SZDO v1.2.0 with the generic Nachlass ontology, two-layer architecture and date normalisation in the library, autograph and correspondence data</td></tr>
+        <tr><td>September 2026</td><td>SZDO 2.0.0 with English identifiers</td></tr>
+        <tr><td>December 2026</td><td>SZDO 2.2.0 and <code>nachlass:</code> 0.4.0, aligned with RiC-O 1.1, LRMer and CIDOC CRM, with an assertion layer and a proposal for a RiC-O extension for literary and personal archives</td></tr>
       </table>
     </section>
 
@@ -168,7 +168,7 @@
     <section class="landing-about">
       <h2>Contributors</h2>
       <table class="prop-table">
-        <tr><th>Name</th><th>Role</th><th>Institution</th></tr>
+        <tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Institution</th></tr>
         <tr><td>Oliver Matuschek</td><td>Project Lead</td><td>Literaturarchiv Salzburg</td></tr>
         <tr><td><a href="https://orcid.org/0000-0001-9709-3669" target="_blank" rel="noopener">Lina Maria Zangerl</a></td><td>Data Collection</td><td>Literaturarchiv Salzburg</td></tr>
         <tr><td><a href="https://orcid.org/0000-0001-6647-9729" target="_blank" rel="noopener">Julia Rebecca Glunk</a></td><td>Data Collection</td><td>Literaturarchiv Salzburg</td></tr>
@@ -176,17 +176,17 @@
       </table>
       <h3 class="subsection-heading">Institutional Partners</h3>
       <ul class="list-indented">
-        <li><strong>Literaturarchiv Salzburg</strong> (Paris Lodron Universität Salzburg) — Source material, digitization</li>
-        <li><strong>Zentrum für Informationsmodellierung</strong> (Karl-Franzens-Universität Graz) — GAMS platform</li>
-        <li><strong>Daniel A. Reed Library</strong> (SUNY Fredonia) — Cooperation partner</li>
-        <li><strong>National Library of Israel</strong> (Jerusalem) — Cooperation partner</li>
+        <li><strong>Literaturarchiv Salzburg</strong> (Paris Lodron Universität Salzburg), source material and digitisation</li>
+        <li><strong>Zentrum für Informationsmodellierung</strong> (Universität Graz), GAMS platform</li>
+        <li><strong>Daniel A. Reed Library</strong> (SUNY Fredonia), cooperation partner</li>
+        <li><strong>National Library of Israel</strong> (Jerusalem), cooperation partner</li>
       </ul>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>&copy; 2026 Stefan Zweig Digital · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a> · <a href="mailto:info@stefanzweig.digital">Contact</a></p>
+      <p>&copy; 2026 Stefan Zweig Digital | <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a> | <a href="mailto:info@stefanzweig.digital">Contact</a></p>
       <p>Technical implementation by Digital Humanities Craft, <a href="https://dhcraft.org/imprint/" target="_blank" rel="noopener">Imprint</a></p>
     </div>
   </footer>

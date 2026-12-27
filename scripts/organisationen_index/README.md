@@ -90,3 +90,9 @@ Two contradictions recorded here on 11 September 2026 were settled on 2026-12-24
 ## Scope
 
 The scripts leave the location index as it is, even where SZDORG names the same body. The presentation layer, `szd-TORDF.xsl` and the other stylesheets, lives in `ZIMLAB/szd`.
+
+## Tests
+
+```
+python -m pytest -q scripts/organisationen_index/test_reconcile_org_places.py
+```

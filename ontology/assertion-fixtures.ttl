@@ -1,0 +1,318 @@
+@prefix grounds:      <https://w3id.org/grounds#> .
+@prefix nachlass: <https://w3id.org/nachlass#> .
+@prefix szdo:     <https://gams.uni-graz.at/o:szd.ontology#> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix fx:       <https://example.org/grounds-fixture/> .
+
+# Test fixtures for grounds-shapes.ttl and materialise-confirmed.rq,
+# run by stage 7 of validate.py.
+#
+# Every fx:invalid-* resource has exactly one fault and names, with
+# fx:expects, a substring of the violation message it must raise. No other
+# resource may raise a violation. fx:projects lists the layer-A triples the
+# projection must yield from the conforming resources, as
+# "subject property value" with full IRIs. The letter SZ-AAL/B1.124 is the
+# dating case of the TEI specification; the values are illustrative.
+
+fx:person a prov:Person ; rdfs:label "fixture reviewer" .
+fx:org a prov:Organization ; rdfs:label "fixture organisation" .
+fx:not-a-concept a prov:Entity ; rdfs:label "fixture non-concept entity" .
+fx:llm a grounds:LLMAgent ; rdfs:label "fixture LLM agent" .
+fx:rule a grounds:RuleProgram ; rdfs:label "fixture exact identifier match" ; grounds:validatedBy fx:person .
+fx:org-validated-rule a grounds:RuleProgram ; rdfs:label "fixture rule validated by org" ; grounds:validatedBy fx:org .
+fx:unvalidated-rule a grounds:RuleProgram ; rdfs:label "fixture fuzzy title match" .
+
+fx:llm-run a grounds:Run ; prov:wasAssociatedWith fx:llm .
+fx:rule-run a grounds:Run ; prov:wasAssociatedWith fx:rule .
+fx:org-validated-run a grounds:Run ; prov:wasAssociatedWith fx:org-validated-rule .
+fx:unvalidated-run a grounds:Run ; prov:wasAssociatedWith fx:unvalidated-rule .
+fx:mixed-run a grounds:Run ; prov:wasAssociatedWith fx:rule , fx:llm .
+
+fx:projects
+    rdfs:comment "https://example.org/grounds-fixture/letter-B1.124 https://gams.uni-graz.at/o:szd.ontology#when 1931-03" ,
+                 "https://example.org/grounds-fixture/letter-X https://gams.uni-graz.at/o:szd.ontology#when 1929" ,
+                 "https://example.org/grounds-fixture/letter-Y https://gams.uni-graz.at/o:szd.ontology#when 1940" ,
+                 "https://example.org/grounds-fixture/letter-T https://gams.uni-graz.at/o:szd.ontology#when 1932" ,
+                 "https://example.org/grounds-fixture/work-1 https://w3id.org/nachlass#hasBibliographicRecord https://example.org/grounds-fixture/record-1" .
+
+
+# Conforming data
+
+# Proposed by an LLM, confirmed by a person, released: projects.
+fx:valid-confirmed a grounds:Assertion ;
+    grounds:about fx:letter-B1.124 ;
+    grounds:property szdo:when ;
+    grounds:value "1931-03" ;
+    grounds:refersTo "writing date" ;
+    grounds:taskKind grounds:inferring ;
+    grounds:certainty grounds:certainty-medium ;
+    grounds:uncertaintyCause grounds:cause-source ;
+    grounds:status grounds:status-confirmed ;
+    prov:wasGeneratedBy fx:llm-run .
+fx:review-1 a grounds:Review ; grounds:reviews fx:valid-confirmed ; grounds:verdict grounds:supports ;
+    grounds:reviewScope grounds:scope-fullReview ; prov:wasAssociatedWith fx:person .
+fx:release-1 a grounds:Release ; grounds:releases fx:valid-confirmed ;
+    grounds:releasedFor grounds:use-discovery ; prov:wasAssociatedWith fx:person .
+
+# A gap found by an unvalidated program stays a proposal.
+fx:valid-gap a grounds:Gap ;
+    grounds:about fx:letter-B1.124 ;
+    grounds:property szdo:notBefore ;
+    grounds:gapKind grounds:gapKind-noResult ;
+    grounds:status grounds:status-proposal ;
+    prov:wasGeneratedBy fx:unvalidated-run .
+
+# A proposal reviewed only by an LLM: no projection.
+fx:valid-proposal a grounds:Assertion ;
+    grounds:about fx:letter-B1.124 ;
+    grounds:property szdo:when ;
+    grounds:value "1932-03" ;
+    grounds:score "0.4"^^xsd:decimal ;
+    grounds:status grounds:status-proposal ;
+    prov:wasGeneratedBy fx:llm-run .
+fx:review-2 a grounds:Review ; grounds:reviews fx:valid-proposal ; grounds:verdict grounds:doubts ;
+    prov:wasAssociatedWith fx:llm .
+
+# A confirmed fact that a mere proposal supersedes: still projects.
+fx:valid-confirmed-kept a grounds:Assertion ;
+    grounds:about fx:letter-X ; grounds:property szdo:when ; grounds:value "1929" ;
+    grounds:status grounds:status-confirmed ; prov:wasGeneratedBy fx:llm-run .
+fx:review-3 a grounds:Review ; grounds:reviews fx:valid-confirmed-kept ; grounds:verdict grounds:supports ;
+    prov:wasAssociatedWith fx:person .
+fx:valid-superseding-proposal a grounds:Assertion ;
+    grounds:about fx:letter-X ; grounds:property szdo:when ; grounds:value "1928" ;
+    grounds:supersedes fx:valid-confirmed-kept ;
+    grounds:status grounds:status-proposal ; prov:wasGeneratedBy fx:llm-run .
+
+# A confirmed fact replaced by a later confirmed one: only the later projects.
+fx:valid-confirmed-replaced a grounds:Assertion ;
+    grounds:about fx:letter-Y ; grounds:property szdo:when ; grounds:value "1939" ;
+    grounds:status grounds:status-confirmed ; prov:wasGeneratedBy fx:llm-run .
+fx:review-4 a grounds:Review ; grounds:reviews fx:valid-confirmed-replaced ; grounds:verdict grounds:supports ;
+    prov:wasAssociatedWith fx:person .
+fx:valid-confirmed-replacing a grounds:Assertion ;
+    grounds:about fx:letter-Y ; grounds:property szdo:when ; grounds:value "1940" ;
+    grounds:supersedes fx:valid-confirmed-replaced ;
+    grounds:status grounds:status-confirmed ; prov:wasGeneratedBy fx:llm-run .
+fx:review-5 a grounds:Review ; grounds:reviews fx:valid-confirmed-replacing ; grounds:verdict grounds:supports ;
+    prov:wasAssociatedWith fx:person .
+
+# Confirmed by a validated rule program: projects.
+fx:valid-by-rule a grounds:Assertion ;
+    grounds:about fx:work-1 ; grounds:property nachlass:hasBibliographicRecord ; grounds:object fx:record-1 ;
+    grounds:relationKind grounds:relation-manifestation ; grounds:taskKind grounds:linking ;
+    grounds:status grounds:status-confirmedByRule ; prov:wasGeneratedBy fx:rule-run .
+
+# A confirmed date range: conforms, has no single value, stays in layer B.
+fx:valid-range a grounds:Assertion ;
+    grounds:about fx:letter-Z ; grounds:property szdo:when ;
+    grounds:earliest "1934-01" ; grounds:latest "1934-06" ;
+    grounds:status grounds:status-confirmed ; prov:wasGeneratedBy fx:llm-run .
+fx:review-6 a grounds:Review ; grounds:reviews fx:valid-range ; grounds:verdict grounds:supports ;
+    prov:wasAssociatedWith fx:person .
+
+# Transitive superseding (confirmed <- proposal <- confirmed): only latest projects.
+fx:valid-trans-1 a grounds:Assertion ;
+    grounds:about fx:letter-T ; grounds:property szdo:when ; grounds:value "1930" ;
+    grounds:status grounds:status-confirmed ; prov:wasGeneratedBy fx:llm-run .
+fx:review-trans-1 a grounds:Review ; grounds:reviews fx:valid-trans-1 ; grounds:verdict grounds:supports ;
+    prov:wasAssociatedWith fx:person .
+fx:valid-trans-2 a grounds:Assertion ;
+    grounds:about fx:letter-T ; grounds:property szdo:when ; grounds:value "1931" ;
+    grounds:supersedes fx:valid-trans-1 ;
+    grounds:status grounds:status-proposal ; prov:wasGeneratedBy fx:llm-run .
+fx:valid-trans-3 a grounds:Assertion ;
+    grounds:about fx:letter-T ; grounds:property szdo:when ; grounds:value "1932" ;
+    grounds:supersedes fx:valid-trans-2 ;
+    grounds:status grounds:status-confirmed ; prov:wasGeneratedBy fx:llm-run .
+fx:review-trans-3 a grounds:Review ; grounds:reviews fx:valid-trans-3 ; grounds:verdict grounds:supports ;
+    prov:wasAssociatedWith fx:person .
+
+# Confirmed Gap retraction (confirmed <- confirmed Gap): 0 triples projected.
+fx:valid-retracted-orig a grounds:Assertion ;
+    grounds:about fx:letter-R ; grounds:property szdo:when ; grounds:value "1935" ;
+    grounds:status grounds:status-confirmed ; prov:wasGeneratedBy fx:llm-run .
+fx:review-retract-1 a grounds:Review ; grounds:reviews fx:valid-retracted-orig ; grounds:verdict grounds:supports ;
+    prov:wasAssociatedWith fx:person .
+fx:valid-retracted-gap a grounds:Gap ;
+    grounds:about fx:letter-R ; grounds:property szdo:when ;
+    grounds:gapKind grounds:gapKind-absenceStated ;
+    grounds:supersedes fx:valid-retracted-orig ;
+    grounds:status grounds:status-confirmed ; prov:wasGeneratedBy fx:llm-run .
+fx:review-retract-2 a grounds:Review ; grounds:reviews fx:valid-retracted-gap ; grounds:verdict grounds:supports ;
+    prov:wasAssociatedWith fx:person .
+
+
+# Data with exactly one fault each
+
+fx:invalid-confirmed-by-llm a grounds:Assertion ;
+    fx:expects "Status confirmed requires a review by a person" ;
+    grounds:about fx:letter-B1.124 ; grounds:property szdo:when ; grounds:value "1933" ;
+    grounds:status grounds:status-confirmed ; prov:wasGeneratedBy fx:llm-run .
+fx:review-7 a grounds:Review ; grounds:reviews fx:invalid-confirmed-by-llm ; grounds:verdict grounds:supports ;
+    prov:wasAssociatedWith fx:llm .
+
+fx:invalid-rejected-unreviewed a grounds:Assertion ;
+    fx:expects "Status rejected requires a review by a person" ;
+    grounds:about fx:letter-B1.124 ; grounds:property szdo:when ; grounds:value "1934" ;
+    grounds:status grounds:status-rejected ; prov:wasGeneratedBy fx:llm-run .
+
+fx:invalid-confirmed-contested a grounds:Assertion ;
+    fx:expects "contradicts a review by a person" ;
+    grounds:about fx:letter-B1.124 ; grounds:property szdo:when ; grounds:value "1938" ;
+    grounds:status grounds:status-confirmed ; prov:wasGeneratedBy fx:llm-run .
+fx:review-8 a grounds:Review ; grounds:reviews fx:invalid-confirmed-contested ; grounds:verdict grounds:supports ;
+    prov:wasAssociatedWith fx:person .
+fx:review-9 a grounds:Review ; grounds:reviews fx:invalid-confirmed-contested ; grounds:verdict grounds:rejects ;
+    prov:wasAssociatedWith fx:person .
+
+fx:invalid-rule-by-llm a grounds:Assertion ;
+    fx:expects "Status confirmedByRule requires" ;
+    grounds:about fx:letter-B1.124 ; grounds:property szdo:when ; grounds:value "1935" ;
+    grounds:status grounds:status-confirmedByRule ; prov:wasGeneratedBy fx:llm-run .
+
+fx:invalid-rule-unvalidated a grounds:Assertion ;
+    fx:expects "Status confirmedByRule requires" ;
+    grounds:about fx:work-1 ; grounds:property nachlass:hasBibliographicRecord ; grounds:object fx:record-2 ;
+    grounds:status grounds:status-confirmedByRule ; prov:wasGeneratedBy fx:unvalidated-run .
+
+fx:invalid-rule-mixed a grounds:Assertion ;
+    fx:expects "Status confirmedByRule requires" ;
+    grounds:about fx:work-1 ; grounds:property nachlass:hasBibliographicRecord ; grounds:object fx:record-3 ;
+    grounds:status grounds:status-confirmedByRule ; prov:wasGeneratedBy fx:mixed-run .
+
+fx:invalid-two-runs a grounds:Assertion ;
+    fx:expects "the one activity that produced it" ;
+    grounds:about fx:letter-B1.124 ; grounds:property szdo:when ; grounds:value "1936" ;
+    grounds:status grounds:status-proposal ; prov:wasGeneratedBy fx:llm-run , fx:rule-run .
+
+fx:invalid-no-run a grounds:Assertion ;
+    fx:expects "the one activity that produced it" ;
+    grounds:about fx:letter-B1.124 ; grounds:property szdo:when ; grounds:value "1936" ;
+    grounds:status grounds:status-proposal .
+
+fx:invalid-gap-without-kind a grounds:Gap ;
+    fx:expects "exactly one kind of not-knowing" ;
+    grounds:about fx:letter-B1.124 ; grounds:property szdo:notAfter ;
+    grounds:status grounds:status-proposal ; prov:wasGeneratedBy fx:unvalidated-run .
+
+fx:invalid-gap-with-value a grounds:Gap ;
+    fx:expects "A gap carries no value" ;
+    grounds:about fx:letter-B1.124 ; grounds:property szdo:notAfter ; grounds:value "1936" ;
+    grounds:gapKind grounds:gapKind-noResult ;
+    grounds:status grounds:status-proposal ; prov:wasGeneratedBy fx:unvalidated-run .
+
+fx:invalid-gap-with-range a grounds:Gap ;
+    fx:expects "A gap carries no value" ;
+    grounds:about fx:letter-B1.124 ; grounds:property szdo:notAfter ; grounds:earliest "1936" ;
+    grounds:gapKind grounds:gapKind-noResult ;
+    grounds:status grounds:status-proposal ; prov:wasGeneratedBy fx:unvalidated-run .
+
+fx:invalid-about-assertion a grounds:Assertion ;
+    fx:expects "exactly one layer-A resource" ;
+    grounds:about fx:valid-proposal ; grounds:property szdo:when ; grounds:value "1937" ;
+    grounds:status grounds:status-proposal ; prov:wasGeneratedBy fx:llm-run .
+
+fx:invalid-no-about a grounds:Assertion ;
+    fx:expects "exactly one layer-A resource" ;
+    grounds:property szdo:when ; grounds:value "1937" ;
+    grounds:status grounds:status-proposal ; prov:wasGeneratedBy fx:llm-run .
+
+fx:invalid-no-property a grounds:Assertion ;
+    fx:expects "exactly one layer-A property" ;
+    grounds:about fx:letter-B1.124 ; grounds:value "1937" ;
+    grounds:status grounds:status-proposal ; prov:wasGeneratedBy fx:llm-run .
+
+fx:invalid-no-status a grounds:Assertion ;
+    fx:expects "exactly one status" ;
+    grounds:about fx:letter-B1.124 ; grounds:property szdo:when ; grounds:value "1937" ;
+    prov:wasGeneratedBy fx:llm-run .
+
+fx:invalid-foreign-status a grounds:Assertion ;
+    fx:expects "exactly one status" ;
+    grounds:about fx:letter-B1.124 ; grounds:property szdo:when ; grounds:value "1937" ;
+    grounds:status grounds:supports ; prov:wasGeneratedBy fx:llm-run .
+
+fx:invalid-no-value a grounds:Assertion ;
+    fx:expects "proposes a value" ;
+    grounds:about fx:letter-B1.124 ; grounds:property szdo:when ;
+    grounds:status grounds:status-proposal ; prov:wasGeneratedBy fx:llm-run .
+
+fx:invalid-two-values a grounds:Assertion ;
+    fx:expects "An assertion proposes one value" ;
+    grounds:about fx:letter-B1.124 ; grounds:property szdo:when ; grounds:value "1937" , "1938" ;
+    grounds:status grounds:status-proposal ; prov:wasGeneratedBy fx:llm-run .
+
+fx:invalid-object-and-value a grounds:Assertion ;
+    fx:expects "not both" ;
+    grounds:about fx:letter-B1.124 ; grounds:property szdo:when ; grounds:value "1937" ; grounds:object fx:record-1 ;
+    grounds:status grounds:status-proposal ; prov:wasGeneratedBy fx:llm-run .
+
+fx:invalid-score a grounds:Assertion ;
+    fx:expects "xsd:decimal" ;
+    grounds:about fx:letter-B1.124 ; grounds:property szdo:when ; grounds:value "1937" ; grounds:score "high" ;
+    grounds:status grounds:status-proposal ; prov:wasGeneratedBy fx:llm-run .
+
+fx:invalid-review-without-reviewer a grounds:Review ;
+    fx:expects "names its reviewer" ;
+    grounds:reviews fx:valid-proposal ; grounds:verdict grounds:doubts .
+
+fx:invalid-review-without-verdict a grounds:Review ;
+    fx:expects "exactly one verdict" ;
+    grounds:reviews fx:valid-proposal ; prov:wasAssociatedWith fx:llm .
+
+fx:invalid-run-without-agent a grounds:Run ;
+    fx:expects "names the agent" .
+
+fx:invalid-release-of-proposal a grounds:Release ;
+    fx:expects "Only a confirmed assertion is released" ;
+    grounds:releases fx:valid-proposal ; grounds:releasedFor grounds:use-quotation ;
+    prov:wasAssociatedWith fx:person .
+
+fx:invalid-release-by-llm a grounds:Release ;
+    fx:expects "Only a person releases" ;
+    grounds:releases fx:valid-confirmed ; grounds:releasedFor grounds:use-quotation ;
+    prov:wasAssociatedWith fx:llm .
+
+fx:invalid-release-without-use a grounds:Release ;
+    fx:expects "names the use it covers" ;
+    grounds:releases fx:valid-confirmed ; prov:wasAssociatedWith fx:person .
+
+fx:invalid-person-and-software a prov:Person , grounds:LLMAgent ;
+    fx:expects "not also a software agent" .
+
+fx:invalid-object-level a szdo:Record ;
+    fx:expects "Deprecated" ;
+    szdo:certainty "high" .
+
+# Regression guards against RDFS-inference masking (require inference="none")
+
+fx:invalid-rule-validated-by-org a grounds:Assertion ;
+    fx:expects "Status confirmedByRule requires" ;
+    grounds:about fx:work-1 ; grounds:property nachlass:hasBibliographicRecord ; grounds:object fx:record-4 ;
+    grounds:status grounds:status-confirmedByRule ; prov:wasGeneratedBy fx:org-validated-run .
+
+fx:invalid-relation-kind a grounds:Assertion ;
+    fx:expects "skos:Concept" ;
+    grounds:about fx:work-1 ; grounds:property nachlass:hasBibliographicRecord ; grounds:object fx:record-5 ;
+    grounds:relationKind fx:not-a-concept ;
+    grounds:status grounds:status-proposal ; prov:wasGeneratedBy fx:llm-run .
+
+fx:invalid-review-of-layer-a a grounds:Review ;
+    fx:expects "assesses exactly one assertion" ;
+    grounds:reviews fx:letter-B1.124 ; grounds:verdict grounds:supports ;
+    prov:wasAssociatedWith fx:person .
+
+fx:invalid-supersedes-cycle a grounds:Assertion ;
+    fx:expects "grounds:supersedes must be acyclic" ;
+    grounds:about fx:letter-C ; grounds:property szdo:when ; grounds:value "1931" ;
+    grounds:supersedes fx:invalid-supersedes-cycle-b ;
+    grounds:status grounds:status-proposal ; prov:wasGeneratedBy fx:llm-run .
+
+fx:invalid-supersedes-cycle-b a grounds:Assertion ;
+    fx:expects "grounds:supersedes must be acyclic" ;
+    grounds:about fx:letter-C ; grounds:property szdo:when ; grounds:value "1932" ;
+    grounds:supersedes fx:invalid-supersedes-cycle ;
+    grounds:status grounds:status-proposal ; prov:wasGeneratedBy fx:llm-run .

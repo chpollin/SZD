@@ -10,7 +10,7 @@ status: complete
 language: en
 version: 1.1
 created: 2025-10-23
-updated: 2026-12-24
+updated: 2026-12-27
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [project, specification, architecture, governance, plan, journal, handoff]
@@ -39,7 +39,8 @@ Entry point to the project knowledge of Stefan Zweig Digital, for scholars and d
 | [konvolut-csv-mapping](konvolut-csv-mapping.md) | Material | How does each column of the correspondence catalogue CSV map to the TEI of the Konvolut files? |
 | [konvolut-title-curation](konvolut-title-curation.md) | Material (snapshot of 2026-09-10) | Which B shelfmark groups need a curated title? |
 | [lebenskalender-lanes](lebenskalender-lanes.md) | Material | How are the timeline lanes derived from the TEI, with which event schema and dating rules, and where are they delivered? |
-| [ontology](ontology.md) | Domain knowledge | How is SZDO built, with its two layers, alignments, validation and competency questions? |
+| [ontology](ontology.md) | Domain knowledge | How is SZDO built, with its two object layers, the assertion module `grounds:`, alignments, validation and competency questions? |
+| [RICO-EXTENSION-PROPOSAL](RICO-EXTENSION-PROPOSAL.md) | Domain knowledge | Which gaps of RiC-O 1.1 does the generic `nachlass:` address for literary and personal archives, how does it stand beside BoDi and M3GIM, and how is `grounds:` governed? |
 | [rdf-mapping](rdf-mapping.md) | Domain knowledge | How does TEI map to the `szd:` RDF of the search, and which findings are open? |
 | [testing](testing.md) | Quality assurance | What is checked locally, what only on staging, and which rule applies before a push? |
 | [plan](plan.md) | Planning | Which work and which operator and archive questions are open, on the data side and on the presentation side? |
@@ -92,7 +93,8 @@ Every script folder has a README with procedure, options and log format, except 
 | [Mets Import QA Pipeline/](../scripts/Mets%20Import%20QA%20Pipeline/README.md) | Pre-ingest validation of book sources |
 | [Processing Pipeline/](../scripts/Processing%20Pipeline/README.md) | Scan exports to METS viewer XML for GAMS |
 | [SZ-AAL-Pipeline/](../scripts/SZ-AAL-Pipeline/) | Second, diverging version of the pipeline for the SZ-AAL holding, whose future is open in the [plan](plan.md#scripts-and-documentation) |
-| [reconcile_klawiter.py](../scripts/reconcile_klawiter.py) | Klawiter links in `ontology/reconciliation.ttl` by title matching, with [reconciliation_report.md](../scripts/reconciliation_report.md) and `reconciliation_results.json` |
+| [reconcile_klawiter.py](../scripts/reconcile_klawiter.py) | Klawiter link proposals by title matching, in [reconciliation_report.md](../scripts/reconciliation_report.md) and `reconciliation_results.json` |
+| [build_klawiter_assertions.py](../scripts/build_klawiter_assertions.py) | Restates the matcher links with their LLM review as assertions in `ontology/klawiter-assertions.ttl` |
 | [generate_instances.py](../scripts/generate_instances.py) | Legacy pre-v2.1.0 sample generator (do not run against the hand-curated `ontology/sample-instances.ttl`, see [plan](plan.md#scripts-and-documentation)) |
 
 `python -m pytest -q scripts` runs the tests of the script folders and of the shared file helpers. The tests of the presentation layer run in [local-test-build/](../local-test-build/README.md), see [testing](testing.md).

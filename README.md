@@ -34,6 +34,8 @@ The [gams/](gams/) directory holds what the operator copies into Cirilo. [gams/q
 
 The [local-test-build/](local-test-build/README.md) directory renders the page stylesheets and the RDF transformation of a gams-www checkout with SaxonJS against the data of this repository and checks the result. It finds gams-www at `../ZIMLAB/szd` beside this repository or at the path in `SZD_WWW`.
 
+A GAMS PID identifies one object. Several catalogue records can refer to the same facsimile, so counting references can overstate the number of objects. For correspondence, distinguish the facsimile, the catalogue description and the act of sending.
+
 ### Web Content
 
 The [webpage/](webpage/) directory contains static page content and assets, including about pages, imprint, landing page content, audio files and images. [webpage/README.md](webpage/README.md) explains image linking and reference types.
@@ -46,16 +48,18 @@ The [szd-zenodo-backup/](szd-zenodo-backup/) directory holds the archival pipeli
 
 The [scripts/](scripts/) directory contains the data processing, repair, import and reconciliation scripts and the generator of the staging ingest package. The overview is in [knowledge/INDEX.md](knowledge/INDEX.md#scripts). `python -m pytest -q scripts` runs their tests.
 
-### Estate ontology (SZDO)
+### Estate ontology (SZDO) and RiC-O extension
 
-The [ontology/](ontology/) directory contains the Stefan Zweig Digital Estate Ontology (Nachlass-Ontologie), a formal OWL 2 DL ontology for the digital estate based on Records in Contexts (RiC-O 1.0), IFLA LRM-ER and CIDOC-CRM.
+The [ontology/](ontology/) directory contains the Stefan Zweig Digital Estate Ontology (SZDO, Nachlass-Ontologie), a formal OWL 2 DL ontology for the digital estate based on Records in Contexts (RiC-O 1.1), IFLA LRM and CIDOC CRM 7.1.3, and the generic *Nachlass Ontology: A RiC-O Extension for Literary and Personal Archives* it builds on.
 
 - Live documentation: https://chpollin.github.io/SZD/ontology/
 - Namespace: `https://gams.uni-graz.at/o:szd.ontology#`
-- Version 2.1.0 with English identifiers and two aligned layers, the generic `nachlass:` v0.3.0 in `nachlass-ontology.ttl` (`https://w3id.org/nachlass#`), reusable for any estate project, and the SZD-specific `szdo:`
+- Version 2.2.0 with English identifiers and three parts, the generic `nachlass:` 0.4.0 in `nachlass-ontology.ttl` (`https://w3id.org/nachlass#`), reusable for any estate project, the SZD-specific `szdo:`, and the assertion module `grounds:` 0.2.0 in `grounds.ttl` (`https://w3id.org/grounds#`) for statements with producer, evidence, status and kind of not-knowing
 - Shared canonical names coincide with the production GAMS vocabulary wherever the meaning is the same, while live GAMS RDF (`szd-TORDF.xsl`) remains a legacy v0.x search projection
-- Validation with `python ontology/validate.py` (7 stages: syntax, metrics and two-layer alignment, SHACL, OWL 2 DL profile + OWL 2 RL closure, OntoClean, TBox/ABox competency questions, glossary diagnostics)
+- Validation with `python ontology/validate.py` (syntax, alignment, SHACL without inference, OWL 2 DL and OWL 2 RL, OntoClean, competency questions, assertion layer, glossary) and `python ontology/check_alignment_owlrl.py` (OWL 2 RL closure against RiC-O 1.1, LRMer and CIDOC CRM)
 - Design document: [knowledge/ontology.md](knowledge/ontology.md)
+- [Worked example of a Klawiter title match](knowledge/ontology.md#8-klawiter-integration) and its [machine-readable proposal and review](ontology/klawiter-assertions.ttl)
+- Proposal for extending RiC-O for literary and personal archives: [knowledge/RICO-EXTENSION-PROPOSAL.md](knowledge/RICO-EXTENSION-PROPOSAL.md)
 
 ### GitHub Pages
 
@@ -80,8 +84,8 @@ The project uses TEI-XML (Text Encoding Initiative P5) as the primary data forma
 
 ## Licence
 
-- Code, ontology, scripts and tooling are licensed under [MIT](LICENSE).
-- Documentation, knowledge documents and other textual content are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Code, scripts and tooling are licensed under [MIT](LICENSE).
+- The ontology, documentation, knowledge documents and other textual content are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Archival research data, the TEI-XML encoded estate materials and digital facsimiles originate from the Stefan Zweig collection held by the Literaturarchiv Salzburg (Paris Lodron University of Salzburg). Those rights remain with the archive.
 
 ---

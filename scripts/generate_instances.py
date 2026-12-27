@@ -4,6 +4,7 @@ TEI-XML collections for SHACL validation.  Usage: python scripts/generate_instan
 """
 import sys
 from pathlib import Path
+
 from lxml import etree
 
 if sys.platform == "win32":
@@ -73,7 +74,8 @@ def _extract_kor(bibl):
     title_de = xid
     for tel in titles:
         if tel.get(XLANG, "") == "de" and tel.text:
-            title_de = tel.text.strip(); break
+            title_de = tel.text.strip()
+            break
     if title_de == xid and titles and titles[0].text:
         title_de = titles[0].text.strip()
     triples = _title_triples(title_de, _sig(bibl))
@@ -134,15 +136,21 @@ COLLECTIONS = [
      "szdo:Manuscript", "gams:o:szd.werke", None, "szdo:isPartOf", _extract_standard),
     ("SZDKOR", "Korrespondenz", "Correspondence/SZDKOR.xml", "//t:biblFull",
      "szdo:BundleOfCorrespondence", "gams:o:szd.korrespondenzen",
-     "# --- Correspondence collection ---", "szdo:isPartOf", _extract_kor),
+     ["# --- Correspondence collection ---", "",
+      "gams:o:szd.korrespondenzen a szdo:CorrespondenceCollection ;",
+      '    szdo:title "Korrespondenzen"@de , "Correspondence"@en .'],
+     "szdo:isPartOf", _extract_kor),
     ("SZDBIB", "Bibliothek", "Library/SZDBIB.xml", "//t:biblFull",
      "szdo:Book", "gams:o:szd.bibliothek",
-     "# --- Library collection ---", "szdo:isPartOf", _extract_standard),
+     ["# --- Library collection ---", "",
+      "gams:o:szd.bibliothek a szdo:LibraryCollection ;",
+      '    szdo:title "Bibliothek"@de , "Library"@en .'],
+     "szdo:isPartOf", _extract_standard),
     ("SZDPER", "Personen", "Index/Person/SZDPER.xml", "//t:person",
-     "szdo:Person", "gams:o:szd.personen", "# --- Persons ---", None, _extract_per),
+     "szdo:Person", "gams:o:szd.personen", ["# --- Persons ---"], None, _extract_per),
     ("SZDBIO", "Lebenskalender", "Biography/SZDBIO.xml", "//t:event",
      "szdo:BiographicalEvent", "gams:o:szd.lebenskalender",
-     "# --- Biographical events ---", None, _extract_bio),
+     ["# --- Biographical events ---"], None, _extract_bio),
 ]
 
 
@@ -152,7 +160,7 @@ def process_collection(step, total, name, label, xml_path, xpath,
     print(f"[{step}/{total}] {name} ({label}) ...")
     entries = etree.parse(str(DATA_DIR / xml_path)).xpath(xpath, namespaces=NS)[:SAMPLE_SIZE]
     if header:
-        lines += [header, ""]
+        lines += [*header, ""]
     seen = set()
     for entry in entries:
         xid = entry.get(XID, "")

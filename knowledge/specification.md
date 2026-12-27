@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2026-10-09
-updated: 2026-12-25
+updated: 2026-12-27
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [project, architecture, rendering-architecture, governance, plan, journal]
@@ -333,7 +333,7 @@ These requirements were derived from the corrections of December 2026 (proposal,
 
 Two distinct semantic artefacts share the namespace `https://gams.uni-graz.at/o:szd.ontology#` and must not be conflated in specifications or checks:
 
-1. The formal OWL 2 DL estate ontology (`nachlass:` v0.3.0 in `ontology/nachlass-ontology.ttl` and `szdo:` v2.1.0 in `ontology/szd-ontology.ttl`), aligned with RiC-O 1.0, IFLA LRM-ER (`E2`–`E5`, `R2`–`R4`) and CIDOC-CRM, and validated by the 7-stage `ontology/validate.py` pipeline ([ontology](ontology.md#14-validation)).
+1. The formal OWL 2 DL estate ontology (`nachlass:` in `ontology/nachlass-ontology.ttl`, `szdo:` in `ontology/szd-ontology.ttl` and the assertion module `grounds:` in `ontology/grounds.ttl`), aligned with RiC-O 1.1, IFLA LRMer and CIDOC CRM 7.1.3, and validated by `ontology/validate.py` ([ontology](ontology.md#14-validation)).
 2. The live GAMS v0.x search projection emitted by `szd-TORDF.xsl` for Blazegraph and the five SPARQL queries ([rdf-mapping](rdf-mapping.md)), which retains legacy wrapper nodes, deprecated Part 10 predicates, literal `szd:pubPlace`/`szd:publisher`, literal `szd:language` fallbacks for uncoded codes (`sh`) and `xsd:gYear` on `szd:dateOfPublication` until a coordinated GAMS migration.
 
 The following requirements were distilled from the 2026-12-24 ontology audit and `curate review` (proposals, agent, 2026-12-24; open for operator adoption):
@@ -363,7 +363,7 @@ The following requirements were distilled from the 2026-12-24 ontology audit and
 
 ### Licences
 
-- All content of the portal, data and texts, is published under CC BY 4.0, and the code of gams-www under MIT (operator decision of 2026-10-09).
+- All content of the portal, data and texts, is published under CC BY 4.0, and the code of gams-www under MIT (operator decision of 2026-10-09). The ontology is published under CC BY 4.0 as well (operator decision of 2026-12-27).
 
 ### Documentation
 

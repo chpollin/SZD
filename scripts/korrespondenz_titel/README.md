@@ -45,3 +45,9 @@ The check compares the working tree with `HEAD` and fails when the number of `bi
 - The serialisation replaces only `titleStmt/title` and `correspAction/date/@when` in the file text. Indentation, attribute order, a missing XML declaration and line endings stay unchanged.
 - The index `SZDKOR.xml` describes bundles (`9 Korrespondenzstücke AN/VON Stefan Zweig`) and follows another convention.
 - Some files carry double-encoded umlauts from earlier imports. That is a separate finding.
+
+## Tests
+
+```
+python -m pytest -q scripts/korrespondenz_titel/test_fix_titles.py
+```

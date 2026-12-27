@@ -76,3 +76,5 @@ data/derived/
 
 # Klawiter print volumes stay out of the public repository while their rights are unresolved
 klawiter/*.pdf
+# Local cache of external standard ontologies fetched for OWL-RL verification
+ontology/.vocab-cache/
