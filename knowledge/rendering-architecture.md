@@ -149,8 +149,7 @@ The frontend is procedural jQuery and plain JavaScript without a build step for 
 - The data basket at `mode=databasket` loads no library. Its template in `szd-context.xsl` renders the controls and the empty table, which `databasket.js` fills.
 - For the IIIF image download, `download_images_iiif_manifest.js` loads the local `FileSaver.js` and `jszip.js` on demand.
 - Only at `mode=memory` does `szd-context.xsl` load `memory.js` and `css/memory.css`, the memory game with Zweig's self-portraits from `img/memory/`.
-- `cslink.js` (a webpack bundle of Vue 2 with Font Awesome) and `gamsTemplate.js` (a webpack bundle with hash jumps under a sticky navbar, language and HTTPS handling and a small-device warning) are included by no stylesheet. GAMS datastreams outside gams-www may use them, so they are verified before any change or deletion.
-- The vendored `js/popper.min.js` is Popper 2, which Bootstrap 4.5 cannot use, and no page of the site loads it. The timeline prototypes of the data repository do.
+- `cslink.js`, `gamsTemplate.js`, the Popper 2 file and nine icons and images were deleted on 2026-12-28. No stylesheet, no text datastream of `context:szd`, theme page or glossary named them. Images inside texts on GAMS are datastreams of their object and never come from `img/`.
 
 ### Collapsible entries and long registers
 

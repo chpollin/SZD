@@ -209,7 +209,7 @@ Dead variables (including the load from the retired host glossa), dead branches 
 
 The order is fixed. Every step keeps the [global functions](rendering-architecture.md#global-functions) and passes the harness as [testing](testing.md#rule) requires.
 
-1. JavaScript. Own disclosure and dropdown handling, a `dialog` lightbox, the search form and the data basket without jQuery, with unchanged class names. `js/popper.min.js` is deleted.
+1. JavaScript. Own disclosure and dropdown handling, a `dialog` lightbox, the search form and the data basket without jQuery, with unchanged class names.
 2. The data basket without DataTables, Buttons and pdfmake is done, see the [journal](journal.md#2026-10-21-integriert-refactoring-phase-1-in-part-and-native-data-basket) and [rendering-architecture](rendering-architecture.md#project-scripts). The six library files it no longer needs were deleted on 2026-12-28. `js/jszip.js` stays for the IIIF download.
 3. The Bootstrap CSS. Dead rules and duplicates go, literals move to tokens, and an own reset, layout, utilities and components layer replaces the import, verified by computed styles at several widths. The computed-style comparison used in September, the script `css-equivalence.cjs` kept untracked under `local-test-build/build/` of a working copy, becomes a test under `local-test-build/test/` with Playwright as development dependency. Breakpoints are unified as a deliberate visible change.
 4. The icons, an SVG sprite with an `icon` template.

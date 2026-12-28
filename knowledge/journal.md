@@ -28,11 +28,12 @@ The entries come in two forms, kept in one chronological order since the merge o
 
 - Source: operator decision of 2026-12-28 on a list of improvements, given while the first folders were already being ingested. The branch `frontend-final` came from the backup of the second machine.
 - Target: [rdf-mapping](rdf-mapping.md#open-findings), [data-quality](data-quality.md#glossary), [rendering-architecture](rendering-architecture.md#collapsible-entries-and-long-registers), [plan](plan.md#production-ingest).
-- Changed in gams-www: `frontend-final` joins `develop`. `szd-TORDF.xsl` writes the scribe and the repository names in the language of the source, the provenance of the autographs and the name variants of an author into the full text. Collapsible entries are announced as buttons, the summary rows of the Klawiter tree are high enough for touch, headings wrap on narrow screens, registers render only what is visible. Six library files without use are deleted.
+- Changed in gams-www: `frontend-final` joins `develop`. `szd-TORDF.xsl` writes the scribe and the repository names in the language of the source, the provenance of the autographs and the name variants of an author into the full text. Collapsible entries are announced as buttons, the summary rows of the Klawiter tree are high enough for touch, headings wrap on narrow screens, registers render only what is visible. Six library files and twelve further scripts, icons and images without use are deleted.
 - Changed in the data: the blanks at the end of four `xml:id` in `meulenhoff` and `meyer-richard`, the crossed English definitions of the glossary, language and spacing errors on theme page 6.
 - Found: no repository name in the present data was tagged with a wrong language, but seven repositories lost their German name. `content-visibility` on the detail lists shifted anchor targets and was therefore limited to the registers.
 - Checked: the golden and smoke tests of the RDF cover the four corrections against the TEI. The unit, prototype and page tests of the website passed on the working tree of gams-www. `entity-links.smoke.mjs` expected no sender for a letter between third parties; it now reads the sender from the names, as the page template does, and passes on every catalogue page.
-- Open: the merge into `main`, the GAMS update and the renewed ingest.
+- Released: `develop` is merged into `main` (`55f95e9`).
+- Open: the GAMS update and the renewed ingest.
 
 ## 2026-12-28 integriert production ingest package without staging
 
