@@ -23,7 +23,7 @@ Who may decide and change what in the SZD presentation layer in gams-www and in 
 
 The operator works at DHCraft, see the open question on the project lead in the [plan](plan.md#data-questions). The operator decides open questions, holds every action on the GAMS servers and publishes.
 
-The project partners at the Literaturarchiv Salzburg approved a state before it was published, as long as it could be seen on staging. Since staging was retired on 2026-12-28 the operator checks the data corrections and publishes, and the role of the partners before a publication is an open [question](plan.md#data-questions). The archive staff curate the catalogue data in the data repository, carry out the regular data ingests in Cirilo and supply curated texts such as the Konvolut titles.
+The project partners at the Literaturarchiv Salzburg approved a state before it was published, as long as it could be seen on staging. Since staging was retired on 2026-12-28 the operator checks the data corrections and decides alone what goes online. No approval by the archive is asked for (operator, 2026-12-28). The archive staff curate the catalogue data in the data repository, carry out the regular data ingests in Cirilo and supply curated texts such as the Konvolut titles.
 
 The ZIM GAMS team at the University of Graz operates the GAMS instances and the server configuration on which the updater runs.
 

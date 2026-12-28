@@ -23,7 +23,7 @@ The accepted open technical work on the data repository and on the presentation 
 
 ### Production ingest
 
-Staging is out of use. The operator decided on 2026-12-28 to test everything locally and to ingest directly into production, and checks the corrections there himself instead of the archive approving them on staging. Whether the archive still approves a state before it is published is an [operator question](#data-questions).
+Staging is out of use. The operator decided on 2026-12-28 to test everything locally and to ingest directly into production, and checks the corrections there himself instead of the archive approving them on staging. What goes online is his decision alone, and no approval by the archive is asked for ([governance](governance.md#roles)).
 
 The package comes from `scripts/production_package/build_production_package.py`, with METS packages for the facsimiles beside it from `scripts/facsimile_repair_2026_12_28/`. Its option `--base` takes the commit of the last ingest (`cd6d950f` holds the state after it, apart from the next Klawiter file). Konvolute and theme pages are included when they changed since then, and indexes, holdings, the news page and the query always. It writes the current Klawiter file as `1-klawiter` and does not write the glossary. The folder `10-klawiter-neu` of the package of 28 December was added by hand.
 
@@ -75,7 +75,7 @@ The lanes are generated from the complete Konvolute, and the corpus tests pin th
 
 ### Ontology
 
-- Register `https://w3id.org/nachlass` and `https://w3id.org/grounds` with a redirect to the documentation pages, by a pull request to `perma-id/w3id.org`. Until then neither namespace resolves. The files and the text are ready in [ontology/w3id](../ontology/w3id/README.md), the operator files the request.
+- Address of the namespaces (proposal, agent, 2026-12-28, for the operator to decide). `https://w3id.org/nachlass#` and `https://w3id.org/grounds#` answer with 404 and are not registered. An address on the site of this repository, `https://chpollin.github.io/SZD/ontology/nachlass#` and `https://chpollin.github.io/SZD/ontology/grounds#`, would lead to a page the operator controls. The change concerns the Turtle files, shapes, queries and scripts in `ontology/`, `scripts/build_klawiter_assertions.py`, the generated pages in `docs/ontology/` and the documents that name the prefixes. gams-www, the TEI data and the Klawiter delivery do not use the two namespaces.
 - Build `ontology/nachlass-vocab.ttl` with the SKOS profiles for literary archives and retire the redundant wrappers of RiC-O classes in `nachlass:` 0.5.0 ([RiC-O extension proposal](RICO-EXTENSION-PROPOSAL.md#2-disposition-of-nachlass-030)).
 - Ground the RiC-O extension proposal with a survey of published RiC-O 1.x extensions beyond BoDi 1.0.1 and M3GIM 0.2, and read Giagnolini et al. (2025) in full before it is cited.
 - Measure on the anchor cases of `ontology/szd-anchor-assertions.ttl` what is lost between TEI, RDF and the Correspondence Metadata Interchange Format (CMIF).
@@ -190,7 +190,6 @@ The order is fixed. Every step keeps the [global functions](rendering-architectu
 
 ### Data questions
 
-- Approval. Until 2026-12-28 the archive approved a state on staging before it was published. Staging is retired, and the operator checks the data corrections himself. Does the archive still approve a release of the website or an ingest beforehand, and where does it see the state?
 - Return path. No document says how a faulty ingest is undone. Should the served `TEI_SOURCE`, `RDF` or METS be saved before it is overwritten (question, agent review, 2026-12-28)?
 - Ontology identifiers. The namespace `https://w3id.org/nachlass#` keeps its German name, and `szd:glossar`, the hybrid `szd:objecttyp` and glossary concepts such as `szdg:DatumEvidenz` keep German-derived identifiers, because they belong to the live GAMS vocabulary and the glossary. Rename them together with the glossary and the presentation layer, or keep them?
 - Einheitssachtitel. The former repository rules required `title[@type="Einheitssachtitel"]` in German and English, while the renderer groups a language-neutral one correctly in both languages ([collections](collections.md#rendering-contract-grouped-lists)). Is the bilingual form an editorial obligation?
