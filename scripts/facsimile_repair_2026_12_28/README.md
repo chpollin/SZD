@@ -1,0 +1,34 @@
+# Complete facsimile objects, 28 December 2026
+
+GAMS lists page images it cannot deliver for a number of `cm:dfgMETS` objects, because the ingest looked for file names that did not exist on disk. `build_packages.py` builds a complete ingest folder for every such object whose scans exist locally.
+
+```
+python scripts/facsimile_repair_2026_12_28/build_packages.py --mets <GAMS download>/data --scans <scan archive> --out <new folder>
+```
+
+`--mets` is a download of all objects with their METS and the images GAMS served in October 2025. `--scans` is the archive of the original scans under `Documents/PROJECTS/szd`. Both lie outside the repository. `report.json` names each object built, its folder and the pages added.
+
+## Evidence
+
+- The METS that GAMS serves decides PID, metadata, page order and page structure. Five viewer files beside the scans name another PID than the catalogue, `o:szd.347` for `o:szd.267`, `o:szd.348` for `o:szd.268`, `o:szd.352` for `o:szd.315`, `o:szd.1449` for `o:szd.1440` and `o:szd.7145` for `o:szd.2213`. An ingest from them would have overwritten other objects.
+- Every page GAMS delivers equals the local scan with the same page number byte for byte. This proves the numbering by which the missing pages are added.
+- The scans of `SZ-SAM/W2` (`o:szd.939`) change from `_099.jpg` to `-100.jpg`. This is why its later pages were never found. The package names all images alike.
+- The package XML, transformed with [gams/szd-TOMETS.xsl](../../gams/szd-TOMETS.xsl), gives the page structure of the served METS for every object, and all images decode except the one named below.
+
+## Objects with corrected labels
+
+`o:szd.67`, `o:szd.174`, `o:szd.314`, `o:szd.2291`, `o:szd.2409` and `o:szd.2935` have all their images. Straight quotation marks in their labels make the manifest unreadable, see [iiif_structure_labels](../iiif_structure_labels/README.md). They are built with typographic quotation marks. The images are those GAMS serves, including page 58 of `o:szd.67`, where the local scan is another file.
+
+## Not built, the scan is missing locally as well
+
+| Object | Shelfmark | Missing pages |
+|---|---|---|
+| `o:szd.231` | `SZ-AAP/W43` | 188 to 192, note sheets of 1940 (page 96 exists locally) |
+| `o:szd.2430` | `SZ-AAP/W-AA143.1` | 2 to 6, text, and 7, colour reference |
+| `o:szd.1618` | `SZ-AAP/B1.263` | 3 and 4, text |
+| `o:szd.524` | `SZ-SAM/AK.232` | 2, address side |
+| `o:szd.2340`, `o:szd.2454`, `o:szd.2934` | `SZ-AAP/W-AA211.2`, `SZ-AAP/W-AA131.0`, `SZ-AP2/W-H172.3` | only the colour reference |
+
+Page 6 of `o:szd.2291` (`SZ-AAP/W-AA183.2`) is a damaged file, on GAMS and in the scan archive. It begins with zero bytes and no program opens it. The archive has to supply these scans.
+
+`o:szd.179`, `o:szd.196` and `o:szd.197` lack pages too. No catalogue entry links them, the catalogue uses `o:szd.198` for the same shelfmark.

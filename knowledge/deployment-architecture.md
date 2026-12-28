@@ -30,7 +30,7 @@ The served code of gams-www exists in four places that do not synchronise by the
 | gamsdev mirror on the staging server | checkout of `origin/develop`, served at `https://gams-staging.uni-graz.at/gamsdev/pollin/szd/gams-www/` |
 | Production checkout | checkout of `origin/main`, served at `https://gams.uni-graz.at/szd/` and through the public domain `https://stefanzweig.digital/` |
 
-Staging (`gams-staging.uni-graz.at`) is reachable only from the university network or over VPN and appends the watermark "preliminary test version" to every page. Production went live with the full frontend overhaul on 2026-10-09.
+The operator took staging out of use on 2026-12-28. Changes are tested locally and go directly to production, so every step on staging in this document describes the earlier path. Staging (`gams-staging.uni-graz.at`) is reachable only from the university network or over VPN and appends the watermark "preliminary test version" to every page. Production went live with the full frontend overhaul on 2026-10-09.
 
 ## Branches
 
@@ -80,7 +80,8 @@ A change of the TEI sources reaches GAMS by ingest, independently of a release o
 
 1. TEI files are edited in `data/`. Repairs run as scripts with a dry run, an `--apply` step and a `--verify` step that checks the written state against `HEAD`. Every correspondence Konvolut of production is in the repository since 24 September 2026, so Konvolut corrections happen here too.
 2. `scripts/staging_package/build_staging_package.py --out <folder>` copies the files to ingest from `HEAD` into a package outside the repository, in three folders for indexes, holdings and Konvolute, with checksums and a README. Uncommitted changes under `data/` stay out and are named, and an `--out` inside the repository is refused. Before it writes, the script runs `scripts/check_data.py` over the same files and stops on a file that is not well formed or on a new finding of a decided check. The README lists per object the `STYLESHEET` and `TORDF` references it still needs, read live from the datastream redirects of staging. Both references point to the gamsdev mirror of the presentation layer, and a character after `.xsl` makes a reference unusable. A Konvolut whose file does not name its own PID stays out, because Cirilo takes the PID of a new object from the file. A staging answer other than a redirect, 400 or 404 is listed in the README as unreadable and ends the run with exit code 1, so that a server error never passes for a new object.
-3. The operator ingests the package with Cirilo in folder order, first on GAMS staging and, after approval by the archive, on the productive instance. At ingest, GAMS derives the RDF with the `TORDF` stylesheet the object points to, so the indexes go in before the holdings that reference them.
+   For production, `scripts/production_package/build_production_package.py --out <folder>` writes the same files in thematic folders, limited to what differs from production, and asks no server.
+3. The operator ingests the package with Cirilo in folder order. At ingest, GAMS derives the RDF with the `TORDF` stylesheet the object points to, so the indexes go in before the holdings that reference them.
 4. The gams-www XSLT renders the TEI to HTML. Search pages run SPARQL query objects against Blazegraph and render the XML result sets.
 
 ### Ingesting TEI with Cirilo

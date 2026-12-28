@@ -24,6 +24,14 @@ The entries come in two forms, kept in one chronological order since the merge o
 - Entries of the presentation layer, written in gams-www until 2026-10-28, follow the Promptotyping convention. Their heading carries the entry type, `integriert` for integrated knowledge, `verworfen` for a rejected point, `korrigiert` for a correction and `verdichtet` for a compaction of this journal, and their body names source, target and result. The Git history of gams-www keeps every earlier wording of these entries and of the presentation-layer knowledge up to the merge.
 - Entries of the data repository are work-diary entries, one per substantive session, whose heading carries the date after a comma and whose body is labelled Changed, Decided, Checked, Found, Integrated and Open. The entries up to the organisation places of 2026-09-24 were written in German and translated on 2026-09-24, and Git keeps their wording.
 
+## 2026-12-28 integriert production ingest package without staging
+
+- Source: operator decisions of 2026-12-28. Staging is out of use, the Klawiter authors become searchable, missing scans and the news page are updated, the operator checks the remaining corrections himself. A reading of theme pages and news on production, one request at a time.
+- Target: [plan](plan.md#production-ingest), [deployment-architecture](deployment-architecture.md#environments), [rdf-mapping](rdf-mapping.md#klawiter-bibliography), [facsimile_repair_2026_12_28](../scripts/facsimile_repair_2026_12_28/README.md).
+- Changed: `thirdParty` is in the Konvolute. The images of the theme pages name their datastream on GAMS instead of a local file, as the served TEI does, so that Cirilo no longer looks for a file. Two persons of the news page without index entry are plain names, because their link led to an empty search. `szd-TORDF.xsl` in gams-www resolves the authors of the Klawiter author pages.
+- Found: five viewer files beside the original scans name the PID of another object. The facsimile folders therefore take PID and page structure from the METS that GAMS serves.
+- Open: the frontend release, the search fault on GAMS and the scans only the archive can supply, all in the [plan](plan.md#production-ingest).
+
 ## 2026-12-27 integriert SZDO 2.2.0, `nachlass:` 0.4.0 and `grounds:` 0.2.0
 
 - Source: operator decision of 2026-12-27 to merge the branch `ontology-assertion-layer`, to publish the ontology under CC BY 4.0 and to choose a well-founded namespace for the assertion module.
