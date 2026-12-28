@@ -24,6 +24,13 @@ The entries come in two forms, kept in one chronological order since the merge o
 - Entries of the presentation layer, written in gams-www until 2026-10-28, follow the Promptotyping convention. Their heading carries the entry type, `integriert` for integrated knowledge, `verworfen` for a rejected point, `korrigiert` for a correction and `verdichtet` for a compaction of this journal, and their body names source, target and result. The Git history of gams-www keeps every earlier wording of these entries and of the presentation-layer knowledge up to the merge.
 - Entries of the data repository are work-diary entries, one per substantive session, whose heading carries the date after a comma and whose body is labelled Changed, Decided, Checked, Found, Integrated and Open. The entries up to the organisation places of 2026-09-24 were written in German and translated on 2026-09-24, and Git keeps their wording.
 
+## 2026-12-28 integriert next Klawiter file replaced and the w3id application prepared
+
+- Source: operator instruction of 2026-12-28 to correct the known errors of the Klawiter data and to prepare the application for the namespaces.
+- Changed: `data/Klawiter/SZDKLA.xml` comes from klawiter-rescue `b944786` ([plan](plan.md), Production ingest, item 3). The application for `w3id.org/nachlass` and `w3id.org/grounds` stands in [`ontology/w3id/`](../ontology/w3id/README.md). The operator submits it.
+- Corrected: The file committed a few hours earlier (`6f39dfbc`) lacked 84 identifiers that production serves. The comparison with the file in production showed it, and it was never ingested. The export of klawiter-rescue now stops in that case.
+- Checked: `scripts/check_data.py`, the script tests and `pipeline/szd_preflight.py` of klawiter-rescue against `1d920a1c`. The rewrite rules of the application were checked by a script and not on a web server.
+
 ## 2026-12-28 integriert superseded scripts, a timeline prototype and the handoff inbox removed
 
 - Source: operator decision of 2026-12-28 after the review recorded in the entry below.
