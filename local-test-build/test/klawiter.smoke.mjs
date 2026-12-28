@@ -50,4 +50,8 @@ assert.ok(bare.length > 30, 'symposia without a publication are shown');
 assert.ok(bare.every(b => b.querySelector('h3').textContent.trim() && (b.querySelector('.kla-quote')?.textContent.trim() || b.querySelector('p.kla-entry-head'))), 'each with title and text or a note');
 const count = page('').querySelector('.kla-genres a[href*="mode=kla.uncategorised&"]').parentElement.querySelector('.kla-count').textContent;
 assert.equal(parseInt(count, 10), page('.kla.uncategorised').querySelectorAll('.kla-block').length);
+// The source often labels an issue itself ("No. 16", "Vol. 9"), the page labels it once.
+const authors = page('.kla.secondary-literature.authors.french').querySelector('.kla-block').parentElement.textContent;
+assert.ok(/, Nr\. \d/.test(authors), 'issues are labelled');
+assert.ok(!/Nr\.\s+(No|Vol)\./.test(authors), 'no label is doubled');
 console.log('OK Klawiter sidebar filter, entry footer and entries without publication, both languages');
