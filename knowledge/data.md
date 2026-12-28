@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2026-06-15
-updated: 2026-12-23
+updated: 2026-12-28
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [project, rdf-mapping, architecture, search-architecture]
@@ -34,7 +34,7 @@ Primary data are TEI `listBibl` files, one object per holding. Their files and e
 | `o:szd.autographen` | autographs |
 | `o:szd.aufsatzablage` | Aufsatzablage, Zweig's essay files |
 | `o:szd.bibliothek` | Zweig's library |
-| `o:szd.nli` | holdings of the National Library of Israel, rendered like the works, without a source file in this repository |
+| `o:szd.nli` | holdings of the National Library of Israel, rendered like the works, without a source file in this repository, last seen on staging and not in production |
 | `o:szd.korrespondenzen` | correspondence index |
 | `o:szd.korrespondenzen.<person>` | one Personen-Konvolut per correspondence partner |
 | `o:szd.<number>` | METS object of one digital facsimile |

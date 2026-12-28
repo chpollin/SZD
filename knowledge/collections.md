@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2025-10-23
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # Collections
@@ -124,7 +124,7 @@ A letter in a konvolut object:
 </biblFull>
 ```
 
-In the correspondence index `correspDesc/@type` separates the two directions of a bundle, `fromZweig` for letters by Zweig and `toZweig` for letters to him. In the Konvolut files it does so for every single letter that names Zweig as sender or recipient, since [richtung_2026_12_24](../scripts/richtung_2026_12_24/README.md) set it from the names in `correspAction`. Two letters were left out, one with a doubtful writer and one whose sender has no name in the record. Letters between third parties carry one of the two values or none, and neither value describes them, so whoever needs the direction of a letter reads the names. Where the attribute is missing, the page prints the sender as "unbekannt" although the record names one (rendered locally on 2026-12-24). The value `thirdParty` is prepared for these letters and goes into the data with the next frontend release ([plan](plan.md#konvolute)). The gallery links of the presentation layer use the curated `idno[@type="konvolut"]` values of the index. A partner heading receives a link only when its normalised person or organisation name identifies one unambiguous PID, and name-derived slugs remain local gallery anchors.
+In the correspondence index `correspDesc/@type` separates the two directions of a bundle, `fromZweig` for letters by Zweig and `toZweig` for letters to him. In the Konvolut files it does so for every single letter that names Zweig as sender or recipient, since [richtung_2026_12_24](../scripts/richtung_2026_12_24/README.md) set it from the names in `correspAction`. Two letters were left out, one with a doubtful writer and one whose sender has no name in the record. Letters between third parties carry `thirdParty` since 2026-12-28 where sender and recipient are both identified. The page reads the sender from the names in the record, and the value serves the text of the arrow alone. The open cases are in the [plan](plan.md#konvolute). The gallery links of the presentation layer use the curated `idno[@type="konvolut"]` values of the index. A partner heading receives a link only when its normalised person or organisation name identifies one unambiguous PID, and name-derived slugs remain local gallery anchors.
 
 The SZ-AAL/B correspondence was catalogued in June 2026 as person konvolute generated from per-letter CSVs joined to the live facsimile PIDs. The derived timeline keeps both catalogue levels, see [lebenskalender-lanes.md](lebenskalender-lanes.md#duplicates-and-coverage-of-the-correspondence).
 
@@ -293,7 +293,7 @@ The rendered `…/sdef:Context/get` page is cached. Context membership (the `QUE
 
 ## IIIF structure labels in book sources
 
-The GAMS method `sdef:IIIF/getManifest` copies the `<div type="…">` labels of the `<book>` structure into the JSON `label` of each `sc:Range` without escaping. A straight double quote in such a label (`&quot;` in the XML) yields invalid JSON, Mirador cannot parse the manifest, and the viewer stays empty although every image datastream and the Image API are intact. Object titles with quotes are escaped correctly. Ingest sources under `PROJECTS/szd/done/**/Result_*.xml` therefore carry no straight double quotes in `div/@type`, and typographic quotes („…“) take their place. The root fix would be the escaping in the GAMS manifest generator. The affected objects, the prepared repaired sources and the ingest procedure are in [scripts/iiif_structure_labels/](../scripts/iiif_structure_labels/README.md).
+The GAMS method `sdef:IIIF/getManifest` copies the `<div type="…">` labels of the `<book>` structure into the JSON `label` of each `sc:Range` without escaping. A straight double quote in such a label (`&quot;` in the XML) yields invalid JSON, Mirador cannot parse the manifest, and the viewer stays empty although every image datastream and the Image API are intact. Object titles with quotes are escaped correctly. Ingest sources under `PROJECTS/szd/done/**/Result_*.xml` therefore carry no straight double quotes in `div/@type`, and typographic quotes („…“) take their place. The root fix would be the escaping in the GAMS manifest generator. The affected objects are in [scripts/iiif_structure_labels/](../scripts/iiif_structure_labels/README.md). Existing objects get their corrected labels from the METS packages of [facsimile_repair_2026_12_28](../scripts/facsimile_repair_2026_12_28/README.md), because viewer XML always creates a new object.
 
 ## Licensing and Access
 

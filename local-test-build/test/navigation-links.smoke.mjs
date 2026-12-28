@@ -15,7 +15,7 @@ const menu = [
   tei('o:szd.autographen'), tei('o:szd.bibliothek'),
   facsimiles('context:szd.facsimiles'), facsimiles('context:szd.facsimiles.aufsatz'), facsimiles('context:szd.facsimiles.lebensdokumente'), facsimiles('context:szd.facsimiles.korrespondenzen'),
   ...[8, 7, 6, 5, 4, 2, 3, 1].map((n) => tei('o:szd.thema.' + n)),
-  tei('o:szd.lebenskalender'), tei('o:szd.klawiter'),
+  tei('o:szd.lebenskalender'),
   tei('o:szd.personen'), tei('o:szd.standorte'), tei('o:szd.organisation'), tei('o:szd.werkindex'),
   'https://de.wikisource.org/wiki/Stefan_Zweig/Erstausgaben', tei('o:szd.klawiter'), archive('o:szd.glossar/methods/sdef:SKOS/get?'),
   archive('context:szd/methods/sdef:Context/get?mode=about&'), archive('context:szd/methods/sdef:Context/get?mode=miscellaneous&')

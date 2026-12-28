@@ -113,7 +113,7 @@ Derived from them or from the input are `$PID` (from the SKOS `@rdf:about` or `t
 
 ## Assets and paths
 
-- `$gamsdev` in `szd-static.xsl` is the base path of the project's own assets (`…/css/`, `…/js/`, `…/icons/`, `…/img/`, `…/data/`). It is taken from the URL of the stylesheet itself with the host removed, so assets come from the gamsdev mirror on staging and from `/szd` in production. Without an http URL, as in a local run, it falls back to `/szd`.
+- `$gamsdev` in `szd-static.xsl` is the base path of the project's own assets (`…/css/`, `…/js/`, `…/icons/`, `…/img/`, `…/data/`). It is taken from the URL of the stylesheet itself with the host removed, so assets come from `/szd` in production. Without an http URL, as in a local run, it falls back to `/szd`.
 - `$server` is empty, so all asset URLs are host-relative.
 - GAMS serves the third-party libraries under `/lib/`, namely jQuery 3.5.1 and the Bootstrap 4.5.0 JavaScript bundle with Popper 1 (`/lib/2.0/`), the Bootstrap CSS, which `css/szd.css` imports into the cascade layer `legacy`, Font Awesome (`/lib/2.0/fa/`) and fancybox 2.1.5 (`/lib/1.0/plugins/`).
 - `js/` holds the project scripts, vendored libraries and files that no stylesheet loads any more. The loading conditions and the unloaded files are listed in [rendering-architecture](rendering-architecture.md#script-loading).
@@ -203,4 +203,4 @@ Further debt.
 - [ontology](ontology.md), the formal ontology and its documentation site
 - [project](project.md), project context and standards
 - [deployment-architecture](deployment-architecture.md), data ingest, release flow and Cirilo references
-- [plan](plan.md), the pending staging and production ingest
+- [plan](plan.md), the open production ingest

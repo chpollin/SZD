@@ -10,7 +10,7 @@ status: complete
 language: en
 version: 1.1
 created: 2025-10-23
-updated: 2026-12-27
+updated: 2026-12-28
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [project, specification, architecture, governance, plan, journal, handoff]
@@ -28,7 +28,7 @@ Entry point to the project knowledge of Stefan Zweig Digital, for scholars and d
 | [specification](specification.md) | Specification | What must the presentation layer do, under which constraints, and which decisions stand? |
 | [governance](governance.md) | Governance | Who may change, deploy, ingest and publish what? |
 | [architecture](architecture.md) | Architecture | How do the two repositories, GAMS with its concepts and layers, the derived timeline assets, Zenodo and GitHub Pages fit together, and which debt is known? |
-| [deployment-architecture](deployment-architecture.md) | Architecture | How do a commit of gams-www and a data change reach staging and production, which ingest stylesheets does Cirilo run, and which Cirilo references must be set? |
+| [deployment-architecture](deployment-architecture.md) | Architecture | How do a commit of gams-www and a data change reach production, which ingest stylesheets does Cirilo run, and which Cirilo references must be set? |
 | [rendering-architecture](rendering-architecture.md) | Architecture | Which stylesheet renders which page, and how do templates, languages, scripts and styles work? |
 | [search-architecture](search-architecture.md) | Architecture | How do the search queries and their result page work? |
 | [correspondence-gallery-architecture](correspondence-gallery-architecture.md) | Architecture | How does the correspondence gallery group by person and Konvolut? |
@@ -42,7 +42,7 @@ Entry point to the project knowledge of Stefan Zweig Digital, for scholars and d
 | [ontology](ontology.md) | Domain knowledge | How is SZDO built, with its two object layers, the assertion module `grounds:`, alignments, validation and competency questions? |
 | [RICO-EXTENSION-PROPOSAL](RICO-EXTENSION-PROPOSAL.md) | Domain knowledge | Which gaps of RiC-O 1.1 does the generic `nachlass:` address for literary and personal archives, how does it stand beside BoDi and M3GIM, and how is `grounds:` governed? |
 | [rdf-mapping](rdf-mapping.md) | Domain knowledge | How does TEI map to the `szd:` RDF of the search, and which findings are open? |
-| [testing](testing.md) | Quality assurance | What is checked locally, what only on staging, and which rule applies before a push? |
+| [testing](testing.md) | Quality assurance | What is checked locally, what only GAMS shows, and which rule applies before a push? |
 | [plan](plan.md) | Planning | Which work and which operator and archive questions are open, on the data side and on the presentation side? |
 | [journal](journal.md) | Provenance | What changed and was decided, integrated, rejected or corrected, and when? |
 | [handoff](handoff.md) | Handoff | Which points from elsewhere wait for integration? |
@@ -71,9 +71,9 @@ Every script folder has a README with procedure, options and log format, except 
 |---|---|
 | [konvolute_import/](../scripts/konvolute_import/README.md) | Import of every correspondence Konvolut from GAMS production into `data/Correspondence/konvolute/`, with the known defective production objects |
 | [check_data.py](../scripts/check_data.py) | Read-only checks of all TEI files with an exit code, from well-formedness and double-encoded umlauts to dangling references, GND form, dates and the Konvolut PIDs, with the open findings frozen as documented exceptions |
-| [staging_package/build_staging_package.py](../scripts/staging_package/build_staging_package.py) | Staging ingest package from `HEAD` outside the repository, in ingest order, with checksums and the Cirilo references still to set, after `check_data.py` |
-| [production_package/build_production_package.py](../scripts/production_package/build_production_package.py) | Production ingest package from `HEAD` in thematic folders, limited to what differs from production |
-| [facsimile_repair_2026_12_28/](../scripts/facsimile_repair_2026_12_28/README.md) | Complete ingest folders for facsimile objects with missing pages or unreadable labels, and the list of scans the archive has to supply |
+| [staging_package/build_staging_package.py](../scripts/staging_package/build_staging_package.py) | Retired with staging on 2026-12-28, still the source of the lists for the production package. Built the staging ingest package from `HEAD` outside the repository, in ingest order, with checksums and the Cirilo references still to set, after `check_data.py` |
+| [production_package/build_production_package.py](../scripts/production_package/build_production_package.py) | Production ingest package from `HEAD` in thematic folders. `--base` names the commit of the last ingest, with which the Konvolute are compared |
+| [facsimile_repair_2026_12_28/](../scripts/facsimile_repair_2026_12_28/README.md) | METS packages that add missing pages or correct unreadable labels of existing facsimile objects, and the list of scans the archive has to supply |
 | [checkup_2026_09_konvolute/](../scripts/checkup_2026_09_konvolute/README.md) | Evidenced corrections of the Konvolut files from the archive checkup of September 2026 |
 | [checkup_2026_09_korrespondenz/](../scripts/checkup_2026_09_korrespondenz/README.md) | Bundle signatures of correspondence index entries without signature |
 | [checkup_2026_09_index/](../scripts/checkup_2026_09_index/README.md) | Person duplicates, reference form, essay author references and further IIIF label repairs, the survey of unlinked persons (`find_unlinked_persons.py`), and the check and removal of certainly unreferenced persons (`verify_orphan_persons.py`, `remove_orphan_persons.py`, removed entries kept in `removed_persons.xml`) |
@@ -133,7 +133,7 @@ The uniform document-type title of a catalogue entry, `title[@type="Einheitssach
 
 ### GAMS
 
-Geisteswissenschaftliches Asset Management System, the Fedora-based repository infrastructure and asset management system of the University of Graz on which Stefan Zweig Digital runs, with a production instance at `gams.uni-graz.at` and a staging instance at `gams-staging.uni-graz.at`.
+Geisteswissenschaftliches Asset Management System, the Fedora-based repository infrastructure and asset management system of the University of Graz on which Stefan Zweig Digital runs, with a production instance at `gams.uni-graz.at`. The staging instance at `gams-staging.uni-graz.at` is out of use for this project since 2026-12-28.
 
 ### gams-www
 
@@ -141,7 +141,7 @@ The ZimLab repository https://zimlab.uni-graz.at/gams/projects/szd/gams-www with
 
 ### gamsdev mirror
 
-The checkout of the presentation layer at `origin/develop` of gams-www on the staging server, from which staging serves the stylesheets and assets. The staging references `STYLESHEET` and `TORDF` point into it.
+The checkout of the presentation layer at `origin/develop` of gams-www on the staging server, from which staging served the stylesheets and assets. Out of use since 2026-12-28.
 
 ### Konvolut
 
@@ -171,9 +171,9 @@ The persistent identifier of a GAMS object, for instance `o:szd.werke`, `context
 
 The index pages of persons, repositories, organisations and works, rendered by `szd-Index.xsl`.
 
-### Staging package
+### Ingest package
 
-A folder outside the repository, written by `scripts/staging_package/build_staging_package.py`, that holds the TEI files to ingest in ingest order together with the references each object needs.
+A folder outside the repository, written by `scripts/production_package/build_production_package.py`, that holds the files to ingest in thematic folders in ingest order. Until 2026-12-28 the staging package had this function.
 
 ### Standort (repository)
 

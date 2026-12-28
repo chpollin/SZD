@@ -46,7 +46,7 @@ The [szd-zenodo-backup/](szd-zenodo-backup/) directory holds the archival pipeli
 
 ### Scripts
 
-The [scripts/](scripts/) directory contains the data processing, repair, import and reconciliation scripts and the generator of the staging ingest package. The overview is in [knowledge/INDEX.md](knowledge/INDEX.md#scripts). `python -m pytest -q scripts` runs their tests.
+The [scripts/](scripts/) directory contains the data processing, repair, import and reconciliation scripts and the generator of the production ingest package. The overview is in [knowledge/INDEX.md](knowledge/INDEX.md#scripts). `python -m pytest -q scripts` runs their tests.
 
 ### Estate ontology (SZDO) and RiC-O extension
 

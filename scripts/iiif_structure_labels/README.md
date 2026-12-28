@@ -22,8 +22,8 @@ The archive checkup of September 2026 found four further objects with the same d
 the same folder, recorded in
 [repairs-checkup-2026-09.json](prepared/repairs-checkup-2026-09.json), and were produced
 by [`scripts/checkup_2026_09_index/prepare_iiif_repairs.py`](../checkup_2026_09_index/README.md#prepare_iiif_repairspy),
-which reuses `prepare_source` from this script. The ingest procedure below applies to
-them as well. None of the prepared sources has been ingested yet.
+which reuses `prepare_source` from this script. They were not ingested, see the note
+under Manual ingest.
 
 ## Reproduce
 
@@ -54,6 +54,9 @@ remains to be checked. The shared manifest generator belongs to GAMS and is
 outside this data repository.
 
 ## Manual ingest
+
+> Superseded on 2026-12-28. Do not ingest these files. Viewer XML never updates an existing object, it creates a new one, even when it names a PID. The labels are corrected by the METS packages of
+> [facsimile_repair_2026_12_28](../facsimile_repair_2026_12_28/README.md#why-mets). The prepared files and the steps below stay as a record.
 
 The relative JPEG references still point into the original source directories.
 Use each prepared XML beside its existing images, preserving the existing PID:

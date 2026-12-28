@@ -1,6 +1,6 @@
 # local-test-build
 
-Local test harness that runs the SZD page stylesheets and the RDF transformation of a gams-www checkout against the data of this repository without the GAMS runtime, so that the generated HTML and RDF can be inspected and tested. The test contract, meaning what is checked locally and what only on staging, is laid down in [knowledge/testing.md](../knowledge/testing.md).
+Local test harness that runs the SZD page stylesheets and the RDF transformation of a gams-www checkout against the data of this repository without the GAMS runtime, so that the generated HTML and RDF can be inspected and tested. The test contract, meaning what is checked locally and what only GAMS shows, is laid down in [knowledge/testing.md](../knowledge/testing.md).
 
 ## Requirements
 
@@ -69,7 +69,7 @@ python serve-full.py --port 8769
 
 The preview is at `http://127.0.0.1:8769/local-test-build/build-full/`, and a snapshot folder can be served the same way. The server delivers the gams-www checkout as site root and under `/szd/`, this harness under `/local-test-build/`, and loads the required `/lib/` and `/templates/` assets from GAMS into an ignored local cache. It listens on the loopback address only. A port that is already taken has to be replaced by another. The source data are not changed.
 
-The Cocoon catalogue of interface texts is not part of it, so its `i18n:text` keys stay visible in the local preview. The server-side modification date is replaced by an empty metadata result. This build therefore checks structure, entries, behaviour and local assets, while the translated page and the modification date are checked on staging.
+The Cocoon catalogue of interface texts is not part of it, so its `i18n:text` keys stay visible in the local preview. The server-side modification date is replaced by an empty metadata result. This build therefore checks structure, entries, behaviour and local assets, while the translated page and the modification date are looked at in production after the release.
 
 ## Tests on the full pages
 
@@ -88,12 +88,12 @@ The tests read the pages from `SZD_TEST_BUILD_DIR`, English pages are named `*.e
 - [test/search-links.smoke.mjs](test/search-links.smoke.mjs) checks the result page of the person search. Every hit stands once under its collection and links its own entry, and every filter button, run with the script of the page, shows its collection alone.
 - [test/klawiter.smoke.mjs](test/klawiter.smoke.mjs) runs `js/klawiter.js` on a list of entries of the Klawiter bibliography in both languages. A filter term leaves only the links that match, an empty term restores the tree, and an opened entry receives its footer with permalink and citation.
 - [test/navigation-links.smoke.mjs](test/navigation-links.smoke.mjs) compares the menu and the language links of every page with a list written out in the test. A change of the menu changes this list.
-- `npm run test:links` runs these four on an existing build.
+- `npm run test:links` runs these on an existing build, except the Klawiter test, which runs in the full suite.
 - `npm run test:ui` checks navigation and the complete ZIP download with simulated network responses, without a build.
 
 ### Page hygiene
 
-[test/page-hygiene.smoke.mjs](test/page-hygiene.smoke.mjs), `npm run test:hygiene`, walks every page of the snapshot and counts the defect classes that the live audit of 2026-10-13 found across the site: page links (`/o:…`, `/context:…`, `/query:…`) without `locale`, jump links whose target id does not exist, search links whose query names no existing index entry or several, person names run together, duplicate ids, non-void elements the XML serialiser self-closed (an HTML parser reads `<div/>` as an open tag), placeholder or inverted alt texts, metadata rows with an empty value, links to retired or staging hosts, and entries that one language renders and the other drops (the entry ids `SZD….n` of the German and the English page must agree). It prints one line per page with counts and samples and fails on any finding. Raw datastreams, viewer and image addresses count as non-pages. It is part of the `pages` suite of `npm test`.
+[test/page-hygiene.smoke.mjs](test/page-hygiene.smoke.mjs), `npm run test:hygiene`, walks every page of the snapshot and counts the defect classes that the live audit of 2026-10-13 found across the site: page links (`/o:…`, `/context:…`, `/query:…`) without `locale`, jump links whose target id does not exist, search links whose query names no existing index entry or several, person names run together, duplicate ids, non-void elements the XML serialiser self-closed (an HTML parser reads `<div/>` as an open tag), placeholder or inverted alt texts, metadata rows with an empty value, links to retired or staging hosts, and entries that one language renders and the other drops (the entry ids such as `SZDAUT.12` or `SZDKLA.3.1` of the German and the English page must agree). It prints one line per page with counts and samples and fails on any finding. Raw datastreams, viewer and image addresses count as non-pages. It is part of the `pages` suite of `npm test`.
 
 ### Indexes
 
@@ -124,7 +124,7 @@ npm run test:rdf
 
 [test/tordf.smoke.mjs](test/tordf.smoke.mjs) checks the organisation index (exactly one `szd:Organisation` per `org` under its URI, no `szd:Location`, name, GND, website, place, country, repository link, `dcterms:replaces`, full text, collection), the resolution in holding cases (the correspondence entry SZDKOR.41 with the corporate body GND 5158511-X as sender beside the person, the four library entries of the migration log as GND resolution and SZDORG pass-through, corporate bodies as participants in the personal documents, the autographs without organisation URI while repositories still resolve), the person resolution of every entry in `SZDBIB`, `SZDKOR`, `SZDLEB` and, if built, `SZDESS` and `SZDMSK` (every person of a multi-valued `@ref` and every GND in `https` stands as a triple on `o:szd.personen`), the negative cases (a GND without index match produces nothing, no empty resource, no repository URI on an actor role and no organisation URI on `szd:location`, a superseded person identifier only in `dcterms:replaces`, no growth of the comments `Error: no GND or SZDPER found`, no new duplicate `rdf:about`, no empty literal except the English description of an autograph, no blank in a resource URI, no `szd:relationToWork` without a work), the mapping corrected on 2026-12-28 (own and uniform titles, enclosures and related entries in `SZDLEB` and `SZDMSK`, page counts in `SZDBIB`, contributors in `SZDESS`, enclosures in the extent of `SZDKOR`, dates and keywords of the letters in one correspondence bundle, which the test builds itself) and finally that every output parses as RDF/XML with rdflib.
 
-[test/tordf-org-fallback.smoke.mjs](test/tordf-org-fallback.smoke.mjs), `npm run test:rdf-fallback`, builds `SZDKOR` and `SZDBIB` again under the label `org-fallback` with `--unavailable https://gams.uni-graz.at/o:szd.organisation` and demands the same RDF as in `current`, which must come from the working tree. It stands for the GAMS ingest, which runs the stylesheet without an http base URI and so asks production first, where the organisation index is still missing. A stylesheet that loads the organisation index from production fails the check.
+[test/tordf-org-fallback.smoke.mjs](test/tordf-org-fallback.smoke.mjs), `npm run test:rdf-fallback`, builds `SZDKOR` and `SZDBIB` again under the label `org-fallback` with `--unavailable https://gams.uni-graz.at/o:szd.organisation` and demands the same RDF as in `current`, which must come from the working tree. It stands for the GAMS ingest, which runs the stylesheet without an http base URI and so asks production first, where the organisation index was missing until 2026-10-09. A stylesheet that loads the organisation index from production fails the check.
 
 [test/tordf-thema.smoke.mjs](test/tordf-thema.smoke.mjs), `npm run test:rdf-thema`, checks the theme pages. Every person that a theme page marks with `name/@ref` on `SZDPER` must stand in the RDF as `szd:connectedWithPerson` on `o:szd.personen`, otherwise the person search does not find the page. The test reads `build-rdf/thema/`, `SZD_RDF_THEMA_DIR` moves it.
 
@@ -138,7 +138,7 @@ npm run test:rdf
 node test/rdf-triples.mjs build-rdf/strict-<hash>/SZDKOR.raw.xml build-rdf/strict-worktree/SZDKOR.raw.xml expected-SZDKOR.txt
 ```
 
-[test/rdf-staging.mjs](test/rdf-staging.mjs), `npm run test:rdf-staging`, fetches the `RDF` datastream of each object built in `build-rdf/current` read-only from `gams-staging.uni-graz.at` and reports the triples only on staging and only local, optionally against an expectation list with `--expect`. `SZD_STAGING_HOST` replaces the staging host. Staging changes with every ingest, so this comparison is not part of `npm test`.
+[test/rdf-staging.mjs](test/rdf-staging.mjs), `npm run test:rdf-staging`, fetches the `RDF` datastream of each object built in `build-rdf/current` read-only from `gams-staging.uni-graz.at` and reports the triples only on staging and only local, optionally against an expectation list with `--expect`. Staging is out of use since 2026-12-28, so set `SZD_STAGING_HOST=https://gams.uni-graz.at`. The served RDF changes with every ingest, so this comparison is not part of `npm test`.
 
 ## Instance check
 
@@ -147,7 +147,6 @@ node test/rdf-triples.mjs build-rdf/strict-<hash>/SZDKOR.raw.xml build-rdf/stric
 ```powershell
 python check-instance.py --instance production --data --checklist production-checklist.md
 npm run check:production
-npm run check:staging
 ```
 
 The run ends with the operator checklist, grouped by what has to be done (reference to set, ingest to repeat, object to delete), and exits with 1 on any deviation other than an `http` base. It is the replacement for reading the datastream URLs by hand, see [deployment-architecture](../knowledge/deployment-architecture.md#checking-an-instance), and applies to instance configuration changes and ingest verification. Frontend-only releases use the page, asset and download checks in [testing](../knowledge/testing.md#rule).

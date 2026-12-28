@@ -33,7 +33,7 @@ Arbeitsregeln für Agenten im Datenrepository von Stefan Zweig Digital. Beschrei
 - Die Commit-Message nennt den Testlauf.
 - Die letzte Prüfung vor einem Release ist der lokale Build im Browser in beiden Sprachen, nach dem Release `check-instance.py` gegen Produktion und ein Blick auf die geänderten Seiten dort.
 - In gams-www wird auf `develop` gearbeitet. `main` trägt den veröffentlichten Stand und wird nie umgeschrieben.
-- Push nach `origin` und das Nachziehen des gamsdev-Spiegels nur auf ausdrückliches Go. Der Spiegel wird mit `git fetch` und `git reset --hard origin/develop` nachgezogen und nie bearbeitet.
+- Push nach `origin` nur auf ausdrückliches Go.
 - Merge nach `main`, Push von `main`, das GAMS-Update der Produktion und jede Cirilo-Einstellung liegen beim Operator. Ingests führt der Operator aus, reguläre Datenimporte auch das Archiv. Agenten ingestieren nie. Zielwerte stehen in der Deployment-Dokumentation unter `knowledge/` und werden über die Datenstrom-URLs gelesen.
 - Alles, was nach `main` gemergt ist, ist unter `https://gams.uni-graz.at/szd/` öffentlich. Dritte stehen mit Rolle und Institution, ohne E-Mail-Adressen, Telefonnummern, Geldbeträge oder Zugangsdaten.
 
@@ -61,12 +61,13 @@ Arbeitsregeln für Agenten im Datenrepository von Stefan Zweig Digital. Beschrei
 - Nach Änderungen an `ontology/` läuft `python ontology/validate.py` (prüft das formale OWL-2-DL-Modell `nachlass:`/`szdo:` samt der handkuratierten `ontology/sample-instances.ttl`, nicht das veraltete `scripts/generate_instances.py` dagegen laufen lassen). Das produktive GAMS-v0.x-Such-RDF (`szd-TORDF.xsl`) prüfen `local-test-build/` (`npm run test:data`) sowie für `o:szd.klawiter` `klawiter-rescue/pipeline/szd_preflight.py`.
 - Ein Umzug eines Skripts zieht jede Referenz nach, in Dokumenten, in Pfaden über `parents[...]` und in Generator-Kommentaren, und das Skript läuft danach.
 
-## Git, Staging und Produktion
+## Git und Produktion
 
 - Branch `master`. Vor größerer Arbeit wird `origin` abgeholt und abgeglichen.
 - Gestaget werden nur konkrete Pfade, nie `git add -A`, weil parallele Instanzen im selben Working Tree arbeiten.
 - Commits entstehen in diesem Repository nach jeder abgeschlossenen, geprüften Einheit, in gams-www nur auf ausdrücklichen Auftrag des Operators. Gepusht wird nur auf ausdrückliches Go des Operators.
-- Der Staging-Ingest läuft über ein Paket von `scripts/staging_package/build_staging_package.py --out <Ordner außerhalb des Repositories>`. Der Operator spielt es mit Cirilo in der Ordnerreihenfolge ein, Indizes vor Beständen vor Konvoluten.
-- Die Verweise `STYLESHEET` und `TORDF` zeigen auf den gamsdev-Spiegel und enden unmittelbar mit `.xsl`. Ein Zeichen danach macht den Verweis unbrauchbar.
-- Cirilo-Einstellungen setzt der Operator. Agenten lesen Datenströme nur über die Datenstrom-URLs von Staging und Produktion, nacheinander und mit Pause.
-- Der Ingest auf die Produktivinstanz ist eine Publikation und folgt erst der Freigabe durch das Archiv.
+- Der Ingest läuft über ein Paket von `scripts/production_package/build_production_package.py --out <Ordner außerhalb des Repositories> --base <Commit des letzten Ingests>`. Der Operator spielt es mit Cirilo in der Ordnerreihenfolge ein, Indizes vor Beständen vor Konvoluten. Staging ist seit 2026-12-28 außer Betrieb.
+- Bestehende Faksimile-Objekte werden nur mit einem METS aktualisiert, dessen `urn` die PID nennt. Viewer-XML legt immer ein neues Objekt an.
+- Die Verweise `STYLESHEET` und `TORDF` zeigen auf `https://gams.uni-graz.at/szd/` und enden unmittelbar mit `.xsl`. Ein Zeichen danach macht den Verweis unbrauchbar.
+- Cirilo-Einstellungen setzt der Operator. Agenten lesen Datenströme nur über die Datenstrom-URLs der Produktion, nacheinander und mit Pause.
+- Der Ingest auf die Produktivinstanz ist eine Publikation. Er folgt der lokalen Prüfung und der Entscheidung des Operators (2026-12-28). Ob das Archiv einen Stand vorher freigibt, ist eine offene Frage im [Plan](knowledge/plan.md#data-questions).

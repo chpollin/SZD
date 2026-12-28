@@ -76,10 +76,10 @@ python scripts/checkup_2026_09_index/prepare_iiif_repairs.py --verify
 ```
 
 The objects are `o:szd.939` (SZ-SAM/W2), `o:szd.2935` (SZ-AP2/W-H172.4), `o:szd.2409`
-(SZ-AAP/W-AA135.1) and `o:szd.2291` (SZ-AAP/W-AA183.2). Ingest follows the manual procedure
-of the neighbouring README. The prepared XML is placed beside the existing images and
-re-ingested into the existing object, and the fetched manifest must then be valid JSON with
-the recorded canvas count.
+(SZ-AAP/W-AA135.1) and `o:szd.2291` (SZ-AAP/W-AA183.2). These files must
+not be ingested. Viewer XML creates a new object instead of updating the existing one, so the
+METS packages of [facsimile_repair_2026_12_28](../facsimile_repair_2026_12_28/README.md#why-mets)
+replaced them on 2026-12-28.
 
 ## find_unlinked_persons.py
 

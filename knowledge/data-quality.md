@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2025-10-23
-updated: 2026-12-24
+updated: 2026-12-28
 version: 1.0.0
 tags: [data, zweig, tei, statistics]
 ---
@@ -104,13 +104,13 @@ An archive-side checkup list against the catalogue view of `o:szd.lebensdokument
 
 | Signature | Reported | Finding | Remedy |
 |---|---|---|---|
-| SZ-AP2/L-S1.1 Adressbuch | viewer broken | `o:szd.174` complete, IIIF manifest invalid because of quotes in a structure label | repaired book source prepared, re-ingest open |
+| SZ-AP2/L-S1.1 Adressbuch | viewer broken | `o:szd.174` complete, IIIF manifest invalid because of quotes in a structure label | METS package with corrected labels built, ingest open ([plan](plan.md#production-ingest)) |
 | SZ-AAP/L2 Tagebuch 1914 | viewer broken | `o:szd.67` complete, same manifest defect | same |
 | SZ-AAP/L11 Notizbuch Paris 1936 | facsimile link missing | `o:szd.76` exists in the facsimile context, TEI entry SZDLEB.12 had no PID | PID added, index re-ingested on 10 September 2026, link live |
 | SZ-AP2/L-S12 Register der Aufsätze | facsimile link missing | `o:szd.175` exists, TEI entry SZDLEB.71 had no PID | PID added, index re-ingested on 10 September 2026, link live |
 | SZ-AAP/L2 [Beilage] K. u. k. Kriegsarchiv Offene Order | no facsimile | no facsimile source anywhere, neither in the Tagebuch book structure nor as a `SZ_AAP_L2_Beilage` folder | the archive checks the server files |
 
-A Beilage object follows the Works pattern, a separate object that keeps the main signature in `dc:source` and marks itself with "[Beilage]" in the title (as `o:szd.234` for SZ-AAP/W45), so no new signature suffix is needed. The delivery of the two PIDs was confirmed on 17 September 2026 against the production `TEI_SOURCE` and the rendered catalogue. The manifest defect and the prepared repairs are described in [collections.md](collections.md#iiif-structure-labels-in-book-sources) and [scripts/iiif_structure_labels/](../scripts/iiif_structure_labels/README.md).
+A Beilage object follows the Works pattern, a separate object that keeps the main signature in `dc:source` and marks itself with "[Beilage]" in the title (as `o:szd.234` for SZ-AAP/W45), so no new signature suffix is needed. The delivery of the two PIDs was confirmed on 17 September 2026 against the production `TEI_SOURCE` and the rendered catalogue. The manifest defect and the first prepared repairs, which METS packages have replaced, are described in [collections.md](collections.md#iiif-structure-labels-in-book-sources) and [scripts/iiif_structure_labels/](../scripts/iiif_structure_labels/README.md).
 
 ## Archive checkup (September 2026)
 
@@ -145,7 +145,7 @@ Corrected in the working tree, each with a script that logs every change and ver
 - further prepared IIIF label repairs ([scripts/iiif_structure_labels/](../scripts/iiif_structure_labels/README.md)),
 - the evidenced defects of the Konvolut files, once all of them were in the repository ([scripts/checkup_2026_09_konvolute/](../scripts/checkup_2026_09_konvolute/README.md)).
 
-The corporate bodies left the person index for the organisation index ([collections.md](collections.md#organisation-index-szdorg)). The presentation-layer causes were fixed in gams-www (commit `8ec067b` and later). None of the data corrections reaches production before the affected index objects, the konvolut files and the prepared book sources are re-ingested. The ingest steps are in the [plan](plan.md#staging-ingest).
+The corporate bodies left the person index for the organisation index ([collections.md](collections.md#organisation-index-szdorg)). The presentation-layer causes were fixed in gams-www (commit `8ec067b` and later). The data corrections are in production since the ingest of 2026-12-28, apart from the facsimile objects, whose METS packages still wait ([plan](plan.md#production-ingest)).
 
 ### Colour-coded person index list
 

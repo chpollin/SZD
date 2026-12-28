@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2026-09-11
-updated: 2026-12-24
+updated: 2026-12-28
 version: 1.1.0
 tags: [data, lebenskalender, timeline, derived]
 ---
@@ -141,7 +141,7 @@ The GAMS presentation layer holds a further copy of all lane files and `index.js
 
 ## Delivery State
 
-Frontend commit `b616496` with the timeline and the lane copies was pushed to `ZIMLAB/szd` on 11 September 2026, and the following commit `3cb6596` fixes the filter links for GAMS. Filters live in the URL fragment, because GAMS rejects additional query parameters with HTTP 404. Both states are on staging, and the frontend copy was regenerated from the data state of 23 September 2026 (`ZIMLAB/szd` `f70882d`). A server mirror comparison, HTTP checks of scripts, stylesheets and JSON files against the local content and a browser check of the previously shared Fancy URL in German and English confirmed the delivery. On 24 September 2026 the lane files from the complete Konvolute, with the fields `konvolut`, `repository` and `extent`, were copied into `ZIMLAB/szd/data/lebenskalender/`. The copy in this repository was regenerated on 24 December 2026 after the corrections of that day. The copy for gams-www from the same data lies in the branch that waits for its push ([plan](plan.md#pending-frontend-release)). The view has been switched off since 9 October 2026, so no page loads the files.
+Frontend commit `b616496` with the timeline and the lane copies was pushed to `ZIMLAB/szd` on 11 September 2026, and the following commit `3cb6596` fixes the filter links for GAMS. Filters live in the URL fragment, because GAMS rejects additional query parameters with HTTP 404. Both states were on staging, and the frontend copy was regenerated from the data state of 23 September 2026 (`ZIMLAB/szd` `f70882d`). A server mirror comparison, HTTP checks of scripts, stylesheets and JSON files against the local content and a browser check of the previously shared Fancy URL in German and English confirmed the delivery. On 24 September 2026 the lane files from the complete Konvolute, with the fields `konvolut`, `repository` and `extent`, were copied into `ZIMLAB/szd/data/lebenskalender/`. The copy in this repository was regenerated on 24 December 2026 after the corrections of that day. The copy for gams-www from the same data is on `main` since 2026-12-28. The view has been switched off since 9 October 2026, so no page loads the files.
 
 The message about the new view went to the Literaturarchiv Salzburg on 11 September 2026, as confirmed by the operator. Partner review, acceptance and production publication are pending.
 

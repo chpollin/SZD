@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2026-10-09
-updated: 2026-12-27
+updated: 2026-12-28
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [project, architecture, rendering-architecture, governance, plan, journal]
@@ -40,7 +40,7 @@ Where each of these is rendered is listed in [rendering-architecture](rendering-
 
 The stories were written by an agent on 2026-12-25 from the aim and the collections of the project ([project](project.md#aim)), the competency questions of the [ontology](ontology.md#10-competency-questions), the feedback of the archive staff and the known defects of the data. No researcher has confirmed a wording. No occasion for their adoption is documented, unless a story names one.
 
-"Today" describes gams-www at the local `develop` (`041254c`) on 2026-12-25, established by reading stylesheets, scripts and the documents of this knowledge base. No page was opened in production and no test was run for it. Where the [pending frontend release](plan.md#pending-frontend-release) changes the answer, the story says so on the word of the plan.
+"Today" describes gams-www at `041254c` on 2026-12-25, established by reading stylesheets, scripts and the documents of this knowledge base. No page was opened in production and no test was run for it. The answers touched by the releases of 2026-12-28 were corrected on that day, again by reading. Every answer that rests on a search says what the code does, because the search of production answers HTTP 500 at present ([plan](plan.md#production-ingest)).
 
 The kinds of researcher follow from the holdings and from the audience named in the About text, which addresses people interested in literature and its scholarship ([context fixture](../local-test-build/fixtures/)). No document of this repository records a named research project that uses the site.
 
@@ -121,7 +121,7 @@ Acceptance criterion: a researcher who knows only the name reaches all letters b
 
 Status: requested in substance by the archive staff in June 2026, who said that the holding prefix of a shelfmark is no ordering category for users ([Grouping and Konvolute](#grouping-and-konvolute)). Wording proposal (agent), 2026-12-25, occasion open.
 
-Today: partly. The gallery has a view by person (`szd-Facsimiles.xsl`), and the person search gathers letters from all Konvolute. A piece without a linked partner stands under "Without correspondent" or is missing from the search.
+Today: partly. The gallery has a view by person (`szd-Facsimiles.xsl`), and the person search finds the bundles of the correspondence index. Single letters stand in the Konvolute, which no query reads, so no search finds them. A piece without a linked partner stands under "Without correspondent".
 
 Derivation:
 - [Grouping and Konvolute](#grouping-and-konvolute)
@@ -133,9 +133,9 @@ Derivation:
 
 Acceptance criterion: on five letters of different direction the researcher names sender and recipient from the page alone, and each agrees with the image.
 
-Status: proposal (agent), 2026-12-25. Occasion: the operator's decision with the [pending frontend release](plan.md#pending-frontend-release).
+Status: proposal (agent), 2026-12-25. Occasion: the operator's decision on the requirements under [Persons and organisations on the pages](#persons-and-organisations-on-the-pages).
 
-Today: partly. The stylesheets of `develop` distinguish letters by Zweig and to him (`szd-Korrespondenzen.xsl`). Letters between third parties are not recognisable as such, because their value is neither in the data nor known to the stylesheets, and some records without a direction show "unbekannt" as sender ([plan](plan.md#konvolute)). According to the plan the branch `frontend-final` shows all three cases once the data are ingested.
+Today: partly. The pages distinguish letters by Zweig, to him and between third parties, and read the sender from the names in the record (`szd-metadata.xsl`). Some letters have no settled sender or direction yet ([plan](plan.md#konvolute)).
 
 Derivation:
 - Requirements on sender and direction in [Persons and organisations on the pages](#persons-and-organisations-on-the-pages)
@@ -166,7 +166,7 @@ Acceptance criterion: for one autograph the researcher reads acquisition, proven
 
 Status: proposal (agent), 2026-12-25. Occasion open.
 
-Today: partly. The entry prints what is recorded, and the autographs can be arranged by year of acquisition (`FillbiblFull_SZDAUT` in `szd-metadata.xsl`, `szd-Autographen.xsl`). An entry without a record of provenance leaves the line out, and the search does not know the provenance of autographs ([open findings](rdf-mapping.md#open-findings)).
+Today: partly. The entry prints what is recorded, and the autographs can be arranged by year of acquisition (`FillbiblFull_SZDAUT` in `szd-metadata.xsl`, `szd-Autographen.xsl`). An entry without a record of provenance leaves the line out. The provenance of the autographs stands in the full text of the search data since 2026-12-28.
 
 Derivation:
 - [Visible design](#visible-design-2026-09-11-with-later-changes), year view of the autographs
@@ -184,7 +184,7 @@ Acceptance criterion: from one entry of the person index the researcher reaches 
 
 Status: proposal (agent), 2026-12-25. Occasion open.
 
-Today: partly. The person search covers all holdings (`szd-Index.xsl`, `szd-Suche.xsl`). Persons without a link in the data are missing ([person index](plan.md#person-index)), and name variants do not reach the full text of the holdings ([open findings](rdf-mapping.md#open-findings)).
+Today: partly. The person search covers all holdings (`szd-Index.xsl`, `szd-Suche.xsl`). Persons without a link in the data are missing ([person index](plan.md#person-index)). The name variants of an author stand in the full text since 2026-12-28.
 
 Derivation:
 - [Functional scope](#functional-scope), search for persons and organisations
@@ -244,7 +244,7 @@ Acceptance criterion: the researcher gathers one piece each from works, letters 
 
 Status: proposal (agent), 2026-12-25. Occasion open.
 
-Today: partly. The data basket exports a table with these columns (`js/databasket.js`). According to the plan some fields are completed only by the pending frontend release, and the table holds no date.
+Today: partly. The data basket exports a table with these columns (`js/databasket.js`). The table holds no date.
 
 Derivation:
 - [Functional scope](#functional-scope), data basket with export
@@ -271,7 +271,7 @@ The other proposals under [Estate ontology](#estate-ontology-and-live-rdf-projec
 - The layer runs inside GAMS. Page stylesheets are XSLT 2.0 run by the Saxon of the GAMS Cocoon pipeline, and the project scripts are served without a build step.
 - GAMS accepts only the query parameters `locale` and `mode` on a TEI or context page and answers further parameters with HTTP 404. Client-side state such as filters lives in the URL fragment.
 - Every page exists in German and English. `$locale` is passed through every template, every link carries `locale`, and TEI content is chosen by `@xml:lang`.
-- Asset and navigation URLs are host-relative, so that staging pages load staging assets and link to staging objects. Permalinks point to the public domain, `https://stefanzweig.digital/{PID}#{xml:id}`.
+- Asset and navigation URLs are host-relative, so that a page loads assets and links objects of the host it runs on. Permalinks point to the public domain, `https://stefanzweig.digital/{PID}#{xml:id}`.
 - Global JavaScript functions that the generated HTML calls keep their names and signatures. The list is in [rendering-architecture](rendering-architecture.md#global-functions).
 - No new third-party library and no CSS framework enter the code. The existing ones are removed in the order of the [plan](plan.md#phase-3-dependency-removal).
 - Search links are built only through `fn:query-href` and the search helpers of `szd-search.xsl`.
@@ -315,7 +315,7 @@ These principles of the frontend overhaul of September 2026 apply to every chang
 
 ### Persons and organisations on the pages
 
-These requirements were derived from the corrections of December 2026 (proposal, agent, 2026-12-24). They are met by the state described under [Pending frontend release](plan.md#pending-frontend-release), and the operator decides on them with its release.
+These requirements were derived from the corrections of December 2026 (proposal, agent, 2026-12-24). The state that meets them is in production since 2026-12-28, and their adoption by the operator is open.
 
 - A reader sees every person the data name. A person without exactly one index entry appears as plain text without a link. Acceptance: a library entry whose editor has no index entry shows the name, and no link leads to an empty search.
 - An organisation that wrote or received a letter appears in the correspondence index as a person does. Acceptance: a firm that only received letters has a heading of its own.
@@ -338,7 +338,7 @@ Two distinct semantic artefacts share the namespace `https://gams.uni-graz.at/o:
 
 The following requirements were distilled from the 2026-12-24 ontology audit and `curate review` (proposals, agent, 2026-12-24; open for operator adoption):
 
-- **Klawiter author-page searchability**: As a researcher searching Stefan Zweig Digital for a person whose Klawiter entries live on an author page, I want their contributions to be indexed under their name, so that `<author ref="#SZDKLA.<page>.person"/>` references to `<standOff>/<listPerson>` do not disappear from `szd:author` and `gams:textualContent`. Acceptance: `szd-TORDF.xsl` resolves `#SZDKLA.<page>.person` into a typed `szd:author` blank node and full-text tokens, and `klawiter-rescue`'s `szd_preflight.py` verifies author-page names across the corpus.
+- **Klawiter author-page searchability**: As a researcher searching Stefan Zweig Digital for a person whose Klawiter entries live on an author page, I want their contributions to be indexed under their name, so that `<author ref="#SZDKLA.<page>.person"/>` references to `<standOff>/<listPerson>` do not disappear from `szd:author` and `gams:textualContent`. Acceptance: `szd-TORDF.xsl` resolves `#SZDKLA.<page>.person` into a typed `szd:author` blank node and full-text tokens, and `klawiter-rescue`'s `szd_preflight.py` verifies author-page names across the corpus. The resolution is built and in production since 2026-12-28, the check over the corpus is not built.
 - **Projection-aware RDF validation**: As a maintainer changing `szd-ontology.ttl` or `szd-TORDF.xsl`, I want real `local-test-build/build-rdf.mjs` outputs (including `o:szd.klawiter`) checked against an explicit GAMS projection SHACL profile beside the strict OWL 2 DL ontology check, so silent divergence between the formal ontology and the live search graph is caught immediately. Acceptance: an executable check flags any newly introduced undeclared class or property-kind mismatch on real TORDF output.
 - **Standalone reusability of `nachlass:`**: As an external estate project reusing `https://w3id.org/nachlass#`, I want `nachlass-ontology.ttl` to validate independently of SZD with domain-neutral property names (resolving the `nachlass:isManifestationOf` naming clash with LRM before v1.0.0). Acceptance: a standalone `validate.py` mode passes on a non-SZD estate fixture.
 - **Documentation site and static-page parity**: As a reader opening `https://chpollin.github.io/SZD/`, I want the landing, project, downloads, graph and ontology reference pages to report the same ontology version, live PIDs (`o:szd.aufsatzablage`), licence and deterministic JSON-LD serialisation as the Turtle sources. Acceptance: zero stale `v1.2.0`/`o:szd.essays` links, all active and deprecated ontology terms rendered consistently, and byte-stable JSON-LD across CI runs.

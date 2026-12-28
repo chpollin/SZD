@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2026-10-09
-updated: 2026-12-23
+updated: 2026-12-28
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [architecture, governance, testing, search-architecture, rdf-mapping]
@@ -17,37 +17,29 @@ related: [architecture, governance, testing, search-architecture, rdf-mapping]
 
 # Deployment architecture
 
-How a commit of gams-www and a data change of this repository reach staging and production, and which references in Cirilo, the GAMS client for ingest and object maintenance, must be set for a page to render. Stylesheets, scripts, styles and assets named in code formatting without a link lie in gams-www (https://zimlab.uni-graz.at/gams/projects/szd/gams-www). Who may carry out each step is laid down in [governance](governance.md).
+How a commit of gams-www and a data change of this repository reach production, and which references in Cirilo, the GAMS client for ingest and object maintenance, must be set for a page to render. Stylesheets, scripts, styles and assets named in code formatting without a link lie in gams-www (https://zimlab.uni-graz.at/gams/projects/szd/gams-www). Who may carry out each step is laid down in [governance](governance.md).
 
 ## Environments
 
-The served code of gams-www exists in four places that do not synchronise by themselves. The data repository [chpollin/SZD](https://github.com/chpollin/SZD) on GitHub holds data, knowledge, harness, ingest stylesheet copies and query templates. GAMS does not read it. The operator ingests from its `data/` and copies the query templates of its `gams/query/` into Cirilo.
+The served code of gams-www exists in three places that do not synchronise by themselves. The data repository [chpollin/SZD](https://github.com/chpollin/SZD) on GitHub holds data, knowledge, harness, ingest stylesheet copies and query templates. GAMS does not read it. The operator ingests from its `data/` and copies the query templates of its `gams/query/` into Cirilo.
 
 | Place | Role |
 |---|---|
 | Local working copy | development and checks with the harness in [local-test-build/](../local-test-build/README.md), which lies in the data repository since October 2026 |
 | ZimLab, `https://zimlab.uni-graz.at/gams/projects/szd/gams-www.git` | Git remote `origin` of gams-www and source of truth of the served files, reachable from the university network or over VPN |
-| gamsdev mirror on the staging server | checkout of `origin/develop`, served at `https://gams-staging.uni-graz.at/gamsdev/pollin/szd/gams-www/` |
 | Production checkout | checkout of `origin/main`, served at `https://gams.uni-graz.at/szd/` and through the public domain `https://stefanzweig.digital/` |
 
-The operator took staging out of use on 2026-12-28. Changes are tested locally and go directly to production, so every step on staging in this document describes the earlier path. Staging (`gams-staging.uni-graz.at`) is reachable only from the university network or over VPN and appends the watermark "preliminary test version" to every page. Production went live with the full frontend overhaul on 2026-10-09.
+The operator took staging out of use on 2026-12-28, after it had not been reachable for development since 2026-10-13. Changes are tested locally and go directly to production. Until then a checkout of `origin/develop` on the staging server, the gamsdev mirror, served `https://gams-staging.uni-graz.at/gamsdev/pollin/szd/gams-www/`, and the staging objects referenced it. Production went live with the full frontend overhaul on 2026-10-09.
 
 ## Branches
 
-Development of gams-www runs on `develop`. `main` carries only the published state. The data repository works on `master`, from which GitHub Pages serves `docs/`. The gamsdev mirror follows `develop`, the production checkout follows `main`.
+Development of gams-www runs on `develop`. `main` carries only the published state. The data repository works on `master`, from which GitHub Pages serves `docs/`. The production checkout follows `main`.
 
-The gamsdev mirror is never edited. Its synchronisation, run in the mirror checkout, is
-
-```
-git fetch origin
-git reset --hard origin/develop
-```
-
-The server checkout belongs to another user account, so Git needs a one-time `safe.directory` exception for its path. The state the mirror carried before its first clean-up is kept on ZimLab in the branch `server-gamsdev-snapshot-2026-09-11`.
+The state the staging mirror carried before its first clean-up is kept on ZimLab in the branch `server-gamsdev-snapshot-2026-09-11`.
 
 ## Release flow
 
-The GAMS updater on the production server pulls ZimLab `main` by fast-forward into the checkout served under `/szd/` and cannot deliver any other branch. The new files appear on the site only some minutes after the update was started, so a check right after it can still meet the old version. The header `Last-Modified` of a stylesheet under `/szd/` shows which state is served. A release merges `develop` into `main`. A single feature that has to go online without the rest of `develop` goes in as a commit on `main` that applies only its changes to the published state. Because the updater only fast-forwards, `main` is never rewritten. The update is a publication for every user of the site and follows the approval of the state by the project partners.
+The GAMS updater on the production server pulls ZimLab `main` by fast-forward into the checkout served under `/szd/` and cannot deliver any other branch. The new files appear on the site only some minutes after the update was started, so a check right after it can still meet the old version. The header `Last-Modified` of a stylesheet under `/szd/` shows which state is served. A release merges `develop` into `main`. A single feature that has to go online without the rest of `develop` goes in as a commit on `main` that applies only its changes to the published state. Because the updater only fast-forwards, `main` is never rewritten. The update is a publication for every user of the site ([governance](governance.md#publication)).
 
 The production objects reference their stylesheets under `https://gams.uni-graz.at/szd/`, so a release needs no change of references.
 
@@ -57,20 +49,18 @@ A feature that spans several files arrives complete or not at all. The Konvolut 
 
 Project CSS, JavaScript and timeline JSON use the release value in `$asset-version` in `szd-static.xsl`. Change it whenever one of these assets changes. `fn:asset-url` builds the XSLT links; the download loader and timeline pass the same value to their deferred requests. Tokens load as an explicit versioned stylesheet after `szd.css`, whose Bootstrap import stays in the `legacy` layer. Its unversioned tokens import remains as a compatibility fallback for cached old HTML; the later versioned link overrides those values in new pages. Remove the fallback only when old page heads no longer need it. Release URLs must never be added to Cirilo `STYLESHEET` or `TORDF` references, which still end in `.xsl`.
 
-Deploy the XSLT and its assets as one consistent state. The current mutable filenames do not retain immutable release contents, so do not give them `immutable` or a long freshness lifetime just because they carry a query parameter. For HTML and mutable project assets, the GAMS operators should configure the effective response header `Cache-Control: no-cache`, retaining the existing asset `ETag` and `Last-Modified` validators. This includes CSS, JavaScript and timeline JSON on production and staging, and the SZD aliases. Check the actual response headers through both the GAMS and SZD hosts after configuration. Neither gams-www nor the data repository contains the production nginx/Cocoon configuration, so neither can apply that change.
+Deploy the XSLT and its assets as one consistent state. The current mutable filenames do not retain immutable release contents, so do not give them `immutable` or a long freshness lifetime just because they carry a query parameter. For HTML and mutable project assets, the GAMS operators should configure the effective response header `Cache-Control: no-cache`, retaining the existing asset `ETag` and `Last-Modified` validators. This includes CSS, JavaScript and timeline JSON in production and the SZD aliases. Check the actual response headers through both the GAMS and SZD hosts after configuration. Neither gams-www nor the data repository contains the production nginx/Cocoon configuration, so neither can apply that change.
 
 The first versioned release escapes pre-existing unversioned CSS/JS caches. Header changes alone do not reach a client while it continues to reuse an old fresh response. Existing open pages can keep their loaded state until navigation or reload. A deployment check must include a returning browser as well as a fresh one, menu operation and a complete image ZIP download.
 
-## Staging workflow
+## Release and ingest workflow
 
-Staging is not reachable for development since 2026-10-13. What takes the place of the staging review is laid down in [testing](testing.md#rule).
+1. Check the change locally as [testing](testing.md#rule) requires, in both languages, with the keyboard and at narrow width, and commit it on `develop` of gams-www.
+2. The operator lets `develop` be pushed, merges it into `main`, pushes `main` and starts the GAMS update.
+3. The operator ingests the objects whose TEI changed, or whose RDF a changed `szd-TORDF.xsl` builds differently. An ingest runs the `szd-TORDF.xsl` that production serves at that moment, so an object ingested before the update carries the old RDF and must be ingested again.
+4. Look at the changed pages in production, and read back TEI and RDF of the ingested objects.
 
-1. Check the change locally as [testing](testing.md#rule) requires and commit it on `develop` of gams-www.
-2. Push to `origin`.
-3. Synchronise the gamsdev mirror with the two commands above.
-4. Set or correct the Cirilo references the change needs, see [Cirilo references](#cirilo-references).
-5. Ingest the objects whose RDF or TEI changed. An ingest runs the `szd-TORDF.xsl` that lies in the mirror at that moment, so an object ingested before step 3 carries the old RDF and must be ingested again.
-6. Review the result on staging in both languages, with the keyboard and at narrow width. A local preview never replaces this review.
+The commit of the data repository from which an ingest was made is recorded in the [plan](plan.md#production-ingest), because the next package is compared with it.
 
 ## Data ingest
 
@@ -79,8 +69,7 @@ A change of the TEI sources reaches GAMS by ingest, independently of a release o
 ### Publication workflow of the data
 
 1. TEI files are edited in `data/`. Repairs run as scripts with a dry run, an `--apply` step and a `--verify` step that checks the written state against `HEAD`. Every correspondence Konvolut of production is in the repository since 24 September 2026, so Konvolut corrections happen here too.
-2. `scripts/staging_package/build_staging_package.py --out <folder>` copies the files to ingest from `HEAD` into a package outside the repository, in three folders for indexes, holdings and Konvolute, with checksums and a README. Uncommitted changes under `data/` stay out and are named, and an `--out` inside the repository is refused. Before it writes, the script runs `scripts/check_data.py` over the same files and stops on a file that is not well formed or on a new finding of a decided check. The README lists per object the `STYLESHEET` and `TORDF` references it still needs, read live from the datastream redirects of staging. Both references point to the gamsdev mirror of the presentation layer, and a character after `.xsl` makes a reference unusable. A Konvolut whose file does not name its own PID stays out, because Cirilo takes the PID of a new object from the file. A staging answer other than a redirect, 400 or 404 is listed in the README as unreadable and ends the run with exit code 1, so that a server error never passes for a new object.
-   For production, `scripts/production_package/build_production_package.py --out <folder>` writes the same files in thematic folders, limited to what differs from production, and asks no server.
+2. `scripts/production_package/build_production_package.py --out <folder> --base <commit>` copies the files to ingest from `HEAD` into thematic folders outside the repository and asks no server. Of the Konvolute it takes those that changed since `--base`, the commit of the last ingest. Without the option it compares with the state before the ingest of 2026-12-28 and would deliver that day's Konvolute again. Indexes, holdings, the listed theme pages, the news page and the full-text query are always included. Uncommitted changes under `data/` stay out. Before it writes, the script runs `scripts/check_data.py` over the same files and stops on a file that is not well formed, on a new finding of a decided check, on a file that does not name its own PID, and on a local image reference. The script `scripts/staging_package/build_staging_package.py`, whose lists it shares, built the packages for staging.
 3. The operator ingests the package with Cirilo in folder order. At ingest, GAMS derives the RDF with the `TORDF` stylesheet the object points to, so the indexes go in before the holdings that reference them.
 4. The gams-www XSLT renders the TEI to HTML. Search pages run SPARQL query objects against Blazegraph and render the XML result sets.
 
@@ -95,7 +84,7 @@ Every TEI document of the data repository, holdings, indexes, Konvolute and them
 
 Context objects, query objects, the SKOS glossary and the facsimile book objects have content models of their own and do not go through this dialog.
 
-A new object takes its datastream references from the content model object `cirilo:TEI.szd`. Its `TORDF` is usable as inherited, see [RDF ingest reference](#rdf-ingest-reference). Its `STYLESHEET` is the generic GAMS TEI stylesheet, which every Konvolut created by the staging ingest of 2026-09-24 received, so a newly created Konvolut needs `szd-Konvolut.xsl` set afterwards. Setting the `STYLESHEET` of `cirilo:TEI.szd` to `szd-Konvolut.xsl` before a folder of new Konvolute would give them the right reference at creation, an inference from this inheritance that no ingest has tested yet. An updated object keeps the references it already has. Cirilo logs an object as refreshed even when its `TORDF` reference is unusable, and the RDF of such objects on staging then differs from the RDF the current stylesheet builds locally, so the log proves the TEI update, not the RDF.
+A new object takes its datastream references from the content model object `cirilo:TEI.szd`. Its `TORDF` is usable as inherited, see [RDF ingest reference](#rdf-ingest-reference). Its `STYLESHEET` is the generic GAMS TEI stylesheet, which every Konvolut created by the ingest on staging of 2026-09-24 received, so a newly created Konvolut needs `szd-Konvolut.xsl` set afterwards. Setting the `STYLESHEET` of `cirilo:TEI.szd` to `szd-Konvolut.xsl` before a folder of new Konvolute would give them the right reference at creation, an inference from this inheritance that no ingest has tested yet. An updated object keeps the references it already has. Cirilo logs an object as refreshed even when its `TORDF` reference is unusable, and the RDF of such objects on staging differed from the RDF the current stylesheet builds locally, so the log proves the TEI update, not the RDF.
 
 Facsimiles are separate `cm:dfgMETS` book objects (`o:szd.<number>`) whose IIIF manifests feed the Mirador viewer. Catalogue entries link them through `altIdentifier/idno[@type="PID"]`, see [collections.md](collections.md#rendering-contract-grouped-lists).
 
@@ -116,11 +105,11 @@ After the import the number of objects Cirilo reports is compared with the deliv
 
 ## Cirilo references
 
-Three kinds of settings in Cirilo decide whether a page renders on an instance as intended. [local-test-build/gams-objects.toml](../local-test-build/gams-objects.toml) records the expected values in machine-readable form for a read-only check against staging or production. Deviations read on staging are listed in [plan](plan.md#staging-reading-of-2026-09-24).
+Three kinds of settings in Cirilo decide whether a page renders on an instance as intended. [local-test-build/gams-objects.toml](../local-test-build/gams-objects.toml) records the expected values in machine-readable form for a read-only check against an instance. Open deviations are listed in the [plan](plan.md#production).
 
 ### Stylesheet references
 
-Every TEI, context and query object carries in its datastream `STYLESHEET` an external reference to its page stylesheet. A new object created in Cirilo receives the generic GAMS TEI stylesheet from its content model, recognisable by the heading "A TEI Project". An updated object keeps its old reference. Old references on staging point to the retired host `glossa.uni-graz.at` or to the SVN path `trunk/www`, which no longer exists. The target value is the base of the instance plus the file name, `https://gams-staging.uni-graz.at/gamsdev/pollin/szd/gams-www/` on staging and `https://gams.uni-graz.at/szd/` in production.
+Every TEI, context and query object carries in its datastream `STYLESHEET` an external reference to its page stylesheet. A new object created in Cirilo receives the generic GAMS TEI stylesheet from its content model, recognisable by the heading "A TEI Project". An updated object keeps its old reference. The target value is `https://gams.uni-graz.at/szd/` plus the file name.
 
 | Object | Stylesheet |
 |---|---|
@@ -142,7 +131,7 @@ Every TEI, context and query object carries in its datastream `STYLESHEET` an ex
 
 `o:szd.ontology` renders through the GAMS stylesheet `cirilo:Backbone/datastreams/ONTOLOGYtoHTML`.
 
-The four indexes render from the shared file `szd-Index.xsl`. `szd-Personenliste.xsl`, `szd-Standortliste.xsl`, `szd-Werkliste.xsl` and `szd-Organisationen.xsl` only include it, so that references set earlier keep working. They can be deleted once all four index objects reference `szd-Index.xsl` on both instances.
+The four indexes render from the shared file `szd-Index.xsl`. `szd-Personenliste.xsl`, `szd-Standortliste.xsl`, `szd-Werkliste.xsl` and `szd-Organisationen.xsl` only include it, so that references set earlier keep working. They can be deleted once all four index objects reference `szd-Index.xsl`.
 
 A reference to an include file has a side effect. After the release of 2026-10-09 exactly the three production objects whose `STYLESHEET` still named an include file (`o:szd.werkindex` with `szd-Werkliste.xsl`, `o:szd.personen` with `szd-Personenliste.xsl`, `o:szd.standorte` with `szd-Standortliste.xsl`) kept serving the output from before the release, with the old menu and without digit jump links, while every object whose referenced stylesheet had changed or that references a stylesheet directly showed the new code. This suggests that GAMS caches a transformation by its top-level file and does not notice changes in included stylesheets while the referenced file is unchanged. The remedy is to point these references at `szd-Index.xsl`, see [plan](plan.md#production).
 
@@ -160,9 +149,9 @@ The content search runs through the `QUERY` datastreams of the five query object
 
 ### RDF ingest reference
 
-`szd-TORDF.xsl` produces the RDF of a TEI object at ingest. The datastream `TORDF` of every TEI object names the stylesheet copy to run, `https://gams-staging.uni-graz.at/gamsdev/pollin/szd/gams-www/szd-TORDF.xsl` on staging and `https://gams.uni-graz.at/szd/szd-TORDF.xsl` in production. A new TEI object inherits this reference from the content model `cirilo:TEI.szd`, whose `TORDF` redirects to the served copy of `szd-TORDF.xsl` of its instance, the gamsdev mirror on staging and `https://gams.uni-graz.at/szd/szd-TORDF.xsl` in production (read on 2026-10-28), so the file must stay in gams-www. Every object needs a valid reference before it is ingested.
+`szd-TORDF.xsl` produces the RDF of a TEI object at ingest. The datastream `TORDF` of every TEI object names the stylesheet copy to run, `https://gams.uni-graz.at/szd/szd-TORDF.xsl` in production. A new TEI object inherits this reference from the content model `cirilo:TEI.szd`, whose `TORDF` redirects to the same address (read on 2026-10-28), so the file must stay in gams-www. Every object needs a valid reference before it is ingested.
 
-The ingest resolves person, repository and organisation references against the index objects, so `o:szd.personen`, `o:szd.standorte` and `o:szd.organisation` are ingested before the holdings. Nothing enforces this order. `o:szd.organisation` was ingested in production only on 2026-10-09, after the holdings, so the production RDF of the holdings carries the `SZDORG` references only after their renewed ingest, see [plan](plan.md#production). How the RDF transformation finds the organisation index on each instance is explained in [rdf-mapping](rdf-mapping.md#index-hosts).
+The ingest resolves person, repository and organisation references against the index objects, so `o:szd.personen`, `o:szd.standorte` and `o:szd.organisation` are ingested before the holdings. Nothing enforces this order. `o:szd.organisation` was ingested in production only on 2026-10-09, after the holdings, and the holdings were ingested again after it on 2026-12-28. How the RDF transformation finds the organisation index on each instance is explained in [rdf-mapping](rdf-mapping.md#index-hosts).
 
 ### Ingest stylesheets in Cirilo
 
@@ -177,7 +166,7 @@ Because GAMS serves none of these files from gams-www, the three stylesheets and
 
 ## Checking an instance
 
-After a change, call the page at `https://<host>/<pid>/sdef:TEI/get?locale=de`, or `/archive/objects/<pid>/methods/sdef:Context/get?locale=de` for a context, in both languages, and compare staging with production. The symptoms point to their cause.
+After a change, call the page at `https://<host>/<pid>/sdef:TEI/get?locale=de`, or `/archive/objects/<pid>/methods/sdef:Context/get?locale=de` for a context, in both languages, and compare it with the local build. The symptoms point to their cause.
 
 | Symptom | Cause |
 |---|---|
@@ -185,6 +174,6 @@ After a change, call the page at `https://<host>/<pid>/sdef:TEI/get?locale=de`, 
 | heading "A TEI Project" | generic GAMS stylesheet instead of the project stylesheet |
 | empty gallery | missing context membership or a `QUERY` without the grouping fields |
 
-Every object exposes its datastreams at the address given in [architecture](architecture.md#gams-concepts). Comparing them between staging and production is the quickest diagnosis of a deviating page.
+Every object exposes its datastreams at the address given in [architecture](architecture.md#gams-concepts). Comparing them with the repository is the quickest diagnosis of a deviating page.
 
 `local-test-build/check-instance.py` reads the references, the queries, the `RDF` presence and, with `--data`, the currency of every `TEI_SOURCE` against the data repository for a whole instance and ends with the operator checklist, see the [harness README](../local-test-build/README.md#instance-check). Use it for instance configuration changes and before and after an ingest. Frontend-only releases use the page, asset and download checks in [testing](testing.md#rule).

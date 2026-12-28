@@ -17,17 +17,17 @@ related: [architecture, deployment-architecture, rdf-mapping, specification]
 
 # Testing
 
-The test contract of the presentation layer states why checks run locally, what the harness covers, what only staging can check and which rule applies before a push. Operating the harness, its commands per page type and the single tests are described in [local-test-build/README.md](../local-test-build/README.md).
+The test contract of the presentation layer states why checks run locally, what the harness covers, what only GAMS shows and which rule applies before a push. Operating the harness, its commands per page type and the single tests are described in [local-test-build/README.md](../local-test-build/README.md).
 
 ## Why checks run locally
 
-GAMS runs the transformations of gams-www on the server, the HTML of a page when it is called and the RDF of an object at ingest. An error in a page stylesheet therefore becomes visible only on staging, after push and synchronisation of the gamsdev mirror, and an error in `szd-TORDF.xsl` only after the next ingest, which only the operator triggers. Staging is moreover a shared instance. The harness brings the transformations onto the local machine and runs them against real data with SaxonJS, which executes XSLT 2.0 and 3.0.
+GAMS runs the transformations of gams-www on the server, the HTML of a page when it is called and the RDF of an object at ingest. An error in a page stylesheet therefore would become visible only in production, after the GAMS update, and an error in `szd-TORDF.xsl` only after the next ingest, which only the operator triggers. The harness brings the transformations onto the local machine and runs them against real data with SaxonJS, which executes XSLT 2.0 and 3.0.
 
 ## Building blocks
 
 Four building blocks live under [local-test-build/](../local-test-build/README.md) of this repository.
 
-- The full-page build (`build-full.mjs`) renders a page stylesheet with page shell and template library against a file of the data repository or a versioned GAMS input, with the index data of the data repository and the assets of gams-www. It is the preview closest to the staging rendering. Its materialisation (`harness.mjs`), shared by every page build, redirects each `document()` call against GAMS to a local file.
+- The full-page build (`build-full.mjs`) renders a page stylesheet with page shell and template library against a file of the data repository or a versioned GAMS input, with the index data of the data repository and the assets of gams-www. It is the preview closest to the rendering of GAMS. Its materialisation (`harness.mjs`), shared by every page build, redirects each `document()` call against GAMS to a local file.
 - The snapshot driver (`snapshot.mjs`) renders every page type listed in `snapshot.manifest.json` in both languages, from the stylesheets of a chosen commit or of the working tree, and compares two snapshots byte for byte.
 - The RDF build (`build-rdf.mjs`) runs `szd-TORDF.xsl` against TEI files of the data repository, redirects every index URL to the local indexes and aborts when a network call remains. `--rev` takes the stylesheet from a commit of gams-www and so produces a baseline, and every commit named for a baseline in this document is a gams-www commit, `--unavailable` lets a host lack an index object, as a GAMS instance does before that object is ingested there.
 - The smaller page build (`run.sh`) replaces only the entry point of the page shell through `stub-lib.xsl`, which imports the real shell and template library, for a quick look in the browser.
@@ -48,12 +48,12 @@ The tests under `local-test-build/test/` run with jsdom against the built HTML, 
 | `npm run test:rdf-strict` | RDF byte-identical to the stylesheet of a fixed commit, for refactorings |
 | `npm run test:rdf-index` | names, GND and life dates of the persons and the authors of the works in the RDF |
 | `npm run test:links` | person, location and work links against the TEI, every event of the biography, hits and filters of the person search, menu and language links |
-| `npm run test:rdf-fallback` | RDF of correspondence and library unchanged while production lacks the organisation index |
+| `npm run test:rdf-fallback` | RDF of correspondence and library unchanged when production lacks the organisation index, which it has since 2026-10-09 |
 | `npm run test:rdf-thema` | every person a theme page marks with `name/@ref` on `SZDPER` stands as `szd:connectedWithPerson` |
-| `npm run test:rdf-staging` | triples of the local RDF against the `RDF` datastreams on staging, read-only and outside `npm test` |
-| `npm run test:pages` | gallery, Konvolut mode, list switch, stack links, Konvolut dates, the data basket fields of the correspondence, the location and shelfmark of the autographs and the locations of the search hits, the timeline, or while it is switched off its absence, the sidebar, filter and entry footer of the Klawiter bibliography, and the full-text result page with an organisation hit |
+| `npm run test:rdf-staging` | triples of the local RDF against the `RDF` datastreams of an instance, read-only and outside `npm test`. The preset host is the retired staging server, so `SZD_STAGING_HOST=https://gams.uni-graz.at` belongs to every run. A run that compared no object ends without an error, so read its output |
+| `npm run test:pages` | gallery, Konvolut mode, list switch, stack links, Konvolut dates, the data basket fields of the correspondence, the location and shelfmark of the autographs and the locations of the search hits, the timeline, or while it is switched off its absence, and the full-text result page with an organisation hit. The test of the Klawiter page (`klawiter.smoke.mjs`: sidebar, filter, entry footer, issue label) runs only in the full suite `npm test` |
 | `npm run test:hygiene` | every snapshot page: page links without locale, dead jump links, search links without an existing index entry, person names run together, duplicate ids, self-closed non-void elements, placeholder alt texts, empty metadata values, retired hosts, entries missing in one language; part of `npm test` |
-| `npm run check:production`, `npm run check:staging` | the Cirilo settings of an instance against `gams-objects.toml` and the `TEI_SOURCE` of every object against the data repository, read-only and outside `npm test` |
+| `npm run check:production`, `npm run check:staging` | the Cirilo settings of an instance against `gams-objects.toml` and the `TEI_SOURCE` of every object against the data repository, read-only and outside `npm test`. The run ends with an error because of [known deviations](plan.md#production), so its list has to be read |
 | `npm run test:proto` | the prototypes under `proto/` |
 
 The optional pre-push hook selects frontend, RDF or both from the paths in the pushed refs, see the [harness README](../local-test-build/README.md#pre-push-hook).
@@ -86,7 +86,7 @@ A build directory whose path contains `--` breaks the build, because the path en
 
 ## Data repository and ontology checks
 
-Outside `local-test-build/`, the data repository runs four separate checks from the repository root:
+Outside `local-test-build/`, the data repository runs five separate checks from the repository root:
 
 - `python scripts/check_data.py` — read-only TEI check over all holdings (well-formedness, encoding, dangling references, GND form, dates, Konvolut PIDs; does not yet check trailing whitespace in `xml:id` values or `correspDesc/@type` direction, which `set_direction.py --verify` checks).
 - `python -m pytest -q scripts` — unit tests for shared helpers (`_szd_io.py`), data checks and timeline lanes, and for the rules of `set_direction.py`.
@@ -96,11 +96,11 @@ Outside `local-test-build/`, the data repository runs four separate checks from 
 
 ## Cross-check with the Java processor
 
-The harness renders with SaxonJS, GAMS and Cirilo with Saxon for Java. Cirilo keeps its own copy, Saxon-HE 9.5 as `zsaxon9he.jar`, and a Java 8 in the cache of OpenWebStart under `~/.cache/icedtea-web/`. With `java -cp zsaxon9he.jar net.sf.saxon.Transform` the materialised stylesheets of a snapshot (`build-snap/<label>/xsl`) and of an RDF build run on the same inputs. This belongs before a release that touches many stylesheets, because the processors differ in what they accept and in sorting. An `xsl:sort` without `lang` or `collation` sorts by code point in Java and by language in SaxonJS, so a German title starting with an umlaut lands after Z on GAMS while the harness shows it in place. Every sort of titles or names therefore carries `lang="de"` or the filing key.
+The harness renders with SaxonJS, GAMS and Cirilo with Saxon for Java. Cirilo keeps its own copy, Saxon-HE 9.5 as `zsaxon9he.jar`, and a Java 8 in the cache of OpenWebStart under `~/.cache/icedtea-web/`. With `java -cp zsaxon9he.jar net.sf.saxon.Transform` the materialised stylesheets of a snapshot (`build-snap/<label>/xsl`) and of an RDF build run on the same inputs. This belongs before a release that touches many stylesheets, because the processors differ in what they accept and in sorting. An `xsl:sort` without `lang` or `collation` sorts by code point in Java and by language in SaxonJS, so a German title starting with an umlaut lands after Z on GAMS while the harness shows it in place. Every sort of titles or names on the pages therefore carries `lang="de"` or the filing key. The search page still sorts with `lang="ger"`, which is no valid code ([search-architecture](search-architecture.md#open-findings-in-the-renderer)).
 
-## What only staging checks
+## What only GAMS shows
 
-The Cocoon translation catalogue lies on the server, so the `i18n:text` keys stay visible in the local preview. The server-side modification date, the stylesheet references, the context membership of the facsimile objects, the `QUERY` datastreams and the `TORDF` references exist only in GAMS. The references, the queries, the presence of the `RDF` datastreams and the currency of the ingested TEI are read by `check-instance.py` from the datastream URLs listed in [deployment-architecture](deployment-architecture.md#checking-an-instance), the context membership still by hand. Which index host an ingest reaches is shown only by an ingest, see [rdf-mapping](rdf-mapping.md#index-hosts). An ingest uses the `szd-TORDF.xsl` that lies in the gamsdev mirror at that moment, so an object ingested before push and synchronisation carries the old RDF and must be ingested again.
+The Cocoon translation catalogue lies on the server, so the `i18n:text` keys stay visible in the local preview. The server-side modification date, the stylesheet references, the context membership of the facsimile objects, the `QUERY` datastreams and the `TORDF` references exist only in GAMS. The references, the queries, the presence of the `RDF` datastreams and the currency of the ingested TEI are read by `check-instance.py` from the datastream URLs listed in [deployment-architecture](deployment-architecture.md#checking-an-instance), the context membership still by hand. Which index host an ingest reaches is shown only by an ingest, see [rdf-mapping](rdf-mapping.md#index-hosts). An ingest uses the `szd-TORDF.xsl` that production serves at that moment, so an object ingested before the GAMS update carries the old RDF and must be ingested again.
 
 ## Rule
 
@@ -111,7 +111,7 @@ Every change to a page stylesheet, to JavaScript or to `szd-TORDF.xsl` runs thro
 - Shared rendering infrastructure, the language fixture used by both builds, or dependency changes require both areas (`npm test`). Changes confined to test routing are checked with `npm run test:scope`; they do not require unchanged rendering pipelines to be rebuilt.
 - Documentation-only changes need no rendering test. The data gate checks the RDF generation of gams-www, not every kind of TEI curation. Source-data validation stays with the scripts of the data repository, among them `scripts/check_data.py`.
 
-Existing tests stay green, and the commit message records the test run. Staging is not reachable for development since 2026-10-13, and a push to `main` publishes. The last look before a release is therefore the local build in a browser, in both languages, with the keyboard and at narrow width. After a frontend release, check the changed pages, asset versions, menu and image download in the browser, including a returning browser with a populated cache. Read instance references when the change affects their configuration. After RDF or source-data changes and the corresponding ingest, `npm run check:production` checks references and ingested data; `SZD_STAGING_HOST=https://gams.uni-graz.at npm run test:rdf-staging` compares the affected objects with their local RDF builds. A frontend-only release does not require this data comparison.
+Existing tests stay green, and the commit message records the test run. Staging is out of use, and a push to `main` with the GAMS update publishes. The last look before a release is therefore the local build in a browser, in both languages, with the keyboard and at narrow width. After a frontend release, check the changed pages, asset versions, menu and image download in the browser, including a returning browser with a populated cache. Read instance references when the change affects their configuration. After RDF or source-data changes and the corresponding ingest, `npm run check:production` checks references and ingested data; `SZD_STAGING_HOST=https://gams.uni-graz.at npm run test:rdf-staging` compares the affected objects with their local RDF builds. A frontend-only release does not require this data comparison.
 
 ## Transferability
 

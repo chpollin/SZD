@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2026-03-29
-updated: 2026-12-27
+updated: 2026-12-28
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [INDEX, data, architecture, specification, governance]
@@ -125,6 +125,7 @@ The ontology thereby joins three perspectives, the archival perspective of SZD w
 | October 2026 | Everything GAMS does not serve moves from gams-www into this repository, and the two knowledge bases become one (2026-10-28) |
 | 19 December 2026 | The Klawiter bibliography goes to production as `o:szd.klawiter` |
 | 27 December 2026 | SZDO 2.2.0 with the generic `nachlass:` 0.4.0 as a RiC-O 1.1 extension and the assertion module `grounds:` 0.2.0 |
+| 28 December 2026 | Staging taken out of use. Refactored frontend released and all TEI files ingested again into production |
 
 ## 10. Participants
 

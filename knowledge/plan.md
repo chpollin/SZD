@@ -17,37 +17,15 @@ related: [specification, journal, governance, deployment-architecture]
 
 # Plan
 
-The accepted open technical work on the data repository and on the presentation layer in gams-www, and the questions that need a decision by the operator or the archive. A finished item leaves this list, and its outcome goes into the [journal](journal.md). Standing decisions live in the [specification](specification.md). The work is grouped into a data side, a presentation side and the operator questions of both. The presentation side also lists the Cirilo reference readings of staging.
+The accepted open technical work on the data repository and on the presentation layer in gams-www, and the questions that need a decision by the operator or the archive. A finished item leaves this list, and its outcome goes into the [journal](journal.md). Standing decisions live in the [specification](specification.md). The work is grouped into a data side, a presentation side and the operator questions of both.
 
 ## Data side
 
-### Staging ingest
-
-The ingest runs from a package that `scripts/staging_package/build_staging_package.py --out <folder>` writes outside the repository from the current `HEAD`, in the order indexes, holdings, Konvolute, because `szd-TORDF.xsl` resolves persons, repositories and corporate bodies against the index objects at ingest time. The operator ingests each folder with Cirilo ([deployment-architecture](deployment-architecture.md#ingesting-tei-with-cirilo)).
-
-The package of the data state of 2026-09-24 went in completely that afternoon, and Cirilo created the Konvolute missing on staging. Indexes and Konvolute on staging match the repository. Still open:
-
-- Set the references the package README lists per object, read live from staging. Most existing Konvolute and several holdings carry a `TORDF` reference that ends in an illegal character, so their RDF is not regenerated, and the Konvolute created by the ingest carry the generic `tei.xsl` as `STYLESHEET` instead of `szd-Konvolut.xsl`. The presentation side records the same staging reading in [Staging, reading of 2026-09-24](#staging-reading-of-2026-09-24).
-- Then ingest the folders `2-bestaende` and `3-konvolute` again. The holdings went in before the organisation fallback of `szd-TORDF.xsl` was on the mirror, so the RDF of library, correspondence and personal documents still lacks the corporate bodies resolved by GND. Their `RDF` datastreams show afterwards whether the ingest reaches the staging organisation index.
-
-On staging after the ingest:
-
-- Delete `o:szd.375`, `o:szd.263`, the two sister Konvolute, `o:szd.publikation` and `o:szd.korrespondenzen.ferencak-mirko-m.`, and carry signature and date into `o:szd.2939` (decisions of 2026-09-22 and 2026-09-23).
-- Re-ingest the prepared book sources of `scripts/iiif_structure_labels/prepared/` into `o:szd.174`, `o:szd.67`, `o:szd.939`, `o:szd.2935`, `o:szd.2409` and `o:szd.2291`, then check that each manifest is valid JSON.
-- The fix of the autograph RDF in `szd-TORDF.xsl` is on the mirror. `o:szd.autographen` still points its `TORDF` to the dead path `trunk/www` and gets its corrected RDF with the renewed ingest of `2-bestaende` once the reference is set.
-- Re-ingest `o:szd.korrespondenzen`, `o:szd.thema.1` and `o:szd.thema.2`, whose dead object references were repointed on 2026-10-13 ([scripts/referenzen_2026_10_13/](../scripts/referenzen_2026_10_13/README.md)), first on staging, then on production.
-- Re-ingest `o:szd.thema.1`, `o:szd.thema.4`, `o:szd.thema.6`, `o:szd.thema.7`, `o:szd.lebensdokumente`, `o:szd.werke` and the Konvolute `freud-sigmund`, `kaemmerer-maria`, `mees-friedrich-siegbert` and `unidentified`, corrected on 2026-10-13 ([scripts/audit_2026_10_13_teil2/](../scripts/audit_2026_10_13_teil2/README.md)), and upload the corrected `webpage/ABOUT.xml` when the operator decides to.
-- Theme page 2 links the notebook image `SZ_AAP_W45_081` (H1/2 of example 1, German and English) to the Beilage `o:szd.234`, as its pre-2022 PID did, while the other notebook images link `o:szd.233`. Whether the link should go to the notebook, editorial.
-
-The Klawiter bibliography `o:szd.klawiter` (`data/Klawiter/SZDKLA.xml`) went to production directly on 2026-12-19, without a staging ingest. The updated file of 2026-12-24 (`65befa5f`, LF SHA-256 `8f8b95f63ed933576ccaad0b837af5fba417fa524066a06638b2470e78540d0e`) is in production since 2026-12-28, with the RDF of the new `szd-TORDF.xsl`. Deploying the local `gams-www` `develop` commit `041254c` (`szd-TORDF.xsl`: typed `szd:Person`/`szd:Organisation` blank nodes and `cmn` to ISO 639-2 `chi`) before RDF regeneration is required for `klawiter-rescue`'s `szd_preflight.py --readback` to pass `pilot:AgentNodeShape` (`szd-ontology.ttl` v2.1.0 and `szd-shapes.ttl` Shape 7 now satisfy `041254c`'s `szdo:Person` + `szdo:name` emission, while `041254c` as a GAMS v0.x search projection still diverges from strict v2.1.0 OWL 2 DL / Shape 15 on uncoded `szd:language` literals for `sh`, `xsd:gYear` on `szd:dateOfPublication` and literal `szd:pubPlace`/`szd:publisher`). The operator's steps, with the RDF and the updated `gams/query/fulltext_search.sparql` (`FROM <o:szd.klawiter>` and `szd:dateOfPublication`) in the production datastream `QUERY` of `query:szd.fulltext`, stand in the plan of [klawiter-rescue](https://github.com/chpollin/klawiter-rescue/blob/main/knowledge/plan.md) under D4.
-
-Staging is not reachable for development since 2026-10-13, as the presentation side records.
-
 ### Production ingest
 
-Staging is out of use. The operator decided on 2026-12-28 to test everything locally and to ingest directly into production, and checks the corrections there himself instead of the archive approving them on staging. The Klawiter bibliography goes first, the rest follows with the frontend.
+Staging is out of use. The operator decided on 2026-12-28 to test everything locally and to ingest directly into production, and checks the corrections there himself instead of the archive approving them on staging. Whether the archive still approves a state before it is published is an [operator question](#data-questions).
 
-The package comes from `scripts/production_package/build_production_package.py`, with complete facsimile folders beside it from `scripts/facsimile_repair_2026_12_28/`. It holds only what differs from production.
+The package comes from `scripts/production_package/build_production_package.py`, with METS packages for the facsimiles beside it from `scripts/facsimile_repair_2026_12_28/`. The script compares the Konvolute with a fixed commit from before the ingest of 2026-12-28, so the next package needs `--base` with the commit of the last ingest (`cd6d950f` holds the state after it, apart from the next Klawiter file). Indexes, holdings, the listed theme pages, the news page and the query are always included. It does not write the glossary and the Klawiter folder of the items below.
 
 1. Done on 2026-12-28: the GAMS update with `main` `7f936ad`, and after it the ingest of all TEI files of the package in one run from the folder `ALLE-TEI`, which holds the content of the folders 1 to 5 with a digit in front of each name for the order. The log reports every object as refreshed, none as new and no error. The RDF of `o:szd.klawiter` on GAMS has the same triples as the local build.
 2. Open: the facsimiles (`6b-faksimiles-mets`, the older `6-faksimiles` created the duplicates `o:szd.3533` to `o:szd.3549`, which are deleted in Cirilo once the 17 old objects are updated), the news page (`7-website-texte`, datastream `MISCELLANEOUS` of `context:szd`), the query (`8-suchabfrage`, for `query:szd.fulltext`) and the glossary (`9-glossar`, datastream `ONTOLOGY` of `o:szd.glossar`).
@@ -55,18 +33,15 @@ The package comes from `scripts/production_package/build_production_package.py`,
 
 The full-text and person search of production answers HTTP 500, before and after the update of 2026-12-28, and so did a query object of another project. The fault lies in GAMS. `/cocoon/queryToHTML` stops in the step `serverpages` of `gams3/sitemap.xmap` with `Cannot find a 2-argument function named Q{org.apache.cocoon.components.language.markup.xsp.XSLTExtension}escapeJava()`. The logicsheet of Cocoon calls a Java function that the installed Saxon does not offer, presumably since a change of the Saxon version, so the request fails before `szd-Suche.xsl` runs. The GAMS operators have to repair it. Until then the search finds nothing, neither the bibliography nor any other holding.
 
-Partner review and publication of the timeline are pending, see [lebenskalender-lanes](lebenskalender-lanes.md#delivery-state). The production readings of October 2026 are in [Production](#production) on the presentation side.
+The production readings of October 2026 are in [Production](#production) on the presentation side.
 
-The corrections of 2026-12-23 and 2026-12-24 ([register_2026_12_23](../scripts/register_2026_12_23/README.md), [gnd_2026_12_24](../scripts/gnd_2026_12_24/README.md), [richtung_2026_12_24](../scripts/richtung_2026_12_24/README.md)) are in production since the ingest of 2026-12-28.
+355 entries of `SZDKLA.xml` describe neither a publication nor a person. The page shows them with title and Klawiter's text since 2026-12-28 ([Klawiter bibliography](rendering-architecture.md#klawiter-bibliography)), but the search data do not hold them. That needs a change of `szd-TORDF.xsl` and a new ingest of Klawiter, best together with a later export of the bibliography. Errors of the bibliography, among them those found in a reading of the pages on *Die Welt von Gestern*, are corrected and measured in [klawiter-rescue](https://github.com/chpollin/klawiter-rescue/blob/main/knowledge/plan.md).
 
-355 entries of `SZDKLA.xml` describe no publication (`describes`). The page shows them with title and Klawiter's text since 2026-12-28 ([Klawiter bibliography](rendering-architecture.md#klawiter-bibliography)), but the search data do not hold them. That needs a change of `szd-TORDF.xsl` and a new ingest of Klawiter, best together with the next corrected export of the bibliography. A gold standard for the correctness of the extraction, drawn before any further correction, is proposed to the operator and is work of the repository klawiter-rescue.
+Left over from the decisions made for staging. Whether production holds the objects named here was not read.
 
-A reading of the pages on *Die Welt von Gestern* on 2026-12-28 found defects that stay uncorrected until the gold standard has measured the extraction, and serve it as known cases. The German editions of `src-wiki-56` agree with Klawiter's text.
-
-- Wrong: `SZDKLA.4486.1` (Cassell, 1943) has the edition statement "3rd edition" and Harry Zohn as author of the introduction. Klawiter gives both for later editions listed under `Subsequent editions`, which have no record of their own.
-- Translator named by Klawiter but not recorded: `SZDKLA.844.6`, `884.1`, `1836.1`, `1914.1`, `2791.1`, `4135.1`. Where he names several, as in `844.1`, only the first is recorded.
-- Publisher named but not recorded: `SZDKLA.811.1`, `882.1`, `1530.1`, `1814.1`, `1836.1`.
-- Extent given but not recorded: `SZDKLA.884.3`, `915.2`, `915.3`, `4135.1`, `4135.2`.
+- Delete `o:szd.375`, `o:szd.263`, the two sister Konvolute, `o:szd.publikation` and `o:szd.korrespondenzen.ferencak-mirko-m.`, and carry signature and date into `o:szd.2939` (decisions of 2026-09-22 and 2026-09-23).
+- Upload the corrected `webpage/ABOUT.xml` when the operator decides to ([scripts/audit_2026_10_13_teil2/](../scripts/audit_2026_10_13_teil2/README.md)).
+- Theme page 2 links the notebook image `SZ_AAP_W45_081` (H1/2 of example 1, German and English) to the Beilage `o:szd.234`, as its pre-2022 PID did, while the other notebook images link `o:szd.233`. Whether the link should go to the notebook, editorial.
 
 ### Missing scans
 
@@ -74,9 +49,9 @@ The scans missing on GAMS as well as in the local archive are listed in [facsimi
 
 ### Konvolute
 
-- Three production objects are defective and stay out of the staging package and of every ingest, because their files do not name their own PID. `o:szd.korrespondenzen.judischer-jugendverein` and `o:szd.korrespondenzen.judischer-jugendverein-dusseldorf` are two objects for one body, and both name the obsolete PID `o:szd.korrespondenzen.judischer-jugendverein-(dusseldorf)`. `o:szd.korrespondenzen.rascher-und-cie` carries the content of `alberts-margot` and no PID of its own. Operator question, which of the two Jugendverein objects stays, and where the correct content of the Rascher Konvolut can be recovered from.
+- Three production objects are defective and stay out of every ingest, because their files do not name their own PID. `o:szd.korrespondenzen.judischer-jugendverein` and `o:szd.korrespondenzen.judischer-jugendverein-dusseldorf` are two objects for one body, and both name the obsolete PID `o:szd.korrespondenzen.judischer-jugendverein-(dusseldorf)`. `o:szd.korrespondenzen.rascher-und-cie` carries the content of `alberts-margot` and no PID of its own. Operator question, which of the two Jugendverein objects stays, and where the correct content of the Rascher Konvolut can be recovered from.
 - Left untouched by `scripts/checkup_2026_09_konvolute/fix_konvolut_defects.py` because the correct value is not established. Specht Richard `SZ-SEF/B9.1` (recipient Richard Specht or Lotte Altmann, archive at the original). `SZ-SAM/B18.1–3` (which date belongs to which piece, archive). `SZ-LAS/B3.33–35`, carried by both `fleischer-max` and `fleischer-victor` with diverging content (which object is canonical, operator). The remaining `needs-archive` and `needs-operator` items of the archive-internal operator report.
-- `correspDesc/@type="thirdParty"` for letters between third parties is in the data since 2026-12-28 (`set_direction.py --third-party --apply`). Pieces without recipient, letters by unknown writers, `SZDKOR.reichner-herbert.B.41` and `SZDKOR.meyer-richard.1` stay open and need a reading of the facsimile ([open_cases.csv](../scripts/richtung_2026_12_24/open_cases.csv)).
+- Direction of a letter. Pieces without recipient, letters by unknown writers, `SZDKOR.reichner-herbert.B.41` and `SZDKOR.meyer-richard.1` stay open and need a reading of the facsimile ([open_cases.csv](../scripts/richtung_2026_12_24/open_cases.csv)).
 - `SZDKOR.meyer-richard.1` names no sender, although its title names Richard M. Meyer. The sender needs the facsimile. The letter gets `toZweig` once the name stands in the record.
 - `SZDKOR.cohen-betty.1` describes the letter as a typescript, while the facsimile of `o:szd.1437` shows a letter by hand (read by an agent on 2026-12-24). The typescript may refer to the enclosed poems. Archive or operator.
 - `SZDKOR.zweig-lotte.8` duplicates `SZ-SAM/B10.12` without a PID. The primary record is `SZDKOR.meingast-anna.B.120` (`o:szd.1134`). Operator decision whether the duplicate is removed.
@@ -90,6 +65,8 @@ The scans missing on GAMS as well as in the local archive are listed in [facsimi
 - The `dc:title` values of the Konvolut objects follow several patterns ([correspondence-gallery-architecture](correspondence-gallery-architecture.md#metadata-quirks)). The header titles of the Konvolut files are their source.
 
 ### Timeline lanes
+
+Partner review and publication of the timeline are pending, see [lebenskalender-lanes](lebenskalender-lanes.md#delivery-state).
 
 The lanes are generated from the complete Konvolute, and the corpus tests pin that state. The run messages leave editorial work in the Konvolut data.
 
@@ -147,22 +124,24 @@ The lanes are generated from the complete Konvolute, and the corpus tests pin th
 - The harness, several scripts and `CLAUDE.md` expect the gams-www checkout at `ZIMLAB/szd` beside this repository. A checkout under the name of the repository, `gams-www`, is not found and needs `SZD_WWW`. Either the documented path stays or the default changes in all these places.
 - `reconcile_klawiter.py` and `generate_instances.py` with `reconciliation_report.md` and `reconciliation_results.json` stay at the top level of `scripts/`. `generate_instances.py` is outdated (emits `xsd:date` and only 5 collections) and must not be run against the hand-curated `ontology/sample-instances.ttl` without being rewritten (`curate review`, 2026-12-24); operator decision whether to retire or rewrite it.
 - `scripts/staging_package/build_staging_package.py` still names retired index includes (`szd-Organisationen.xsl`, `szd-Personenliste.xsl`, `szd-Standortliste.xsl`) instead of `szd-Index.xsl` and still lists `ref whitespace` as undecided (`curate review`, 2026-12-24).
-- `scripts/staging_package/` and `scripts/datenkorrektur_2026_09_29/` have no README.
+- `scripts/staging_package/`, `scripts/production_package/` and `scripts/datenkorrektur_2026_09_29/` have no README.
+- The production package script fixes its comparison commit (`BASE`) and its theme pages from before the ingest of 2026-12-28 and names `6-faksimiles` in its docstring, which the METS packages replaced. Accepted when a run right after an ingest names no Konvolut (proposal, agent, 2026-12-28).
+- What of `scripts/staging_package/` stays, now that staging is retired. The production script imports its lists.
 - The release metadata in `CITATION.cff` (version and release date) names the state of the last Zenodo deposit and needs the operator's confirmation with the next one.
-- `scripts/check_data.py` runs before every staging package. Its check for NFC only warns until the operator decides the normalisation. The check for correspondence dates after 1950 still warns as well, although the century corrections are done. Its one finding is the publication date in the header of `SZDKOR.xml`, so the check can move into the enforced set once it reads the letters alone. Two of the [import errors](data-quality.md#import-errors-in-the-konvolut-records) could be checked without network and are not yet, a title that names other correspondents than `correspAction`, and a person name that differs from the index entry its reference leads to (proposal, agent, 2026-12-24). The known exceptions of the enforced checks are the open findings listed in this plan.
+- `scripts/check_data.py` runs before every ingest package. It does not check blanks in `xml:id`, of which four were corrected on 2026-12-28. Its check for NFC only warns until the operator decides the normalisation. The check for correspondence dates after 1950 still warns as well, although the century corrections are done. Its one finding is the publication date in the header of `SZDKOR.xml`, so the check can move into the enforced set once it reads the letters alone. Two of the [import errors](data-quality.md#import-errors-in-the-konvolut-records) could be checked without network and are not yet, a title that names other correspondents than `correspAction`, and a person name that differs from the index entry its reference leads to (proposal, agent, 2026-12-24). The known exceptions of the enforced checks are the open findings listed in this plan.
 - `scripts/checkup_2026_09_konvolute/fix_konvolut_defects.py --verify` finds, for several of its entries, neither the old nor the new value any more. For `SZDKOR.reichner-herbert.B.271`, `.B.272`, `SZDKOR.moller-rudolf.1` and `.2` the corrections of 2026-12-24 touched the same records and probably replaced the text. The others, among them `SZDKOR.reichner-herbert.B.50`, `SZDKOR.hirschfeld-eugenie.B.19` and `SZDKOR.fleischer-victor.B.201` and `.B.202`, are not traced.
 - The Python tooling of the repository (`pyproject.toml`, `uv`, `ruff` configuration, pre-commit) is an operator decision. Until then the scripts touched in September 2026 are checked with the `ruff` rule set of the house style from the command line, and the formatter has not been run over the holdings.
 - `scripts/SZ-AAL-Pipeline/` holds a second, diverging `szd_pipeline.py` beside `scripts/Processing Pipeline/` and has no README. Which one stays?
 
 ## Presentation side
 
-### Pending frontend release
-
-The state of the former branch `frontend-final` (`9352e81`), the RDF corrections, the frontend improvements and the refactoring of 2026-12-28 are on `main` of gams-www ([first entry](journal.md#2026-12-28-integriert-rdf-corrections-frontend-release-and-clean-up), [refactoring](journal.md#2026-12-28-integriert-refactoring-of-the-presentation-layer)). Production shows them since the GAMS update of 2026-12-28. A second update of the same day delivered `main` `fc0124e` with the slimmer Klawiter page (one-line notice, no rules) and the entries without a publication. The four compared stylesheets, styles and scripts on the server equal `main`, and four live views hold the same entries as the local build.
-
 ### Cache and image download deployment
 
-The asset-version and download fixes must reach production as one release after local verification. The GAMS operators still need to apply and verify the response policy in [deployment architecture](deployment-architecture.md#asset-releases-and-cache-headers). Check the download on the SZD domain after release, because other hosts do not expose its cross-origin failure.
+The asset-version and download fixes are in production since the release of 2026-12-28. The GAMS operators still need to apply and verify the response policy in [deployment architecture](deployment-architecture.md#asset-releases-and-cache-headers). A check of the download on the SZD domain after the release is not recorded. Other hosts do not expose its cross-origin failure.
+
+### Next frontend release
+
+Two changes on `develop` of gams-www wait for a push, the merge into `main` and a GAMS update. The issue of a Klawiter entry gets one label instead of two (`8f2fc51`), and the bibliography leaves the top navigation and stays in the menu "Index" (`4701dc0`).
 
 ### GAMS objects and references
 
@@ -170,26 +149,15 @@ These items need the operator, because they are Cirilo settings or ingests, see 
 
 #### Production
 
-`local-test-build/check-instance.py --instance production --data` reads every reference, query and `RDF` datastream and compares every `TEI_SOURCE` with the data repository. Its checklist is the current list of open operator steps. The state of 2026-10-13, during the operator's re-ingest:
+`local-test-build/check-instance.py --instance production --data` reads every reference, query and `RDF` datastream and compares every `TEI_SOURCE` with the data repository. Its checklist is the current list of open operator steps, but the run ends with an error even where nothing is wrong. It lists `o:szd.nli`, which production does not hold, and the datastreams that differ by decision. Accepted when known deviations stand in `gams-objects.toml` and no longer count as errors (proposal, agent, 2026-12-28). The state of 2026-10-13, during the operator's re-ingest:
 
-- The operator set the `TORDF` references of `o:szd.werke`, `o:szd.lebensdokumente`, `o:szd.standorte`, `o:szd.bibliothek` and `o:szd.lebenskalender` from the retired host glossa to `https://gams.uni-graz.at/szd/szd-TORDF.xsl` and re-ingested indexes, holdings and theme pages. The RDF of works, personal documents, organisation, locations, work index, biography, Aufsatzablage and all theme pages matches the local build. The library RDF and the indexes were refreshed afterwards. The Konvolute whose `TEI_SOURCE` still predates the data repository stay as they are for now, by operator decision of 2026-10-13. By the same decision the datastreams `STARTSEITE`, `ABOUT` and `MISCELLANEOUS` of `context:szd` and the `ONTOLOGY` of `o:szd.glossar` are not replaced from the data repository, so `check-instance.py` keeps listing them. The data repository version of `STARTSEITE` would also add a `figure` with `STARTBILD` to the rendered text, and that of `MISCELLANEOUS` holds the corrected news numbering and the repointed Dostojewski facsimile, so the live news page keeps the duplicate id `miscellaneous.2` until a release brings the stylesheet of 2026-12-23, which gives the id only to the first item with a number. The production versions of `STARTSEITE`, `ABOUT` and `MISCELLANEOUS` still declared CC BY-NC-SA 4.0 on 2026-10-09 ([project](project.md#7-licences)).
+- The operator set the `TORDF` references of `o:szd.werke`, `o:szd.lebensdokumente`, `o:szd.standorte`, `o:szd.bibliothek` and `o:szd.lebenskalender` from the retired host glossa to `https://gams.uni-graz.at/szd/szd-TORDF.xsl` and re-ingested indexes, holdings and theme pages. The RDF of works, personal documents, organisation, locations, work index, biography, Aufsatzablage and all theme pages matches the local build. The library RDF and the indexes were refreshed afterwards. The Konvolute whose `TEI_SOURCE` still predates the data repository stay as they are for now, by operator decision of 2026-10-13. By the same decision the datastreams `STARTSEITE`, `ABOUT` and `MISCELLANEOUS` of `context:szd` and the `ONTOLOGY` of `o:szd.glossar` are not replaced from the data repository, so `check-instance.py` keeps listing them. The package of 2026-12-28 lifts this for `MISCELLANEOUS` and `ONTOLOGY`, which wait for their ingest ([Production ingest](#production-ingest)). For `STARTSEITE` and `ABOUT` it stands. The data repository version of `STARTSEITE` would also add a `figure` with `STARTBILD` to the rendered text, and that of `MISCELLANEOUS` holds the corrected news numbering and the repointed Dostojewski facsimile, so the live news page keeps the duplicate id `miscellaneous.2` until a release brings the stylesheet of 2026-12-23, which gives the id only to the first item with a number. The production versions of `STARTSEITE`, `ABOUT` and `MISCELLANEOUS` still declared CC BY-NC-SA 4.0 on 2026-10-09 ([project](project.md#7-licences)).
 - `o:szd.werkindex`, `o:szd.personen` and `o:szd.standorte` reference their include files `szd-Werkliste.xsl`, `szd-Personenliste.xsl` and `szd-Standortliste.xsl`. They serve the current output since the operator's update after 2026-10-09, but GAMS apparently caches a transformation by its top-level file, see [deployment-architecture](deployment-architecture.md#stylesheet-references). The operator sets the three `STYLESHEET` references to `https://gams.uni-graz.at/szd/szd-Index.xsl`, and afterwards the four include files can be deleted.
 - Several `STYLESHEET` references use `http://gams.uni-graz.at/szd/` and work through a redirect. The target is `https`.
 - `o:szd.korrespondenzen.berger-gisela`, `o:szd.korrespondenzen.ferencak-mirko-m.`, `o:szd.korrespondenzen.oppeln-bronikowski-friedrich` and `o:szd.collection.1` exist only in production and are superseded. The operator deletes them. `o:szd.korrespondenzen.warren-p.-munsell` has no entry and no RDF.
 - `o:szd.nli` exists only on staging and has no source in the data repository, although [data](data.md) and the object manifest list it.
 - A refresh of a TEI file whose graphic is referenced with `file:///img/…` uploads the image as a datastream and rewrites the reference. For theme page 8 on 2026-10-09 this step failed with "Invalid byte 2 of 3-byte UTF-8 sequence" while it succeeded for theme pages 2 to 7 on 2026-10-13, so the cause is not the encoding of the file. Referencing the existing datastream (`info:fedora/<PID>`) avoided it.
-- In `gams-www`, local `develop` commit `041254c` (`szd-TORDF.xsl`, Klawiter contributor blank-node typing and `cmn` to `chi` language mapping, satisfying Shape 7 in `szdo:` v2.1.0 while retaining the v0.x search-projection departures on `sh` language literals and `xsd:gYear`) awaits push to ZimLab over Uni-VPN and release to `main`/production, together with the resolution of the author-page authors, which the operator commissioned on 2026-12-28. In production, `query:szd.fulltext` awaits copying of the updated `gams/query/fulltext_search.sparql` (`FROM <o:szd.klawiter>` and `szd:dateOfPublication`).
-
-#### Staging, reading of 2026-09-24
-
-Staging is not reachable for development since 2026-10-13. This reading is kept as the last known state.
-
-- The data repository builds the ingest package with `scripts/staging_package/build_staging_package.py`. Its README gives the order (indexes, holdings, Konvolute) and lists per object the references still missing, read live from staging. The package is regenerated after every data change and never while an ingest from it runs.
-- Many references end in a trailing illegal character (HTTP 400, "Illegal character in path"). References typed by hand, such as the `TORDF` of `o:szd.bibliothek` and of the index objects, were clean, which points to the way the other references were entered. The pages render, but an object with an unusable `TORDF` keeps RDF that differs from the local build.
-- The `TORDF` reference of `o:szd.werkindex`, `o:szd.nli` and `o:szd.autographen` points to the dead path `trunk/www`.
-- Konvolute created by the ingest reference the generic `tei.xsl` inherited from `cirilo:TEI.szd` instead of `szd-Konvolut.xsl`.
-- `o:szd.publikation` and `o:szd.korrespondenzen.ferencak-mirko-m` exist only on staging and are to be deleted.
-- The `QUERY` datastreams of `query:szd.standort_search` and `query:szd.category_search` lack `FROM <o:szd.organisation>`, that of `query:szd.work_search` lacks `FROM <o:szd.aufsatzablage>` (read on 2026-09-23). The production queries equalled the templates in [gams/query/](../gams/query/README.md) after the 2026-10-09 update; `query:szd.fulltext` now awaits the updated template (`FROM <o:szd.klawiter>` and `szd:dateOfPublication`).
+- `query:szd.fulltext` in production awaits the updated `gams/query/fulltext_search.sparql` (`FROM <o:szd.klawiter>` and `szd:dateOfPublication`), folder `8-suchabfrage` of the package.
 
 ### Browser review of the release of 2026-09-24
 
@@ -203,16 +171,7 @@ The release of 2026-09-24 reached production with the go-live of 2026-10-09. The
 
 Derived on 2026-09-29 from six read-only analyses (JavaScript, CSS, XSLT architecture, RDF and search, test harness, data repository). Phase 0, the test net, is done. The settings decided for it are in the [specification](specification.md#refactoring-settings-operator-decision-of-2026-09-29). Every step uses the scope-specific gate in [testing](testing.md#rule) and, where nothing visible may change, a snapshot comparison against the commit before it.
 
-#### Phase 1, defects with visible effect
-
-Done on 2026-10-21, see the [journal](journal.md#2026-10-21-integriert-refactoring-phase-1-in-part-and-native-data-basket): `relationToWork` of the library, organisation hits in `szd-Suche.xsl`, the English plural, English "Blatt" and the missing `PID` in the library entries.
-
-The remaining four corrections of the RDF, languages of the scribe, provenance of the autographs, both language forms of repository names and the name variants of an author in the full text, followed on 2026-12-28, see the [journal](journal.md#2026-12-28-integriert-rdf-corrections-frontend-release-and-clean-up).
-
-
-#### Phase 2, dead code and module split
-
-Done on 2026-12-28, see the [journal](journal.md#2026-12-28-integriert-refactoring-of-the-presentation-layer). `szd-Templates.xsl` is split into six modules behind the unchanged include ([rendering-architecture](rendering-architecture.md#the-template-library)), the page stylesheets are written anew on them, and dead code is gone. The lookup of the jump anchors runs once per page, which shortened the build of the large lists. The step went beyond the original plan of byte-identical output where a page contained an error, and the commits in gams-www name every visible change.
+Phases 1, 2 and 4 are done ([2026-10-21](journal.md#2026-10-21-integriert-refactoring-phase-1-in-part-and-native-data-basket), [2026-12-28](journal.md#2026-12-28-integriert-refactoring-of-the-presentation-layer), [2026-09-29](journal.md#2026-09-29-integriert-data-repository-clean-up-refactoring-phase-4)). NFC normalisation of the sources remains an [operator question](#data-questions).
 
 #### Phase 3, dependency removal
 
@@ -222,10 +181,6 @@ The order is fixed. Every step keeps the [global functions](rendering-architectu
 2. The data basket without DataTables, Buttons and pdfmake is done, see the [journal](journal.md#2026-10-21-integriert-refactoring-phase-1-in-part-and-native-data-basket) and [rendering-architecture](rendering-architecture.md#project-scripts). The six library files it no longer needs were deleted on 2026-12-28. `js/jszip.js` stays for the IIIF download.
 3. The Bootstrap CSS. Dead rules and duplicates are gone and colours stand in tokens since 2026-12-28. An own reset, layout, utilities and components layer replaces the import, verified by computed styles at several widths. The computed-style comparison used in September, the script `css-equivalence.cjs` kept untracked under `local-test-build/build/` of a working copy, becomes a test under `local-test-build/test/` with Playwright as development dependency. Breakpoints are unified as a deliberate visible change.
 4. The icons, an SVG sprite with an `icon` template.
-
-#### Phase 4, data repository
-
-The script defects, the shared helpers in `_szd_io.py`, the read-only check `check_data.py` before every staging package and the deterministic corrections were done in the data repository on 2026-09-29, see the [journal](journal.md#2026-09-29-integriert-data-repository-clean-up-refactoring-phase-4). The century corrections followed on 2026-12-24 ([gnd_2026_12_24](../scripts/gnd_2026_12_24/README.md)), NFC normalisation of the sources remains as an [operator question](#data-questions).
 
 ### Known findings without a planned fix
 
@@ -239,6 +194,8 @@ The script defects, the shared helpers in `_szd_io.py`, the read-only check `che
 
 ### Data questions
 
+- Approval. Until 2026-12-28 the archive approved a state on staging before it was published. Staging is retired, and the operator checks the data corrections himself. Does the archive still approve a release of the website or an ingest beforehand, and where does it see the state?
+- Return path. No document says how a faulty ingest is undone. Should the served `TEI_SOURCE`, `RDF` or METS be saved before it is overwritten (question, agent review, 2026-12-28)?
 - Ontology identifiers. The namespace `https://w3id.org/nachlass#` keeps its German name, and `szd:glossar`, the hybrid `szd:objecttyp` and glossary concepts such as `szdg:DatumEvidenz` keep German-derived identifiers, because they belong to the live GAMS vocabulary and the glossary. Rename them together with the glossary and the presentation layer, or keep them?
 - Einheitssachtitel. The former repository rules required `title[@type="Einheitssachtitel"]` in German and English, while the renderer groups a language-neutral one correctly in both languages ([collections](collections.md#rendering-contract-grouped-lists)). Is the bilingual form an editorial obligation?
 - Rights. Every TEI header states CC BY 4.0 in `availability`, while the [README](../README.md#licence) says the rights of the archival research data remain with the archive. Which statement applies for the archive data? The operator decision of 2026-10-09 publishes all content of the portal, data and texts, under CC BY 4.0 ([specification](specification.md#licences)).
@@ -267,5 +224,5 @@ The script defects, the shared helpers in `_szd_io.py`, the read-only check `che
 - Autographs without author. `szd-Autographen.xsl` renders a section `#withoutAuthor`, but the jump bar omits the link "o.V." for `o:szd.autographen`. Should the autographs receive the link?
 - Groups SCH and ST in the register of the Aufsatzablage. Should they stay groups of their own?
 - English title of the work index. Menu "Index" and menu "Estate" both show "Works" for two different pages. Should the work index become "Index of Works" in menu, heading and page title?
-- Search queries. Does "the queries stay unchanged" of 2026-09-23 mean the datastreams running on staging or the templates in [gams/query/](../gams/query/README.md), formerly `query/` of gams-www? The templates differ from the running queries beyond the `FROM` gaps listed above.
+- Search queries. Does "the queries stay unchanged" of 2026-09-23 mean the datastreams running in production or the templates in [gams/query/](../gams/query/README.md), formerly `query/` of gams-www?
 - RDF model questions, collected for one pass: `szd:Enclosur`, the category mapping against the actual values, every correspondence piece fixed to `SZDSTA.1`, the base of `connectedWithDocument`, date typing of birth and death, the Wikidata block, `partyInvolved` on autographs. The full list of open findings is in [rdf-mapping](rdf-mapping.md#open-findings).

@@ -23,7 +23,7 @@ const voidTags = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'in
 const selfClosedPattern = /<([a-zA-Z][a-zA-Z0-9]*)(\s[^<>]*?)?\/>/g;
 const badAlt = /^(STARTBILD_TITLE|React|Angular|Vue|Svelte|Faksimile fehlt im Objekt .*|Facsimile missing in object .*)$/;
 const deadHosts = /^(https?:)?\/\/(glossa\.uni-graz\.at|gams-staging\.uni-graz\.at|localhost)/;
-const entryId = /^SZD[A-Z]+\.\d+$/;
+const entryId = /^SZD[A-Z]+\.[\w.-]*\d+[a-z]?$/;
 
 function pageLinksWithoutLocale(document) {
   return [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'))
