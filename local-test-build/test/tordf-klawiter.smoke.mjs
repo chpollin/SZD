@@ -21,7 +21,7 @@ const rest = [...tei.matchAll(/<bibl type="wikiPage"[^>]*xml:id="(src-wiki-\d+)"
 const found = new Map([...rdf.matchAll(/<rdf:Description rdf:about="[^"#]*#(src-wiki-\d+)">[\s\S]*?<\/rdf:Description>/g)].map(([xml, id]) => [id, xml]));
 // The page and szd-TORDF.xsl leave out a wiki page that only repeats the name of a category.
 const isEmptyCategory = (title, quote) => !quote && /^\s*(Fiction|Secondary Literature)\s*[/:]/.test(title);
-let withText = 0;
+let expected = 0;
 for (const [xml, id] of rest) {
   // the white space of XPath, which keeps a no-break space
   const quote = parse(/<quote[\s\S]*?<\/quote>/.exec(xml)?.[0] ?? '').textContent.replace(/[ \t\r\n]+/g, ' ').trim();
@@ -30,12 +30,13 @@ for (const [xml, id] of rest) {
     assert.ok(!found.has(id), id + ' is an empty category page');
     continue;
   }
-  if (quote) { withText += 1; }
+  expected += 1;
   assert.ok(found.has(id), id + ' is missing in the search data');
   const content = parse(/<gams:textualContent>([\s\S]*?)<\/gams:textualContent>/.exec(found.get(id))[1]).textContent;
   assert.ok(content.includes(quote.normalize()), id + ': its text is not indexed');
   assert.equal(parse(/<szd:title>([\s\S]*?)<\/szd:title>/.exec(found.get(id))?.[1] ?? '').textContent, title, id + ': its title');
 }
-assert.ok(withText > 300);
+assert.ok(expected > 0, 'the file holds no entry without a publication');
+assert.equal(found.size, expected, 'the search data hold other entries without a publication');
 assert.ok([...found.keys()].every((id) => !describing.has(id)), 'an entry with publications is found through them');
 console.log(`OK Klawiter search data: ${publications.size} publications and ${found.size} entries without one`);
