@@ -1,19 +1,25 @@
 # Complete facsimile objects, 28 December 2026
 
-GAMS lists page images it cannot deliver for a number of `cm:dfgMETS` objects, because the ingest looked for file names that did not exist on disk. `build_packages.py` builds a complete ingest folder for every such object whose scans exist locally.
+GAMS lists page images it cannot deliver for a number of `cm:dfgMETS` objects, because the ingest looked for file names that did not exist on disk. `build_packages.py` builds for every such object whose scans exist locally a METS package that adds the missing pages to the object GAMS already has.
 
 ```
-python scripts/facsimile_repair_2026_12_28/build_packages.py --mets <GAMS download>/data --scans <scan archive> --out <new folder>
+python scripts/facsimile_repair_2026_12_28/build_packages.py --mets <GAMS download>/data --current <served METS> --scans <scan archive> --out <new folder>
 ```
 
-`--mets` is a download of all objects with their METS and the images GAMS served in October 2025. `--scans` is the archive of the original scans under `Documents/PROJECTS/szd`. Both lie outside the repository. `report.json` names each object built, its folder and the pages added.
+`--mets` is a download of all objects with their METS and the images GAMS served in October 2025. `--current` is a folder with the METS each object serves today. `--scans` is the archive of the original scans under `Documents/PROJECTS/szd`. All three lie outside the repository. `report.json` names each object built, its folder and the pages added.
+
+## Why METS
+
+The first version of the package held viewer XML. Its ingest on 28 December 2026 created 17 new objects, `o:szd.3533` to `o:szd.3549`, instead of updating the old ones. Cirilo transforms viewer XML into METS first and reads the PID from the result, and `szd-TOMETS.xsl` does not write the shelfmark and PID it looks for. A METS whose `mods:identifier` of type `urn` names an existing PID updates that object. Pages whose reference begins with `http://` stay as they are, so the package holds only the missing images and their thumbnails. The build removes the entries `FContent` and `CONTENTIDS` of these pages, because Cirilo writes the first anew without removing an old one and the second only where none exists.
 
 ## Evidence
+
+- All 17 packages ran offline through the classes of Cirilo with a repository that only records what would be written. Each was valid, named the right PID and was logged as refreshed. File list, page order, structure and links of the resulting METS equal those served today, apart from the added pages. No package has been ingested on GAMS yet.
 
 - The METS that GAMS serves decides PID, metadata, page order and page structure. Five viewer files beside the scans name another PID than the catalogue, `o:szd.347` for `o:szd.267`, `o:szd.348` for `o:szd.268`, `o:szd.352` for `o:szd.315`, `o:szd.1449` for `o:szd.1440` and `o:szd.7145` for `o:szd.2213`. An ingest from them would have overwritten other objects.
 - Every page GAMS delivers equals the local scan with the same page number byte for byte. This proves the numbering by which the missing pages are added.
 - The scans of `SZ-SAM/W2` (`o:szd.939`) change from `_099.jpg` to `-100.jpg`. This is why its later pages were never found. The package names all images alike.
-- The package XML, transformed with [gams/szd-TOMETS.xsl](../../gams/szd-TOMETS.xsl), gives the page structure of the served METS for every object, and all images decode except the one named below.
+- All images decode except the one named below.
 
 ## Objects with corrected labels
 

@@ -1,14 +1,21 @@
 #!/usr/bin/env python3
-"""Build complete ingest folders for facsimile objects whose page images are missing on GAMS.
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["pillow"]
+# ///
+"""Build METS packages that repair existing facsimile objects whose page images are missing on GAMS.
 
 GAMS lists pages for these objects that it cannot deliver, because an earlier ingest looked for
-image names that did not exist on disk. The METS that GAMS serves is taken as the truth about an
-object: its PID, metadata, page order and page structure. The viewer XML beside the local scans is
-not used, because several of these files name another PID (SZ-AAP/W11 says o:szd.347 and is
-o:szd.267), and an ingest from them would overwrite the wrong object.
+image names that did not exist on disk. The package of an object is the METS that GAMS serves
+today, in which only the missing pages point to a file beside it.
 
-    METS download + scan archive -> per object: every page with its original scan
-                                 -> <out>/<group>/<object folder>/Result_<name>.xml and <name>_001.jpg ...
+    current METS + scan archive -> per object: mets.xml, the missing pages and their thumbnails
+                                -> <out>/<group>/<object folder>/
+
+Cirilo refreshes an object only from a METS. A viewer XML (`book`) is first transformed with
+TOMETS, which drops `idno`, and Cirilo looks for the PID afterwards, so it creates a new object
+each time. That happened on 2026-12-28 with the first version of this package, which is why the
+package holds METS. Cirilo leaves every page whose reference begins with http:// untouched.
 
 A page that GAMS delivers must equal a local original byte for byte, which proves that names and
 page numbers belong together before the missing pages are added by the same numbering. An object
@@ -19,9 +26,7 @@ shelfmark and none of the three, so they are not repaired.
 Straight quotation marks in structure labels become typographic ones, because GAMS writes labels
 unescaped into the IIIF manifest (see scripts/iiif_structure_labels).
 
-Regime: single-file script, standard library only.
-
-    python build_packages.py --mets <download>/data --scans <PROJECTS>/szd --out <new folder>
+    uv run build_packages.py --mets <download>/data --current <folder> --scans <PROJECTS>/szd --out <new folder>
 """
 
 from __future__ import annotations
@@ -37,12 +42,23 @@ from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
+from PIL import Image, ImageOps
+
 METS = "{http://www.loc.gov/METS/}"
 MODS = "{http://www.loc.gov/mods/v3}"
 DV = "{http://dfg-viewer.de/}"
 HREF = "{http://www.w3.org/1999/xlink}href"
 LINK = "{http://www.w3.org/1999/xlink}"
-VIEWER = "http://gams.uni-graz.at/viewer"
+NAMESPACES = {
+    "mets": METS[1:-1],
+    "mods": MODS[1:-1],
+    "dv": DV[1:-1],
+    "xlink": LINK[1:-1],
+    "vi": "http://gams.uni-graz.at/viewer",
+    "x": "adobe:ns:meta/",
+    "exif": "http://ns.adobe.com/exif/1.0/",
+}
+THUMBNAIL = (150, 150)  # the size Cirilo gives a thumbnail
 
 # Objects linked from the catalogue whose missing pages all exist locally (checked 2026-12-28).
 OBJECTS = {
@@ -59,7 +75,7 @@ OBJECTS = {
     "1440": "Korrespondenz",
 }
 # Complete on GAMS, but straight quotation marks in their labels make the IIIF manifest unreadable
-# (scripts/iiif_structure_labels). An ingest with the corrected labels needs the images as well.
+# (scripts/iiif_structure_labels). Their package is the METS alone.
 LABEL_REPAIRS = dict.fromkeys(("67", "174", "314", "2291", "2409", "2935"), "Beschriftung")
 # Generated packages lie in the scan archive too and must not serve as originals.
 IGNORED = ("ingest_",)
@@ -110,7 +126,7 @@ def _labels(mets: ET.Element) -> list[str]:
     units = {div.get("ID"): div.get("TYPE", "") for div in logical.iter(f"{METS}div")}
     pages = {link.get(f"{LINK}to"): units[link.get(f"{LINK}from")] for link in mets.iter(f"{METS}smLink")}
     physical = mets.find(f"{METS}structMap[@TYPE='PHYSICAL']/{METS}div")
-    return [re.sub(r'"([^"]*)"', r"„\1“", pages[div.get("ID")]) for div in physical]
+    return [_typographic(pages[div.get("ID")]) for div in physical]
 
 
 def _pages(mets: ET.Element, images: Path, by_size: dict, by_page: dict, complete: bool) -> list[Page]:
@@ -154,39 +170,50 @@ def _text(root: ET.Element, path: str) -> str:
     return (root.findtext(path) or "").strip()
 
 
-def _book(mets: ET.Element, pid: str, pages: list[Page], names: list[str]) -> ET.Element:
+def _repair(mets: ET.Element, pid: str, pages: list[Page], names: list[str]) -> None:
+    """Point the missing pages to local files and correct the labels, everything else stays."""
     mods = next(mets.iter(f"{MODS}mods"))
-    if _text(mods, f"{MODS}identifier[@type='urn']") != f"info:fedora/{pid}":
+    if _text(mods, f"{MODS}identifier[@type='urn']").removeprefix("info:fedora/") != pid:
         raise PackageError("METS names another PID")
-    book = ET.Element(f"{{{VIEWER}}}book")
+    for div in mets.find(f"{METS}structMap[@TYPE='LOGICAL']").iter(f"{METS}div"):
+        for key in ("TYPE", "LABEL"):
+            if key in div.attrib:
+                div.set(key, _typographic(div.get(key)))
+    files = {file.get("ID"): file for file in mets.iter(f"{METS}file")}
+    thumbs = mets.find(f"{METS}fileSec/{METS}fileGrp[@USE='THUMBS']")
+    physical = mets.find(f"{METS}structMap[@TYPE='PHYSICAL']/{METS}div")
+    for number, (page, name) in enumerate(zip(pages, names, strict=True), start=1):
+        if not page.was_missing:
+            continue
+        image = files[f"IMG.{number}"]
+        image.find(f"{METS}FLocat").set(HREF, name)
+        # Cirilo adds the pixel size of every image it stores and would leave an older entry beside it.
+        for size in image.findall(f"{METS}FContent"):
+            image.remove(size)
+        # It writes the address of the page only where none stands, a file name left here would stay.
+        physical[number - 1].attrib.pop("CONTENTIDS", None)
+        key = f"TBN.{number}"
+        if key not in files:
+            position = sum(int(file.get("ID")[4:]) < number for file in thumbs)
+            files[key] = ET.Element(f"{METS}file", {"ID": key, "MIMETYPE": "image/jpeg"})
+            ET.SubElement(files[key], f"{METS}FLocat", {"LOCTYPE": "URL"})
+            thumbs.insert(position, files[key])
+            ET.SubElement(physical[number - 1], f"{METS}fptr", {"FILEID": key})
+        files[key].find(f"{METS}FLocat").set(HREF, _thumbnail_name(name))
 
-    def add(tag: str, value: str, parent: ET.Element = book) -> None:
-        if value:
-            ET.SubElement(parent, f"{{{VIEWER}}}{tag}").text = value
 
-    add("title", _text(mods, f"{MODS}titleInfo/{MODS}title"))
-    add("author", _text(mods, f"{MODS}name/{MODS}displayForm"))
-    add("idno", pid)
-    add("date", _text(mods, f"{MODS}originInfo/{MODS}dateIssued"))
-    add("language", _text(mods, f"{MODS}language/{MODS}languageTerm[@type='text']"))
-    add("languageCode", _text(mods, f"{MODS}language/{MODS}languageTerm[@type='code']"))
-    add("category", _text(mods, f"{MODS}subject/{MODS}genre"))
-    add("source", _text(mods, f"{MODS}titleInfo/{MODS}note[@type='signature']"))
-    owner = ET.SubElement(book, f"{{{VIEWER}}}owner")
-    add("name", next(mets.iter(f"{DV}owner")).text.strip(), owner)
-    structure = ET.SubElement(book, f"{{{VIEWER}}}structure")
-    # Two neighbouring units may carry the same label, so the unit and not the label opens a div.
-    units = [link.get(f"{LINK}from") for link in _links_in_page_order(mets)]
-    div, current = None, None
-    for unit, page, name in zip(units, pages, names, strict=True):
-        if unit != current:
-            div, current = ET.SubElement(structure, f"{{{VIEWER}}}div", {"type": page.label}), unit
-        ET.SubElement(div, f"{{{VIEWER}}}page", {HREF: name})
-    return book
+def _typographic(label: str) -> str:
+    return re.sub(r'"([^"]*)"', r"„\1“", label)
 
 
-def _links_in_page_order(mets: ET.Element) -> list[ET.Element]:
-    return sorted(mets.iter(f"{METS}smLink"), key=lambda link: int(link.get(f"{LINK}to").split(".")[1]))
+def _thumbnail_name(name: str) -> str:
+    return name.replace(".jpg", "_tbn.jpg")
+
+
+def _thumbnail(source: Path, target: Path) -> None:
+    with Image.open(source) as image:
+        image.draft("RGB", (600, 600))  # decode the JPEG at reduced size, far faster for full scans
+        ImageOps.pad(image.convert("RGB"), THUMBNAIL, color="lightgray").save(target, quality=85)
 
 
 def _build(number: str, group: str, args: argparse.Namespace, index: tuple[dict, dict]) -> dict:
@@ -194,17 +221,18 @@ def _build(number: str, group: str, args: argparse.Namespace, index: tuple[dict,
     folders = [p for p in args.mets.glob(f"*/o_szd.{number}") if p.is_dir()]
     if not folders:
         raise PackageError("no METS download")
-    mets = ET.parse(folders[0] / "mets.xml").getroot()
+    mets = ET.parse(args.current / f"o_szd.{number}.mets.xml").getroot()
     pages = _pages(mets, folders[0] / "images", *index, complete=number in LABEL_REPAIRS)
     name = re.sub(r"[-_]\d+\.jpg$", "", pages[0].source.name, flags=re.IGNORECASE)
     names = [f"{name}_{position:03}.jpg" for position in range(1, len(pages) + 1)]
-    book = _book(mets, pid, pages, names)
+    _repair(mets, pid, pages, names)
     target = args.out / group / name
     target.mkdir(parents=True)
     for page, image in zip(pages, names, strict=True):
-        shutil.copy2(page.source, target / image)
-    ET.indent(book)
-    ET.ElementTree(book).write(target / f"Result_{name}.xml", encoding="utf-8", xml_declaration=True)
+        if page.was_missing:
+            shutil.copy2(page.source, target / image)
+            _thumbnail(page.source, target / _thumbnail_name(image))
+    ET.ElementTree(mets).write(target / "mets.xml", encoding="utf-8", xml_declaration=True)
     return {
         "pid": pid,
         "title": _text(next(mets.iter(f"{MODS}mods")), f"{MODS}titleInfo/{MODS}title"),
@@ -217,14 +245,15 @@ def _build(number: str, group: str, args: argparse.Namespace, index: tuple[dict,
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--mets", type=Path, required=True, help="data folder of the GAMS download")
+    parser.add_argument("--current", type=Path, required=True, help="METS_SOURCE as GAMS serves it today")
     parser.add_argument("--scans", type=Path, required=True, help="archive of the original scans")
     parser.add_argument("--out", type=Path, required=True, help="folder that does not exist yet")
     args = parser.parse_args()
     if args.out.exists():
         # The operator may be ingesting from an existing package, so it is never rebuilt in place.
         sys.exit(f"{args.out} exists, choose a new folder")
-    ET.register_namespace("", VIEWER)
-    ET.register_namespace("xlink", LINK[1:-1])
+    for prefix, uri in NAMESPACES.items():
+        ET.register_namespace(prefix, uri)
     index = _scan_index(args.scans)
     built, errors = [], []
     for number, group in (OBJECTS | LABEL_REPAIRS).items():

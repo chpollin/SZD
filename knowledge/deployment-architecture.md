@@ -101,7 +101,7 @@ Facsimiles are separate `cm:dfgMETS` book objects (`o:szd.<number>`) whose IIIF 
 
 ### Delivery folders of the facsimile objects
 
-Cirilo creates one GAMS object from each subfolder of a facsimile delivery. An object folder is ready for ingest when it holds only the viewer XML and the page images this file references. The format of the viewer XML, the `book` element in the namespace `http://gams.uni-graz.at/viewer`, is shown in the README of the [Processing Pipeline](../scripts/Processing%20Pipeline/README.md#output). These invariants hold for every object folder.
+Cirilo creates one GAMS object from each subfolder of a facsimile delivery. This section describes new objects. An object that exists is updated with a METS, see below. An object folder is ready for ingest when it holds only the viewer XML and the page images this file references. The format of the viewer XML, the `book` element in the namespace `http://gams.uni-graz.at/viewer`, is shown in the README of the [Processing Pipeline](../scripts/Processing%20Pipeline/README.md#output). These invariants hold for every object folder.
 
 - The viewer XML names the metadata and the page structure of the object.
 - The page images follow the naming used in the XML and are numbered with three digits without gaps, whatever the logical division into `div` elements is.
@@ -109,6 +109,8 @@ Cirilo creates one GAMS object from each subfolder of a facsimile delivery. An o
 - Lightroom catalogues, databases, raw images, previews and other working files stay outside the folder.
 - An object with missing pages or without viewer XML is taken out before the ingest.
 - Structure labels contain no straight quotation marks, because they make the IIIF manifest unreadable ([collections](collections.md#rendering-contract-correspondence-facsimile-gallery)).
+
+Viewer XML always creates a new object, even when it names an existing PID, because Cirilo looks for the PID after `szd-TOMETS.xsl` has dropped it. An existing object is updated from a `mets.xml` whose `mods:identifier` of type `urn` holds its PID. Images referenced with `http://` are kept, and only files beside the METS are uploaded. [facsimile_repair_2026_12_28](../scripts/facsimile_repair_2026_12_28/README.md#why-mets) builds such packages.
 
 After the import the number of objects Cirilo reports is compared with the delivery. The new objects then still need their [context membership](#context-membership-of-the-facsimile-objects).
 
