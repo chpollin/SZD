@@ -86,7 +86,7 @@ The tests read the pages from `SZD_TEST_BUILD_DIR`, English pages are named `*.e
 - [test/entity-links.smoke.mjs](test/entity-links.smoke.mjs) compares every person and location link of the catalogue pages with the reference in the TEI, entry by entry and in page order, together with the name the link shows. It also checks the address each entry stores in the data basket. The lookup of a GND in the index is done in the test, independent of the stylesheets. Page names as arguments limit the run.
 - [test/index-links.smoke.mjs](test/index-links.smoke.mjs) checks the search link of every entry of the four indexes, the person, book and work links of the biography, the person and location links of the theme pages, and that the biography shows every event once, with a date or a date range.
 - [test/search-links.smoke.mjs](test/search-links.smoke.mjs) checks the result page of the person search. Every hit stands once under its collection and links its own entry, and every filter button, run with the script of the page, shows its collection alone.
-- [test/klawiter.smoke.mjs](test/klawiter.smoke.mjs) runs `js/klawiter.js` on a list of entries of the Klawiter bibliography in both languages. A filter term leaves only the links that match, an empty term restores the tree, and an opened entry receives its footer with permalink and citation.
+- [test/klawiter.smoke.mjs](test/klawiter.smoke.mjs) runs `js/klawiter.js` on a list of entries of the Klawiter bibliography in both languages. A filter term leaves only the links that match, an empty term restores the tree, and an opened entry receives its footer with permalink and citation. A permalink that reaches the start page leads on to the view of its entry.
 - [test/navigation-links.smoke.mjs](test/navigation-links.smoke.mjs) compares the menu and the language links of every page with a list written out in the test. A change of the menu changes this list.
 - `npm run test:links` runs these on an existing build, except the Klawiter test, which runs in the full suite.
 - `npm run test:ui` checks navigation and the complete ZIP download with simulated network responses, without a build.
@@ -129,6 +129,8 @@ npm run test:rdf
 [test/tordf-thema.smoke.mjs](test/tordf-thema.smoke.mjs), `npm run test:rdf-thema`, checks the theme pages. Every person that a theme page marks with `name/@ref` on `SZDPER` must stand in the RDF as `szd:connectedWithPerson` on `o:szd.personen`, otherwise the person search does not find the page. The test reads `build-rdf/thema/`, `SZD_RDF_THEMA_DIR` moves it.
 
 [test/tordf-index.smoke.mjs](test/tordf-index.smoke.mjs), `npm run test:rdf-index`, checks the person index and the works. Every person carries the name parts, the GND and the life dates of the index, and every author of a work links a person whose surname stands in the RDF.
+
+[test/tordf-klawiter.smoke.mjs](test/tordf-klawiter.smoke.mjs) checks the search data of the Klawiter bibliography. An entry from which no publication was read stands in the RDF with title and text, and an empty category page does not.
 
 [test/tordf.strict.mjs](test/tordf.strict.mjs), `npm run test:rdf-strict`, is the strict mode for a refactoring of `szd-TORDF.xsl` that must not change the output. It builds the golden set without the autographs, or the TEI files given as arguments, with the stylesheet of `SZD_RDF_STRICT_REV` (by default a fixed commit of gams-www, for the same reason as in the index golden test) and with the working tree, and demands byte identity of every serialisation, reporting the first difference.
 

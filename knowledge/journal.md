@@ -24,6 +24,13 @@ The entries come in two forms, kept in one chronological order since the merge o
 - Entries of the presentation layer, written in gams-www until 2026-10-28, follow the Promptotyping convention. Their heading carries the entry type, `integriert` for integrated knowledge, `verworfen` for a rejected point, `korrigiert` for a correction and `verdichtet` for a compaction of this journal, and their body names source, target and result. The Git history of gams-www keeps every earlier wording of these entries and of the presentation-layer knowledge up to the merge.
 - Entries of the data repository are work-diary entries, one per substantive session, whose heading carries the date after a comma and whose body is labelled Changed, Decided, Checked, Found, Integrated and Open. The entries up to the organisation places of 2026-09-24 were written in German and translated on 2026-09-24, and Git keeps their wording.
 
+## 2026-12-28 integriert permalinks and search data of the Klawiter entries
+
+- Source: a check whether every Klawiter entry can be reached from a search hit and from its permalink.
+- Found: a permalink of an entry opened the start page of the bibliography and stayed there, because only the views of the categories hold entries. The search data lacked the entries from which no publication was read.
+- Changed: `szd-klawiter.xsl` and `js/klawiter.js` lead a permalink on to its entry ([rendering-architecture](rendering-architecture.md#klawiter-bibliography)), `szd-TORDF.xsl` writes the missing entries, and two tests cover both. `data/Klawiter/SZDKLA.xml` is the export of klawiter-rescue `567ecd2`.
+- Open: the GAMS update and the ingest of the new file ([plan](plan.md#production-ingest)).
+
 ## 2026-12-28 korrigiert knowledge curated against the project and by a fresh review
 
 - Source: operator instruction to curate the knowledge base. A review by an LLM agent that did not know the reasoning of the authors, and a comparison with data and code by the main agent, which checked the review findings used here in the files. Nothing was grounded in outside sources, and no live page was opened.

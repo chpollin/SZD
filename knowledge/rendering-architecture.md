@@ -150,6 +150,8 @@ The rules for the running text of the events come from `szd-prose.xsl`. The mult
 
 An entry from which no publication was read is shown with its title and Klawiter's text, opened where the text is short, and an entry without text says so. Entries without a category stand in a view of their own, `kla.uncategorised`. The stylesheet leaves out only empty wiki pages whose title repeats the name of a category, and it reads the category names `Symposia and` and `Historical Studies / Chinese` as the ones they stand for.
 
+A permalink such as `#SZDKLA.3.1` or `#src-wiki-3` reaches the start page, which holds no entries. The start page therefore carries a list of the wiki pages of each view (`script#kla-places`), and `js/klawiter.js` leads on to the view that shows the entry. Search hits take the same way.
+
 The labels are literal German and English pairs, because the i18n catalogue of GAMS lies in no repository and has no keys for these fields. `szd-static.xsl` loads `css/klawiter.css` and `js/klawiter.js` on this page only. The script runs the filter of the sidebar and builds the footer of an entry when the reader opens it, from a single `template` element, because a footer rendered into every entry was a third of the page. Without JavaScript the permalink stays a plain link.
 
 ## Frontend

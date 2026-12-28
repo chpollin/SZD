@@ -50,6 +50,32 @@ assert.ok(bare.length > 30, 'symposia without a publication are shown');
 assert.ok(bare.every(b => b.querySelector('h3').textContent.trim() && (b.querySelector('.kla-quote')?.textContent.trim() || b.querySelector('p.kla-entry-head'))), 'each with title and text or a note');
 const count = page('').querySelector('.kla-genres a[href*="mode=kla.uncategorised&"]').parentElement.querySelector('.kla-count').textContent;
 assert.equal(parseInt(count, 10), page('.kla.uncategorised').querySelectorAll('.kla-block').length);
+// A permalink names the entry only, and the start page leads on to the view that shows it.
+const start = page('');
+const places = JSON.parse(start.getElementById('kla-places').textContent);
+const shown = Object.values(places).flatMap(pages => pages.split(' '));
+assert.equal(new Set(shown).size, shown.length, 'every entry has one view');
+for (const view of ['fiction.volumes.german', 'secondary-literature.authors.french', 'symposia-and-exhibitions.0.0', 'uncategorised']) {
+  const list = page('.kla.' + view);
+  for (const id of places[view].split(' ')) assert.ok(list.getElementById('src-wiki-' + id), `${view} shows ${id}`);
+}
+const lead = (url) => {
+  const dom = new JSDOM(start.documentElement.outerHTML, { runScripts: 'outside-only', url });
+  // jsdom cannot navigate, so the script gets a window whose location records the target
+  const { window } = dom;
+  let target = null;
+  const location = { href: url, hash: new URL(url).hash, replace(href) { target = href; } };
+  window.matchMedia = () => ({ matches: true, addEventListener() {} });
+  window.eval(`(function (location, realWindow) { const window = new Proxy(realWindow, { get: (w, k) => k === 'location' ? location : typeof w[k] === 'function' && k !== 'URL' ? w[k].bind(w) : w[k] });${readFileSync(resolve(root, 'js/klawiter.js'), 'utf8')}})`)(location, window);
+  window.document.dispatchEvent(new window.Event('DOMContentLoaded'));
+  return target;
+};
+const own = page('.kla.fiction.volumes.german').querySelector('.entry[id^="SZDKLA."]').id;
+const base = 'https://stefanzweig.digital/o:szd.klawiter';
+const ownView = Object.keys(places).find(view => places[view].split(' ').includes(own.split('.')[1]));
+assert.equal(lead(`${base}/sdef:TEI/get?locale=en#${own}`), `${base}/sdef:TEI/get?locale=en&mode=kla.${ownView}#${own}`);
+assert.equal(lead(base), null, 'without a fragment the start page stays');
+assert.equal(lead(base + '#SZDKLA.999999.1'), null, 'and with an unknown one');
 // The source often labels an issue itself ("No. 16", "Vol. 9"), the page labels it once.
 const authors = page('.kla.secondary-literature.authors.french').querySelector('.kla-block').parentElement.textContent;
 assert.ok(/, Nr\. \d/.test(authors), 'issues are labelled');

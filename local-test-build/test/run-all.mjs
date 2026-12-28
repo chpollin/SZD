@@ -19,7 +19,7 @@ const rdfSources = ['data/Index/Location/SZDSTA.xml', 'data/Index/Organisation/S
   'data/Library/SZDBIB.xml', 'data/Autograph/SZDAUT.xml', 'data/PersonalDocument/SZDLEB.xml',
   'data/Correspondence/konvolute/szd.korrespondenzen.meiler-friedrich.xml'].map((file) => resolve(dataRoot, file));
 // files the smoke tests read beside the golden set; the baseline of tordf.golden.mjs does not cover them
-const rdfExtra = ['data/Index/Person/SZDPER.xml', 'data/Work/SZDMSK.xml', 'data/Aufsatzablage/SZDESS.xml'].map((file) => resolve(dataRoot, file));
+const rdfExtra = ['data/Index/Person/SZDPER.xml', 'data/Work/SZDMSK.xml', 'data/Aufsatzablage/SZDESS.xml', 'data/Klawiter/SZDKLA.xml'].map((file) => resolve(dataRoot, file));
 const issueDir = resolve(dataRoot, 'data/Issue');
 const themes = existsSync(issueDir) ? readdirSync(issueDir, { withFileTypes: true }).filter((entry) => entry.isDirectory())
   .flatMap((entry) => readdirSync(resolve(issueDir, entry.name)).filter((name) => /^szd-thema.*\.xml$/.test(name)).map((name) => resolve(issueDir, entry.name, name))) : [];
@@ -39,7 +39,7 @@ const suites = {
     'test/konvolut-datum.smoke.mjs', 'test/databasket-entries.smoke.mjs', 'test/lebenskalender-timeline.smoke.mjs', ...fullPageParts,
     'test/search-results.smoke.mjs', 'test/search-links.smoke.mjs', 'test/entity-links.smoke.mjs', 'test/index-links.smoke.mjs',
     'test/navigation-links.smoke.mjs', 'test/page-hygiene.smoke.mjs', 'test/klawiter.smoke.mjs'],
-  rdf: ['test/tordf.golden.mjs', 'test/tordf.smoke.mjs', 'test/tordf-org-fallback.smoke.mjs', 'test/tordf-thema.smoke.mjs', 'test/tordf-index.smoke.mjs', 'test/tordf.strict.mjs']
+  rdf: ['test/tordf.golden.mjs', 'test/tordf.smoke.mjs', 'test/tordf-org-fallback.smoke.mjs', 'test/tordf-thema.smoke.mjs', 'test/tordf-index.smoke.mjs', 'test/tordf-klawiter.smoke.mjs', 'test/tordf.strict.mjs']
 };
 if (suiteArg && suiteArg.some((name) => !Object.hasOwn(suites, name))) {
   console.error('Invalid --suite: expected a comma-separated selection of ' + Object.keys(suites).join(', '));
