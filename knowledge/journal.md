@@ -9,7 +9,7 @@ method:
 status: active
 language: en
 created: 2026-09-18
-updated: 2026-12-28
+updated: 2026-12-29
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [plan, specification]
@@ -23,6 +23,13 @@ The entries come in two forms, kept in one chronological order since the merge o
 
 - Entries of the presentation layer, written in gams-www until 2026-10-28, follow the Promptotyping convention. Their heading carries the entry type, `integriert` for integrated knowledge, `verworfen` for a rejected point, `korrigiert` for a correction and `verdichtet` for a compaction of this journal, and their body names source, target and result. The Git history of gams-www keeps every earlier wording of these entries and of the presentation-layer knowledge up to the merge.
 - Entries of the data repository are work-diary entries, one per substantive session, whose heading carries the date after a comma and whose body is labelled Changed, Decided, Checked, Found, Integrated and Open. The entries up to the organisation places of 2026-09-24 were written in German and translated on 2026-09-24, and Git keeps their wording.
+
+## 2026-12-29 integriert test of the Klawiter search data repaired, work paused
+
+- Source: a review of klawiter-rescue by an independent LLM agent, and the operator's wish to pause all work.
+- Corrected: `local-test-build/test/tordf-klawiter.smoke.mjs` demanded more than 300 entries without a publication and would have failed on the next Klawiter file. It now counts them in the file, passes on it and fails when one is missing (`83e9f3e2`).
+- Not checked: the whole suite `rdf` was stopped for the pause before it had finished. Only the Klawiter test has run on the current file.
+- Open: the next Klawiter file waits for its rebuild, and the ingest of the present one is paused. Branches and the ontology follow in the order of the [plan of klawiter-rescue](https://github.com/chpollin/klawiter-rescue/blob/main/knowledge/plan.md#resume-after-the-pause-of-2026-12-29). This journal is long, and the operator asked for it to be condensed after the facts are carried into the topic documents.
 
 ## 2026-12-28 verworfen registration at w3id.org and approval by the archive
 
