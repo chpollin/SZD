@@ -35,7 +35,8 @@ The entries come in two forms, kept in one chronological order since the merge o
 - Found: thirteen jump targets of the correspondence index have no section in the gallery, because index and facsimile metadata spell the name differently. The test `stack-link.smoke.mjs` lists them.
 - Checked: Saxon-HE 9.5 for Java from Cirilo renders every page of the snapshot with the same content as SaxonJS and gives the same triples for every file of the ingest package. The comparison showed that titles with an umlaut stood after Z on GAMS, which the sorts now correct ([testing](testing.md#cross-check-with-the-java-processor)). `run-all.mjs` passes for unit, pages and RDF, the two `proto` tests are skipped because their pages are built by hand. A comparison of all triples of the holdings, indexes, theme pages and Klawiter before and after shows only the corrections named above. In the browser, start page, gallery, Klawiter, search result, letter edition, biography, theme page and glossary were seen at 1280 px, library, memory game and Klawiter at 360 px, and no page type scrolls sideways there. Klawiter, biography, theme page and data basket were printed to PDF.
 - Released: `develop` (`e655020`) is merged into `main` (`7f936ad`).
-- Open: the GAMS update and the renewed ingest. The viewer of the letter edition loads its script from GAMS and was not seen locally. Firefox, Safari and screen readers were not tested.
+- Deployed: GAMS update and ingest of all TEI files on the same day, without an error in the log ([plan](plan.md#production-ingest)). The operator then found the notice of the Klawiter page too large and its rules too many, both are reduced ([rendering-architecture](rendering-architecture.md#klawiter-bibliography)).
+- Open: the search on GAMS, whose fault is now located in the server. The viewer of the letter edition loads its script from GAMS and was not seen locally. Firefox, Safari and screen readers were not tested.
 
 ## 2026-12-28 integriert RDF corrections, frontend release and clean-up
 
@@ -46,7 +47,6 @@ The entries come in two forms, kept in one chronological order since the merge o
 - Found: no repository name in the present data was tagged with a wrong language, but seven repositories lost their German name. `content-visibility` on the detail lists shifted anchor targets and was therefore limited to the registers.
 - Checked: the golden and smoke tests of the RDF cover the four corrections against the TEI. The unit, prototype and page tests of the website passed on the working tree of gams-www. `entity-links.smoke.mjs` expected no sender for a letter between third parties; it now reads the sender from the names, as the page template does, and passes on every catalogue page.
 - Released: `develop` is merged into `main` (`55f95e9`).
-- Open: the GAMS update and the renewed ingest.
 
 ## 2026-12-28 integriert production ingest package without staging
 
