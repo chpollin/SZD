@@ -26,16 +26,33 @@ const corrections = [
       && added === removed.replace(/^(<szd:text xml:lang="en">\d+ )(Pieces?)( of Correspondence)/, (m, a, piece, b) => a + (piece === 'Piece' ? 'Pieces' : 'Piece') + b) },
   { name: 'English "leaf" instead of "Blatt"', files: ['SZDBIB', 'SZDAUT'],
     pair: (removed, added) => removed.startsWith('<szd:text xml:lang="en">') && removed.includes(' Blatt ')
-      && added === removed.replace(' Blatt ', ' leaf ') }
+      && added === removed.replace(' Blatt ', ' leaf ') },
+  { name: 'blank after every comma of the English provenance characteristics', files: ['SZDBIB'],
+    pair: (removed, added) => removed.startsWith('<szd:text xml:lang="en">') && added !== removed && added === removed.replace(/,(?=\S)/g, ', ') },
+  { name: 'enclosures in the German extent of a bundle', files: ['SZDKOR'],
+    pair: (removed, added) => /^<szd:text xml:lang="de">\d+ Korrespondenzstücke?<\/szd:text>$/.test(removed)
+      && added.startsWith(removed.replace('</szd:text>', ' : ')) }
 ];
 
 // Corrections of 2026-12-28 to values that span several lines or depend on the language. The line
 // comparison leaves these elements out, and tordf.smoke.mjs checks each of them against the TEI.
+const rewritten = {
+  SZDBIB: ['szd:page'],
+  SZDLEB: ['szd:title', 'szd:originaltitle', 'szd:text', 'szd:enclosures', 'szd:Enclosur', 'szd:hasContentRelation']
+};
 const checkedAgainstTei = (name, rdf) => {
   let text = rdf.replace(/<szd:secretarialHand(?: [^>]*?)?(?:\/>|>[\s\S]*?<\/szd:secretarialHand>)\n?/g, '');
   if (name === 'SZDAUT') text = text.replace(/<szd:provenance(?: [^>]*?)?(?:\/>|>[\s\S]*?<\/szd:provenance>)\n?/g, '');
   if (name === 'SZDSTA') text = text.replace(/<szd:name(?: [^>]*)?>[\s\S]*?<\/szd:name>\n?/g, '');
-  return text;
+  for (const element of rewritten[name] || []) {
+    text = text.replace(new RegExp('<' + element + '(?: [^>]*?)?(?:/>|>[\\s\\S]*?</' + element + '>)\\n?', 'g'), '');
+  }
+  // An empty literal states nothing, and a statement repeated within one resource is one triple.
+  // The baseline has both, and the namespace declarations are no triples at all.
+  return text.replace(/<rdf:RDF [^>]*>/, '<rdf:RDF>')
+    .replace(/<(szd:\w+)(?: xml:lang="\w+")?(?:\/>|>\s*<\/\1>)\n?/g, '')
+    .replace(/<(szd:\w+) (rdf:about="[^"]*")>\s*<\/\1>/g, '<$1 $2/>')
+    .replace(/<szd:ProvenanceCharacteristic [\s\S]*?<\/szd:ProvenanceCharacteristic>/g, (block) => [...new Set(block.split('\n'))].join('\n'));
 };
 // The full text of an entry gains the name variants of its author in one place and loses nothing.
 const fullText = /<gams:textualContent>([\s\S]*?)<\/gams:textualContent>\n?/g;

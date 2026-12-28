@@ -15,8 +15,7 @@ import assert from 'node:assert/strict';
 const here = dirname(fileURLToPath(import.meta.url));
 const code = readFileSync(resolve(root, 'js/databasket.js'), 'utf8');
 
-// silent console: jsdom emits "Not implemented: navigation" when delet_DB /
-// clearData call location.reload() -- harmless here, swallow it
+// silent console: jsdom reports features it does not implement
 const virtualConsole = new VirtualConsole();
 
 const dom = new JSDOM('<!DOCTYPE html><html><body><span id="db_static"></span></body></html>', {
@@ -27,13 +26,13 @@ const dom = new JSDOM('<!DOCTYPE html><html><body><span id="db_static"></span></
 const { window } = dom;
 const { document } = window;
 
-// the script registers its load handler with addEventListener; keep it as
-// window.__onLoad so tests can run it, and inject the script so its globals land on window
+// the script registers its pageshow handler with addEventListener; keep it as
+// window.__onShow so tests can run it, and inject the script so its globals land on window
 const script = document.createElement('script');
-script.textContent = 'window.addEventListener = (function (add) { return function (type, fn, options) { if (type === "load") { window.__onLoad = fn; } return add.call(window, type, fn, options); }; })(window.addEventListener);\n' + code;
+script.textContent = 'window.addEventListener = (function (add) { return function (type, fn, options) { if (type === "pageshow") { window.__onShow = fn; } return add.call(window, type, fn, options); }; })(window.addEventListener);\n' + code;
 document.body.appendChild(script);
 assert.equal(typeof window.$, 'undefined', 'the basket must not need jQuery');
-assert.equal(typeof window.__onLoad, 'function', 'load handler not registered');
+assert.equal(typeof window.__onShow, 'function', 'pageshow handler not registered');
 
 const PROJECT = 'szd';
 const basket = () => JSON.parse(window.localStorage.getItem(PROJECT)) || [];
@@ -186,7 +185,7 @@ for (const raw of ['{not json', '{"a":1}', '"text"', '42', 'null']) {
 		window.localStorage.setItem(PROJECT, raw);
 		const cb = makeEntry('A', { uri: 'u1', title: 'T' });
 		const tb = tbody();
-		window.__onLoad();
+		window.__onShow({ persisted: false });
 		window.showData();
 		assert.equal(tb.children.length, 0);
 		assert.equal(document.getElementById('db_static').innerHTML, '');
@@ -211,7 +210,7 @@ test('Gueltiger Korb bleibt beim Laden und Lesen erhalten', () => {
 	window.localStorage.setItem(PROJECT, JSON.stringify(stored));
 	const a = makeEntry('A', { uri: 'u1' });
 	const tb = tbody();
-	window.__onLoad();
+	window.__onShow({ persisted: false });
 	window.showData();
 	assert.equal(a.checked, true);
 	assert.equal(tb.querySelectorAll('tr').length, 2);
@@ -223,7 +222,7 @@ test('Gesperrter Speicher: Laden, Anhaken, Anzeigen, Loeschen und Leeren werfen 
 	const cb = makeEntry('A', { uri: 'u1' });
 	const tb = tbody();
 	withStorage(blocked, () => {
-		window.__onLoad();
+		window.__onShow({ persisted: false });
 		cb.checked = true;
 		window.add_DB('A');
 		window.showData();
@@ -231,7 +230,8 @@ test('Gesperrter Speicher: Laden, Anhaken, Anzeigen, Loeschen und Leeren werfen 
 		window.clearData();
 	});
 	assert.equal(tb.children.length, 0);
-	assert.equal(document.getElementById('A').getAttribute('data-check'), 'checked');
+	assert.equal(cb.checked, false, 'a box stays ticked only for a stored entry');
+	assert.match(document.querySelector('#A [role="alert"]').textContent, /konnte nicht gespeichert werden/);
 });
 
 test('Voller Speicher (setItem wirft): Anhaken wirft nicht, alter Korb bleibt', () => {
@@ -246,6 +246,39 @@ test('Voller Speicher (setItem wirft): Anhaken wirft nicht, alter Korb bleibt', 
 	cb.checked = true;
 	withStorage(() => full, () => { window.add_DB('A'); });
 	assert.deepEqual(basket(), [{ uri: 'u0' }]);
+	assert.equal(cb.checked, false);
+	assert.equal(document.querySelectorAll('[role="alert"]').length, 1);
+	cb.checked = true;
+	window.add_DB('A');
+	assert.equal(basket().length, 2);
+	assert.equal(document.querySelector('[role="alert"]'), null, 'a stored change removes the message');
+});
+
+test('Zurück: der Haken eines inzwischen entfernten Eintrags verschwindet, auch bei leerem Korb', () => {
+	const a = makeEntry('A', { uri: 'u1' });
+	const b = makeEntry('B', { uri: 'u2' });
+	a.checked = b.checked = true; // as the browser restores the form
+	window.localStorage.setItem(PROJECT, JSON.stringify([{ uri: 'u2' }]));
+	window.__onShow({ persisted: true });
+	assert.deepEqual([a.checked, b.checked], [false, true]);
+	window.localStorage.removeItem(PROJECT);
+	window.__onShow({ persisted: true });
+	assert.deepEqual([a.checked, b.checked], [false, false]);
+});
+
+test('Gespeichert werden nur die Felder der Korbseite', () => {
+	const cb = makeEntry('A', { uri: 'u1', title: 'T', 'title-en': 'TE', author: 'X', 'view-sort': 'k', 'view-kategorie': 'K' });
+	cb.checked = true;
+	window.add_DB('A');
+	assert.deepEqual(basket(), [{ title: 'T', author: 'X', uri: 'u1', titleEn: 'TE' }]);
+});
+
+test('Nur http(s)-Adressen werden zu Links', () => {
+	const tb = tbody();
+	window.localStorage.setItem(PROJECT, JSON.stringify([{ uri: 'javascript:alert(1)' }, { uri: 'https://gams.uni-graz.at/o:szd.werke#1' }]));
+	window.showData();
+	assert.equal(tb.querySelectorAll('a').length, 1);
+	assert.equal(tb.querySelector('.db-col-uri').textContent, 'javascript:alert(1)');
 });
 
 // The basket page, as szd-context.xsl renders it, with the columns of the table and the CSV
@@ -332,6 +365,12 @@ test('Filter: alle Wörter, ohne Groß- und Kleinschreibung, Diakritika und Umla
 	assert.deepEqual(ids(window.filterBasket(sample, 'goethe tragoedie')), ['SZDBIB.2']);
 	assert.deepEqual(ids(window.filterBasket(sample, 'B-109')), ['SZ-AP2/B-109']);
 	assert.deepEqual(ids(window.filterBasket(sample, 'goethe zweig')), []);
+	const names = [{ uri: 'u', signature: '1', author: 'Bauer' }, { uri: 'u', signature: '2', author: 'Müller' }, { uri: 'u', signature: '3', author: 'Mueller' }];
+	assert.deepEqual(ids(window.filterBasket(names, 'er')), ['1', '2', '3'], 'ue inside a name is no umlaut');
+	assert.deepEqual(ids(window.filterBasket(names, 'baue')), ['1']);
+	assert.deepEqual(ids(window.filterBasket(names, 'müller')), ['2', '3']);
+	assert.deepEqual(ids(window.filterBasket(names, 'mueller')), ['2', '3']);
+	assert.deepEqual(ids(window.filterBasket(names, 'muller')), ['2']);
 });
 
 test('Sortierung: numerisch, stabil, leere Werte zuletzt, beide Richtungen', () => {

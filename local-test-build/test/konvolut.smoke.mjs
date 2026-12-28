@@ -11,13 +11,9 @@ import { buildDir } from './paths.mjs';
 const html = readFileSync(process.env.FACSIMILES_HTML || resolve(buildDir, 'szd-Facsimiles.html'), 'utf8');
 const js = readFileSync(resolve(root, 'js/facsimiles-konvolut.js'), 'utf8');
 
-// a curated title must win the heading of its bundle
-const curated = js.replace('var KONVOLUT_TITLES = {};', "var KONVOLUT_TITLES = { 'SZ-LAS/B7': { de: 'Korrespondenz Sigmund Freud und Stefan Zweig', en: 'Correspondence Sigmund Freud and Stefan Zweig' } };");
-if (curated === js) throw new Error('KONVOLUT_TITLES hook not found');
-
 const dom = new JSDOM(html, { runScripts: 'outside-only', url: 'http://localhost:8080/x?locale=de' });
 const w = dom.window;
-w.eval(curated);
+w.eval(js);
 await new Promise(r => setTimeout(r, 50));
 const g = w.document.getElementById('facsimiles-gallery');
 const personCards = g.querySelectorAll('[data-pid]').length;
@@ -32,7 +28,7 @@ if (!keys.some(k => /\/B\d+$/.test(k))) throw new Error('no B-level keys');
 const akHeadings = headings.filter(h => /^Konvolut .*\/(AK|L)$/.test(h));
 if (akHeadings.length) throw new Error('AK/L labelled as Konvolut: ' + akHeadings.slice(0, 3).join(' | '));
 if (!headings.some(h => /^Ansichtskarten /.test(h))) throw new Error('no Ansichtskarten heading');
-if (!headings.includes('Korrespondenz Sigmund Freud und Stefan Zweig')) throw new Error('curated title did not win');
+if (!headings.includes('Konvolut SZ-LAS/B7')) throw new Error('no heading for a bundle');
 const konvolutCards = g.querySelectorAll('[data-pid]').length;
 if (konvolutCards !== distinct) throw new Error('pid dedup failed: ' + konvolutCards + ' cards vs ' + distinct + ' distinct pids');
 
@@ -74,7 +70,9 @@ for (const mode of ['person', 'konvolut', 'person']) {
 const firstButton = g.querySelector('.gallery-block .facsimiles-showall');
 const buttonLabel = firstButton.textContent;
 const ownRow = firstButton.closest('.row');
+firstButton.focus();
 firstButton.click();
+assert.equal(w.document.activeElement, ownRow.querySelectorAll('[data-pid]')[8].querySelector('a'), 'focus moves to the first revealed card');
 if (ownRow.querySelectorAll('[data-pid][hidden]').length) throw new Error('cards still hidden after the click');
 if (ownRow.querySelector('.facsimiles-showall')) throw new Error('button still there after the click');
 console.log('OK  button label:', buttonLabel, '-- after the click the group is complete');
@@ -138,8 +136,6 @@ const beforeInvalid = w.history.length;
 w.setFacsimilesView('unknown');
 selected('konvolut');
 assert.equal(w.history.length, beforeInvalid);
-w.eval(curated);
-selected('konvolut');
 
 const direct = new JSDOM(html, { runScripts: 'outside-only', url: 'https://gams-staging.uni-graz.at/context:szd.facsimiles.korrespondenzen/sdef:Context/get?locale=en&mode=konvolut' });
 direct.window.eval(js);
@@ -149,4 +145,4 @@ assert.equal(direct.window.history.length, 1, 'initial mode does not add history
 assert.ok([...direct.window.document.querySelectorAll('.facsimiles-konvolut-heading')].some(node => /^Bundle /.test(node.textContent)));
 direct.window.close();
 dom.window.close();
-console.log('OK  tabs, keyboard, direct URL, history, preserved expansion and duplicate initialization');
+console.log('OK  tabs, keyboard, direct URL, history, preserved expansion');

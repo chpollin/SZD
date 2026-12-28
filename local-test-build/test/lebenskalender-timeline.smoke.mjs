@@ -31,6 +31,8 @@ const withheld = all.filter((e) => e.date && +e.date.slice(0, 4) > 1950);
 const visible = all.filter((e) => !withheld.includes(e));
 const page = 'https://gams-staging.uni-graz.at/o:szd.lebenskalender/sdef:TEI/get';
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
+// the person filter follows a pause in typing
+const typingPause = () => new Promise((resolve) => setTimeout(resolve, 300));
 const filters = href => new URLSearchParams(new URL(href).hash.split('?')[1] || '');
 
 async function load(query = '?locale=de&mode=timeline', options = {}) {
@@ -72,7 +74,8 @@ assert.equal(w.lastScroll, 'SZDBIO.1', 'initial event fragment is available');
 assert.deepEqual([...new URL(w.location.href).searchParams.keys()].sort(), ['locale', 'mode'], 'GAMS receives only declared service parameters');
 assert.equal(d.getElementById('zl-app').getAttribute('aria-busy'), 'false');
 assert.match(d.getElementById('zl-status').textContent, new RegExp(String(visible.length)));
-assert.match(d.getElementById('zl-notice').textContent, new RegExp(String(withheld.length)));
+// the note names the withheld entries only if there are any
+assert.match(d.getElementById('zl-notice').textContent, withheld.length ? new RegExp('^' + withheld.length + ' ') : /^$/);
 withheld.forEach((event) => assert.equal(d.getElementById(event.id), null));
 assert.equal(d.querySelector('#zl-axis a:last-child').dataset.year, '1950');
 assert.equal(d.querySelectorAll('#zl-plot .zl-lane-row').length, 4);
@@ -168,7 +171,12 @@ assert.ok(d.getElementById('zl-place-popup').hidden, 'Tab out closes the popup')
 const person = d.getElementById('zl-person');
 person.value = 'Zweig';
 person.dispatchEvent(new w.Event('input'));
+await typingPause();
 assert.ok(rows().length > 0 && rows().length < visible.length);
+person.value = 'Zweig ';
+person.dispatchEvent(new w.Event('input'));
+await typingPause();
+assert.equal(person.value, 'Zweig ', 'the field keeps the blank before the next word');
 d.querySelector('#zl-active button').click();
 d.getElementById('zl-from').value = '1935';
 d.getElementById('zl-to').value = '1930';
@@ -195,11 +203,11 @@ assert.equal(d.getElementById('zl-tip').hidden, false);
 axis.click();
 assert.equal(w.lastScroll, 'y1933');
 assert.equal(d.activeElement.id, 'y1933');
-w.setLebenskalenderDensity('compact');
+d.querySelector('[data-density="compact"]').click();
 assert.ok(d.body.classList.contains('zl-compact'));
 assert.equal(filters(w.location.href).get('density'), 'compact');
 assert.equal(d.querySelector('[data-density="compact"]').getAttribute('aria-pressed'), 'true');
-w.setLebenskalenderDensity('full');
+d.querySelector('[data-density="full"]').click();
 const toggle = d.getElementById('zl-filter-toggle');
 toggle.click();
 assert.equal(toggle.getAttribute('aria-expanded'), 'true');

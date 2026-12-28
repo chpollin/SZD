@@ -119,21 +119,37 @@ function firstDifference(a, b) {
   return `byte ${i}, line ${line}, column ${column}\n    a: ${context(a)}\n    b: ${context(b)}`;
 }
 
+// generate-id() starts with the number of the document in the run (d67aAdBbB), which shifts as
+// soon as a stylesheet creates one temporary tree more or less. The numbers are replaced by the
+// order of their first appearance, so a page counts as equal only if all ids still correspond.
+function renumberIds(buffer) {
+  const seen = new Map();
+  return buffer.toString('utf8').replace(/d(\d+)a(?=[A-Z"'])/g, (match, number) => {
+    if (!seen.has(number)) { seen.set(number, seen.size); }
+    return 'd#' + seen.get(number) + 'a';
+  });
+}
+
 // Compares every page of two snapshot directories. Returns the list of differences.
 export function compareSnapshots(dirA, dirB, { names = null } = {}) {
   const pages = (dir) => readdirSync(dir).filter((f) => f.endsWith('.html') && (!names || names.some((n) => f.startsWith(n + '.'))));
   const a = new Set(pages(dirA));
   const b = new Set(pages(dirB));
   const differences = [];
+  let renumbered = 0;
   for (const file of [...new Set([...a, ...b])].sort()) {
     if (!a.has(file) || !b.has(file)) { differences.push(`${file}: only in ${a.has(file) ? dirA : dirB}`); continue; }
     const x = readFileSync(resolve(dirA, file));
     const y = readFileSync(resolve(dirB, file));
-    if (!x.equals(y)) { differences.push(`${file}: differs at ${firstDifference(x, y)}`); }
+    if (x.equals(y)) { continue; }
+    const [p, q] = [renumberIds(x), renumberIds(y)];
+    if (p === q) { renumbered++; continue; }
+    differences.push(`${file}: differs at ${firstDifference(Buffer.from(p), Buffer.from(q))}`);
   }
   const meta = (dir) => existsSync(resolve(dir, 'meta.json')) ? JSON.parse(readFileSync(resolve(dir, 'meta.json'), 'utf8')) : null;
   const [ma, mb] = [meta(dirA), meta(dirB)];
   const notes = [];
+  if (renumbered) { notes.push(renumbered + ' page(s) equal except for the document numbers in generated ids'); }
   if (ma && mb) {
     if (ma.data.commit !== mb.data.commit || ma.data.dirty || mb.data.dirty) {
       notes.push(`data repository ${ma.data.commit}${ma.data.dirty ? ' (dirty)' : ''} against ${mb.data.commit}${mb.data.dirty ? ' (dirty)' : ''}`);
@@ -147,7 +163,7 @@ export function compareSnapshots(dirA, dirB, { names = null } = {}) {
 export function report({ compared, differences, notes }, dirA, dirB) {
   for (const note of notes) { console.log('note: ' + note); }
   for (const difference of differences) { console.log('DIFF ' + difference); }
-  console.log(`${compared} pages compared between ${dirA} and ${dirB}: ${differences.length ? differences.length + ' differ' : 'byte-identical'}`);
+  console.log(`${compared} pages compared between ${dirA} and ${dirB}: ${differences.length ? differences.length + ' differ' : notes.some((n) => n.includes('generated ids')) ? 'identical' : 'byte-identical'}`);
 }
 
 const main = async () => {

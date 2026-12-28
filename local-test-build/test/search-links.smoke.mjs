@@ -54,6 +54,7 @@ for (const locale of ['de', 'en']) {
 
   const source = [...document.querySelectorAll('script')].map((s) => s.textContent).find((text) => /function filter\(/.test(text));
   assert.ok(source, file + ': no filter script');
+  window.$ = () => ({ click() {} }); // the button that opens all entries is Bootstrap's part
   window.eval(source + '\nwindow.filter = filter;');
   const used = [...new Set(hits.map((hit) => hit.block))];
   const buttons = [...document.querySelectorAll('#SucheErweitert input[type="radio"]')];

@@ -2,8 +2,8 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
-import { dataRoot } from '../harness.mjs';
-import { rdfBaselineDir, rdfCurrentDir } from './paths.mjs';
+import { here, dataRoot } from '../harness.mjs';
+import { rdfDir, rdfBaselineDir, rdfCurrentDir } from './paths.mjs';
 
 // Checks the RDF that szd-TORDF.xsl produces for the organisation index and for the
 // holdings that reference corporate bodies. Expectations come from the TEI files of the
@@ -322,11 +322,143 @@ for (const [name, path, collection] of [['SZDBIB', 'data/Library/SZDBIB.xml', 'b
   }
 }
 
+// The mapping of titles, contributors, enclosures, extents and letters, each checked against the TEI.
+{
+  const plain = (xml) => normalize(xml.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ''));
+  const attribute = (attributes, name) => (attributes.match(new RegExp('(?:^|\\s)' + name + '="([^"]*)"')) || [])[1] || '';
+  const elements = (xml, name) => [...xml.matchAll(new RegExp('<' + name + '(\\s[^>]*?)?(?:/>|>([\\s\\S]*?)</' + name + '>)', 'g'))]
+    .map(m => ({ head: m[1] || '', body: m[2] || '' }));
+  const literals = (resource, name) => elements(resource, name).map(e => attribute(e.head, 'xml:lang') + '|' + plain(e.body)).sort();
+  const resources = (resource, name) => elements(resource, name).map(e => attribute(e.head, 'rdf:resource'));
+  const unique = (list) => [...new Set(list)].sort();
+  const built = (name) => existsSync(resolve(currentDir, name + '.rdf.xml'));
+
+  for (const [name, path, collection] of [['SZDLEB', 'data/PersonalDocument/SZDLEB.xml', 'lebensdokumente'], ['SZDMSK', 'data/Work/SZDMSK.xml', 'werke']]) {
+    if (!built(name)) continue;
+    const out = rdf(name);
+    const count = { own: 0, enclosures: 0, relations: 0 };
+    for (const entry of entries(tei(path), 'biblFull')) {
+      const about = BASE + 'o:szd.' + collection + '#' + entry.id;
+      const resource = block(out, about);
+      // the hit list shows the title of the entry itself; it takes the uniform title only for the
+      // same title in both languages
+      const titles = elements(entry.body.match(/<titleStmt>([\s\S]*?)<\/titleStmt>/)[1], 'title')
+        .map(t => ({ type: attribute(t.head, 'type'), lang: attribute(t.head, 'xml:lang'), text: plain(t.body) }));
+      const uniform = titles.filter(t => t.type === 'Einheitssachtitel');
+      const own = titles.filter(t => !['Einheitssachtitel', 'Gesamttitel'].includes(t.type));
+      assert.deepEqual(unique(literals(resource, 'szd:originaltitle')), unique(uniform.map(t => t.lang + '|' + t.text)), entry.id + ': uniform titles');
+      const tagged = own.some(t => t.lang);
+      const expected = tagged || !uniform.some(t => own.some(o => o.text === t.text)) ? own : uniform;
+      for (const title of literals(resource, 'szd:title')) {
+        assert.ok(expected.some(t => title === t.lang + '|' + t.text || title === '|' + t.text), entry.id + ': title ' + title);
+      }
+      if (uniform.length && !uniform.some(t => own.some(o => o.text === t.text))) count.own++;
+      // an enclosure is an entry of its own, named by ref/@target, or a resource of its own
+      const items = elements(entry.body, 'item').filter(item => attribute(item.head, 'ana') === 'szdg:Enclosures');
+      const targets = items.flatMap(item => [...item.body.matchAll(/<ref\b[^>]*ana="szd:has(?:Content|Physical)Relation"[^>]*>/g)].map(m => attribute(m[0], 'target')));
+      assert.deepEqual([...resources(resource, 'szd:hasContentRelation'), ...resources(resource, 'szd:hasPhysicalRelation')].map(uri => uri.slice(uri.indexOf('#'))).sort(),
+        targets.sort(), entry.id + ': related entries');
+      const links = resources(resource, 'szd:enclosures');
+      assert.equal(new Set(links).size, items.length - targets.length, entry.id + ': one resource per enclosure');
+      for (const link of links) assert.ok(block(out, link).startsWith('<szd:Enclosur '), entry.id + ': enclosure without description');
+      count.enclosures += links.length;
+      count.relations += targets.length;
+      for (const text of literals(block(out, about + 'EX'), 'szd:text')) assert.ok(!/, ,|,$|\|,/.test(text), entry.id + ': separator without a part in "' + text + '"');
+    }
+    assert.ok(count.own && count.enclosures && count.relations, name + ': titles, enclosures or relations not checked');
+    console.log(`PASS ${name}: ${count.own} titles that differ from the uniform title, ${count.enclosures} enclosures, ${count.relations} related entries`);
+  }
+
+  {
+    // an uncounted number of pages is given in German and English
+    const out = rdf('SZDBIB');
+    let count = 0;
+    for (const entry of entries(tei('data/Library/SZDBIB.xml'), 'biblFull')) {
+      const pages = elements(entry.body, 'measure').filter(m => attribute(m.head, 'type') === 'page');
+      if (!pages.length) continue;
+      const expected = pages.flatMap(page => page.body.includes('<span') ? literals(page.body, 'span') : ['|' + plain(page.body)]).filter(value => !value.endsWith('|'));
+      assert.deepEqual(literals(block(out, BASE + 'o:szd.bibliothek#' + entry.id + 'EX'), 'szd:page'), expected.sort(), entry.id + ': pages');
+      count++;
+    }
+    assert.ok(count, 'SZDBIB: no page count checked');
+    console.log(`PASS SZDBIB: page counts of ${count} books, one literal per language`);
+  }
+
+  if (built('SZDESS')) {
+    // the essays carry the contributor on the persName inside the editor
+    const out = rdf('SZDESS');
+    const gnd = (xml) => [...xml.matchAll(/<persName\b[^>]*\sref="https?:\/\/d-nb\.info\/gnd\/([\dX-]+)\/?"/g)].map(m => m[1]);
+    const persons = new Map(entries(tei('data/Index/Person/SZDPER.xml'), 'person').flatMap(person => gnd(person.body).map(id => [id, person.id])));
+    let count = 0;
+    for (const entry of entries(tei('data/Aufsatzablage/SZDESS.xml'), 'biblFull')) {
+      const resource = block(out, BASE + 'o:szd.aufsatzablage#' + entry.id);
+      for (const editor of elements(entry.body, 'editor').filter(e => attribute(e.head, 'role') === 'contributor')) {
+        for (const id of gnd(editor.body).filter(g => persons.has(g))) {
+          assert.ok(resources(resource, 'szd:partyInvolved').includes(PER + persons.get(id)), entry.id + ': contributor ' + id);
+          count++;
+        }
+      }
+    }
+    assert.ok(count, 'SZDESS: no contributor checked');
+    console.log(`PASS SZDESS: ${count} contributors`);
+  }
+
+  {
+    const out = rdf('SZDKOR');
+    let count = 0;
+    for (const entry of entries(tei('data/Correspondence/SZDKOR.xml'), 'biblFull')) {
+      const enclosures = elements(entry.body, 'measure').filter(m => attribute(m.head, 'type') === 'enclosures');
+      if (!enclosures.length) continue;
+      const texts = literals(block(out, BASE + 'o:szd.korrespondenzen#' + entry.id + 'EX'), 'szd:text');
+      for (const enclosure of enclosures) {
+        const lang = attribute(enclosure.head, 'xml:lang');
+        assert.ok(texts.some(text => text.startsWith(lang + '|') && text.includes(' : ' + plain(enclosure.body))), entry.id + ': enclosure missing in the extent, ' + lang);
+        count++;
+      }
+    }
+    assert.ok(count, 'SZDKOR: no enclosure checked');
+    console.log(`PASS SZDKOR: ${count} enclosures in the extent of their language`);
+  }
+
+  {
+    // letters whose date has no language and whose keywords carry the reference on the persName
+    const pid = 'szd.korrespondenzen.meingast-anna';
+    const path = 'data/Correspondence/konvolute/' + pid + '.xml';
+    const run = spawnSync(process.execPath, [resolve(here, 'build-rdf.mjs'), '--label', 'letters', resolve(dataRoot, path)], { encoding: 'utf8' });
+    assert.equal(run.status, 0, run.stdout + run.stderr);
+    const out = readFileSync(resolve(rdfDir, 'letters', pid + '.rdf.xml'), 'utf8');
+    const count = { dates: 0, persons: 0 };
+    for (const entry of entries(tei(path), 'biblFull')) {
+      const resource = block(out, BASE + 'o:' + pid + '#' + entry.id);
+      const sent = (entry.body.match(/<correspAction type="sent">([\s\S]*?)<\/correspAction>/) || [])[1] || '';
+      const dates = elements(sent, 'date').map(d => attribute(d.head, 'when')).filter(Boolean);
+      const written = literals(resource, 'szd:sentDate');
+      assert.equal(written.length, dates.length ? 1 : 0, entry.id + ': number of dates');
+      if (dates.length) { assert.ok(dates.includes(written[0].slice(1)), entry.id + ': date ' + written[0]); count.dates++; }
+      for (const term of elements(entry.body, 'term').filter(t => attribute(t.head, 'type') === 'person')) {
+        const id = (term.head + term.body).match(/#SZDPER\.\d+/);
+        if (!id) continue;
+        assert.ok(resources(resource, 'szd:relationToPerson').includes(BASE + 'o:szd.personen' + id[0]), entry.id + ': keyword ' + id[0]);
+        count.persons++;
+      }
+    }
+    assert.ok(count.dates && count.persons, pid + ': no date or keyword checked');
+    console.log(`PASS ${pid}: ${count.dates} dates, ${count.persons} persons in keywords`);
+  }
+}
+
 // 4. Negative cases and 5. structure, over every built file
 const outputs = readdirSync(currentDir).filter(name => name.endsWith('.rdf.xml'));
 for (const file of outputs) {
   const out = readFileSync(resolve(currentDir, file), 'utf8');
   assert.ok(!/rdf:resource=""/.test(out), file + ': empty resource');
+  assert.ok(!/rdf:resource="[^"]*\s/.test(out), file + ': blank in a resource URI');
+  for (const [line] of out.matchAll(/<szd:relationToWork [^>]*>/g)) assert.ok(/o:szd\.werkindex#SZDWRK\.\d+"/.test(line), file + ': ' + line);
+  // the English description of an autograph is written even when the TEI has only the German one,
+  // because the queries match the language of title, extent and content of a hit
+  const empty = [...out.matchAll(/<szd:(\w+)(?: xml:lang="\w+")?(?:\/>|>\s*<\/szd:\1>)/g)].map(m => m[0])
+    .filter(line => !(file === 'SZDAUT.rdf.xml' && /^<szd:(content|text) xml:lang="en"/.test(line)));
+  assert.deepEqual(empty, [], file + ': empty literals');
   assert.ok(!/<szd:location rdf:resource="[^"]*o:szd\.organisation#/.test(out), file + ': location pointing at an organisation');
   assert.ok(!/<szd:(sender|receiver|editor|author|partyInvolved|affectedPerson|relationToPerson) rdf:resource="[^"]*o:szd\.standorte#/.test(out), file + ': agent pointing at a repository');
   for (const id of superseded) {

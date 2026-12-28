@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, resolve, basename } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { spawnSync, execFileSync } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 
 // Runs szd-TORDF.xsl locally against TEI files of the data repo. The index objects that
 // the stylesheet loads from GAMS are redirected to the local index files, so the run is
@@ -79,15 +79,18 @@ if (leftovers.length) { throw new Error('Unredirected index or network loads: ' 
 const stylesheetCopy = resolve(out, 'szd-TORDF.xsl');
 writeFileSync(stylesheetCopy, stylesheet);
 
-for (const source of sources) {
+const convert = async (source) => {
   const input = resolve(source);
   const name = basename(input).replace(/\.xml$/, '');
   const raw = resolve(out, name + '.raw.xml');
-  const result = spawnSync(process.execPath, [resolve(here, 'node_modules/xslt3/xslt3.js'),
-    '-xsl:' + stylesheetCopy, '-s:' + input, '-o:' + raw], { stdio: 'inherit' });
-  if (result.status !== 0) { process.exit(result.status || 1); }
+  const status = await new Promise((done) => spawn(process.execPath, [resolve(here, 'node_modules/xslt3/xslt3.js'),
+    '-xsl:' + stylesheetCopy, '-s:' + input, '-o:' + raw], { stdio: 'inherit' }).on('close', done));
+  if (status !== 0) { process.exit(status || 1); }
   // One element per line, so that the golden diff and the tests work on lines.
   const output = resolve(out, name + '.rdf.xml');
   writeFileSync(output, readFileSync(raw, 'utf8').replace(/></g, '>\n<') + '\n');
   console.log('OK RDF: ' + output);
-}
+};
+// a few sources side by side; run-all.mjs starts up to three of these builds at once
+const queue = [...sources];
+await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) { await convert(queue.shift()); } }));

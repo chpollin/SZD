@@ -149,7 +149,7 @@ The lanes are generated from the complete Konvolute, and the corpus tests pin th
 
 ### Pending frontend release
 
-The state of the former branch `frontend-final` (`9352e81`), the RDF corrections and the frontend improvements of 2026-12-28 are on `develop` of gams-www ([journal](journal.md#2026-12-28-integriert-rdf-corrections-frontend-release-and-clean-up)). Production shows them after the merge into `main` and the GAMS update, both by the operator. Until then the correspondence pages print "unbekannt" as the sender of letters between third parties.
+The state of the former branch `frontend-final` (`9352e81`), the RDF corrections, the frontend improvements and the refactoring of 2026-12-28 are on `main` of gams-www ([first entry](journal.md#2026-12-28-integriert-rdf-corrections-frontend-release-and-clean-up), [refactoring](journal.md#2026-12-28-integriert-refactoring-of-the-presentation-layer)). Production shows them after the GAMS update by the operator. Until then the correspondence pages print "unbekannt" as the sender of letters between third parties.
 
 ### Cache and image download deployment
 
@@ -201,17 +201,17 @@ Done on 2026-10-21, see the [journal](journal.md#2026-10-21-integriert-refactori
 The remaining four corrections of the RDF, languages of the scribe, provenance of the autographs, both language forms of repository names and the name variants of an author in the full text, followed on 2026-12-28, see the [journal](journal.md#2026-12-28-integriert-rdf-corrections-frontend-release-and-clean-up).
 
 
-#### Phase 2, dead code and module split, without visible change
+#### Phase 2, dead code and module split
 
-Dead variables (including the load from the retired host glossa), dead branches in `szd-TORDF.xsl` and `szd-Templates.xsl`, the commented block that breaks builds on paths with `--`. The jump anchor lookup `getfirstforABC` evaluates `fn:filing-letter` over every name once per letter group, and gallery, autographs, library and correspondence index take minutes each in SaxonJS. That this lookup causes the slowness is an unmeasured inference, and a faster form has to stay byte-identical in the snapshot. Then `szd-Templates.xsl` splits into five `szd-lib-*.xsl` modules (text, search, header, entry, metadata) behind the unchanged hub, each extraction byte-identical. Duplicates are merged afterwards with named differences.
+Done on 2026-12-28, see the [journal](journal.md#2026-12-28-integriert-refactoring-of-the-presentation-layer). `szd-Templates.xsl` is split into six modules behind the unchanged include ([rendering-architecture](rendering-architecture.md#the-template-library)), the page stylesheets are written anew on them, and dead code is gone. The lookup of the jump anchors runs once per page, which shortened the build of the large lists. The step went beyond the original plan of byte-identical output where a page contained an error, and the commits in gams-www name every visible change.
 
 #### Phase 3, dependency removal
 
 The order is fixed. Every step keeps the [global functions](rendering-architecture.md#global-functions) and passes the harness as [testing](testing.md#rule) requires.
 
-1. JavaScript. Own disclosure and dropdown handling, a `dialog` lightbox, the search form and the data basket without jQuery, with unchanged class names.
+1. JavaScript. Own disclosure and dropdown handling, a `dialog` lightbox instead of fancybox, with unchanged class names. The search form and the data basket work without jQuery since 2026-12-28.
 2. The data basket without DataTables, Buttons and pdfmake is done, see the [journal](journal.md#2026-10-21-integriert-refactoring-phase-1-in-part-and-native-data-basket) and [rendering-architecture](rendering-architecture.md#project-scripts). The six library files it no longer needs were deleted on 2026-12-28. `js/jszip.js` stays for the IIIF download.
-3. The Bootstrap CSS. Dead rules and duplicates go, literals move to tokens, and an own reset, layout, utilities and components layer replaces the import, verified by computed styles at several widths. The computed-style comparison used in September, the script `css-equivalence.cjs` kept untracked under `local-test-build/build/` of a working copy, becomes a test under `local-test-build/test/` with Playwright as development dependency. Breakpoints are unified as a deliberate visible change.
+3. The Bootstrap CSS. Dead rules and duplicates are gone and colours stand in tokens since 2026-12-28. An own reset, layout, utilities and components layer replaces the import, verified by computed styles at several widths. The computed-style comparison used in September, the script `css-equivalence.cjs` kept untracked under `local-test-build/build/` of a working copy, becomes a test under `local-test-build/test/` with Playwright as development dependency. Breakpoints are unified as a deliberate visible change.
 4. The icons, an SVG sprite with an `icon` template.
 
 #### Phase 4, data repository
@@ -221,6 +221,9 @@ The script defects, the shared helpers in `_szd_io.py`, the read-only check `che
 ### Known findings without a planned fix
 
 - The open findings in [rdf-mapping](rdf-mapping.md#open-findings) need a golden comparison and a renewed ingest each.
+- Thirteen jump targets of the correspondence index have no section in the gallery, because the index and the facsimile metadata write the name differently (`altmann-manfred`, `kahn-martha`, `podbielski` and `podbieliki`, `galatti-r.` with a full stop and others). `local-test-build/test/stack-link.smoke.mjs` lists them, and the names have to be aligned in the metadata.
+- The facsimile metadata of `context:szd.facsimiles.korrespondenzen` hold a date `02-29.1931` (SZ-SAM/B7.14), a shelfmark `Z-AP2/W-H122a` and recipients in reversed order where a piece has several.
+- Bootstrap sets a minimum width of 992 px for print, so pages print scaled down. Lifting it gives larger text and about twice as many pages.
 - The findings in the [search renderer](search-architecture.md#open-findings-in-the-renderer) and the [assessment of the queries](search-architecture.md#assessment-of-the-queries) wait on the operator question on the search queries.
 
 ## Operator questions

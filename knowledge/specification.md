@@ -62,7 +62,7 @@ Acceptance criterion: starting from the work index, the researcher finds every c
 
 Status: proposal (agent), 2026-12-25. Occasion open.
 
-Today: met for witnesses linked to the work index. Each entry of the index leads to the work search (`szd-Index.xsl`, template `WorkSearch` in `szd-Templates.xsl`). A witness without this link is not found that way.
+Today: met for witnesses linked to the work index. Each entry of the index leads to the work search (`szd-Index.xsl`, template `WorkSearch` in `szd-search.xsl`). A witness without this link is not found that way.
 
 Derivation:
 - [Functional scope](#functional-scope), work index and content search
@@ -76,7 +76,7 @@ Acceptance criterion: for any witness the researcher either opens its images or 
 
 Status: proposal (agent), 2026-12-25. Occasion open.
 
-Today: partly. An entry with facsimile leads to the viewer (`szd-Werke.xsl`, `szd-Templates.xsl`). An entry without one shows no symbol and says nothing about the reason.
+Today: partly. An entry with facsimile leads to the viewer (`szd-Werke.xsl`, `ImageLink` in `szd-entry.xsl`). An entry without one shows no symbol and says nothing about the reason.
 
 Derivation:
 - [Functional scope](#functional-scope), facsimile galleries
@@ -152,7 +152,7 @@ Acceptance criterion: from one book with a stamp, a bookplate or a dedication th
 
 Status: proposal (agent), 2026-12-25. Occasion open.
 
-Today: met. The feature on the entry leads to its definition in the glossary (`szd-Templates.xsl`), and the glossary leads to the category search (`szd-Glossar.xsl`).
+Today: met. The feature on the entry leads to its definition in the glossary (`szd-metadata.xsl`), and the glossary leads to the category search (`szd-Glossar.xsl`).
 
 Derivation:
 - [Functional scope](#functional-scope), glossary and search for its categories
@@ -166,7 +166,7 @@ Acceptance criterion: for one autograph the researcher reads acquisition, proven
 
 Status: proposal (agent), 2026-12-25. Occasion open.
 
-Today: partly. The entry prints what is recorded, and the autographs can be arranged by year of acquisition (`MetadataProvenance` and `MetadataAcquisition` in `szd-Templates.xsl`, `szd-Autographen.xsl`). An entry without a record of provenance leaves the line out, and the search does not know the provenance of autographs ([open findings](rdf-mapping.md#open-findings)).
+Today: partly. The entry prints what is recorded, and the autographs can be arranged by year of acquisition (`FillbiblFull_SZDAUT` in `szd-metadata.xsl`, `szd-Autographen.xsl`). An entry without a record of provenance leaves the line out, and the search does not know the provenance of autographs ([open findings](rdf-mapping.md#open-findings)).
 
 Derivation:
 - [Visible design](#visible-design-2026-09-11-with-later-changes), year view of the autographs
@@ -216,7 +216,7 @@ Acceptance criterion: the suggested citation of an entry names author, title, in
 
 Status: proposal (agent), 2026-12-25. Occasion open.
 
-Today: met for catalogue entries (template `getFooter` in `szd-Templates.xsl`). Pairs of objects for one partner still have two addresses for the same letter, see US-04.
+Today: met for catalogue entries (template `getFooter` in `szd-entry.xsl`). Pairs of objects for one partner still have two addresses for the same letter, see US-04.
 
 Derivation:
 - [Constraints](#constraints), permalinks on the public domain
@@ -230,7 +230,7 @@ Acceptance criterion: on an entry with an inferred date and on one with an uncer
 
 Status: proposal (agent), 2026-12-25. Occasion: the open question in [presentation questions](plan.md#presentation-questions).
 
-Today: partly. The pages of the Konvolute mark assigned dates and deduced places (`FillbiblFull_SZDKOR-Konvolut` in `szd-Templates.xsl`). Identifications that rest on name and period only look like every other person.
+Today: partly. The pages of the Konvolute mark assigned dates and deduced places (`FillbiblFull_SZDKOR-Konvolut` in `szd-metadata.xsl`). Identifications that rest on name and period only look like every other person.
 
 Derivation:
 - [Persons and organisations on the pages](#persons-and-organisations-on-the-pages), uncertain identifications
@@ -274,7 +274,7 @@ The other proposals under [Estate ontology](#estate-ontology-and-live-rdf-projec
 - Asset and navigation URLs are host-relative, so that staging pages load staging assets and link to staging objects. Permalinks point to the public domain, `https://stefanzweig.digital/{PID}#{xml:id}`.
 - Global JavaScript functions that the generated HTML calls keep their names and signatures. The list is in [rendering-architecture](rendering-architecture.md#global-functions).
 - No new third-party library and no CSS framework enter the code. The existing ones are removed in the order of the [plan](plan.md#phase-3-dependency-removal).
-- Search links are built only through `fn:query-href` and the search helpers of `szd-Templates.xsl`.
+- Search links are built only through `fn:query-href` and the search helpers of `szd-search.xsl`.
 - The facsimile metadata in GAMS stay untouched. The frontend compensates for their inconsistencies (session with the archive, 2026-09-10).
 - A refactoring meant to change nothing visible is accepted only with byte-identical output before and after, as [testing](testing.md#refactoring-without-change-in-behaviour) describes.
 

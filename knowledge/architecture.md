@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2025-10-23
-updated: 2026-12-27
+updated: 2026-12-28
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [project, data, rdf-mapping, rendering-architecture, search-architecture, deployment-architecture]
@@ -68,7 +68,8 @@ curated TEI source (ingested into GAMS)
    │
    └─ PRESENTATION LAYER (sdef:TEI/get?locale=…)
           szd-static.xsl     page shell: head, navbar, footer
-        + szd-Templates.xsl  central library: headers, metadata lists, resolvers
+        + szd-Templates.xsl  includes the shared modules: text, prose, search links,
+                             page headers, entry, metadata
         + page stylesheet    main area through the named template content
         → XHTML with Bootstrap 4 classes
 ```
@@ -83,11 +84,13 @@ Every page stylesheet includes the same two building blocks and supplies only th
 
 ```xml
 <xsl:include href="szd-static.xsl"/>      <!-- page shell and the match="/" template -->
-<xsl:include href="szd-Templates.xsl"/>   <!-- reusable templates and functions -->
+<xsl:include href="szd-Templates.xsl"/>   <!-- the shared modules -->
 <xsl:template name="content"> … </xsl:template>   <!-- the <main> area only -->
 ```
 
-Among the presentation stylesheets, `szd-static.xsl` alone has a `match="/"` template. It builds the page through the named template `page`, which renders the whole page shell and calls `<xsl:call-template name="content"/>` in the middle, and then copies the result once in the mode `no-self-closing`. This copy puts an empty comment into every empty non-void element, because GAMS serialises such an element as `<div/>` and an HTML parser reads that as an open tag. Every page stylesheet, for instance `szd-Werke.xsl`, defines the `content` template and fills only `<main>`. A new page is therefore one stylesheet with the two includes and a `content` template, and a new PID needs its branch in the PID case distinctions of `szd-Templates.xsl`. The four index include files are the exception, they include `szd-Index.xsl` only.
+Among the presentation stylesheets, `szd-static.xsl` alone has a `match="/"` template. It builds the page through the named template `page`, which renders the whole page shell and calls `<xsl:call-template name="content"/>` in the middle, and then copies the result once in the mode `no-self-closing`. This copy puts an empty comment into every empty non-void element, because GAMS serialises such an element as `<div/>` and an HTML parser reads that as an open tag. Every page stylesheet, for instance `szd-Werke.xsl`, defines the `content` template and fills only `<main>`. A new page is therefore one stylesheet with the two includes and a `content` template. A new PID needs its branch where the shared modules distinguish holdings, which are the jump navigation in `szd-header.xsl` and the data basket label in `szd-entry.xsl`. The four index include files are the exception, they include `szd-Index.xsl` only.
+
+`szd-Templates.xsl` holds no templates of its own since December 2026. It includes six modules, which [rendering-architecture](rendering-architecture.md#the-template-library) describes. Each module is included there once and never by a page or by another module, because XSLT 2.0 rejects two declarations of the same name. The modules use `xsl:include` throughout, so that a rule of a page and a rule of a module have the same import precedence and the page overrides the module only where its rule is more specific or stands later. `szd-TORDF.xsl` stays a single file without includes, because Cirilo reads it alone at ingest.
 
 ## Global parameters
 
@@ -144,7 +147,8 @@ gams-www after the split of October 2026:
 ```
 gams-www/
 ├── szd-static.xsl            page shell (head, navbar, footer) with the match="/" template
-├── szd-Templates.xsl         central template library
+├── szd-Templates.xsl         includes the shared modules below
+├── szd-text.xsl, szd-prose.xsl, szd-search.xsl, szd-header.xsl, szd-entry.xsl, szd-metadata.xsl
 ├── szd-<View>.xsl            one page stylesheet per view, see rendering-architecture
 ├── szd-Index.xsl             indexes of persons, repositories, organisations and works
 ├── szd-context.xsl           start and static pages, dispatched by mode
@@ -180,15 +184,13 @@ SZD/
 
 Duplicates are always changed on both sides.
 
-- `szd-Essays.xsl` is a derived copy of `szd-Werke.xsl` and follows its structure closely.
-- The person and repository resolvers exist twice, `GetPersonList` and `GetStandortList` in `szd-Templates.xsl` for rendering, `GetPersonlist` and `GetStandortelist` in `szd-TORDF.xsl` for the ingest.
+- The resolution of persons and repositories exists twice, as `fn:person-id` and `fn:repository-id` in `szd-search.xsl` for rendering and in `szd-TORDF.xsl` for the ingest.
 - The four index include files stay until the Cirilo references point to `szd-Index.xsl`, see [deployment-architecture](deployment-architecture.md#stylesheet-references).
-- The `FillbiblFull_*` family keeps one template per holding type. Identical metadata rows are shared `Metadata*` templates, and the remaining differences are intended.
+- The `FillbiblFull_*` templates in `szd-metadata.xsl` keep one view per holding type. Rows several holdings share are `Metadata*` templates, and the remaining differences are intended.
 
 Further debt.
 
 - The language marking of the SPARQL queries is a documented quick hack ([gams/query/README.md](../gams/query/README.md)), and `szd-MODStoDC_MAPPING.xsl` derives object types heuristically from shelfmark and title. Both are error-prone. Neither instance referenced the crosswalk when read on 2026-10-28, see [data](data.md#dublin-core-for-harvesting).
-- `szd-Templates.xsl` is the largest file of gams-www and branches by PID, so a change there keeps every PID branch in view.
 - The open findings in `szd-TORDF.xsl` and `szd-Suche.xsl` are listed in [rdf-mapping](rdf-mapping.md#open-findings) and [search-architecture](search-architecture.md#open-findings-in-the-renderer).
 - The frontend depends on jQuery, Bootstrap, Popper, fancybox and Font Awesome. Their removal is planned in [plan](plan.md#phase-3-dependency-removal).
 - The letter edition (`szd-Briefedition.xsl`) is a prototype.

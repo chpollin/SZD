@@ -21,7 +21,7 @@ const nonPage = /\/(TEI_SOURCE|RDF|ONTOLOGY|IMG\.\d+)$|\/datastreams\/|\/sdef:II
 const voidTags = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr',
   'path', 'circle', 'rect', 'line', 'polyline', 'polygon', 'ellipse', 'use', 'stop', 'image']);
 const selfClosedPattern = /<([a-zA-Z][a-zA-Z0-9]*)(\s[^<>]*?)?\/>/g;
-const badAlt = /^(|STARTBILD_TITLE|React|Angular|Vue|Svelte|Faksimile fehlt im Objekt .*|Facsimile missing in object .*)$/;
+const badAlt = /^(STARTBILD_TITLE|React|Angular|Vue|Svelte|Faksimile fehlt im Objekt .*|Facsimile missing in object .*)$/;
 const deadHosts = /^(https?:)?\/\/(glossa\.uni-graz\.at|gams-staging\.uni-graz\.at|localhost)/;
 const entryId = /^SZD[A-Z]+\.\d+$/;
 
@@ -80,8 +80,12 @@ function selfClosedNonVoid(html) {
 }
 
 function badAltTexts(document) {
-  return [...document.querySelectorAll('img')].map((img) => img.getAttribute('alt'))
-    .filter((alt) => alt === null || badAlt.test(alt.trim())).map((alt) => alt === null ? '(missing)' : alt);
+  // an empty alt text is right for an icon beside the text it repeats, and wrong for a picture on its own
+  const bad = (img) => {
+    const alt = img.getAttribute('alt');
+    return alt === null || badAlt.test(alt.trim()) || (!alt.trim() && !img.closest('a, button, h2, h3, h4')?.textContent.trim());
+  };
+  return [...document.querySelectorAll('img')].filter(bad).map((img) => img.getAttribute('alt') ?? '(missing)');
 }
 
 function emptyMetadataValues(document) {

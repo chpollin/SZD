@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2026-09-20
-updated: 2026-12-27
+updated: 2026-12-28
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [architecture, deployment-architecture, rdf-mapping, specification]
@@ -51,7 +51,7 @@ The tests under `local-test-build/test/` run with jsdom against the built HTML, 
 | `npm run test:rdf-fallback` | RDF of correspondence and library unchanged while production lacks the organisation index |
 | `npm run test:rdf-thema` | every person a theme page marks with `name/@ref` on `SZDPER` stands as `szd:connectedWithPerson` |
 | `npm run test:rdf-staging` | triples of the local RDF against the `RDF` datastreams on staging, read-only and outside `npm test` |
-| `npm run test:pages` | gallery, Konvolut mode, list switch, stack links, Konvolut dates, the data basket fields of the correspondence, the location and shelfmark of the autographs and the locations of the search hits, the timeline, or while it is switched off its absence, and the full-text result page with an organisation hit |
+| `npm run test:pages` | gallery, Konvolut mode, list switch, stack links, Konvolut dates, the data basket fields of the correspondence, the location and shelfmark of the autographs and the locations of the search hits, the timeline, or while it is switched off its absence, the sidebar, filter and entry footer of the Klawiter bibliography, and the full-text result page with an organisation hit |
 | `npm run test:hygiene` | every snapshot page: page links without locale, dead jump links, search links without an existing index entry, person names run together, duplicate ids, self-closed non-void elements, placeholder alt texts, empty metadata values, retired hosts, entries missing in one language; part of `npm test` |
 | `npm run check:production`, `npm run check:staging` | the Cirilo settings of an instance against `gams-objects.toml` and the `TEI_SOURCE` of every object against the data repository, read-only and outside `npm test` |
 | `npm run test:proto` | the prototypes under `proto/` |
@@ -76,7 +76,13 @@ Structural checks of the RDF make sure that every output is well-formed and pars
 
 ## Refactoring without change in behaviour
 
-A structure-preserving refactoring counts as checked only when the output before and after matches byte for byte.
+A structure-preserving refactoring counts as checked only when the output before and after matches byte for byte. Where a refactoring also corrects errors of a page, the text of the entries, their order, the links and the jump targets are compared instead, and the commit names every visible change.
+
+- For pages, the snapshot of the commit before the refactoring is compared with the snapshot of the working tree, `node snapshot.mjs --rev HEAD --compare worktree`.
+- For the RDF transformation, the data files are built with `--rev` on the state before and with the working state and compared file by file, which `npm run test:rdf-strict` does for the golden set.
+- For the search page no local query run exists, so real hit lists serve as fixtures. `sdef:Query/getXML` returns the unrendered SPARQL result of a search with the same parameters as the search link, the search page is rendered from it with both stylesheet states and compared, and one such hit list is a manifest entry of the snapshot.
+
+A build directory whose path contains `--` breaks the build, because the path ends up in XML comments where `--` is not allowed. `SZD_TEST_BUILD_DIR` therefore points to a path without a double hyphen.
 
 ## Data repository and ontology checks
 
@@ -88,11 +94,9 @@ Outside `local-test-build/`, the data repository runs four separate checks from 
 - `python ontology/check_alignment_owlrl.py --fetch` checks the ontologies against the full RiC-O 1.1, LRMer and CIDOC CRM vocabularies, after a change of an alignment, a domain or a range.
 - `klawiter-rescue` `pipeline/szd_preflight.py` — validates `data/Klawiter/SZDKLA.xml`, renders DE/EN HTML via `szd-klawiter.xsl`, and runs `szd-TORDF.xsl` + SHACL (`data/schema/szd-pilot-shapes.ttl`) for `o:szd.klawiter`, which is not covered by `local-test-build/`'s `npm run test:rdf`.
 
-- For pages, the snapshot of the commit before the refactoring is compared with the snapshot of the working tree, `node snapshot.mjs --rev HEAD --compare worktree`.
-- For the RDF transformation, the data files are built with `--rev` on the state before and with the working state and compared file by file, which `npm run test:rdf-strict` does for the golden set.
-- For the search page no local query run exists, so real hit lists serve as fixtures. `sdef:Query/getXML` returns the unrendered SPARQL result of a search with the same parameters as the search link, the search page is rendered from it with both stylesheet states and compared, and one such hit list is a manifest entry of the snapshot.
+## Cross-check with the Java processor
 
-A build directory whose path contains `--` breaks the build, because the path ends up in XML comments where `--` is not allowed. `SZD_TEST_BUILD_DIR` therefore points to a path without a double hyphen.
+The harness renders with SaxonJS, GAMS and Cirilo with Saxon for Java. Cirilo keeps its own copy, Saxon-HE 9.5 as `zsaxon9he.jar`, and a Java 8 in the cache of OpenWebStart under `~/.cache/icedtea-web/`. With `java -cp zsaxon9he.jar net.sf.saxon.Transform` the materialised stylesheets of a snapshot (`build-snap/<label>/xsl`) and of an RDF build run on the same inputs. This belongs before a release that touches many stylesheets, because the processors differ in what they accept and in sorting. An `xsl:sort` without `lang` or `collation` sorts by code point in Java and by language in SaxonJS, so a German title starting with an umlaut lands after Z on GAMS while the harness shows it in place. Every sort of titles or names therefore carries `lang="de"` or the filing key.
 
 ## What only staging checks
 

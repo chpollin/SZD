@@ -28,15 +28,17 @@ const fullPages = ['szd-Autographen.html', 'szd-Autographen.en.html', 'szd-Bibli
   'szd-Werke.html', 'szd-Werke.en.html', 'szd-Lebensdokumente.html', 'szd-Lebensdokumente.en.html',
   'szd-Essays.html', 'szd-Essays.en.html', 'szd-Korrespondenzen.html', 'szd-Korrespondenzen.en.html',
   'szd-Konvolut.html', 'szd-Konvolut.en.html', 'szd-Thema1.html', 'szd-Thema1.en.html'];
+// in parts of two pages, which run side by side
+const fullPageParts = fullPages.flatMap((page, i) => i % 2 ? [] : [['test/full-pages.smoke.mjs', page, fullPages[i + 1]]]);
 
 const suites = {
   unit: ['test/databasket.test.mjs', 'test/szd-navigation.smoke.mjs', 'test/iiif-download.smoke.mjs'],
   proto: ['proto/proto.smoke.mjs', 'proto/lebenskalender.smoke.mjs', 'proto/zeitleiste-lanes.smoke.mjs'],
   pages: ['test/asset-version.smoke.mjs', 'test/extended-list-views.smoke.mjs', 'test/list-views.smoke.mjs', 'test/register-index.smoke.mjs',
     'test/register-index.golden.mjs', 'test/konvolut.smoke.mjs', 'test/stack-link.smoke.mjs',
-    'test/konvolut-datum.smoke.mjs', 'test/databasket-entries.smoke.mjs', 'test/lebenskalender-timeline.smoke.mjs', ['test/full-pages.smoke.mjs', ...fullPages],
+    'test/konvolut-datum.smoke.mjs', 'test/databasket-entries.smoke.mjs', 'test/lebenskalender-timeline.smoke.mjs', ...fullPageParts,
     'test/search-results.smoke.mjs', 'test/search-links.smoke.mjs', 'test/entity-links.smoke.mjs', 'test/index-links.smoke.mjs',
-    'test/navigation-links.smoke.mjs', 'test/page-hygiene.smoke.mjs'],
+    'test/navigation-links.smoke.mjs', 'test/page-hygiene.smoke.mjs', 'test/klawiter.smoke.mjs'],
   rdf: ['test/tordf.golden.mjs', 'test/tordf.smoke.mjs', 'test/tordf-org-fallback.smoke.mjs', 'test/tordf-thema.smoke.mjs', 'test/tordf-index.smoke.mjs', 'test/tordf.strict.mjs']
 };
 if (suiteArg && suiteArg.some((name) => !Object.hasOwn(suites, name))) {
@@ -91,9 +93,12 @@ if (!noBuild && dataPresent) {
   console.log(`builds done in ${Math.round((Date.now() - started) / 1000)} s`);
 }
 
+// The tests only read the builds, so they run side by side.
 const results = [];
-for (const suite of chosen) {
-  for (const entry of suites[suite]) {
+const queue = chosen.flatMap((suite) => suites[suite].map((entry) => [suite, entry]));
+const worker = async () => {
+  while (queue.length) {
+    const [suite, entry] = queue.shift();
     const [script, ...args] = Array.isArray(entry) ? entry : [entry];
     const name = suite + ': ' + script;
     if (needsData(suite) && !dataPresent) { results.push([name, 'skipped', 'no data repository at ' + dataRoot]); continue; }
@@ -101,12 +106,14 @@ for (const suite of chosen) {
     const t = Date.now();
     const { status, log } = await run([script, ...args]);
     const outcome = status === 0 ? 'passed' : status === 2 ? 'skipped' : 'failed';
-    results.push([name, outcome, Math.round((Date.now() - t) / 1000) + ' s']);
-    console.log(`${outcome.padEnd(7)} ${name}`);
+    const seconds = Math.round((Date.now() - t) / 1000) + ' s';
+    results.push([name, outcome, seconds]);
+    console.log(`${outcome.padEnd(7)} ${name} (${seconds})`);
     if (outcome === 'failed') { console.log(log.split('\n').slice(-40).map((line) => '    ' + line).join('\n')); }
     if (/NOT CHECKED/.test(log)) { console.log('    ' + log.split('\n').filter((line) => /NOT CHECKED/.test(line)).join('\n    ')); }
   }
-}
+};
+await Promise.all(Array.from({ length: 6 }, worker));
 const count = (outcome) => results.filter(([, o]) => o === outcome).length;
 console.log(`\n${count('passed')} passed, ${count('failed')} failed, ${count('skipped')} skipped (${Math.round((Date.now() - started) / 1000)} s)`);
 for (const [name, outcome, note] of results.filter(([, o]) => o !== 'passed')) { console.log(`  ${outcome} ${name}: ${note}`); }

@@ -17,11 +17,12 @@ Arbeitsregeln für Agenten im Datenrepository von Stefan Zweig Digital. Beschrei
 ## Präsentationsschicht in gams-www
 
 - Den Stil der geänderten Datei spiegeln, ihre Einrückung, Benennung und Idiome.
-- Eine neue Seite ist ein Stylesheet mit `<xsl:include href="szd-static.xsl"/>`, `<xsl:include href="szd-Templates.xsl"/>` und einem Template `content`. Der Seitenrahmen kommt aus `szd-static.xsl` und wird nie neu gebaut. Eine neue PID braucht ihren Zweig in den PID-Fallunterscheidungen von `szd-Templates.xsl`, deren sämtliche Zweige bei einer Änderung im Blick bleiben.
+- Eine neue Seite ist ein Stylesheet mit `<xsl:include href="szd-static.xsl"/>`, `<xsl:include href="szd-Templates.xsl"/>` und einem Template `content`. Der Seitenrahmen kommt aus `szd-static.xsl` und wird nie neu gebaut. Eine neue PID braucht ihren Zweig in der Sprungnavigation (`szd-header.xsl`) und in der Datenkorb-Bezeichnung (`szd-entry.xsl`), deren sämtliche Zweige bei einer Änderung im Blick bleiben.
+- `szd-Templates.xsl` bindet nur die gemeinsamen Module ein. Jedes Modul wird dort genau einmal mit `xsl:include` eingebunden, nie von einer Seite oder einem anderen Modul, und Template-Namen sind über alle Module hinweg eindeutig. `szd-TORDF.xsl` bleibt eine Datei ohne Includes, weil der Ingest sie allein liest.
 - `$locale` wird durchgereicht. Jeder neue Text existiert deutsch und englisch über `<xsl:choose>` oder einen `<i18n:text>`-Schlüssel, TEI-Inhalt läuft über `printEnDe`, und jeder Link trägt `?locale={$locale}`.
 - Projekt-Assets werden unter `$gamsdev` adressiert, Fremdbibliotheken unter `/lib/…` auf dem Server. URLs bleiben hostrelativ.
 - Keine neue Fremdbibliothek und kein CSS-Framework. Die vorhandenen werden in der Reihenfolge des Plans entfernt.
-- Suchlinks entstehen nur über `fn:query-href` und die Helfer `createPersonSearchHREF`, `LocationSearch` und `WorkSearch` in `szd-Templates.xsl`.
+- Suchlinks entstehen nur über `fn:query-href` und die Helfer `createPersonSearchHREF`, `LocationSearch` und `WorkSearch` in `szd-search.xsl`.
 - Namen und Signaturen der globalen JavaScript-Funktionen bleiben, wie sie in der Rendering-Architektur unter `knowledge/` verzeichnet sind.
 - Vor einer Änderung die Dublettenliste der Architektur unter „known debt“ prüfen und beide Seiten einer Dublette ändern.
 - Eine JavaScript-Datei, die kein Stylesheet einbindet, wird erst geändert oder gelöscht, wenn feststeht, dass kein GAMS-Datenstrom sie nutzt.

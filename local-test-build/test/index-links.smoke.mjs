@@ -56,7 +56,7 @@ for (const locale of ['de', 'en']) {
     const shown = document.querySelectorAll(`.timeline li[id="${id}"]`);
     assert.equal(shown.length, 1, `${file} ${id}: shown ${shown.length} times`);
     let heading = shown[0];
-    while (heading && heading.localName !== 'h2') { heading = heading.previousElementSibling; }
+    while (heading && !heading.classList.contains('timeline-year')) { heading = heading.previousElementSibling; }
     const date = [...event.getElementsByTagName('span')].find((s) => s.getAttribute('xml:lang') === 'de').getElementsByTagName('date')[0];
     assert.equal(squash(heading?.textContent || ''), (date.getAttribute('when') || date.getAttribute('from')).slice(0, 4), `${file} ${id}: year`);
     const texts = [...event.children].filter((e) => e.localName === 'ab' && e.getAttribute('xml:lang') === locale);
@@ -71,7 +71,7 @@ for (const locale of ['de', 'en']) {
     assert.deepEqual(got, expected, `${file} ${id}`);
     links += got.length;
   }
-  assert.equal(document.querySelectorAll('.timeline li').length, events.length, file + ': entries');
+  assert.equal(document.querySelectorAll('.timeline li:not(.timeline-year)').length, events.length, file + ': entries');
   console.log(`PASS ${file}: ${events.length} events, ${ranges.length} with a date range, ${links} links as in the TEI`);
 }
 

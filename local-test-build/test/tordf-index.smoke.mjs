@@ -25,11 +25,11 @@ for (const person of persons) {
   assert.ok(agent && agent.localName === 'Agent', id + ': no szd:Agent');
   const main = child(person, 'persName').find((name) => name.getAttribute('type') !== 'variant');
   const name = texts(main, 'name');
-  const expected = name.length ? { name, surname: [], forename: [] } : { name, surname: texts(main, 'surname'), forename: texts(main, 'forename') };
+  const expected = name.length ? { name, surname: [], forename: [] } : { name, surname: texts(main, 'surname'), forename: texts(main, 'forename').filter(Boolean) };
   for (const part of ['name', 'surname', 'forename']) { assert.deepEqual(texts(agent, part), expected[part], `${id}: szd:${part}`); }
   assert.ok(expected.name.concat(expected.surname, expected.forename).some(Boolean), id + ': no name');
   const gnd = main.getAttribute('ref');
-  assert.deepEqual(child(agent, 'gnd').map((e) => e.getAttribute('rdf:resource')), gnd === null ? [] : [gnd], id + ': szd:gnd');
+  assert.deepEqual(child(agent, 'gnd').map((e) => e.getAttribute('rdf:resource')), gnd === null ? [] : gnd.split(/[\s;,]+/).filter((token) => token.startsWith('http')), id + ': szd:gnd');
   for (const date of ['birth', 'death']) {
     const when = child(person, date).filter((e) => e.hasAttribute('when')).map((e) => squash(e.getAttribute('when')));
     assert.deepEqual(texts(agent, date), when, `${id}: szd:${date}`);

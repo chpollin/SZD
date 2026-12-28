@@ -69,6 +69,13 @@ for (const heading of html.querySelectorAll('#facsimiles-gallery h2.mt-5')) {
 assert.ok(linked > 200);
 assert.ok(unlinked > 0);
 assert.ok(corrected > 0, 'No non-slug PID covered');
+// the correspondence index links into the gallery by these fragments
+const fragments = new Set([...index.getElementsByTagNameNS(ns, 'idno')].map((n) => n.textContent.trim())
+  .filter((t) => t.startsWith('context:szd.facsimiles.korrespondenzen#')).map((t) => t.split('#')[1]));
+// Known gaps in the data: correspondents without a digitised letter of their own, and ids with a final dot.
+const known = ['podbielski-gert-rene', 'altmann-manfred', 'kahn-martha', 'altmann-therese', 'altmann-jan-(hans)', 'mayer-ursula', 'mrs-rauman',
+  'mr.-rauman', 'miller-edward-leopold', 'miller-mrs', 'galatti-r.', 'birman-c.', 'sambat-m.'];
+assert.deepEqual([...fragments].filter((f) => !html.getElementById(f) && !known.includes(f)), [], 'links of the index without a section in the gallery');
 console.log(`OK curated gallery: ${linked} verified links, ${unlinked} unsupported targets suppressed, ${corrected} non-slug destinations`);
 
 // Exercise the production lookup with ambiguity, punctuation, organisation names and unavailable input.
