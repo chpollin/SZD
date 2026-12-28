@@ -150,8 +150,11 @@ The frontend is procedural jQuery and plain JavaScript without a build step for 
 - For the IIIF image download, `download_images_iiif_manifest.js` loads the local `FileSaver.js` and `jszip.js` on demand.
 - Only at `mode=memory` does `szd-context.xsl` load `memory.js` and `css/memory.css`, the memory game with Zweig's self-portraits from `img/memory/`.
 - `cslink.js` (a webpack bundle of Vue 2 with Font Awesome) and `gamsTemplate.js` (a webpack bundle with hash jumps under a sticky navbar, language and HTTPS handling and a small-device warning) are included by no stylesheet. GAMS datastreams outside gams-www may use them, so they are verified before any change or deletion.
-- The vendored `js/popper.min.js` is Popper 2, which Bootstrap 4.5 cannot use, and is not loaded.
-- DataTables with Buttons and pdfmake (`datatable.js`, `dataTables.buttons.min.js`, `buttons.html5.min.js`, `pdfmake.min.js`, `vfs_fonts.js`, `css/dataTables.css`) are not loaded since the data basket rebuild of 2026-10-21. Their deletion is listed in the [plan](plan.md#phase-3-dependency-removal).
+- The vendored `js/popper.min.js` is Popper 2, which Bootstrap 4.5 cannot use, and no page of the site loads it. The timeline prototypes of the data repository do.
+
+### Collapsible entries and long registers
+
+`szd.js` gives every link with `data-toggle="collapse"` the role `button` and `aria-expanded`, and opens it with the space bar as well. The rows of the four registers carry `content-visibility: auto` (`css/szd.css`), because a register holds up to two thousand of them. The detail lists stay without it, since their entries differ in height and the anchor targets would shift.
 
 ### Project scripts
 

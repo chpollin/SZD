@@ -256,6 +256,16 @@ The bilingual labels and definitions of the glossary-backed fields (Beteiligte, 
 
 The collection-level dissemination `https://stefanzweig.digital/{PID}/sdef:TEI/get?locale={de|en}` renders the full bilingual view of a collection and is the reliable way to enumerate display labels. The single-object variant `o:szd.{n}/sdef:TEI/get` returned HTTP 500 on 23 September 2026 (checked with `o:szd.174`).
 
+## Theme pages (o:szd.thema)
+
+A theme page is an essay of the archive on one subject, one TEI file per page in a folder of its own under `data/Issue/`, with its images in a subfolder `img/`. Once the images are datastreams of the object, the `facsimile` names them as `info:fedora/<PID>/<datastream>`, because Cirilo looks for a local file behind `file:///`. The markup follows the most recent page, `o:szd.thema.8`.
+
+- The header carries the German title first and an English title after it with `@xml:lang="en"`. The page header shows the title of the page language, the RDF takes the first title.
+- The body holds one `div[@type="col-1"]` per language with `@xml:lang`, the literature one `div[@type="bibliography"]` per language in `back`, with subsections and one `bibl` per work in the form of the Masereel page, `Author: Title. Ed. by …, Place: Publisher, Year.`
+- Every mention of a person in the index carries `name[@ref="#SZDPER.<n>"][@type="person"]`, not only the first, because the person search links the page through every tagged person. A person missing from the index gets a new entry, see [Identifiers](data-model.md#identifiers). Stefan Zweig stays without a reference, as on every theme page.
+- Holdings are linked with `ref[@target]` to their production URL, Konvolute as `https://stefanzweig.digital/o:szd.korrespondenzen.<person>`, single entries with the anchor of their list page. A `ref` never encloses a tagged `name`, because both render as links.
+- Cirilo indents the TEI at ingest. Whitespace-sensitive markup is therefore checked on the `TEI_SOURCE` of the ingested object, not on the file.
+
 ## Rendering contract (grouped lists)
 
 The Personal Documents and the Works list share the renderer `szd-Werke.xsl` in gams-www, and the Essays have their own, `szd-Essays.xsl`. Both build the page with a two-level `xsl:for-each-group` whose keys come from the TEI.

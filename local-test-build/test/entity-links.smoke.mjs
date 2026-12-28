@@ -64,7 +64,10 @@ function personElements(record, collection) {
     const names = (a) => child(a, 'persName').length + child(a, 'name').length;
     const [sent, received] = [actions('toZweig', 'sent'), actions('fromZweig', 'received')];
     if (sent.length && received.length) { return [...(sent.some(names) ? sent : []), ...actions('toZweig', 'received'), ...terms('person')]; }
-    const senders = sent.some(names) ? actions('', 'sent') : received.some((a) => child(a, 'persName').length || child(a, 'orgName').length) ? actions('fromZweig', 'sent') : [];
+// One direction: the page reads the sender from the names, whatever correspDesc/@type says, because
+    // a letter between third parties has neither direction.
+    const allSent = actions('', 'sent');
+    const senders = allSent.some(names) ? allSent : [];
     return [...senders, ...actions('', 'received'), ...terms('person')];
   }
   return [...authors.filter((a) => !a.hasAttribute('type')), ...terms('person_affected'), ...editors.filter(role('contributor')), ...terms('person')];

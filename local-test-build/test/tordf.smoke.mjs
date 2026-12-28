@@ -256,6 +256,72 @@ for (const [name, path, collection] of [['SZDBIB', 'data/Library/SZDBIB.xml', 'b
   console.log(`PASS ${name}: ${count} leaf extents in English and German`);
 }
 
+// Corrections of 2026-12-28, each checked against the TEI it comes from.
+{
+  const plain = (xml) => normalize(xml.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ''));
+  const lang = (attributes) => (attributes.match(/xml:lang="([^"]+)"/) || [])[1] || '';
+  // language and value of every element of one name, sorted
+  const pairs = (xml, element) => [...xml.matchAll(new RegExp('<' + element + '(\\s[^>]*)?>([\\s\\S]*?)</' + element + '>', 'g'))]
+    .map(m => lang(m[1] || '') + '|' + plain(m[2])).filter(pair => !pair.endsWith('|')).sort();
+  const inside = (xml, element) => [...xml.matchAll(new RegExp('<' + element + '[^>]*>[\\s\\S]*?</' + element + '>', 'g'))].map(m => m[0]).join('');
+
+  // the scribe's name keeps the language of its source
+  for (const [name, path, collection] of [['SZDMSK', 'data/Work/SZDMSK.xml', 'werke'], ['SZDLEB', 'data/PersonalDocument/SZDLEB.xml', 'lebensdokumente'],
+    ['SZDESS', 'data/Aufsatzablage/SZDESS.xml', 'aufsatzablage']]) {
+    if (!existsSync(resolve(currentDir, name + '.rdf.xml'))) continue;
+    const out = rdf(name);
+    if (!out.includes('<szd:secretarialHand')) { console.log(`PASS ${name}: maps no scribe`); continue; }
+    let count = 0;
+    for (const entry of entries(tei(path), 'biblFull')) {
+      const expected = pairs(inside(entry.body, 'handDesc'), 'ab');
+      assert.deepEqual(pairs(block(out, BASE + 'o:szd.' + collection + '#' + entry.id), 'szd:secretarialHand'), expected, entry.id + ': scribe');
+      count += expected.length;
+    }
+    assert.ok(count, name + ': no scribe checked');
+    console.log(`PASS ${name}: ${count} scribes in the language of the source`);
+  }
+  {
+    const out = rdf('SZDAUT');
+    let count = 0;
+    for (const entry of entries(tei('data/Autograph/SZDAUT.xml'), 'biblFull')) {
+      const expected = pairs(inside(entry.body, 'provenance'), 'span');
+      assert.deepEqual(pairs(block(out, BASE + 'o:szd.autographen#' + entry.id), 'szd:provenance'), expected, entry.id + ': provenance');
+      count += expected.length;
+    }
+    assert.ok(count > 1000, 'SZDAUT: too few provenance statements checked');
+    console.log(`PASS SZDAUT: ${count} provenance statements`);
+  }
+  {
+    const out = rdf('SZDSTA');
+    const source = tei('data/Index/Location/SZDSTA.xml');
+    let count = 0;
+    for (const org of entries(source.slice(source.indexOf('<listOrg')), 'org')) {
+      const expected = pairs(org.body, 'orgName');
+      assert.deepEqual(pairs(block(out, STA + org.id), 'szd:name'), expected, org.id + ': names');
+      count += expected.length;
+    }
+    assert.ok(count, 'SZDSTA: no name checked');
+    console.log(`PASS SZDSTA: ${count} repository names in the language of the source`);
+  }
+  {
+    const variants = new Map(entries(tei('data/Index/Person/SZDPER.xml'), 'person')
+      .map(person => [person.id, [...person.body.matchAll(/<note type="variants"[^>]*>([\s\S]*?)<\/note>/g)].map(m => plain(m[1]).normalize('NFC')).filter(Boolean)]));
+    const out = rdf('SZDBIB');
+    let count = 0;
+    for (const entry of entries(tei('data/Library/SZDBIB.xml'), 'biblFull')) {
+      const title = entry.body.match(/<titleStmt>([\s\S]*?)<\/titleStmt>/)[1];
+      const ids = [...title.matchAll(/<author\b[^>]*\sref="([^"]*)"/g)].flatMap(m => m[1].match(/SZDPER\.\d+[a-z]?/g) || []);
+      const text = plain((block(out, BASE + 'o:szd.bibliothek#' + entry.id).match(/<gams:textualContent>([\s\S]*?)<\/gams:textualContent>/) || [])[1] || '');
+      for (const variant of ids.flatMap(id => variants.get(id) || [])) {
+        assert.ok(text.includes(variant), entry.id + ': name variant missing in the full text: ' + variant.slice(0, 60));
+        count++;
+      }
+    }
+    assert.ok(count > 100, 'SZDBIB: too few name variants checked');
+    console.log(`PASS SZDBIB: name variants of ${count} author references in the full text`);
+  }
+}
+
 // 4. Negative cases and 5. structure, over every built file
 const outputs = readdirSync(currentDir).filter(name => name.endsWith('.rdf.xml'));
 for (const file of outputs) {

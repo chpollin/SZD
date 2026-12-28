@@ -96,14 +96,7 @@ Theme pages and news items written before the facsimile PIDs were renumbered in 
 
 ## Glossary
 
-In `data/Glossary/szd-Glossary.xml` the German and the English `skos:definition` of two neighbouring SKOS concepts are crossed.
-
-| Concept (`prefLabel`) | German definition describes | English definition describes |
-|-----------------------|-----------------------------|------------------------------|
-| `Enclosures` (Beilagen) | added by Zweig himself or during his lifetime | added by third parties after his death |
-| `AdditionalMaterial` (Zusatzmaterial) | added by third parties after his death | added by Zweig himself or during his lifetime |
-
-The `prefLabel` values are correct in both languages. The German reading is the semantically plausible one (Beilage from Zweig or his lifetime, Zusatzmaterial from third parties or posthumous), and the fix would swap the two English definitions. Which language version is canonical is an editorial decision. The swap was found on 11 June 2026 while checking the SZDLEB display fields against the glossary.
+The English `skos:definition` of `Enclosures` (Beilagen) and `AdditionalMaterial` (Zusatzmaterial) were crossed. They were exchanged on 2026-12-28 by operator decision, after the German reading. Beilagen come from Zweig himself or his lifetime, Zusatzmaterial from third parties after his death.
 
 ## Personal Documents facsimile checkup (10 September 2026)
 

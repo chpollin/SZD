@@ -29,6 +29,22 @@ const corrections = [
       && added === removed.replace(' Blatt ', ' leaf ') }
 ];
 
+// Corrections of 2026-12-28 to values that span several lines or depend on the language. The line
+// comparison leaves these elements out, and tordf.smoke.mjs checks each of them against the TEI.
+const checkedAgainstTei = (name, rdf) => {
+  let text = rdf.replace(/<szd:secretarialHand(?: [^>]*?)?(?:\/>|>[\s\S]*?<\/szd:secretarialHand>)\n?/g, '');
+  if (name === 'SZDAUT') text = text.replace(/<szd:provenance(?: [^>]*?)?(?:\/>|>[\s\S]*?<\/szd:provenance>)\n?/g, '');
+  if (name === 'SZDSTA') text = text.replace(/<szd:name(?: [^>]*)?>[\s\S]*?<\/szd:name>\n?/g, '');
+  return text;
+};
+// The full text of an entry gains the name variants of its author in one place and loses nothing.
+const fullText = /<gams:textualContent>([\s\S]*?)<\/gams:textualContent>\n?/g;
+const insertionOnly = (before, after) => {
+  let start = 0;
+  while (start < before.length && before[start] === after[start]) start++;
+  return after.endsWith(before.slice(start));
+};
+
 const files = readdirSync(baselineDir).filter(name => name.endsWith('.rdf.xml'));
 assert.ok(files.length, 'no baseline files in ' + baselineDir);
 const multiset = (lines) => lines.reduce((counts, line) => counts.set(line, (counts.get(line) || 0) + 1), new Map());
@@ -44,8 +60,13 @@ for (const file of files) {
   const name = file.replace('.rdf.xml', '');
   const currentFile = resolve(currentDir, file);
   assert.ok(existsSync(currentFile), file + ': not built with the current stylesheet');
-  const baseline = readFileSync(resolve(baselineDir, file), 'utf8');
-  const current = readFileSync(currentFile, 'utf8');
+  const baselineRdf = checkedAgainstTei(name, readFileSync(resolve(baselineDir, file), 'utf8'));
+  const currentRdf = checkedAgainstTei(name, readFileSync(currentFile, 'utf8'));
+  const texts = [baselineRdf, currentRdf].map(rdf => [...rdf.matchAll(fullText)].map(m => m[1]));
+  assert.equal(texts[1].length, texts[0].length, file + ': number of full texts');
+  texts[0].forEach((text, i) => assert.ok(insertionOnly(text, texts[1][i]), file + ': full text ' + i + ' lost content: ' + text.slice(0, 80)));
+  const baseline = baselineRdf.replace(fullText, '');
+  const current = currentRdf.replace(fullText, '');
   // a baseline from before 8ec067b had no organisation template at all
   if (name === 'SZDORG' && !baseline.includes('<szd:Organisation ')) {
     assert.ok(!baseline.includes('<szd:Organisation '), 'SZDORG baseline already carried organisations');

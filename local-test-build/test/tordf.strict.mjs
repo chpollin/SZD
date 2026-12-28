@@ -11,7 +11,7 @@ import { rdfDir } from './paths.mjs';
 // soon as it is committed. An intended change of the RDF moves the default to the commit that brings it.
 // tordf.golden.mjs stays the tolerant check that allows added reference lines.
 //   node test/tordf.strict.mjs [<tei.xml> ...]   (default: the golden set without the autographs)
-const rev = process.env.SZD_RDF_STRICT_REV || 'e2b13a5';
+const rev = process.env.SZD_RDF_STRICT_REV || 'f400fea';
 const hash = execFileSync('git', ['rev-parse', '--short', rev + '^{commit}'], { cwd: root, encoding: 'utf8' }).trim();
 export const strictSources = [
   'data/Index/Location/SZDSTA.xml', 'data/Index/Organisation/SZDORG.xml', 'data/Correspondence/SZDKOR.xml',
