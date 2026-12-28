@@ -41,4 +41,13 @@ for (const locale of ['', '.en']) {
   assert.equal(footer.querySelector('.kla-cite a').getAttribute('href'), `https://stefanzweig.digital/o:szd.klawiter/sdef:TEI/get?locale=${locale ? 'en' : 'de'}#${entry.id}`);
   for (const button of footer.querySelectorAll('[data-target]')) assert.ok(document.getElementById(button.dataset.target.slice(1)), button.dataset.target);
 }
-console.log('OK Klawiter sidebar filter and entry footer, both languages');
+// An entry from which no publication was read is shown with Klawiter's text, and an entry without a
+// category is reachable: the start page counts as many as its view shows.
+const page = (mode) => new JSDOM(readFileSync(resolve(buildDir, `szd-klawiter${mode}.html`), 'utf8')).window.document;
+const symposia = [...page('.kla.symposia-and-exhibitions.0.0').querySelectorAll('.kla-block')];
+const bare = symposia.filter(b => !b.querySelector('.entry, .kla-contribs'));
+assert.ok(bare.length > 30, 'symposia without a publication are shown');
+assert.ok(bare.every(b => b.querySelector('h3').textContent.trim() && (b.querySelector('.kla-quote')?.textContent.trim() || b.querySelector('p.kla-entry-head'))), 'each with title and text or a note');
+const count = page('').querySelector('.kla-genres a[href*="mode=kla.uncategorised&"]').parentElement.querySelector('.kla-count').textContent;
+assert.equal(parseInt(count, 10), page('.kla.uncategorised').querySelectorAll('.kla-block').length);
+console.log('OK Klawiter sidebar filter, entry footer and entries without publication, both languages');

@@ -58,7 +58,7 @@ Partner review and publication of the timeline are pending, see [lebenskalender-
 
 The corrections of 2026-12-23 and 2026-12-24 ([register_2026_12_23](../scripts/register_2026_12_23/README.md), [gnd_2026_12_24](../scripts/gnd_2026_12_24/README.md), [richtung_2026_12_24](../scripts/richtung_2026_12_24/README.md)) are in production since the ingest of 2026-12-28.
 
-The Klawiter page lists only wiki entries from which a publication was read (`describes`). 355 of the 4,758 entries in `SZDKLA.xml` describe none and are therefore neither on the page nor in the search data, among them "Der Turm zu Babel", several work pages marked VIST and most symposia. Most of them hold Klawiter's text, 32 hold none. Proposal of 2026-12-28, waiting for the operator: show them with title and Klawiter's text. The page needs a GAMS update for this, the search data a change of `szd-TORDF.xsl` and a new ingest of Klawiter.
+355 entries of `SZDKLA.xml` describe no publication (`describes`). The page shows them with title and Klawiter's text since 2026-12-28 ([Klawiter bibliography](rendering-architecture.md#klawiter-bibliography)), but the search data do not hold them. That needs a change of `szd-TORDF.xsl` and a new ingest of Klawiter, best together with the next corrected export of the bibliography. A gold standard for the correctness of the extraction, drawn before any further correction, is proposed to the operator and is work of the repository klawiter-rescue.
 
 ### Missing scans
 
