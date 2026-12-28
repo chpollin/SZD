@@ -32,7 +32,7 @@ Formal OWL ontology for the digital estate (Nachlass) of Stefan Zweig.
 | `nachlass-ontology.ttl` | Generic estate ontology, a RiC-O extension for literary and personal archives |
 | `szd-ontology.ttl` | SZD ontology with GAMS PIDs, Klawiter integration and the legacy GAMS terms |
 | `szd-shapes.ttl` | SHACL shapes, including the ASCII naming convention |
-| `sample-instances.ttl` | Curated sample instances exercising every SHACL instance shape and ABox competency question, not to be overwritten with `scripts/generate_instances.py` |
+| `sample-instances.ttl` | Curated sample instances exercising every SHACL instance shape and ABox competency question, maintained by hand |
 | `grounds.ttl` | Assertion module `grounds:` |
 | `grounds-shapes.ttl` | SHACL rules of the assertion layer (who may confirm, reject, release; gaps; deprecated object-level certainty) |
 | `materialise-confirmed.rq` | CONSTRUCT query projecting confirmed assertions into the object layer |

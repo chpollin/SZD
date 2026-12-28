@@ -13,7 +13,7 @@ created: 2025-10-23
 updated: 2026-12-28
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
-related: [project, specification, architecture, governance, plan, journal, handoff]
+related: [project, specification, architecture, governance, plan, journal]
 ---
 
 # Index
@@ -45,14 +45,13 @@ Entry point to the project knowledge of Stefan Zweig Digital, for scholars and d
 | [testing](testing.md) | Quality assurance | What is checked locally, what only GAMS shows, and which rule applies before a push? |
 | [plan](plan.md) | Planning | Which work and which operator and archive questions are open, on the data side and on the presentation side? |
 | [journal](journal.md) | Provenance | What changed and was decided, integrated, rejected or corrected, and when? |
-| [handoff](handoff.md) | Handoff | Which points from elsewhere wait for integration? |
 | [archive/task-briefing-v1.1.0](archive/task-briefing-v1.1.0.md) | Archive | Which task briefing produced SZDO v1.1.0? Kept as a historical record. |
 
 Further documentation sits beside the material it describes, [ontology/README.md](../ontology/README.md) for the ontology files and versions, [szd-zenodo-backup/README.md](../szd-zenodo-backup/README.md) for the Zenodo pipeline, [docs/lebenskalender/README.md](../docs/lebenskalender/README.md) for the timeline prototype and [webpage/README.md](../webpage/README.md) for the static page content. The live ontology documentation is https://chpollin.github.io/SZD/ontology/. Operational guides of the presentation layer are the harness README [local-test-build/README.md](../local-test-build/README.md), the prototype README [local-test-build/proto/README.md](../local-test-build/proto/README.md) and the SPARQL template README [gams/query/README.md](../gams/query/README.md). The agent instructions are [CLAUDE.md](../CLAUDE.md), into which the former `AGENTS.md` of gams-www is merged.
 
 ## Reading paths
 
-- An agent starts with [CLAUDE.md](../CLAUDE.md), this index, [handoff](handoff.md) and [plan](plan.md), then reads the document of its task.
+- An agent starts with [CLAUDE.md](../CLAUDE.md), this index and the [plan](plan.md), then reads the document of its task.
 - A reader who wants to understand the portal reads [project](project.md), [architecture](architecture.md), [data](data.md) and [rendering-architecture](rendering-architecture.md).
 - A change to a page needs [specification](specification.md), [rendering-architecture](rendering-architecture.md), [testing](testing.md) and [deployment-architecture](deployment-architecture.md).
 - A change to the RDF or the search needs [rdf-mapping](rdf-mapping.md), [search-architecture](search-architecture.md) and [testing](testing.md#rule).
@@ -89,14 +88,12 @@ Every script folder has a README with procedure, options and log format, except 
 | [korrespondenz_titel/](../scripts/korrespondenz_titel/README.md) | Entry titles of the Konvolut files after the title and date convention |
 | [essay_klassifikation/](../scripts/essay_klassifikation/README.md) | Grouping keys of the Aufsatzablage and survey of the grouped lists |
 | [lebenskalender_lanes/](../scripts/lebenskalender_lanes/README.md) | Timeline lanes of the Lebenskalender from the TEI sources |
-| [iiif_structure_labels/](../scripts/iiif_structure_labels/README.md) | Prepared book sources without straight quotes in structure labels |
 | [szaal_lebensdokumente/](../scripts/szaal_lebensdokumente/README.md) | SZ-AAL personal documents CSV to `SZDLEB.xml` |
 | [Mets Import QA Pipeline/](../scripts/Mets%20Import%20QA%20Pipeline/README.md) | Pre-ingest validation of book sources |
 | [Processing Pipeline/](../scripts/Processing%20Pipeline/README.md) | Scan exports to METS viewer XML for GAMS |
 | [SZ-AAL-Pipeline/](../scripts/SZ-AAL-Pipeline/) | Second, diverging version of the pipeline for the SZ-AAL holding, whose future is open in the [plan](plan.md#scripts-and-documentation) |
 | [reconcile_klawiter.py](../scripts/reconcile_klawiter.py) | Klawiter link proposals by title matching, in [reconciliation_report.md](../scripts/reconciliation_report.md) and `reconciliation_results.json` |
 | [build_klawiter_assertions.py](../scripts/build_klawiter_assertions.py) | Restates the matcher links with their LLM review as assertions in `ontology/klawiter-assertions.ttl` |
-| [generate_instances.py](../scripts/generate_instances.py) | Legacy pre-v2.1.0 sample generator (do not run against the hand-curated `ontology/sample-instances.ttl`, see [plan](plan.md#scripts-and-documentation)) |
 
 `python -m pytest -q scripts` runs the tests of the script folders and of the shared file helpers. The tests of the presentation layer run in [local-test-build/](../local-test-build/README.md), see [testing](testing.md).
 

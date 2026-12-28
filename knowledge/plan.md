@@ -122,7 +122,7 @@ The lanes are generated from the complete Konvolute, and the corpus tests pin th
 ### Scripts and documentation
 
 - The harness, several scripts and `CLAUDE.md` expect the gams-www checkout at `ZIMLAB/szd` beside this repository. A checkout under the name of the repository, `gams-www`, is not found and needs `SZD_WWW`. Either the documented path stays or the default changes in all these places.
-- `reconcile_klawiter.py` and `generate_instances.py` with `reconciliation_report.md` and `reconciliation_results.json` stay at the top level of `scripts/`. `generate_instances.py` is outdated (emits `xsd:date` and only 5 collections) and must not be run against the hand-curated `ontology/sample-instances.ttl` without being rewritten (`curate review`, 2026-12-24); operator decision whether to retire or rewrite it.
+- `reconcile_klawiter.py` with `reconciliation_report.md` and `reconciliation_results.json` stays at the top level of `scripts/`.
 - `scripts/production_package/` and `scripts/datenkorrektur_2026_09_29/` have no README.
 - The release metadata in `CITATION.cff` (version and release date) names the state of the last Zenodo deposit and needs the operator's confirmation with the next one.
 - `scripts/check_data.py` runs before every ingest package. It does not check blanks in `xml:id`, of which four were corrected on 2026-12-28. Its check for NFC only warns until the operator decides the normalisation. The check for correspondence dates after 1950 still warns as well, although the century corrections are done. Its one finding is the publication date in the header of `SZDKOR.xml`, so the check can move into the enforced set once it reads the letters alone. Two of the [import errors](data-quality.md#import-errors-in-the-konvolut-records) could be checked without network and are not yet, a title that names other correspondents than `correspAction`, and a person name that differs from the index entry its reference leads to (proposal, agent, 2026-12-24). The known exceptions of the enforced checks are the open findings listed in this plan.
@@ -206,6 +206,8 @@ The order is fixed. Every step keeps the [global functions](rendering-architectu
   3. Whether the headers of the holdings follow the rule of the annotated letters that titles such as Dr. stay outside `persName`.
   4. Which values `revisionDesc/@status` takes on acceptance. The editor uses `draft` and `approved` provisionally.
   5. How the two Konvolut files are handled that the audit of 2026-10-30 found invalid against TEI All 4.12.0. The audit note does not name the files.
+
+  The ODD also has to allow the provenance of accepted agent proposals (handed over on 2026-10-31 from szd-teiCrafter, ADR-016 and `knowledge/annotation.md`). The editor writes them with `@resp="#resp-agent-annotation #resp-editor-review"` on `persName`, `placeName`, `orgName` and `date` in the body and declares both roles as `respStmt` in `titleStmt`, a part of the header this repository owns. A Schematron rule should check that every `@resp` token resolves, since RELAX NG does not. References to persons are written as `#SZDPER.n` as in the holdings, places as GND and GeoNames in one `@ref`, organisations as the GND of the index entry or the SZDORG URI. These annotation rules are proposed as part of the ODD.
 - Project lead. The former data-repository knowledge named the Literaturarchiv Salzburg as project lead, the former presentation-layer knowledge, following the About and Imprint datastreams, DHCraft since 2022 ([project](project.md#10-participants)). Which statement holds? This question arose from the merge of the two knowledge bases on 2026-10-28.
 
 ### Presentation questions
@@ -216,7 +218,7 @@ The order is fixed. Every step keeps the [global functions](rendering-architectu
   2. Keep the B view and split the postcards by sender. Local to gams-www, but coarser than the curation for the collective B shelfmarks.
   3. Drop the switch, since the person view with its stack links already leads to the Konvolute.
 - Collapse threshold and person jump navigation. How should the collapsing of gallery groups beyond eight cards interact with the person-based jump navigation in the header, whose targets may lie in a collapsed part?
-- Timeline. The integrated timeline is switched off since 2026-10-09, and its prototype `local-test-build/proto/zeitleiste-lanes.*` still runs in `npm run test:proto`. Should the prototype stay, and under which condition is the timeline published?
+- Timeline. The integrated timeline is switched off since 2026-10-09. Under which condition is it published?
 - Autographs without author. `szd-Autographen.xsl` renders a section `#withoutAuthor`, but the jump bar omits the link "o.V." for `o:szd.autographen`. Should the autographs receive the link?
 - Groups SCH and ST in the register of the Aufsatzablage. Should they stay groups of their own?
 - English title of the work index. Menu "Index" and menu "Estate" both show "Works" for two different pages. Should the work index become "Index of Works" in menu, heading and page title?

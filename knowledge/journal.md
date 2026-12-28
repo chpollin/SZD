@@ -12,7 +12,7 @@ created: 2026-09-18
 updated: 2026-12-28
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
-related: [plan, handoff, specification]
+related: [plan, specification]
 ---
 
 # Journal
@@ -23,6 +23,13 @@ The entries come in two forms, kept in one chronological order since the merge o
 
 - Entries of the presentation layer, written in gams-www until 2026-10-28, follow the Promptotyping convention. Their heading carries the entry type, `integriert` for integrated knowledge, `verworfen` for a rejected point, `korrigiert` for a correction and `verdichtet` for a compaction of this journal, and their body names source, target and result. The Git history of gams-www keeps every earlier wording of these entries and of the presentation-layer knowledge up to the merge.
 - Entries of the data repository are work-diary entries, one per substantive session, whose heading carries the date after a comma and whose body is labelled Changed, Decided, Checked, Found, Integrated and Open. The entries up to the organisation places of 2026-09-24 were written in German and translated on 2026-09-24, and Git keeps their wording.
+
+## 2026-12-28 integriert superseded scripts, a timeline prototype and the handoff inbox removed
+
+- Source: operator decision of 2026-12-28 after the review recorded in the entry below.
+- Removed: `scripts/iiif_structure_labels/` and `prepare_iiif_repairs.py`, whose prepared files must not be ingested because viewer XML creates a new object. The METS packages of `scripts/facsimile_repair_2026_12_28/` replace them, and the cause of the defect stands in [collections](collections.md#iiif-structure-labels-in-book-sources). `scripts/generate_instances.py`, which would have overwritten the curated `ontology/sample-instances.ttl`. The prototype `local-test-build/proto/zeitleiste-lanes.*`, which the view behind the switch in gams-www had superseded. The local worktrees `SZD-ontology`, `SZD-remove` and `SZD-split`, whose branches remain.
+- Changed: `knowledge/handoff.md` is gone. Its one point, the provenance of agent proposals in the project ODD, stands in the [plan](plan.md#data-questions), where incoming points now go directly.
+- Kept: the two versions of `szd_pipeline.py`. They differ in most of their code, and only the smaller one has a guide.
 
 ## 2026-12-28 integriert staging tools removed and doubled passages merged
 
@@ -101,7 +108,7 @@ The entries come in two forms, kept in one chronological order since the merge o
 ## 2026-12-24 integriert session handoff for estate ontology, Klawiter delivery and curation (`handoff`)
 
 - Source: operator invocation of `/promptotyping curate and distil and handoff` closing the 2026-12-24 Klawiter delivery, OWL 2 DL estate ontology remediation (`nachlass:` v0.3.0, `szdo:` v2.1.0), `curate` and `distill` session.
-- Target: [journal](journal.md), with all open technical work and operator questions consolidated in [plan](plan.md) and cross-repository inbox in [handoff](handoff.md).
+- Target: [journal](journal.md), with all open technical work and operator questions consolidated in [plan](plan.md) and cross-repository inbox in the handoff document.
 - State at handoff: `SZD` `master` pushed through `55693518` (including the parallel session's `8515c4c9` `set_direction.py` fixes and `55693518` letter curation, which resolved the `set_direction.py` item raised by our `curate review`). Foreign unstaged deletion `D data/Issue/Masereel-Aufsatz/SZD_SZ_FM.pdf` remains untouched in the working tree. Companion `klawiter-rescue` `main` is pushed through `0f45f79`, and `ZIMLAB/gams-www` holds local unpushed `develop` commit `041254c` plus branch `frontend-final` (`9352e81`) awaiting Uni-VPN push and release.
 - Evidence: `python scripts/check_data.py` exits `0` (`0` unexpected findings); `python -m pytest -q scripts` passes (`110 passed`); `python ontology/validate.py` passes (`0` errors, `2` expected non-blocking `szd-Glossary.xml` warnings, `21/21` TBox+ABox competency questions, OWL 2 DL profile + OWL 2 RL ABox closure consistent at `6,020` inferred triples); mechanical link check confirms `0` broken links across all 23 knowledge files. Not grounded against external web URLs or DOIs.
 - Open: all open work and operator decisions stand in [plan](plan.md) — next immediate operator steps are pushing/releasing `gams-www` (`frontend-final` and `041254c`, after deciding on Klawiter author-page `<standOff>` resolution), running the D4 GAMS ingest and `query:szd.fulltext` update, and deciding on the proposed requirements in [specification](specification.md#estate-ontology-and-live-rdf-projection-distilled-2026-12-24), the ontology licence discrepancy (`MIT` vs `CC BY 4.0`), `ontology/reconciliation.ttl`, `scripts/generate_instances.py` and the WEMI `Book`/`Item` vs `Manifestation` domain tension.
@@ -447,7 +454,7 @@ Changed.
 - Organisation index with country and place from the GND (`82da76ee`, entry below). Afterwards "England" became "Großbritannien" in the organisation and the location index (`c63379f6`), because the country switch of the index pages showed two groups for one country, and the script writes "Großbritannien" for `XA-GB` throughout.
 - `scripts/staging_package/build_staging_package.py` (`0b1328e7`) writes the staging ingest package outside the repository, in the order indexes, holdings, Konvolute, with checksums and the `STYLESHEET` and `TORDF` references each object still needs, read live from staging. A Konvolut whose file does not name its own PID stays out.
 - SZDO 2.0.0 with English identifiers (`8f54aeed`, entry below).
-- Documentation refactored after the model of the frontend knowledge base. `knowledge/README.md` became the [index](INDEX.md) with a glossary, the [plan](plan.md) and the [handoff](handoff.md) inbox are new, the journal is English throughout, the open lists of DATA.md and of the journal moved into the plan, and CLAUDE.md became a compact rules file. `reconcile_org_places.py` and its test moved into `scripts/organisationen_index/`.
+- Documentation refactored after the model of the frontend knowledge base. `knowledge/README.md` became the [index](INDEX.md) with a glossary, the [plan](plan.md) and the handoff inbox are new, the journal is English throughout, the open lists of DATA.md and of the journal moved into the plan, and CLAUDE.md became a compact rules file. `reconcile_org_places.py` and its test moved into `scripts/organisationen_index/`.
 
 Found. The import brought back the sister Konvolute decided for deletion on 2026-09-22 and 2026-09-23, and several imported Konvolute carry dates after 1950. Four corpus tests of the timeline lanes pin the corpus before the import and fail since `e1b156fa`. All three are in the plan.
 

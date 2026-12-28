@@ -33,7 +33,7 @@ const fullPageParts = fullPages.flatMap((page, i) => i % 2 ? [] : [['test/full-p
 
 const suites = {
   unit: ['test/databasket.test.mjs', 'test/szd-navigation.smoke.mjs', 'test/iiif-download.smoke.mjs'],
-  proto: ['proto/proto.smoke.mjs', 'proto/lebenskalender.smoke.mjs', 'proto/zeitleiste-lanes.smoke.mjs'],
+  proto: ['proto/proto.smoke.mjs', 'proto/lebenskalender.smoke.mjs'],
   pages: ['test/asset-version.smoke.mjs', 'test/extended-list-views.smoke.mjs', 'test/list-views.smoke.mjs', 'test/register-index.smoke.mjs',
     'test/register-index.golden.mjs', 'test/konvolut.smoke.mjs', 'test/stack-link.smoke.mjs',
     'test/konvolut-datum.smoke.mjs', 'test/databasket-entries.smoke.mjs', 'test/lebenskalender-timeline.smoke.mjs', ...fullPageParts,

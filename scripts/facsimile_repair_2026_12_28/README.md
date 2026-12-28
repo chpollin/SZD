@@ -23,7 +23,7 @@ The first version of the package held viewer XML. Its ingest on 28 December 2026
 
 ## Objects with corrected labels
 
-`o:szd.67`, `o:szd.174`, `o:szd.314`, `o:szd.2291`, `o:szd.2409` and `o:szd.2935` have all their images. Straight quotation marks in their labels make the manifest unreadable, see [iiif_structure_labels](../iiif_structure_labels/README.md). They are built with typographic quotation marks. The images are those GAMS serves, including page 58 of `o:szd.67`, where the local scan is another file.
+`o:szd.67`, `o:szd.174`, `o:szd.314`, `o:szd.2291`, `o:szd.2409` and `o:szd.2935` have all their images. Straight quotation marks in their labels make the manifest unreadable, see [collections](../../knowledge/collections.md#iiif-structure-labels-in-book-sources). They are built with typographic quotation marks. The images are those GAMS serves, including page 58 of `o:szd.67`, where the local scan is another file.
 
 ## Not built, the scan is missing locally as well
 

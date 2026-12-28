@@ -182,4 +182,4 @@ Client-side logic without a GAMS dependency is tested directly. [test/databasket
 
 ## Prototypes
 
-`npm run test:proto` runs [proto/proto.smoke.mjs](proto/proto.smoke.mjs), [proto/lebenskalender.smoke.mjs](proto/lebenskalender.smoke.mjs) and [proto/zeitleiste-lanes.smoke.mjs](proto/zeitleiste-lanes.smoke.mjs), apart from the application code. The prototypes are described in [proto/README.md](proto/README.md).
+`npm run test:proto` runs [proto/proto.smoke.mjs](proto/proto.smoke.mjs) and [proto/lebenskalender.smoke.mjs](proto/lebenskalender.smoke.mjs), apart from the application code. The prototypes are described in [proto/README.md](proto/README.md).

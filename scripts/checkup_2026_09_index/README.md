@@ -62,25 +62,6 @@ at SZDPER.28 while naming Stefan Zweig. Two entries carry the name
 "Zweig, Stefan" in the attribute meant for an identifier and get the authority number of the
 index entry as well.
 
-## prepare_iiif_repairs.py
-
-Prepares four further book sources whose structure labels break the IIIF manifest, the same
-defect and the same remedy as [`scripts/iiif_structure_labels`](../iiif_structure_labels),
-whose `prepare_source` this script imports rather than copies. The prepared files and their
-record land beside the existing ones in `scripts/iiif_structure_labels/prepared/`.
-
-```bash
-python scripts/checkup_2026_09_index/prepare_iiif_repairs.py \
-    --source-root C:/Users/Chrisi/Documents/PROJECTS/szd --apply
-python scripts/checkup_2026_09_index/prepare_iiif_repairs.py --verify
-```
-
-The objects are `o:szd.939` (SZ-SAM/W2), `o:szd.2935` (SZ-AP2/W-H172.4), `o:szd.2409`
-(SZ-AAP/W-AA135.1) and `o:szd.2291` (SZ-AAP/W-AA183.2). These files must
-not be ingested. Viewer XML creates a new object instead of updating the existing one, so the
-METS packages of [facsimile_repair_2026_12_28](../facsimile_repair_2026_12_28/README.md#why-mets)
-replaced them on 2026-12-28.
-
 ## find_unlinked_persons.py
 
 Read-only. Lists the index persons the person search of the website cannot find, because no

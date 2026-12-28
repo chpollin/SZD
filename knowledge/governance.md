@@ -12,7 +12,7 @@ created: 2026-10-09
 updated: 2026-12-28
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
-related: [project, deployment-architecture, testing, plan, handoff]
+related: [project, deployment-architecture, testing, plan]
 ---
 
 # Governance
@@ -53,7 +53,7 @@ Agents document the target values of Cirilo settings in [deployment-architecture
 - The Klawiter bibliography (`data/Klawiter/`) is a delivery of klawiter-rescue, which is authoritative for it; this repository holds the delivered copy, and its profile and schema are klawiter-rescue's (`knowledge/tei-profile.md` there).
 - The `QUERY` datastreams of the query and context objects are what GAMS executes. The templates in [gams/query/](../gams/query/README.md) are the target state, and a difference between the two is an open finding until the operator copies the template into Cirilo.
 - Datastreams in production are read without login and never written by agents. A reading is recorded with its date, because the servers change with every ingest.
-- Within the knowledge base the declarative documents hold the current state, [plan](plan.md) the accepted open work and the operator questions, [handoff](handoff.md) unprocessed input from elsewhere and [journal](journal.md) the provenance of changes.
+- Within the knowledge base the declarative documents hold the current state, [plan](plan.md) the accepted open work and the operator questions, and [journal](journal.md) the provenance of changes.
 
 ## Publication
 
@@ -67,4 +67,4 @@ Documentation and code comments are English. Commit messages of gams-www are Eng
 
 ## Open questions and incoming points
 
-A question that only the operator can decide is recorded in [plan](plan.md#operator-questions) with the evidence it rests on. A point handed over from another session, lane or repository enters [handoff](handoff.md) and leaves it once it is integrated or rejected, with a record in the [journal](journal.md).
+A question that only the operator can decide is recorded in [plan](plan.md#operator-questions) with the evidence it rests on. A point handed over from another session or repository goes straight into the plan with its source, and the [journal](journal.md) records when it is integrated or rejected.

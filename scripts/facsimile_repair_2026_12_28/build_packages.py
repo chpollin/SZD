@@ -24,7 +24,7 @@ o:szd.179, o:szd.196 and o:szd.197 lack pages too, but the catalogue links o:szd
 shelfmark and none of the three, so they are not repaired.
 
 Straight quotation marks in structure labels become typographic ones, because GAMS writes labels
-unescaped into the IIIF manifest (see scripts/iiif_structure_labels).
+unescaped into the IIIF manifest (see knowledge/collections.md).
 
     uv run build_packages.py --mets <download>/data --current <folder> --scans <PROJECTS>/szd --out <new folder>
 """
@@ -75,7 +75,7 @@ OBJECTS = {
     "1440": "Korrespondenz",
 }
 # Complete on GAMS, but straight quotation marks in their labels make the IIIF manifest unreadable
-# (scripts/iiif_structure_labels). Their package is the METS alone.
+# (knowledge/collections.md). Their package is the METS alone.
 LABEL_REPAIRS = dict.fromkeys(("67", "174", "314", "2291", "2409", "2935"), "Beschriftung")
 # Generated packages lie in the scan archive too and must not serve as originals.
 IGNORED = ("ingest_",)

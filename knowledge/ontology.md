@@ -513,10 +513,8 @@ The generic layer uses the same names except where the SZD name follows a GAMS p
 | `szdo:Book` is a subclass of both `szdo:Record` and `szdo:Item`, because GAMS types library books and catalogue records alike. `editor`, `illustrator`, `writerForeword`, `writerAfterword` and `dateOfPublication` have the domain `Manifestation`, which is disjoint with `Item`, so these properties must not be used on a library book | model library copies in the generic layer as `nachlass:Book` and link them to their manifestation with `szdo:hasItem` |
 | `nachlass:` keeps redundant wrappers of RiC-O classes and editorial roles scoped to `Manifestation` | leaner `nachlass:` 0.5.0 with a vocabulary module `nachlass-vocab.ttl` ([RiC-O extension proposal](RICO-EXTENSION-PROPOSAL.md)) |
 | The w3id.org redirects for `nachlass:` and `grounds:` are not registered, so neither namespace resolves yet | pull request to `perma-id/w3id.org` by the operator ([plan](plan.md#ontology)) |
-| `scripts/generate_instances.py` is outdated (emits `xsd:date` and only 5 collections) and would overwrite the hand-curated `ontology/sample-instances.ttl` and break `validate.py` | retire or rewrite to emit multi-layer sample instances |
 | `generate_graph.py` drops edges with an `owl:Thing` domain or a `skos:Concept` range | extend the generator when the graph is next revised |
 | `data/Glossary/szd-Glossary.xml` uses non-standard `skos:Schema` (required while `szd-static.xsl` matches `//skos:Schema[1]/@rdf:about`), has a dangling `skos:hasTopConcept` `#Standorte` and crossed DE/EN definitions for `Enclosures` / `AdditionalMaterial` | operator decision on glossary wording ([plan](plan.md#data-questions)) and coordinated `szd-static.xsl` update |
-| `klawiter-rescue` maintains four frozen local research SHACL pilots beside its three active production contracts (now registered in `klawiter-rescue/data/schema/README.md`) | operator lifecycle decision on retaining or archiving the frozen pilots |
 
 ## 13. Serialisation
 

@@ -110,7 +110,7 @@ An archive-side checkup list against the catalogue view of `o:szd.lebensdokument
 | SZ-AP2/L-S12 Register der Aufsätze | facsimile link missing | `o:szd.175` exists, TEI entry SZDLEB.71 had no PID | PID added, index re-ingested on 10 September 2026, link live |
 | SZ-AAP/L2 [Beilage] K. u. k. Kriegsarchiv Offene Order | no facsimile | no facsimile source anywhere, neither in the Tagebuch book structure nor as a `SZ_AAP_L2_Beilage` folder | the archive checks the server files |
 
-A Beilage object follows the Works pattern, a separate object that keeps the main signature in `dc:source` and marks itself with "[Beilage]" in the title (as `o:szd.234` for SZ-AAP/W45), so no new signature suffix is needed. The delivery of the two PIDs was confirmed on 17 September 2026 against the production `TEI_SOURCE` and the rendered catalogue. The manifest defect and the first prepared repairs, which METS packages have replaced, are described in [collections.md](collections.md#iiif-structure-labels-in-book-sources) and [scripts/iiif_structure_labels/](../scripts/iiif_structure_labels/README.md).
+A Beilage object follows the Works pattern, a separate object that keeps the main signature in `dc:source` and marks itself with "[Beilage]" in the title (as `o:szd.234` for SZ-AAP/W45), so no new signature suffix is needed. The delivery of the two PIDs was confirmed on 17 September 2026 against the production `TEI_SOURCE` and the rendered catalogue. The manifest defect and the first prepared repairs, which METS packages have replaced, are described in [collections.md](collections.md#iiif-structure-labels-in-book-sources).
 
 ## Archive checkup (September 2026)
 
@@ -142,7 +142,6 @@ Corrected in the working tree, each with a script that logs every change and ver
 - counter-roles and konvolut pointers in the correspondence index,
 - the essay author references, the reference form across all holdings and the duplicate person entries ([scripts/checkup_2026_09_index/](../scripts/checkup_2026_09_index/README.md)),
 - the facsimile PIDs of the Works and Aufsatzablage entries the archive reported,
-- further prepared IIIF label repairs ([scripts/iiif_structure_labels/](../scripts/iiif_structure_labels/README.md)),
 - the evidenced defects of the Konvolut files, once all of them were in the repository ([scripts/checkup_2026_09_konvolute/](../scripts/checkup_2026_09_konvolute/README.md)).
 
 The corporate bodies left the person index for the organisation index ([collections.md](collections.md#organisation-index-szdorg)). The presentation-layer causes were fixed in gams-www (commit `8ec067b` and later). The data corrections are in production since the ingest of 2026-12-28, apart from the facsimile objects, whose METS packages still wait ([plan](plan.md#production-ingest)).
