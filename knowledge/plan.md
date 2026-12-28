@@ -75,7 +75,7 @@ The lanes are generated from the complete Konvolute, and the corpus tests pin th
 
 ### Ontology
 
-- Register `https://w3id.org/nachlass` and `https://w3id.org/grounds` with a redirect to the documentation pages, by a pull request to `perma-id/w3id.org`. Until then neither namespace resolves. The operator files the request.
+- Register `https://w3id.org/nachlass` and `https://w3id.org/grounds` with a redirect to the documentation pages, by a pull request to `perma-id/w3id.org`. Until then neither namespace resolves. The files and the text are ready in [ontology/w3id](../ontology/w3id/README.md), the operator files the request.
 - Build `ontology/nachlass-vocab.ttl` with the SKOS profiles for literary archives and retire the redundant wrappers of RiC-O classes in `nachlass:` 0.5.0 ([RiC-O extension proposal](RICO-EXTENSION-PROPOSAL.md#2-disposition-of-nachlass-030)).
 - Ground the RiC-O extension proposal with a survey of published RiC-O 1.x extensions beyond BoDi 1.0.1 and M3GIM 0.2, and read Giagnolini et al. (2025) in full before it is cited.
 - Measure on the anchor cases of `ontology/szd-anchor-assertions.ttl` what is lost between TEI, RDF and the Correspondence Metadata Interchange Format (CMIF).
