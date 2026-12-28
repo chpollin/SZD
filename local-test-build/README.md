@@ -88,7 +88,7 @@ The tests read the pages from `SZD_TEST_BUILD_DIR`, English pages are named `*.e
 - [test/search-links.smoke.mjs](test/search-links.smoke.mjs) checks the result page of the person search. Every hit stands once under its collection and links its own entry, and every filter button, run with the script of the page, shows its collection alone.
 - [test/klawiter.smoke.mjs](test/klawiter.smoke.mjs) runs `js/klawiter.js` on a list of entries of the Klawiter bibliography in both languages. A filter term leaves only the links that match, an empty term restores the tree, and an opened entry receives its footer with permalink and citation. A permalink that reaches the start page leads on to the view of its entry.
 - [test/navigation-links.smoke.mjs](test/navigation-links.smoke.mjs) compares the menu and the language links of every page with a list written out in the test. A change of the menu changes this list.
-- `npm run test:links` runs these on an existing build, except the Klawiter test, which runs in the full suite.
+- `npm run test:links` runs these on an existing build, except the Klawiter test, which runs in `npm run test:frontend` and in the full suite.
 - `npm run test:ui` checks navigation and the complete ZIP download with simulated network responses, without a build.
 
 ### Page hygiene

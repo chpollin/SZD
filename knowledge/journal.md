@@ -29,6 +29,8 @@ The entries come in two forms, kept in one chronological order since the merge o
 - Source: a check whether every Klawiter entry can be reached from a search hit and from its permalink.
 - Found: a permalink of an entry opened the start page of the bibliography and stayed there, because only the views of the categories hold entries. The search data lacked the entries from which no publication was read.
 - Changed: `szd-klawiter.xsl` and `js/klawiter.js` lead a permalink on to its entry ([rendering-architecture](rendering-architecture.md#klawiter-bibliography)), `szd-TORDF.xsl` writes the missing entries, and two tests cover both. `data/Klawiter/SZDKLA.xml` is the export of klawiter-rescue `567ecd2`.
+- A review by an LLM agent without the reasoning of the author found, confirmed in the files: a Cirilo log counts an object as refreshed although its RDF failed, the plan did not name the second release of the day, and the documents named the wrong commands for the Klawiter tests. `tordf-klawiter.smoke.mjs` now also checks the titles and the absence of empty category pages. Not grounded in outside sources.
+- Curated the same evening: [rdf-mapping](rdf-mapping.md#klawiter-bibliography), [search-architecture](search-architecture.md) and [testing](testing.md) described the search data and tests of the bibliography as they were before this change.
 - Open: the GAMS update and the ingest of the new file ([plan](plan.md#production-ingest)).
 
 ## 2026-12-28 korrigiert knowledge curated against the project and by a fresh review
