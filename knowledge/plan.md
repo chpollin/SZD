@@ -60,6 +60,13 @@ The corrections of 2026-12-23 and 2026-12-24 ([register_2026_12_23](../scripts/r
 
 355 entries of `SZDKLA.xml` describe no publication (`describes`). The page shows them with title and Klawiter's text since 2026-12-28 ([Klawiter bibliography](rendering-architecture.md#klawiter-bibliography)), but the search data do not hold them. That needs a change of `szd-TORDF.xsl` and a new ingest of Klawiter, best together with the next corrected export of the bibliography. A gold standard for the correctness of the extraction, drawn before any further correction, is proposed to the operator and is work of the repository klawiter-rescue.
 
+A reading of the pages on *Die Welt von Gestern* on 2026-12-28 found defects that stay uncorrected until the gold standard has measured the extraction, and serve it as known cases. The German editions of `src-wiki-56` agree with Klawiter's text.
+
+- Wrong: `SZDKLA.4486.1` (Cassell, 1943) has the edition statement "3rd edition" and Harry Zohn as author of the introduction. Klawiter gives both for later editions listed under `Subsequent editions`, which have no record of their own.
+- Translator named by Klawiter but not recorded: `SZDKLA.844.6`, `884.1`, `1836.1`, `1914.1`, `2791.1`, `4135.1`. Where he names several, as in `844.1`, only the first is recorded.
+- Publisher named but not recorded: `SZDKLA.811.1`, `882.1`, `1530.1`, `1814.1`, `1836.1`.
+- Extent given but not recorded: `SZDKLA.884.3`, `915.2`, `915.3`, `4135.1`, `4135.2`.
+
 ### Missing scans
 
 The scans missing on GAMS as well as in the local archive are listed in [facsimile_repair_2026_12_28](../scripts/facsimile_repair_2026_12_28/README.md#not-built-the-scan-is-missing-locally-as-well), among them text pages of `o:szd.2430`, `o:szd.1618` and `o:szd.231` and a damaged file in `o:szd.2291`. The archive has to supply them.
@@ -150,7 +157,7 @@ The lanes are generated from the complete Konvolute, and the corpus tests pin th
 
 ### Pending frontend release
 
-The state of the former branch `frontend-final` (`9352e81`), the RDF corrections, the frontend improvements and the refactoring of 2026-12-28 are on `main` of gams-www ([first entry](journal.md#2026-12-28-integriert-rdf-corrections-frontend-release-and-clean-up), [refactoring](journal.md#2026-12-28-integriert-refactoring-of-the-presentation-layer)). Production shows them since the GAMS update of 2026-12-28. The slimmer Klawiter page (one-line notice, no rules) came after it and needs a further update.
+The state of the former branch `frontend-final` (`9352e81`), the RDF corrections, the frontend improvements and the refactoring of 2026-12-28 are on `main` of gams-www ([first entry](journal.md#2026-12-28-integriert-rdf-corrections-frontend-release-and-clean-up), [refactoring](journal.md#2026-12-28-integriert-refactoring-of-the-presentation-layer)). Production shows them since the GAMS update of 2026-12-28. A second update of the same day delivered `main` `fc0124e` with the slimmer Klawiter page (one-line notice, no rules) and the entries without a publication. The four compared stylesheets, styles and scripts on the server equal `main`, and four live views hold the same entries as the local build.
 
 ### Cache and image download deployment
 

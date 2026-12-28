@@ -47,7 +47,7 @@ The server checkout belongs to another user account, so Git needs a one-time `sa
 
 ## Release flow
 
-The GAMS updater on the production server pulls ZimLab `main` by fast-forward into the checkout served under `/szd/` and cannot deliver any other branch. A release merges `develop` into `main`. A single feature that has to go online without the rest of `develop` goes in as a commit on `main` that applies only its changes to the published state. Because the updater only fast-forwards, `main` is never rewritten. The update is a publication for every user of the site and follows the approval of the state by the project partners.
+The GAMS updater on the production server pulls ZimLab `main` by fast-forward into the checkout served under `/szd/` and cannot deliver any other branch. The new files appear on the site only some minutes after the update was started, so a check right after it can still meet the old version. The header `Last-Modified` of a stylesheet under `/szd/` shows which state is served. A release merges `develop` into `main`. A single feature that has to go online without the rest of `develop` goes in as a commit on `main` that applies only its changes to the published state. Because the updater only fast-forwards, `main` is never rewritten. The update is a publication for every user of the site and follows the approval of the state by the project partners.
 
 The production objects reference their stylesheets under `https://gams.uni-graz.at/szd/`, so a release needs no change of references.
 
