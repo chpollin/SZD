@@ -141,7 +141,7 @@ The asset-version and download fixes are in production since the release of 2026
 
 ### Next frontend release
 
-Two changes on `develop` of gams-www wait for a push, the merge into `main` and a GAMS update. The issue of a Klawiter entry gets one label instead of two (`8f2fc51`), and the bibliography leaves the top navigation and stays in the menu "Index" (`4701dc0`).
+Three changes on `develop` of gams-www wait for a push, the merge into `main` and a GAMS update. The issue of a Klawiter entry gets one label instead of two (`8f2fc51`), and the bibliography leaves the top navigation and stays in the menu "Index" (`4701dc0`). A Klawiter permalink opens its entry, and `szd-TORDF.xsl` indexes the entries from which no publication was read (`1c99105`), so the GAMS update has to come before the ingest of the next Klawiter file.
 
 ### GAMS objects and references
 
