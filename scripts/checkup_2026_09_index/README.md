@@ -1,8 +1,8 @@
 # Person index and linkage repairs, checkup 2026-09
 
 Scripts that carry out the `confirmed-data` findings of the 2026-09 checkup verification
-that concern the person index and the way the holdings reference it, a preparation script
-for further IIIF label repairs and a read-only survey of unlinked persons. The diagnoses
+that concern the person index and the way the holdings reference it, and a read-only survey
+of unlinked persons. The diagnoses
 are archive-internal verification notes that stay outside the repository. The durable
 summary is the section "Archive checkup (September 2026)" of
 [`knowledge/data-quality.md`](../../knowledge/data-quality.md#archive-checkup-september-2026).

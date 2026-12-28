@@ -25,6 +25,12 @@ The first version of the package held viewer XML. Its ingest on 28 December 2026
 
 `o:szd.67`, `o:szd.174`, `o:szd.314`, `o:szd.2291`, `o:szd.2409` and `o:szd.2935` have all their images. Straight quotation marks in their labels make the manifest unreadable, see [collections](../../knowledge/collections.md#iiif-structure-labels-in-book-sources). They are built with typographic quotation marks. The images are those GAMS serves, including page 58 of `o:szd.67`, where the local scan is another file.
 
+The same defect is in five labels of `o:szd.939`, whose package adds missing pages as well. For `o:szd.67`, `o:szd.174` and `o:szd.314` the correction was tried on copies of the manifests GAMS serves, and all three became valid JSON with 237, 122 and 55 pages.
+
+## Check after the ingest
+
+Fetch `https://gams.uni-graz.at/<PID>/sdef:IIIF/getManifest` once for each object. It has to be valid JSON with the expected number of pages. Then open the object in the viewer and look at labels and images.
+
 ## Not built, the scan is missing locally as well
 
 | Object | Shelfmark | Missing pages |

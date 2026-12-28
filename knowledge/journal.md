@@ -29,7 +29,7 @@ The entries come in two forms, kept in one chronological order since the merge o
 - Source: operator decision of 2026-12-28 after the review recorded in the entry below.
 - Removed: `scripts/iiif_structure_labels/` and `prepare_iiif_repairs.py`, whose prepared files must not be ingested because viewer XML creates a new object. The METS packages of `scripts/facsimile_repair_2026_12_28/` replace them, and the cause of the defect stands in [collections](collections.md#iiif-structure-labels-in-book-sources). `scripts/generate_instances.py`, which would have overwritten the curated `ontology/sample-instances.ttl`. The prototype `local-test-build/proto/zeitleiste-lanes.*`, which the view behind the switch in gams-www had superseded. The local worktrees `SZD-ontology`, `SZD-remove` and `SZD-split`, whose branches remain.
 - Changed: `knowledge/handoff.md` is gone. Its one point, the provenance of agent proposals in the project ODD, stands in the [plan](plan.md#data-questions), where incoming points now go directly.
-- Kept: the two versions of `szd_pipeline.py`. They differ in most of their code, and only the smaller one has a guide.
+- Kept: the two versions of `szd_pipeline.py`. The larger one repeats most of the smaller one and adds steps of its own, and only the smaller one has a guide.
 
 ## 2026-12-28 integriert staging tools removed and doubled passages merged
 
