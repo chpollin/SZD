@@ -65,13 +65,12 @@ The knowledge base follows the Promptotyping convention for knowledge documents 
 
 ## Scripts
 
-Every script folder has a README with procedure, options and log format, except `staging_package/`, `production_package/`, `datenkorrektur_2026_09_29/` and `SZ-AAL-Pipeline/`, whose scripts describe themselves in their docstrings. Scripts that rewrite files under `data/` read and write through [scripts/_szd_io.py](../scripts/_szd_io.py), which keeps each file's line endings and writes only after a well-formedness check, and they append every change to a CSV log beside them. The same module holds the TEI namespaces, the GND pattern and the person id pattern, which covers ids with a letter suffix such as `SZDPER.2080a`, the UTF-8 console setup and the reads from `HEAD` that the newer scripts share. The finished `checkup_2026_09_*` scripts keep their own copies as the record of the changes they made.
+Every script folder has a README with procedure, options and log format, except `production_package/`, `datenkorrektur_2026_09_29/` and `SZ-AAL-Pipeline/`, whose scripts describe themselves in their docstrings. Scripts that rewrite files under `data/` read and write through [scripts/_szd_io.py](../scripts/_szd_io.py), which keeps each file's line endings and writes only after a well-formedness check, and they append every change to a CSV log beside them. The same module holds the TEI namespaces, the GND pattern and the person id pattern, which covers ids with a letter suffix such as `SZDPER.2080a`, the UTF-8 console setup and the reads from `HEAD` that the newer scripts share. The finished `checkup_2026_09_*` scripts keep their own copies as the record of the changes they made.
 
 | Path | Purpose |
 |---|---|
 | [konvolute_import/](../scripts/konvolute_import/README.md) | Import of every correspondence Konvolut from GAMS production into `data/Correspondence/konvolute/`, with the known defective production objects |
 | [check_data.py](../scripts/check_data.py) | Read-only checks of all TEI files with an exit code, from well-formedness and double-encoded umlauts to dangling references, GND form, dates and the Konvolut PIDs, with the open findings frozen as documented exceptions |
-| [staging_package/build_staging_package.py](../scripts/staging_package/build_staging_package.py) | Retired with staging on 2026-12-28, still the source of the lists for the production package. Built the staging ingest package from `HEAD` outside the repository, in ingest order, with checksums and the Cirilo references still to set, after `check_data.py` |
 | [production_package/build_production_package.py](../scripts/production_package/build_production_package.py) | Production ingest package from `HEAD` in thematic folders. `--base` names the commit of the last ingest, with which the Konvolute are compared |
 | [facsimile_repair_2026_12_28/](../scripts/facsimile_repair_2026_12_28/README.md) | METS packages that add missing pages or correct unreadable labels of existing facsimile objects, and the list of scans the archive has to supply |
 | [checkup_2026_09_konvolute/](../scripts/checkup_2026_09_konvolute/README.md) | Evidenced corrections of the Konvolut files from the archive checkup of September 2026 |
@@ -139,10 +138,6 @@ Geisteswissenschaftliches Asset Management System, the Fedora-based repository i
 
 The ZimLab repository https://zimlab.uni-graz.at/gams/projects/szd/gams-www with the files GAMS serves for SZD, checked out locally as `ZIMLAB/szd`. Older documents call it the presentation repository or `ZIMLAB/szd`.
 
-### gamsdev mirror
-
-The checkout of the presentation layer at `origin/develop` of gams-www on the staging server, from which staging served the stylesheets and assets. Out of use since 2026-12-28.
-
 ### Konvolut
 
 In SZD the curated correspondence with one person or partner, also called Personen-Konvolut. It is the TEI object `o:szd.korrespondenzen.<slug>`, one `biblFull` per letter, stored as `data/Correspondence/konvolute/szd.korrespondenzen.<slug>.xml`. The correspondence index `SZDKOR.xml` points to it from each archival bundle. The Konvolut mode of the correspondence gallery groups by B shelfmark, the physical bundle, which is coarser than the curated Konvolut.
@@ -173,7 +168,7 @@ The index pages of persons, repositories, organisations and works, rendered by `
 
 ### Ingest package
 
-A folder outside the repository, written by `scripts/production_package/build_production_package.py`, that holds the files to ingest in thematic folders in ingest order. Until 2026-12-28 the staging package had this function.
+A folder outside the repository, written by `scripts/production_package/build_production_package.py`, that holds the files to ingest in thematic folders in ingest order.
 
 ### Standort (repository)
 

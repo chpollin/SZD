@@ -22,7 +22,7 @@ if (/name="timelineView" select="false\(\)"/.test(read('szd-static.xsl'))) {
   process.exit(0);
 }
 const js = read('js/lebenskalender-timeline.js');
-const html = readFileSync(process.env.TIMELINE_HTML || join(build, 'szd-Lebenskalender.timeline.html'), 'utf8');
+const html = readFileSync(join(build, 'szd-Lebenskalender.timeline.html'), 'utf8');
 const lanes = ['biography', 'correspondence', 'personal-documents', 'autographs'];
 const data = Object.fromEntries(lanes.map((lane) => [lane, JSON.parse(read('data/lebenskalender/' + lane + '.json'))]));
 const index = JSON.parse(read('data/lebenskalender/index.json'));

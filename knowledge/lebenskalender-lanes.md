@@ -77,7 +77,7 @@ Signature from `msIdentifier`, in the autographs from the provenance note.
 
 `href`
 
-Detail page as a relative path, built from the object PID of the source file and the entry identifier as fragment, `/<PID>/sdef:TEI/get#<id>`. The fragment is the plain `xml:id`, also where `id` carries a file suffix. For the index and the other holdings the PID comes from the `teiHeader`. For a Konvolut it is `o:` followed by the file name without extension, because the import names every file after the PID under which production and staging hold the object, while a few defective production objects name another PID in their header. The view resolves it on the host it runs on, so staging links stay on staging.
+Detail page as a relative path, built from the object PID of the source file and the entry identifier as fragment, `/<PID>/sdef:TEI/get#<id>`. The fragment is the plain `xml:id`, also where `id` carries a file suffix. For the index and the other holdings the PID comes from the `teiHeader`. For a Konvolut it is `o:` followed by the file name without extension, because the import names every file after the PID under which production holds the object, while a few defective production objects name another PID in their header. The view resolves it on the host it runs on.
 
 `facsimile`
 
@@ -137,7 +137,7 @@ The lane files and `index.json` land in `data/derived/lebenskalender/`, a folder
 
 The lane files are byte-identical across two runs. The generation time lives only in the field `generated` of `index.json`, so that a comparison can leave it out. The corpus tests of the generator check the preservation of all source records, conflict handling and deterministic output. They generate the lanes into a temporary folder and fail when the committed copy below `docs/` no longer matches the sources.
 
-The GAMS presentation layer holds a further copy of all lane files and `index.json` under `data/lebenskalender/` in gams-www. This copy is refreshed explicitly when the data changes, and the generator does not write it. `szd-Lebenskalender.xsl` passes the asset base from `$server` and `$gamsdev` to the client, so lane files and frontend follow the same staging and production path. The Cirilo references are described in [deployment-architecture](deployment-architecture.md#cirilo-references).
+The GAMS presentation layer holds a further copy of all lane files and `index.json` under `data/lebenskalender/` in gams-www. This copy is refreshed explicitly when the data changes, and the generator does not write it. `szd-Lebenskalender.xsl` passes the asset base from `$server` and `$gamsdev` to the client, so lane files and frontend come from the same place. The Cirilo references are described in [deployment-architecture](deployment-architecture.md#cirilo-references).
 
 ## Delivery State
 

@@ -30,10 +30,10 @@ placeholders fits; it is not verified against the DNB syntax rules.
 Usage:
 
     python scripts/check_data.py            # working tree
-    python scripts/check_data.py --head     # the committed state, as the staging package reads it
+    python scripts/check_data.py --head     # the committed state, as the ingest package reads it
     python scripts/check_data.py -v         # also list known and warn findings
 
-build_staging_package.py calls check() on the HEAD files before it writes a package.
+build_production_package.py calls check() on the HEAD files before it writes a package.
 
 Regime: script pipeline, standard library only, run with plain python.
 """

@@ -1,13 +1,10 @@
 # Expected Cirilo references of the SZD objects, read by check-instance.py, which checks them
-# read-only against staging or production and writes an operator checklist.
+# read-only against production and writes an operator checklist.
 # Source: knowledge/deployment-architecture.md#cirilo-references. A string names a file in
 # the delivered folder and is resolved against the base of the instance.
 project = "szd"
 # Data repository, relative to the repository root; SZD_DATA_ROOT overrides it.
 data_root = "."
-
-[instances.staging]
-base = "https://gams-staging.uni-graz.at/gamsdev/pollin/szd/gams-www/"
 
 [instances.production]
 base = "https://gams.uni-graz.at/szd/"
@@ -61,7 +58,7 @@ TORDF = "szd-TORDF.xsl"
 # repository under GitHub or at SZD_DATA_ROOT, as for the harness.
 [[objects]]
 pids_from = { root_env = "SZD_DATA_ROOT", root = ".", dir = "data/Correspondence/konvolute", glob = "szd.korrespondenzen.*.xml", prefix = "o:" }
-# Production objects whose files name no PID of their own; the staging package leaves them out.
+# Production objects whose files name no PID of their own; the ingest package leaves them out.
 exclude = ["o:szd.korrespondenzen.judischer-jugendverein", "o:szd.korrespondenzen.judischer-jugendverein-dusseldorf", "o:szd.korrespondenzen.rascher-und-cie"]
 STYLESHEET = "szd-Konvolut.xsl"
 TORDF = { inherit = "cirilo:TEI.szd" }

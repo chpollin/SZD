@@ -36,8 +36,8 @@ All XPath expressions below are written with that default namespace.
   Match by *signature* (see §3.32).  
 * All bilingual free-text values occur twice:  
   *German* (`@xml:lang="de"`) and *English* (`@xml:lang="en"`).  
-* Unless noted otherwise the script compares string equality after
-  normalising whitespace (`strip()` on both sides).  
+* Unless noted otherwise cell and element hold the same string, leading
+  and trailing whitespace ignored.  
 * Empty CSV cells are considered “not asserted”, and their TEI counterpart
   may be missing or empty.  
 * Multiple values in a CSV cell (semicolon-separated) map to the
@@ -93,24 +93,7 @@ All XPath expressions below are written with that default namespace.
 
 ---
 
-## 4. Validation guidelines for the script
-
-1. Locate TEI  
-   *Find the TEI file whose `<idno type="signature">` matches the
-   row’s `Signatur`.*
-2. Traverse mapping  
-   For each column C with non-empty value:  
-   * Evaluate XPath P(C).  
-   * Fail if no node found.  
-   * Fail if count outside allowed cardinality.  
-   * For bilingual columns check *both* languages.  
-   * Trim whitespace on both ends before comparing.  
-3. Report  
-   One line per row lists the mismatches. OK rows may be silent or counted.
-
----
-
-## 5. Example, sample row against TEI
+## 4. Example, sample row against TEI
 
 | Column | CSV value | TEI node (XPath result) |
 |--------|-----------|--------------------------|

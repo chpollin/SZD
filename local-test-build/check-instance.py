@@ -7,7 +7,7 @@ static datastreams of context:szd) with the files of the data repository. It nev
 and never writes to GAMS, and it ends with an operator checklist of the deviations.
 
     python check-instance.py --instance production [--data] [--skip-konvolute] [--pids o:szd.werke ...]
-    python check-instance.py --instance staging --checklist checklist.md
+    python check-instance.py --instance production --checklist checklist.md
 
 Deviations are grouped by what the operator has to do. The data root is SZD_DATA_ROOT or
 the `root` of the manifest, relative to the repository root.
@@ -117,7 +117,7 @@ def data_pids(data_root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('--instance', required=True, choices=['production', 'staging'])
+    parser.add_argument('--instance', required=True, choices=['production'])
     parser.add_argument('--data', action='store_true', help='compare TEI_SOURCE and the static datastreams with the data repository')
     parser.add_argument('--skip-konvolute', action='store_true', help='leave out the objects expanded from the data repository')
     parser.add_argument('--pids', nargs='*', help='check only these PIDs')

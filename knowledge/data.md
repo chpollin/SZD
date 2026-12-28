@@ -61,36 +61,9 @@ The `xml:id` prefixes of the entries are listed in [data-model](data-model.md#id
 
 ## Derived datastreams
 
-Until 2026-10-28 this knowledge base described four ingest stylesheets of gams-www that run on the TEI or METS of an object. The reading of the Cirilo datastreams on staging and production on 2026-10-28 shows that only `szd-TORDF.xsl` is read from gams-www, where it stays. The other three are kept in [gams/](../gams/) of this repository, and [deployment-architecture](deployment-architecture.md#ingest-stylesheets-in-cirilo) records what each instance runs instead.
-
-| Stylesheet | Input | Output | Purpose |
-|---|---|---|---|
-| `szd-TORDF.xsl` (gams-www) | TEI | RDF/XML (`szd:`) | search basis in Blazegraph, see [rdf-mapping](rdf-mapping.md) |
-| [szd-TOMETS.xsl](../gams/szd-TOMETS.xsl) | GAMS viewer XML | METS with embedded MODS | facsimile and page viewer |
-| [szd-MODStoDC_MAPPING.xsl](../gams/szd-MODStoDC_MAPPING.xsl) | MODS from the METS stream | OAI Dublin Core | OAI-PMH harvesting |
-| [szd-tei-hssf.xsl](../gams/szd-tei-hssf.xsl) | TEI | Gnumeric spreadsheet | editorial and quality export |
-
-The object metadata (Dublin Core, content model, memberships) come from the Fedora ingest itself and lie in the Mulgara resource index, independently of these stylesheets, see [architecture](architecture.md#gams-concepts).
-
-### METS for the facsimiles
-
-`szd-TOMETS.xsl` produces from the GAMS viewer structure (`vi:book`) a METS document compatible with the DFG Viewer. The value that runs is the inline datastream `cirilo:szd/TOMETS`. Its production value equals the former gams-www file plus one `xsl:value-of select="vi:category"`, and [gams/szd-TOMETS.xsl](../gams/szd-TOMETS.xsl) is a byte copy of that production datastream as served on 2026-10-28. The staging value differs from both. The list below describes the former gams-www file.
-
-- `mets:dmdSec` with embedded MODS (title, names with roles, language, `originInfo`, subject and genre, the shelfmark as `mods:note[@type='signature']`)
-- `mets:amdSec` with the DFG Viewer rights (`dv:rights`, `dv:links`)
-- `mets:fileSec` with one `mets:file` (image/jpeg) per `vi:page` and its `FLocat`
-- `mets:structMap` of `TYPE="PHYSICAL"` (page sequence) and `TYPE="LOGICAL"` (structure)
-- `mets:structLink`, which links logical units to physical pages
+GAMS derives the RDF of an object from its TEI with `szd-TORDF.xsl` of gams-www, the search basis in Blazegraph described in [rdf-mapping](rdf-mapping.md). The METS of the facsimile viewer comes from a stylesheet inside Cirilo. [gams/README.md](../gams/README.md) describes it together with the project's own mapping to Dublin Core and its spreadsheet export, which no datastream uses. The object metadata (Dublin Core, content model, memberships) come from the Fedora ingest itself and lie in the Mulgara resource index, independently of these stylesheets, see [architecture](architecture.md#gams-concepts).
 
 A catalogue entry reaches its facsimile through `szd:facsimile` in the RDF or through `altIdentifier/idno[@type='PID']` in the TEI.
-
-### Dublin Core for harvesting
-
-`szd-MODStoDC_MAPPING.xsl` is an XSLT 1.0 crosswalk. Neither instance references it (read on 2026-10-28). `cirilo:szd/DC_MAPPING` is a short generic mm:metadata-mapping, identical on staging and production, and [gams/szd-MODStoDC_MAPPING.xsl](../gams/szd-MODStoDC_MAPPING.xsl) is kept as a documented copy. The description below is that of the copy. It loads the METS stream of the object at runtime and maps MODS to Dublin Core. Fixed values are `dc:publisher` Literaturarchiv Salzburg and University of Salzburg, `dc:rights` CC BY 4.0 and `dc:relation` "STEFAN ZWEIG DIGITAL". Object types and subject groups are derived heuristically from shelfmark and title (`/W` a work, `/L` a personal document, `/AK` a picture postcard, `/B` a letter, "tagebuch" the diaries), an error-prone layer independent of the search.
-
-### Spreadsheet export
-
-`szd-tei-hssf.xsl` writes a Gnumeric workbook (`gmr:Workbook`) for editorial and quality checks and branches by PID. Neither instance references it. `HSSF_STYLESHEET` and `TEItoHSSF` of `cirilo:szd` are generic inline Gnumeric templates on staging, and `HSSF_STYLESHEET` answers 404 on production (read on 2026-10-28). [gams/szd-tei-hssf.xsl](../gams/szd-tei-hssf.xsl) is kept as an editorial export tool. Works and personal documents give collection, SZD ID, author, SZDPER, title, object type, repository, language and date, library and autographs give SZD ID, author, title, description, extent and binding, acquisition and repository. Missing values are marked "nope" or "xxx".
 
 ## Timeline lane files
 

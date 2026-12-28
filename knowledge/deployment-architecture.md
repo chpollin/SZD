@@ -69,7 +69,7 @@ A change of the TEI sources reaches GAMS by ingest, independently of a release o
 ### Publication workflow of the data
 
 1. TEI files are edited in `data/`. Repairs run as scripts with a dry run, an `--apply` step and a `--verify` step that checks the written state against `HEAD`. Every correspondence Konvolut of production is in the repository since 24 September 2026, so Konvolut corrections happen here too.
-2. `scripts/production_package/build_production_package.py --out <folder> --base <commit>` copies the files to ingest from `HEAD` into thematic folders outside the repository and asks no server. Of the Konvolute it takes those that changed since `--base`, the commit of the last ingest. Without the option it compares with the state before the ingest of 2026-12-28 and would deliver that day's Konvolute again. Indexes, holdings, the listed theme pages, the news page and the full-text query are always included. Uncommitted changes under `data/` stay out. Before it writes, the script runs `scripts/check_data.py` over the same files and stops on a file that is not well formed, on a new finding of a decided check, on a file that does not name its own PID, and on a local image reference. The script `scripts/staging_package/build_staging_package.py`, whose lists it shares, built the packages for staging.
+2. `scripts/production_package/build_production_package.py --out <folder> --base <commit>` copies the files to ingest from `HEAD` into thematic folders outside the repository and asks no server. Of the Konvolute it takes those that changed since `--base`, the commit of the last ingest. Indexes, holdings, the listed theme pages, the news page and the full-text query are always included. Uncommitted changes under `data/` stay out. Before it writes, the script runs `scripts/check_data.py` over the same files and stops on a file that is not well formed, on a new finding of a decided check, on a file that does not name its own PID, and on a local image reference.
 3. The operator ingests the package with Cirilo in folder order. At ingest, GAMS derives the RDF with the `TORDF` stylesheet the object points to, so the indexes go in before the holdings that reference them.
 4. The gams-www XSLT renders the TEI to HTML. Search pages run SPARQL query objects against Blazegraph and render the XML result sets.
 
@@ -155,14 +155,7 @@ The ingest resolves person, repository and organisation references against the i
 
 ### Ingest stylesheets in Cirilo
 
-A reading of the Cirilo datastreams on staging and production on 2026-10-28 established which ingest stylesheets each instance runs.
-
-- `cirilo:TEI.szd/TORDF` redirects to the served copy of `szd-TORDF.xsl`, see [RDF ingest reference](#rdf-ingest-reference).
-- `cirilo:szd/TOMETS` is an inline value on both instances. The production value equals the former gams-www `szd-TOMETS.xsl` plus one `xsl:value-of select="vi:category"`, and [gams/szd-TOMETS.xsl](../gams/szd-TOMETS.xsl) is a byte copy of the production datastream as served on 2026-10-28. The staging value differs from both.
-- `cirilo:szd/DC_MAPPING` is a short generic mm:metadata-mapping, identical on staging and production. Neither instance references `szd-MODStoDC_MAPPING.xsl`, which [gams/szd-MODStoDC_MAPPING.xsl](../gams/szd-MODStoDC_MAPPING.xsl) keeps as a documented copy.
-- `HSSF_STYLESHEET` and `TEItoHSSF` of `cirilo:szd` are generic inline Gnumeric templates on staging, and `HSSF_STYLESHEET` answers 404 on production. Neither instance references `szd-tei-hssf.xsl`, which [gams/szd-tei-hssf.xsl](../gams/szd-tei-hssf.xsl) keeps as an editorial export tool.
-
-Because GAMS serves none of these files from gams-www, the three stylesheets and the query templates moved into [gams/](../gams/) of the data repository in October 2026, while `szd-TORDF.xsl` stays in gams-www.
+Production runs `szd-TORDF.xsl` from its served copy, see [RDF ingest reference](#rdf-ingest-reference), so this file stays in gams-www. The METS of the facsimiles comes from an inline value of `cirilo:szd`, and its Dublin Core mapping is a short generic one. [gams/README.md](../gams/README.md) describes the project's three ingest stylesheets and records which of them a datastream uses.
 
 ## Checking an instance
 

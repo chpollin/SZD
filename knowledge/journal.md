@@ -24,6 +24,14 @@ The entries come in two forms, kept in one chronological order since the merge o
 - Entries of the presentation layer, written in gams-www until 2026-10-28, follow the Promptotyping convention. Their heading carries the entry type, `integriert` for integrated knowledge, `verworfen` for a rejected point, `korrigiert` for a correction and `verdichtet` for a compaction of this journal, and their body names source, target and result. The Git history of gams-www keeps every earlier wording of these entries and of the presentation-layer knowledge up to the merge.
 - Entries of the data repository are work-diary entries, one per substantive session, whose heading carries the date after a comma and whose body is labelled Changed, Decided, Checked, Found, Integrated and Open. The entries up to the organisation places of 2026-09-24 were written in German and translated on 2026-09-24, and Git keeps their wording.
 
+## 2026-12-28 integriert staging tools removed and doubled passages merged
+
+- Source: the operator asked what is overbuilt or redundant and to remove it. Two LLM agents read the repository for it, and the main agent checked their findings in the files.
+- Removed: `scripts/staging_package/` and the staging parts of the harness, because staging is out of use. The production package builder took over the PID lists and the choice of Konvolute it had imported from there, requires `--base` and has a test of its own. A package built with `--base e1b156fa` before and after this step was identical byte for byte. After it the theme pages are chosen by `--base` as well, where a fixed list had stood.
+- Changed: `rdf-staging.mjs` is `rdf-production.mjs` and fails when it compared no object or misses a named one. What `TOMETS`, `MODStoDC` and the HSSF files are for stands only in `gams/README.md`. The CSV mapping no longer describes a check script that does not exist.
+- A review by an LLM agent without the reasoning of the author found, confirmed in the files: an open point about the theme pages had left the plan unsolved, four links led to places that no longer held the content, and two sentences said more about production than had been read. All are corrected.
+- Checked: the frontend, RDF and script tests of [testing](testing.md), and one read of `SZDORG` from production.
+
 ## 2026-12-28 integriert permalinks and search data of the Klawiter entries
 
 - Source: a check whether every Klawiter entry can be reached from a search hit and from its permalink.
@@ -290,7 +298,7 @@ Open. Whether future link proposals come only from the klawiter-rescue reconcili
 
 ## 2026-10-21 integriert refactoring phase 1 in part and native data basket
 
-- Source: operator commission of 2026-10-21 for phase 1 and phase 3 step 2 of the [plan](plan.md#refactoring).
+- Source: operator commission of 2026-10-21 for phase 1 and the data basket of phase 3 of the [plan](plan.md#refactoring).
 - Target: `szd-TORDF.xsl`, `szd-Suche.xsl`, `szd-Bibliothek.xsl`, the data basket in `szd-context.xsl`, `js/databasket.js`, `css/szd.css`, `css/print.css`, the RDF golden and smoke tests, `test/search-results.smoke.mjs`, [rendering-architecture](rendering-architecture.md#project-scripts).
 - Result: the library writes `szd:relationToWork` with one `#`, the English extent of the correspondence says "Piece" for one and "Pieces" for several, and that of library and autographs "leaf" for one leaf. Organisation hits get a block in the search results that links to the organisation index, and library entries without author render their titles italic like every library title. The RDF golden test pairs every intended corrected line with its baseline line. The data basket runs without DataTables, Buttons and pdfmake, with filter, sorting, CSV export and a print layout reached by the PDF button. Four phase 1 items remain open in the plan.
 - Checked: per commit `npm run test:data` or `npm run test:frontend`. The RDF suites pass apart from the strict comparison, which differs from the previous commit only at the intended lines, confirmed by a line diff of the affected holdings. The frontend suites pass apart from the known duplicate `miscellaneous.2` of the English news fixture. Snapshot comparisons show only the intended pages. The basket was checked in Chrome at desktop and phone width in both languages and printed to PDF in A4 landscape.

@@ -3,21 +3,22 @@ import { resolve } from 'node:path';
 import { rdfCurrentDir, rdfDir } from './paths.mjs';
 import { tripleDiff, checkDiff, readExpectations } from './rdf-triples.mjs';
 
-// Compares the local RDF build with the RDF datastream on staging, triple by triple. It only
-// reads from gams-staging.uni-graz.at and is not part of the offline suite, because staging
-// changes with every ingest. The object of a local file is the PID of its rdf:about values.
-//   node test/rdf-staging.mjs [--expect <expectations.txt>] [<name> ...]   (names as in build-rdf/current)
-const HOST = process.env.SZD_STAGING_HOST || 'https://gams-staging.uni-graz.at';
+// Compares the local RDF build with the RDF datastream that production serves, triple by triple. It
+// only reads and is not part of the offline suite, because production changes with every ingest. The
+// object of a local file is the PID of its rdf:about values. A name given on the command line must be compared.
+//   node test/rdf-production.mjs [--expect <expectations.txt>] [<name> ...]   (names as in build-rdf/current)
+const HOST = 'https://gams.uni-graz.at';
 const argv = process.argv.slice(2);
 const expectIndex = argv.indexOf('--expect');
 const expected = expectIndex === -1 ? undefined : readExpectations(argv.splice(expectIndex, 2)[1]);
 const names = argv.length ? argv : readdirSync(rdfCurrentDir).filter((f) => f.endsWith('.raw.xml')).map((f) => f.replace('.raw.xml', ''));
-const out = resolve(rdfDir, 'staging');
+const out = resolve(rdfDir, 'production');
 mkdirSync(out, { recursive: true });
 let failed = 0;
+let compared = 0;
 for (const name of names) {
   const local = resolve(rdfCurrentDir, name + '.raw.xml');
-  if (!existsSync(local)) { console.log(`SKIP ${name}: not built in ${rdfCurrentDir}`); continue; }
+  if (!existsSync(local)) { failed++; console.log(`FAIL ${name}: not built in ${rdfCurrentDir}`); continue; }
   const counts = new Map();
   for (const [, pid] of readFileSync(local, 'utf8').matchAll(/rdf:about="https:\/\/gams\.uni-graz\.at\/(o:szd[^#"]*)/g)) { counts.set(pid, (counts.get(pid) || 0) + 1); }
   const pid = [...counts].sort((a, b) => b[1] - a[1])[0]?.[0];
@@ -29,12 +30,15 @@ for (const name of names) {
   writeFileSync(remote, await response.text());
   const diff = tripleDiff(remote, local);
   if (!diff) { console.log('NOT CHECKED: python with rdflib is not available'); process.exit(2); }
+  compared++;
   const result = checkDiff(diff, expected);
   const open = result.unexpectedRemoved.length + result.unexpectedAdded.length + result.missingRemoved.length + result.missingAdded.length;
   if (open) { failed++; }
-  console.log(`${open ? 'DIFF' : 'SAME'} ${name} (${pid}): staging ${diff.triples[0]}, local ${diff.triples[1]} triples, ${diff.onlyFirst.length} only on staging, ${diff.onlySecond.length} only local`);
-  for (const [label, list] of [['only on staging', result.unexpectedRemoved], ['only local', result.unexpectedAdded]]) {
+  console.log(`${open ? 'DIFF' : 'SAME'} ${name} (${pid}): production ${diff.triples[0]}, local ${diff.triples[1]} triples, ${diff.onlyFirst.length} only in production, ${diff.onlySecond.length} only local`);
+  for (const [label, list] of [['only in production', result.unexpectedRemoved], ['only local', result.unexpectedAdded]]) {
     for (const triple of list.slice(0, 5)) { console.log(`  ${label}: ${triple}`); }
   }
 }
-process.exit(failed ? 1 : 0);
+if (!names.length) { console.log(`FAIL: ${rdfCurrentDir} holds no RDF, build it first (npm run test:data)`); }
+else if (!compared) { console.log('FAIL: no object was compared, the reasons stand above'); }
+process.exit(failed || !compared ? 1 : 0);

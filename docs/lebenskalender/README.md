@@ -22,7 +22,7 @@ view. Schema, coverage and delivery state of the lanes are in
 `index.html` is generated. It embeds the navbar and footer of the live page and loads
 the live stylesheets via `<base href="https://stefanzweig.digital/">`, so the page
 shows the prototype inside the real SZD design. Generator and template live in the
-presentation repository (`gams-www`, `local-test-build/proto/build-lebenskalender-szd.py`
+folder `local-test-build/proto/` of this repository (`build-lebenskalender-szd.py`
 and `lebenskalender-szd-template.html`). Rerun the generator when the live navbar
 changes. Do not edit `index.html` by hand. The docs-site variant of the same prototype
-is kept there as `lebenskalender-proto.html` with a jsdom smoke test.
+lies there as `lebenskalender-proto.html` with a jsdom smoke test.

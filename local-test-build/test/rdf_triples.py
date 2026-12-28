@@ -1,4 +1,4 @@
-"""Triple difference of two RDF/XML files, for rdf-triples.mjs and rdf-staging.mjs.
+"""Triple difference of two RDF/XML files, for rdf-triples.mjs and rdf-production.mjs.
 
 Prints JSON with the triples only in the first and only in the second graph, each as an
 N-Triples line. Blank nodes are compared through rdflib's canonical isomorphic form.

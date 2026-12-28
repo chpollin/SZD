@@ -74,7 +74,7 @@ curated TEI source (ingested into GAMS)
         → XHTML with Bootstrap 4 classes
 ```
 
-The METS of the facsimile viewer comes from a stylesheet kept inside Cirilo. Which ingest stylesheets each instance runs, and what became of the three that gams-www held until October 2026, is recorded in [deployment-architecture](deployment-architecture.md#ingest-stylesheets-in-cirilo), and their output is described in [data](data.md#derived-datastreams).
+The METS of the facsimile viewer comes from a stylesheet kept inside Cirilo. Which ingest stylesheets each instance runs, what became of the three that gams-www held until October 2026 and what they produce stands in [gams/README.md](../gams/README.md).
 
 Independently of the `szd:` RDF, the object metadata of every object lie in the Mulgara resource index and feed the metadata-driven galleries.
 
@@ -190,7 +190,7 @@ Duplicates are always changed on both sides.
 
 Further debt.
 
-- The language marking of the SPARQL queries is a documented quick hack ([gams/query/README.md](../gams/query/README.md)), and `szd-MODStoDC_MAPPING.xsl` derives object types heuristically from shelfmark and title. Both are error-prone. Neither instance referenced the crosswalk when read on 2026-10-28, see [data](data.md#dublin-core-for-harvesting).
+- The language marking of the SPARQL queries is a documented quick hack ([gams/query/README.md](../gams/query/README.md)), and `szd-MODStoDC_MAPPING.xsl` derives object types heuristically from shelfmark and title. Both are error-prone. Neither instance referenced the crosswalk when read on 2026-10-28, see [gams/README.md](../gams/README.md).
 - The open findings in `szd-TORDF.xsl` and `szd-Suche.xsl` are listed in [rdf-mapping](rdf-mapping.md#open-findings) and [search-architecture](search-architecture.md#open-findings-in-the-renderer).
 - The frontend depends on jQuery, Bootstrap, Popper, fancybox and Font Awesome. Their removal is planned in [plan](plan.md#phase-3-dependency-removal).
 - The letter edition (`szd-Briefedition.xsl`) is a prototype.
