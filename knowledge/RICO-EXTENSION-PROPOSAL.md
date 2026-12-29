@@ -250,7 +250,7 @@ The extension design maps explicitly to the Records in Contexts Application Guid
 | §6b | Specialise RiC-O via `rdfs:subClassOf` and `rdfs:subPropertyOf` without altering core axioms | All alignments use subclass and subproperty axioms, verified under OWL RL closure with `check_alignment_owlrl.py` |
 | §6c | Express domain typologies as SKOS concept schemes populating RiC-O type classes | `nachlass-vocab.ttl` populates `RecordState`, `ProductionTechniqueType`, `CarrierType`, `DocumentaryFormType`, `RoleType` and `EventType`; `RecordSetBasisScheme` populates `RecordSetType` |
 | §6f | Reuse external reference models where domains intersect | LRMer for bibliographic WEMI entities, CIDOC CRM 7.1.3 for physical provenance and custody transfers, W3C PROV-O for assertion provenance, BoDi 1.0.1 for born-digital co-import |
-| §6g | Provide persistent, dereferenceable namespaces with clear governance | `https://w3id.org/nachlass#` for the estate extension and `https://w3id.org/grounds#` for the assertion layer |
+| §6g | Provide persistent, dereferenceable namespaces with clear governance | Not met. `https://w3id.org/nachlass#` for the estate extension and `https://w3id.org/grounds#` for the assertion layer are not registered and answer with 404 ([plan](plan.md#ontology)) |
 | §8.8 | Support multi-level and multi-membership record sets | `recordSetBasis` explicitly distinguishes provenance order, archival arrangement and thematic views across overlapping `rico:RecordSet`s |
 | §8.10 | Document provenance, attribution and uncertainty of archival descriptions | Orthogonal Layer B (`grounds:`) separates object facts from evidenced assertions, reviews and three-valued gaps |
 
@@ -259,7 +259,7 @@ The implementation and community standardisation path proceeds in four phases:
 1. `szdo:` 2.2.0 and `nachlass:` 0.4.0 realign `ProvenanceFeatureInstance` under `crm:E25_Human-Made_Feature`, scope `scribalHand` to `rico:Instantiation`, complete the verified LRMer alignments (`R12i`, `R22`, `R24`, `R27i`, `R7`), run SHACL without inference, check that no unconfirmed statement reaches the object layer, and encode the four cases in `ontology/szd-anchor-assertions.ttl` and `ontology/klawiter-assertions.ttl`. `check_alignment_owlrl.py` makes the closure check reproducible. This phase is complete.
 2. Extract `nachlass-vocab.ttl` for editorial SKOS profiles and retire redundant RiC-O wrapper classes in `nachlass:` 0.5.0 while preserving compatibility with the live GAMS data in `szdo:`.
 3. Validate the five pillars and `grounds:` jointly on SZD and M3GIM 0.2, and verify OWL RL consistency when co-importing BoDi 1.0.1 alongside `nachlass:` over RiC-O 1.1.
-4. Activate persistent w3id redirects for `nachlass:` and `grounds:`, publish the SHACL shapes, SPARQL projection query and four empirical test cases, and submit the specification to ICA EGAD as a community extension profile for literary and personal archives.
+4. Give both modules an address that answers, without a registration at w3id.org, which the operator rejected on 2026-12-28 ([plan](plan.md#ontology)), publish the SHACL shapes, SPARQL projection query and four empirical test cases, and submit the specification to ICA EGAD as a community extension profile for literary and personal archives.
 
 ## References
 

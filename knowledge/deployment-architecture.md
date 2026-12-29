@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2026-10-09
-updated: 2026-12-28
+updated: 2026-12-29
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [architecture, governance, testing, search-architecture, rdf-mapping]
@@ -97,7 +97,7 @@ Cirilo creates one GAMS object from each subfolder of a facsimile delivery. This
 - Every reference in the XML has an image file, and every image is referenced by the XML.
 - Lightroom catalogues, databases, raw images, previews and other working files stay outside the folder.
 - An object with missing pages or without viewer XML is taken out before the ingest.
-- Structure labels contain no straight quotation marks, because they make the IIIF manifest unreadable ([collections](collections.md#rendering-contract-correspondence-facsimile-gallery)).
+- Structure labels contain no straight quotation marks, because they make the IIIF manifest unreadable ([collections](collections.md#iiif-structure-labels-in-book-sources)).
 
 Viewer XML always creates a new object, even when it names an existing PID, because Cirilo looks for the PID after `szd-TOMETS.xsl` has dropped it. An existing object is updated from a `mets.xml` whose `mods:identifier` of type `urn` holds its PID. Images referenced with `http://` are kept, and only files beside the METS are uploaded. [facsimile_repair_2026_12_28](../scripts/facsimile_repair_2026_12_28/README.md#why-mets) builds such packages.
 

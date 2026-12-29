@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2026-10-09
-updated: 2026-12-28
+updated: 2026-12-29
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [project, architecture, rendering-architecture, governance, plan, journal]
@@ -196,7 +196,7 @@ Derivation:
 
 Acceptance criterion: for one year the researcher sees the events of the Lebenskalender together with the dated pieces of the estate and opens a piece from there.
 
-Status: proposal (agent), 2026-12-25. Occasion: the partner review of the timeline ([delivery state](lebenskalender-lanes.md#delivery-state)).
+Status: proposal (agent), 2026-12-25. Occasion: the operator's open question on publishing the timeline ([presentation questions](plan.md#presentation-questions)).
 
 Today: not met on the site. The view exists in the code and is switched off (`timelineView` in `szd-static.xsl`). The public Lebenskalender shows the events as biography.
 
@@ -321,7 +321,7 @@ These requirements were derived from the corrections of December 2026 (proposal,
 - An organisation that wrote or received a letter appears in the correspondence index as a person does. Acceptance: a firm that only received letters has a heading of its own.
 - An entry stored in the data basket names sender, recipient, repository and shelfmark as its page does, whichever page it was stored from. Acceptance: the same piece stored from the search and from its catalogue page shows the same repository.
 - A letter page names the sender and the recipient the record names, whatever `correspDesc/@type` says or lacks. Acceptance: `SZDKOR.david-h.1`, a record without `@type`, shows its sender and not "unbekannt".
-- A reader sees whether a letter is by Zweig, to him or between third parties, and no page presents a letter between others as one to Zweig. Acceptance: the arrow of a letter between third parties reads "zwischen Dritten", in English likewise, once the data carry `thirdParty` ([plan](plan.md#konvolute)).
+- A reader sees whether a letter is by Zweig, to him or between third parties, and no page presents a letter between others as one to Zweig. Acceptance: the arrow of a letter between third parties reads "zwischen Dritten", in English likewise. The data carry `thirdParty` since 2026-12-28 where sender and recipient are both identified, and the open cases are in the [plan](plan.md#konvolute).
 - Identifications that rest on name and period only are not marked on the pages. Whether readers should see this uncertainty is open in the [plan](plan.md#presentation-questions).
 
 ### Theme pages and search

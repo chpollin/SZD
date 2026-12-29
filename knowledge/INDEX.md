@@ -10,7 +10,7 @@ status: complete
 language: en
 version: 1.1
 created: 2025-10-23
-updated: 2026-12-28
+updated: 2026-12-29
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [project, specification, architecture, governance, plan, journal]
@@ -44,7 +44,7 @@ Entry point to the project knowledge of Stefan Zweig Digital, for scholars and d
 | [rdf-mapping](rdf-mapping.md) | Domain knowledge | How does TEI map to the `szd:` RDF of the search, and which findings are open? |
 | [testing](testing.md) | Quality assurance | What is checked locally, what only GAMS shows, and which rule applies before a push? |
 | [plan](plan.md) | Planning | Which work and which operator and archive questions are open, on the data side and on the presentation side? |
-| [journal](journal.md) | Provenance | What changed and was decided, integrated, rejected or corrected, and when? |
+| [journal](journal.md) | Provenance | What was found, decided, rejected and corrected, when, and on what evidence? The entries up to 2026-12-24 are condensed to milestones, and the journal names the commit with their full wording. |
 | [archive/task-briefing-v1.1.0](archive/task-briefing-v1.1.0.md) | Archive | Which task briefing produced SZDO v1.1.0? Kept as a historical record. |
 
 Further documentation sits beside the material it describes, [ontology/README.md](../ontology/README.md) for the ontology files and versions, [szd-zenodo-backup/README.md](../szd-zenodo-backup/README.md) for the Zenodo pipeline, [docs/lebenskalender/README.md](../docs/lebenskalender/README.md) for the timeline prototype and [webpage/README.md](../webpage/README.md) for the static page content. The live ontology documentation is https://chpollin.github.io/SZD/ontology/. Operational guides of the presentation layer are the harness README [local-test-build/README.md](../local-test-build/README.md), the prototype README [local-test-build/proto/README.md](../local-test-build/proto/README.md) and the SPARQL template README [gams/query/README.md](../gams/query/README.md). The agent instructions are [CLAUDE.md](../CLAUDE.md), into which the former `AGENTS.md` of gams-www is merged.

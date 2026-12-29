@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2026-06-15
-updated: 2026-12-28
+updated: 2026-12-29
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [architecture, specification, search-architecture, correspondence-gallery-architecture, testing]
@@ -67,7 +67,7 @@ A gallery reads object metadata from Mulgara and can therefore show only what ex
 ### Page headers
 
 - `getStickyNavbar` renders the sticky page header with title, TEI and RDF buttons, glossary icon, the controls passed in `$Controls` (for instance a view switch) and the jump navigation by letters, digits, categories, years or glossary categories. The jump links carry the class `header-jump-link`, and the bar wraps onto further lines.
-- `getNavbar` renders the plain header of theme pages, search and static pages.
+- `getNavbar` renders the plain header of theme pages, search and static pages. A theme page shows its datastream `TITELBILD`, on the English page `TITELBILD_EN`, where its TEI declares the image, and on `o:szd.thema.1`, which holds it without such an entry. `o:szd.thema.7` shows `TITELBILD` in both languages with the source of the woodcut below it. Every other theme page shows its title as heading.
 - `getListViewSwitch` renders the view switch, see [View switch](#view-switch).
 - `fn:first-names` and `LetterAnchor` place the invisible anchors the letters of the jump navigation lead to. The function runs once per page and collects the first name of every letter, so an entry only compares its own name.
 

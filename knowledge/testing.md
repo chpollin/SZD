@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2026-09-20
-updated: 2026-12-28
+updated: 2026-12-29
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [architecture, deployment-architecture, rdf-mapping, specification]
@@ -100,7 +100,7 @@ The harness renders with SaxonJS, GAMS and Cirilo with Saxon for Java. Cirilo ke
 
 ## What only GAMS shows
 
-The Cocoon translation catalogue lies on the server, so the `i18n:text` keys stay visible in the local preview. The server-side modification date, the stylesheet references, the context membership of the facsimile objects, the `QUERY` datastreams and the `TORDF` references exist only in GAMS. The references, the queries, the presence of the `RDF` datastreams and the currency of the ingested TEI are read by `check-instance.py` from the datastream URLs listed in [deployment-architecture](deployment-architecture.md#checking-an-instance), the context membership still by hand. Which index host an ingest reaches is shown only by an ingest, see [rdf-mapping](rdf-mapping.md#index-hosts). An ingest uses the `szd-TORDF.xsl` that production serves at that moment, so an object ingested before the GAMS update carries the old RDF and must be ingested again.
+The Cocoon translation catalogue lies on the server, so the `i18n:text` keys stay visible in the local preview. The viewer of the letter edition loads its scripts from `/editionviewer/` on the GAMS host and is not seen in the local build. The server-side modification date, the stylesheet references, the context membership of the facsimile objects, the `QUERY` datastreams and the `TORDF` references exist only in GAMS. The references, the queries, the presence of the `RDF` datastreams and the currency of the ingested TEI are read by `check-instance.py` from the datastream URLs listed in [deployment-architecture](deployment-architecture.md#checking-an-instance), the context membership still by hand. Which index host an ingest reaches is shown only by an ingest, see [rdf-mapping](rdf-mapping.md#index-hosts). An ingest uses the `szd-TORDF.xsl` that production serves at that moment, so an object ingested before the GAMS update carries the old RDF and must be ingested again.
 
 ## Rule
 

@@ -9,7 +9,7 @@ method:
 status: complete
 language: en
 created: 2026-06-15
-updated: 2026-12-28
+updated: 2026-12-29
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
 related: [data, search-architecture, testing, deployment-architecture]
@@ -69,6 +69,7 @@ Value objects with their own URI (base URI plus a suffix) are `szd:Extent` (`EX`
 - `physDesc/objectDesc/supportDesc/extent` to an `szd:Extent` resource with one display text per language. The text of a work or personal document joins description, format, foliation and binding and leaves out a missing part, the text of a bundle names the number of pieces and the enclosures
 - `physDesc/accMat/list/item[@ana='szdg:Enclosures']` to one `szd:Enclosur` per enclosure, linked by `szd:enclosures`. An enclosure that is an entry of its own is named by `ref/@target` and becomes `szd:hasContentRelation` or `szd:hasPhysicalRelation` to that entry
 - `physDesc/…/material[@ana='szdg:WritingMaterial'|'WritingInstrument']` to `szd:writingMaterial` and `szd:writingInstrument`
+- `physDesc/handDesc/ab` to `szd:secretarialHand`, a literal in the language of the source, because the TEI names no person index entry for the hand
 - `physDesc/additions`, `altIdentifier` and stamps to `szd:ProvenanceCharacteristic` and `szd:OriginalShelfmark`, with property names built from `substring-after(@target,':')`
 - `history/origin/origDate/@when` to `szd:dateOfPublication`, `history/provenance` to `szd:provenance`, `history/acquisition` to `szd:acquired`
 - `profileDesc/textClass/keywords/term[@type='person'|'work'|'classification']` to `szd:relationToPerson`, `szd:relationToWork` and `szd:category`, for the autographs relative to each entry. The pieces of a Konvolut carry the person reference on the `term`, its `persName` or the `name` in it. `szd:relationToWork` arises only from a `#SZDWRK.n`, because the essays also name works of other authors by GND, which the work index does not hold
@@ -77,7 +78,7 @@ Value objects with their own URI (base URI plus a suffix) are `szd:Extent` (`EX`
 - pieces of a Konvolut, `altIdentifier/idno[@type='PID']` to `szd:pid` (the facsimile object as literal) and the PID of the TEI header to `szd:isPartOfKonvolut`
 - persons (`listPerson/person`), every GND in `persName/@ref` to `szd:gnd`, `idno[@type='wikidata']` to `szd:wikidata`, `birth/death/@when` to `szd:birth` and `szd:death`, `@corresp` to `foaf:page`
 - events (`listEvent/event`), `head/span/date/@from|@when` to `szd:when`, `ab[@xml:lang]` to `szd:content`, `ab/name/@ref` to a `szd:relationTo` resource chosen by the identifier prefix (SZDPER, SZDMSK, SZDLEB, SZDBIB, SZDAUT)
-- repositories (`listOrg/org`), `orgName` to `szd:name`, `settlement` to `szd:settlement`, `orgName/@ref` to `gnd:gndIdentifier`, `location/geo` to `wgs84_pos:lat` and `wgs84_pos:long`
+- repositories (`listOrg/org`), every `orgName` to `szd:name` in the language of the source, `settlement` to `szd:settlement`, `orgName/@ref` to `gnd:gndIdentifier`, `location/geo` to `wgs84_pos:lat` and `wgs84_pos:long`
 - language to `szd:language` with the Library of Congress vocabulary `http://id.loc.gov/vocabulary/iso639-2/…`
 
 An empty element of the TEI yields no triple. Two texts of the autographs are the exception, `szd:content` and the extent text, which are written in both languages even when the TEI has only the German one. The queries mark a row as belonging to the page language only if title, extent and content have that language.
