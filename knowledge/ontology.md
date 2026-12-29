@@ -505,6 +505,7 @@ The generic layer uses the same names except where the SZD name follows a GAMS p
 
 | Gap | Possible approach |
 |-----|-------------------|
+| The scope of an uncertainty note is not modelled. In AK.31 the note stands beside the sender and not in it ([experiment of 2026-12-12](journal.md#2026-12-12-source-recovery-experiment)) | an archival decision on what such a note covers |
 | Address structure is not modelled | `schema:PostalAddress` |
 | Name variants and pseudonyms beyond `szdo:nameVariant` | `skos:altLabel` |
 | Work relations of compilations are only schema-level (`szdo:hasPart`, `szdo:isPartOfWork`) | instance data from SZDWRK |

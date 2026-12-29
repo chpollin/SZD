@@ -1,0 +1,441 @@
+old_iri,new_iri,decision,reason
+https://gams.uni-graz.at/o:szd.ontology#Agent,https://gams.uni-graz.at/o:szd.ontology#Agent,kept,
+https://gams.uni-graz.at/o:szd.ontology#Autograph,https://gams.uni-graz.at/o:szd.ontology#Autograph,kept,
+https://gams.uni-graz.at/o:szd.ontology#AutographCollection,https://gams.uni-graz.at/o:szd.ontology#Collection,merged,"stands for exactly one collection, which has its own address in GAMS"
+https://gams.uni-graz.at/o:szd.ontology#BiographicalEvent,https://gams.uni-graz.at/o:szd.ontology#BiographicalEvent,kept,
+https://gams.uni-graz.at/o:szd.ontology#BiographicalWork,https://gams.uni-graz.at/o:szd.ontology#WorkIndexEntry,merged,no data use it and the work index names no genre; for manuscripts the search data give the genre with category
+https://gams.uni-graz.at/o:szd.ontology#Birth,https://gams.uni-graz.at/o:szd.ontology#BiographicalEvent,merged,no data use it; the life calendar holds plain biographical events
+https://gams.uni-graz.at/o:szd.ontology#Book,https://gams.uni-graz.at/o:szd.ontology#Book,kept,definition shortened; a copy of an edition and an object of the estate as before
+https://gams.uni-graz.at/o:szd.ontology#BundleOfCorrespondence,https://gams.uni-graz.at/o:szd.ontology#BundleOfCorrespondence,kept,
+https://gams.uni-graz.at/o:szd.ontology#CarbonCopyTypescript,https://gams.uni-graz.at/o:szd.ontology#CarbonCopyTypescript,kept,
+https://gams.uni-graz.at/o:szd.ontology#CollectedWork,https://gams.uni-graz.at/o:szd.ontology#WorkIndexEntry,merged,no data use it; hasPart says that a work contains others
+https://gams.uni-graz.at/o:szd.ontology#Collection,https://gams.uni-graz.at/o:szd.ontology#Collection,kept,
+https://gams.uni-graz.at/o:szd.ontology#CorrespondenceCollection,https://gams.uni-graz.at/o:szd.ontology#Collection,merged,"stands for exactly one collection, which has its own address in GAMS"
+https://gams.uni-graz.at/o:szd.ontology#CorrespondenceItem,https://gams.uni-graz.at/o:szd.ontology#Correspondence,merged,"second term for Correspondence, which the data and version 1.0 use"
+https://gams.uni-graz.at/o:szd.ontology#Death,https://gams.uni-graz.at/o:szd.ontology#BiographicalEvent,merged,no data use it; the life calendar holds plain biographical events
+https://gams.uni-graz.at/o:szd.ontology#DigitalObject,https://gams.uni-graz.at/o:szd.ontology#DigitalObject,kept,
+https://gams.uni-graz.at/o:szd.ontology#DramaticWork,https://gams.uni-graz.at/o:szd.ontology#WorkIndexEntry,merged,no data use it and the work index names no genre; for manuscripts the search data give the genre with category
+https://gams.uni-graz.at/o:szd.ontology#Enclosur,https://gams.uni-graz.at/o:szd.ontology#Enclosur,kept,
+https://gams.uni-graz.at/o:szd.ontology#Enclosure,https://gams.uni-graz.at/o:szd.ontology#Enclosure,kept,
+https://gams.uni-graz.at/o:szd.ontology#Encounter,https://gams.uni-graz.at/o:szd.ontology#BiographicalEvent,merged,no data use it; the life calendar holds plain biographical events
+https://gams.uni-graz.at/o:szd.ontology#Ensemble,https://gams.uni-graz.at/o:szd.ontology#Ensemble,kept,
+https://gams.uni-graz.at/o:szd.ontology#EssayCollection,https://gams.uni-graz.at/o:szd.ontology#Collection,merged,"stands for exactly one collection, which has its own address in GAMS"
+https://gams.uni-graz.at/o:szd.ontology#EssayisticWork,https://gams.uni-graz.at/o:szd.ontology#WorkIndexEntry,merged,no data use it and the work index names no genre; for manuscripts the search data give the genre with category
+https://gams.uni-graz.at/o:szd.ontology#Estate,https://gams.uni-graz.at/o:szd.ontology#Estate,kept,
+https://gams.uni-graz.at/o:szd.ontology#Event,https://gams.uni-graz.at/o:szd.ontology#Event,kept,
+https://gams.uni-graz.at/o:szd.ontology#ExileEvent,https://gams.uni-graz.at/o:szd.ontology#BiographicalEvent,merged,no data use it; the life calendar holds plain biographical events
+https://gams.uni-graz.at/o:szd.ontology#Expression,https://gams.uni-graz.at/o:szd.ontology#Expression,kept,
+https://gams.uni-graz.at/o:szd.ontology#Extent,https://gams.uni-graz.at/o:szd.ontology#Extent,kept,
+https://gams.uni-graz.at/o:szd.ontology#Facsimile,https://gams.uni-graz.at/o:szd.ontology#DigitalObject,merged,no data use it; same purpose as DigitalObject
+https://gams.uni-graz.at/o:szd.ontology#FictionalWork,https://gams.uni-graz.at/o:szd.ontology#WorkIndexEntry,merged,no data use it and the work index names no genre; for manuscripts the search data give the genre with category
+https://gams.uni-graz.at/o:szd.ontology#ForewordAfterword,https://gams.uni-graz.at/o:szd.ontology#WorkIndexEntry,merged,no data use it and the work index names no genre; for manuscripts the search data give the genre with category
+https://gams.uni-graz.at/o:szd.ontology#GalleyProof,https://gams.uni-graz.at/o:szd.ontology#GalleyProof,kept,
+https://gams.uni-graz.at/o:szd.ontology#GeographicalPlace,https://gams.uni-graz.at/o:szd.ontology#Place,merged,no data use it; same purpose as Place
+https://gams.uni-graz.at/o:szd.ontology#HistoricalWork,https://gams.uni-graz.at/o:szd.ontology#WorkIndexEntry,merged,no data use it and the work index names no genre; for manuscripts the search data give the genre with category
+https://gams.uni-graz.at/o:szd.ontology#IIIFManifest,,removed,no data use it; a technical file of the platform and no carrier of the object
+https://gams.uni-graz.at/o:szd.ontology#InstitutionalEvent,https://gams.uni-graz.at/o:szd.ontology#BiographicalEvent,merged,no data use it; the life calendar holds plain biographical events
+https://gams.uni-graz.at/o:szd.ontology#Item,https://gams.uni-graz.at/o:szd.ontology#Item,kept,
+https://gams.uni-graz.at/o:szd.ontology#Journey,https://gams.uni-graz.at/o:szd.ontology#BiographicalEvent,merged,no data use it; the life calendar holds plain biographical events
+https://gams.uni-graz.at/o:szd.ontology#LibraryCollection,https://gams.uni-graz.at/o:szd.ontology#Collection,merged,"stands for exactly one collection, which has its own address in GAMS"
+https://gams.uni-graz.at/o:szd.ontology#Location,https://gams.uni-graz.at/o:szd.ontology#Location,kept,
+https://gams.uni-graz.at/o:szd.ontology#METSObject,,removed,no data use it; a technical file of the platform and no carrier of the object
+https://gams.uni-graz.at/o:szd.ontology#Manifestation,https://gams.uni-graz.at/o:szd.ontology#Manifestation,kept,
+https://gams.uni-graz.at/o:szd.ontology#Manuscript,https://gams.uni-graz.at/o:szd.ontology#Manuscript,kept,
+https://gams.uni-graz.at/o:szd.ontology#Notebook,https://gams.uni-graz.at/o:szd.ontology#Notebook,kept,
+https://gams.uni-graz.at/o:szd.ontology#Organisation,https://gams.uni-graz.at/o:szd.ontology#Organisation,kept,
+https://gams.uni-graz.at/o:szd.ontology#OriginalShelfmark,https://gams.uni-graz.at/o:szd.ontology#OriginalShelfmark,kept,
+https://gams.uni-graz.at/o:szd.ontology#Person,https://gams.uni-graz.at/o:szd.ontology#Person,kept,
+https://gams.uni-graz.at/o:szd.ontology#PersonalDocument,https://gams.uni-graz.at/o:szd.ontology#PersonalDocument,kept,"a record resource instead of a record, because bundles of documents belong to it"
+https://gams.uni-graz.at/o:szd.ontology#PersonalDocumentsCollection,https://gams.uni-graz.at/o:szd.ontology#Collection,merged,"stands for exactly one collection, which has its own address in GAMS"
+https://gams.uni-graz.at/o:szd.ontology#Place,https://gams.uni-graz.at/o:szd.ontology#Place,kept,
+https://gams.uni-graz.at/o:szd.ontology#PlaceOfOrigin,https://gams.uni-graz.at/o:szd.ontology#Place,merged,deprecated in 2.2.0 and never in the data
+https://gams.uni-graz.at/o:szd.ontology#PoeticWork,https://gams.uni-graz.at/o:szd.ontology#WorkIndexEntry,merged,no data use it and the work index names no genre; for manuscripts the search data give the genre with category
+https://gams.uni-graz.at/o:szd.ontology#ProvenanceCharacteristic,https://gams.uni-graz.at/o:szd.ontology#ProvenanceCharacteristic,kept,
+https://gams.uni-graz.at/o:szd.ontology#ProvenanceEvent,https://gams.uni-graz.at/o:szd.ontology#ProvenanceEvent,kept,definition shortened
+https://gams.uni-graz.at/o:szd.ontology#ProvenanceFeatureInstance,https://gams.uni-graz.at/o:szd.ontology#ProvenanceFeatureInstance,kept,
+https://gams.uni-graz.at/o:szd.ontology#PublicationEvent,,removed,"no data use it; publication is stated on the edition with date, place and publisher"
+https://gams.uni-graz.at/o:szd.ontology#PublicationStmt,https://gams.uni-graz.at/o:szd.ontology#PublicationStmt,kept,
+https://gams.uni-graz.at/o:szd.ontology#Record,https://gams.uni-graz.at/o:szd.ontology#Record,kept,
+https://gams.uni-graz.at/o:szd.ontology#ScholarlyEvent,https://gams.uni-graz.at/o:szd.ontology#ScholarlyEvent,kept,
+https://gams.uni-graz.at/o:szd.ontology#SecondaryLiterature,https://gams.uni-graz.at/o:szd.ontology#SecondaryLiterature,kept,
+https://gams.uni-graz.at/o:szd.ontology#ThematicCollection,https://gams.uni-graz.at/o:szd.ontology#Collection,merged,no data use it; the theme pages are typed as Collection
+https://gams.uni-graz.at/o:szd.ontology#TranslationWork,https://gams.uni-graz.at/o:szd.ontology#Expression,merged,deprecated in 2.2.0 and never in the data
+https://gams.uni-graz.at/o:szd.ontology#Typescript,https://gams.uni-graz.at/o:szd.ontology#Typescript,kept,
+https://gams.uni-graz.at/o:szd.ontology#Work,https://gams.uni-graz.at/o:szd.ontology#Work,kept,
+https://gams.uni-graz.at/o:szd.ontology#WorkIndexEntry,https://gams.uni-graz.at/o:szd.ontology#WorkIndexEntry,kept,
+https://gams.uni-graz.at/o:szd.ontology#WorksCollection,https://gams.uni-graz.at/o:szd.ontology#Collection,merged,"stands for exactly one collection, which has its own address in GAMS"
+https://gams.uni-graz.at/o:szd.ontology#acquired,https://gams.uni-graz.at/o:szd.ontology#acquired,kept,
+https://gams.uni-graz.at/o:szd.ontology#additionalMaterial,https://gams.uni-graz.at/o:szd.ontology#additionalMaterial,kept,
+https://gams.uni-graz.at/o:szd.ontology#affectedPerson,https://gams.uni-graz.at/o:szd.ontology#affectedPerson,kept,"range widened to Agent, the class of the person index in the search data"
+https://gams.uni-graz.at/o:szd.ontology#author,https://gams.uni-graz.at/o:szd.ontology#author,kept,
+https://gams.uni-graz.at/o:szd.ontology#binding,https://gams.uni-graz.at/o:szd.ontology#binding,kept,now a link instead of a text
+https://gams.uni-graz.at/o:szd.ontology#birth,https://gams.uni-graz.at/o:szd.ontology#birth,kept,
+https://gams.uni-graz.at/o:szd.ontology#category,https://gams.uni-graz.at/o:szd.ontology#category,kept,"defined as the genre, which is what the search data write; now a link instead of a text"
+https://gams.uni-graz.at/o:szd.ontology#certainty,,removed,deprecated in 2.2.0 and never in the data; certainty stands at an assertion as statedCertainty
+https://gams.uni-graz.at/o:szd.ontology#composer,https://gams.uni-graz.at/o:szd.ontology#composer,kept,
+https://gams.uni-graz.at/o:szd.ontology#concernsPerson,https://gams.uni-graz.at/o:szd.ontology#concernsPerson,kept,
+https://gams.uni-graz.at/o:szd.ontology#contains,https://gams.uni-graz.at/o:szd.ontology#contains,kept,
+https://gams.uni-graz.at/o:szd.ontology#containsRecord,https://gams.uni-graz.at/o:szd.ontology#isPartOf,inverse,"no data use it; isPartOf says the same from the other side, so subject and object change places"
+https://gams.uni-graz.at/o:szd.ontology#content,https://gams.uni-graz.at/o:szd.ontology#content,kept,
+https://gams.uni-graz.at/o:szd.ontology#correspondsToPID,https://gams.uni-graz.at/o:szd.ontology#correspondsToPID,kept,
+https://gams.uni-graz.at/o:szd.ontology#dateEvidence,,removed,deprecated in 2.2.0 and never in the data; evidence stands at an assertion as evidence
+https://gams.uni-graz.at/o:szd.ontology#dateOfCreation,https://gams.uni-graz.at/o:szd.ontology#when,merged,no data use it; same purpose as when
+https://gams.uni-graz.at/o:szd.ontology#dateOfPublication,https://gams.uni-graz.at/o:szd.ontology#dateOfPublication,kept,definition names that the search data also write the date of origin of manuscripts with it
+https://gams.uni-graz.at/o:szd.ontology#death,https://gams.uni-graz.at/o:szd.ontology#death,kept,
+https://gams.uni-graz.at/o:szd.ontology#desc,https://gams.uni-graz.at/o:szd.ontology#desc,kept,
+https://gams.uni-graz.at/o:szd.ontology#description,https://gams.uni-graz.at/o:szd.ontology#description,kept,
+https://gams.uni-graz.at/o:szd.ontology#edition,https://gams.uni-graz.at/o:szd.ontology#edition,kept,
+https://gams.uni-graz.at/o:szd.ontology#editor,https://gams.uni-graz.at/o:szd.ontology#editor,kept,
+https://gams.uni-graz.at/o:szd.ontology#enclosures,https://gams.uni-graz.at/o:szd.ontology#enclosures,kept,
+https://gams.uni-graz.at/o:szd.ontology#extent,https://gams.uni-graz.at/o:szd.ontology#extent,kept,
+https://gams.uni-graz.at/o:szd.ontology#facsimile,https://gams.uni-graz.at/o:szd.ontology#facsimile,kept,
+https://gams.uni-graz.at/o:szd.ontology#forename,https://gams.uni-graz.at/o:szd.ontology#forename,kept,
+https://gams.uni-graz.at/o:szd.ontology#format,https://gams.uni-graz.at/o:szd.ontology#format,kept,
+https://gams.uni-graz.at/o:szd.ontology#gamsIdentifier,https://gams.uni-graz.at/o:szd.ontology#pid,merged,"second term for pid, which the data use"
+https://gams.uni-graz.at/o:szd.ontology#geonamesIdentifier,https://gams.uni-graz.at/o:szd.ontology#geonamesIdentifier,kept,
+https://gams.uni-graz.at/o:szd.ontology#glossar,https://gams.uni-graz.at/o:szd.ontology#glossar,kept,
+https://gams.uni-graz.at/o:szd.ontology#gnd,https://gams.uni-graz.at/o:szd.ontology#gnd,kept,
+https://gams.uni-graz.at/o:szd.ontology#gndIdentifier,https://gams.uni-graz.at/o:szd.ontology#gnd,merged,"second term for gnd, which the data use; now a link instead of a text"
+https://gams.uni-graz.at/o:szd.ontology#hasContentRelation,https://gams.uni-graz.at/o:szd.ontology#hasContentRelation,kept,
+https://gams.uni-graz.at/o:szd.ontology#hasDigitalObject,https://gams.uni-graz.at/o:szd.ontology#hasDigitalObject,kept,
+https://gams.uni-graz.at/o:szd.ontology#hasExpression,https://gams.uni-graz.at/o:szd.ontology#hasExpression,kept,
+https://gams.uni-graz.at/o:szd.ontology#hasFacsimile,,removed,"only a sample uses it; it linked a digital object to its image, and here the digital object is the facsimile"
+https://gams.uni-graz.at/o:szd.ontology#hasFeatureType,https://gams.uni-graz.at/o:szd.ontology#hasFeatureType,kept,
+https://gams.uni-graz.at/o:szd.ontology#hasItem,https://gams.uni-graz.at/o:szd.ontology#hasItem,kept,
+https://gams.uni-graz.at/o:szd.ontology#hasManifestation,https://gams.uni-graz.at/o:szd.ontology#hasManifestation,kept,
+https://gams.uni-graz.at/o:szd.ontology#hasManuscriptWitness,https://gams.uni-graz.at/o:szd.ontology#hasManuscriptWitness,kept,"no longer the inverse of relationToWork, which also links books and documents that only name a work"
+https://gams.uni-graz.at/o:szd.ontology#hasPart,https://gams.uni-graz.at/o:szd.ontology#hasPart,kept,
+https://gams.uni-graz.at/o:szd.ontology#hasPlace,https://gams.uni-graz.at/o:szd.ontology#hasPlace,kept,
+https://gams.uni-graz.at/o:szd.ontology#hasPlaceOfOrigin,https://gams.uni-graz.at/o:szd.ontology#hasPlaceOfOrigin,kept,
+https://gams.uni-graz.at/o:szd.ontology#hasProvenance,https://gams.uni-graz.at/o:szd.ontology#hasProvenance,kept,
+https://gams.uni-graz.at/o:szd.ontology#hasProvenanceFeature,https://gams.uni-graz.at/o:szd.ontology#hasProvenanceFeature,kept,
+https://gams.uni-graz.at/o:szd.ontology#hasPublicationPlace,https://gams.uni-graz.at/o:szd.ontology#hasPublicationPlace,kept,
+https://gams.uni-graz.at/o:szd.ontology#hasPublisher,https://gams.uni-graz.at/o:szd.ontology#hasPublisher,kept,
+https://gams.uni-graz.at/o:szd.ontology#head,https://gams.uni-graz.at/o:szd.ontology#head,kept,
+https://gams.uni-graz.at/o:szd.ontology#identifyingInscription,https://gams.uni-graz.at/o:szd.ontology#identifyingInscription,kept,
+https://gams.uni-graz.at/o:szd.ontology#illustrator,https://gams.uni-graz.at/o:szd.ontology#illustrator,kept,
+https://gams.uni-graz.at/o:szd.ontology#incipit,https://gams.uni-graz.at/o:szd.ontology#incipit,kept,
+https://gams.uni-graz.at/o:szd.ontology#isAdaptationOf,https://gams.uni-graz.at/o:szd.ontology#isAdaptationOf,kept,
+https://gams.uni-graz.at/o:szd.ontology#isEmbodiedIn,https://gams.uni-graz.at/o:szd.ontology#isEmbodiedIn,kept,
+https://gams.uni-graz.at/o:szd.ontology#isPartOf,https://gams.uni-graz.at/o:szd.ontology#isPartOf,kept,
+https://gams.uni-graz.at/o:szd.ontology#isPartOfWork,https://gams.uni-graz.at/o:szd.ontology#hasPart,inverse,"no data use it; hasPart says the same from the other side, so subject and object change places"
+https://gams.uni-graz.at/o:szd.ontology#isReprintOf,https://gams.uni-graz.at/o:szd.ontology#isReprintOf,kept,
+https://gams.uni-graz.at/o:szd.ontology#isSubjectOf,https://gams.uni-graz.at/o:szd.ontology#isSubjectOf,kept,"without the alignment to lrm:R12i, whose range is a work, while the entries it leads to are typed as editions"
+https://gams.uni-graz.at/o:szd.ontology#isTranslationOf,https://gams.uni-graz.at/o:szd.ontology#isTranslationOf,kept,
+https://gams.uni-graz.at/o:szd.ontology#language,https://gams.uni-graz.at/o:szd.ontology#language,kept,
+https://gams.uni-graz.at/o:szd.ontology#languageLabel,https://gams.uni-graz.at/o:szd.ontology#languageLabel,kept,
+https://gams.uni-graz.at/o:szd.ontology#leafCount,https://gams.uni-graz.at/o:szd.ontology#leafCount,kept,
+https://gams.uni-graz.at/o:szd.ontology#location,https://gams.uni-graz.at/o:szd.ontology#location,kept,
+https://gams.uni-graz.at/o:szd.ontology#name,https://gams.uni-graz.at/o:szd.ontology#name,kept,
+https://gams.uni-graz.at/o:szd.ontology#nameVariant,https://gams.uni-graz.at/o:szd.ontology#nameVariant,kept,
+https://gams.uni-graz.at/o:szd.ontology#notAfter,https://gams.uni-graz.at/o:szd.ontology#notAfter,kept,
+https://gams.uni-graz.at/o:szd.ontology#notBefore,https://gams.uni-graz.at/o:szd.ontology#notBefore,kept,
+https://gams.uni-graz.at/o:szd.ontology#note,https://gams.uni-graz.at/o:szd.ontology#note,kept,
+https://gams.uni-graz.at/o:szd.ontology#objectType,https://gams.uni-graz.at/o:szd.ontology#objectType,kept,
+https://gams.uni-graz.at/o:szd.ontology#objecttyp,https://gams.uni-graz.at/o:szd.ontology#objecttyp,kept,
+https://gams.uni-graz.at/o:szd.ontology#originaltitle,https://gams.uni-graz.at/o:szd.ontology#originaltitle,kept,
+https://gams.uni-graz.at/o:szd.ontology#page,https://gams.uni-graz.at/o:szd.ontology#page,kept,
+https://gams.uni-graz.at/o:szd.ontology#partyInvolved,https://gams.uni-graz.at/o:szd.ontology#partyInvolved,kept,
+https://gams.uni-graz.at/o:szd.ontology#piecesOfCorrespondence,https://gams.uni-graz.at/o:szd.ontology#piecesOfCorrespondence,kept,
+https://gams.uni-graz.at/o:szd.ontology#piecesOfEnclosures,https://gams.uni-graz.at/o:szd.ontology#piecesOfEnclosures,kept,
+https://gams.uni-graz.at/o:szd.ontology#previousOwner,https://gams.uni-graz.at/o:szd.ontology#previousOwner,kept,
+https://gams.uni-graz.at/o:szd.ontology#provenance,https://gams.uni-graz.at/o:szd.ontology#provenance,kept,
+https://gams.uni-graz.at/o:szd.ontology#provenanceCharacteristic,https://gams.uni-graz.at/o:szd.ontology#provenanceCharacteristic,kept,
+https://gams.uni-graz.at/o:szd.ontology#pubDate,https://gams.uni-graz.at/o:szd.ontology#pubDate,kept,
+https://gams.uni-graz.at/o:szd.ontology#pubPlace,https://gams.uni-graz.at/o:szd.ontology#pubPlace,kept,
+https://gams.uni-graz.at/o:szd.ontology#publisher,https://gams.uni-graz.at/o:szd.ontology#publisher,kept,
+https://gams.uni-graz.at/o:szd.ontology#receiver,https://gams.uni-graz.at/o:szd.ontology#receiver,kept,
+https://gams.uni-graz.at/o:szd.ontology#relationTo,https://gams.uni-graz.at/o:szd.ontology#relationTo,kept,
+https://gams.uni-graz.at/o:szd.ontology#relationToPerson,https://gams.uni-graz.at/o:szd.ontology#relationToPerson,kept,
+https://gams.uni-graz.at/o:szd.ontology#relationToWork,https://gams.uni-graz.at/o:szd.ontology#relationToWork,kept,"defined more widely, because books, essays and index sheets use it as well"
+https://gams.uni-graz.at/o:szd.ontology#scribalHand,https://gams.uni-graz.at/o:szd.ontology#scribalHand,kept,
+https://gams.uni-graz.at/o:szd.ontology#secretarialHand,https://gams.uni-graz.at/o:szd.ontology#secretarialHand,kept,
+https://gams.uni-graz.at/o:szd.ontology#seeAlso,https://gams.uni-graz.at/o:szd.ontology#seeAlso,kept,
+https://gams.uni-graz.at/o:szd.ontology#sender,https://gams.uni-graz.at/o:szd.ontology#sender,kept,
+https://gams.uni-graz.at/o:szd.ontology#series,https://gams.uni-graz.at/o:szd.ontology#series,kept,
+https://gams.uni-graz.at/o:szd.ontology#settlement,https://gams.uni-graz.at/o:szd.ontology#settlement,kept,
+https://gams.uni-graz.at/o:szd.ontology#signature,https://gams.uni-graz.at/o:szd.ontology#signature,kept,
+https://gams.uni-graz.at/o:szd.ontology#stamp,https://gams.uni-graz.at/o:szd.ontology#stamp,kept,
+https://gams.uni-graz.at/o:szd.ontology#subsequentOwner,https://gams.uni-graz.at/o:szd.ontology#subsequentOwner,kept,
+https://gams.uni-graz.at/o:szd.ontology#summary,https://gams.uni-graz.at/o:szd.ontology#summary,kept,
+https://gams.uni-graz.at/o:szd.ontology#surname,https://gams.uni-graz.at/o:szd.ontology#surname,kept,
+https://gams.uni-graz.at/o:szd.ontology#text,https://gams.uni-graz.at/o:szd.ontology#text,kept,
+https://gams.uni-graz.at/o:szd.ontology#timePeriod,,removed,no data use it and the Klawiter delivery has no such field
+https://gams.uni-graz.at/o:szd.ontology#title,https://gams.uni-graz.at/o:szd.ontology#title,kept,
+https://gams.uni-graz.at/o:szd.ontology#translator,https://gams.uni-graz.at/o:szd.ontology#translator,kept,
+https://gams.uni-graz.at/o:szd.ontology#viafIdentifier,,removed,the sources hold no VIAF number
+https://gams.uni-graz.at/o:szd.ontology#when,https://gams.uni-graz.at/o:szd.ontology#when,kept,
+https://gams.uni-graz.at/o:szd.ontology#wikidata,https://gams.uni-graz.at/o:szd.ontology#wikidata,kept,
+https://gams.uni-graz.at/o:szd.ontology#wikidataIdentifier,https://gams.uni-graz.at/o:szd.ontology#wikidata,merged,"second term for wikidata, which the data use; now a link instead of a text"
+https://gams.uni-graz.at/o:szd.ontology#writerAfterword,https://gams.uni-graz.at/o:szd.ontology#writerAfterword,kept,
+https://gams.uni-graz.at/o:szd.ontology#writerForeword,https://gams.uni-graz.at/o:szd.ontology#writerForeword,kept,
+https://gams.uni-graz.at/o:szd.ontology#writingInstrument,https://gams.uni-graz.at/o:szd.ontology#writingInstrument,kept,
+https://gams.uni-graz.at/o:szd.ontology#writingMaterial,https://gams.uni-graz.at/o:szd.ontology#writingMaterial,kept,
+https://w3id.org/nachlass#Agent,https://gams.uni-graz.at/o:szd.ontology#Agent,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#Autograph,https://gams.uni-graz.at/o:szd.ontology#Autograph,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#BiographicalEvent,https://gams.uni-graz.at/o:szd.ontology#BiographicalEvent,merged,the szdo: term covers only events in Stefan Zweig's life
+https://w3id.org/nachlass#Birth,https://gams.uni-graz.at/o:szd.ontology#BiographicalEvent,merged,"no data use it; stood for any person, the successor covers only events in Stefan Zweig's life"
+https://w3id.org/nachlass#Book,https://gams.uni-graz.at/o:szd.ontology#Book,merged,was an instantiation and a copy of an edition; the szdo: term is a copy of an edition and an object of the estate
+https://w3id.org/nachlass#BundleOfCorrespondence,https://gams.uni-graz.at/o:szd.ontology#BundleOfCorrespondence,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#CarbonCopyTypescript,https://gams.uni-graz.at/o:szd.ontology#CarbonCopyTypescript,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#Collection,https://gams.uni-graz.at/o:szd.ontology#Collection,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#CorrespondenceItem,https://gams.uni-graz.at/o:szd.ontology#Correspondence,merged,"second term for Correspondence, which the data and version 1.0 use"
+https://w3id.org/nachlass#Death,https://gams.uni-graz.at/o:szd.ontology#BiographicalEvent,merged,"no data use it; stood for any person, the successor covers only events in Stefan Zweig's life"
+https://w3id.org/nachlass#DigitalObject,https://gams.uni-graz.at/o:szd.ontology#DigitalObject,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#DigitalSurrogateDocument,,removed,no data use it; a technical file of the platform and no carrier of the object
+https://w3id.org/nachlass#Enclosure,https://gams.uni-graz.at/o:szd.ontology#Enclosure,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#Encounter,https://gams.uni-graz.at/o:szd.ontology#BiographicalEvent,merged,no data use it; the life calendar holds plain biographical events
+https://w3id.org/nachlass#Ensemble,https://gams.uni-graz.at/o:szd.ontology#Ensemble,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#Estate,https://gams.uni-graz.at/o:szd.ontology#Estate,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#Event,https://gams.uni-graz.at/o:szd.ontology#Event,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#ExileEvent,https://gams.uni-graz.at/o:szd.ontology#BiographicalEvent,merged,no data use it; the life calendar holds plain biographical events
+https://w3id.org/nachlass#Expression,https://gams.uni-graz.at/o:szd.ontology#Expression,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#Extent,https://gams.uni-graz.at/o:szd.ontology#Extent,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#Facsimile,https://gams.uni-graz.at/o:szd.ontology#DigitalObject,merged,no data use it; same purpose as DigitalObject
+https://w3id.org/nachlass#GalleyProof,https://gams.uni-graz.at/o:szd.ontology#GalleyProof,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#GeographicalPlace,https://gams.uni-graz.at/o:szd.ontology#Place,merged,no data use it; same purpose as Place
+https://w3id.org/nachlass#IIIFManifest,,removed,no data use it; a technical file of the platform and no carrier of the object
+https://w3id.org/nachlass#Instantiation,https://gams.uni-graz.at/o:szd.ontology#Instantiation,moved,moved into the one namespace
+https://w3id.org/nachlass#InstantiationKindScheme,,removed,"no data use it; the record types Typescript, CarbonCopyTypescript and Manuscript and the class DigitalObject are enough"
+https://w3id.org/nachlass#InstitutionalEvent,https://gams.uni-graz.at/o:szd.ontology#BiographicalEvent,merged,no data use it; the life calendar holds plain biographical events
+https://w3id.org/nachlass#Item,https://gams.uni-graz.at/o:szd.ontology#Item,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#Journey,https://gams.uni-graz.at/o:szd.ontology#BiographicalEvent,merged,no data use it; the life calendar holds plain biographical events
+https://w3id.org/nachlass#METSObject,,removed,no data use it; a technical file of the platform and no carrier of the object
+https://w3id.org/nachlass#Manifestation,https://gams.uni-graz.at/o:szd.ontology#Manifestation,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#Manuscript,https://gams.uni-graz.at/o:szd.ontology#Manuscript,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#Notebook,https://gams.uni-graz.at/o:szd.ontology#Notebook,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#Organisation,https://gams.uni-graz.at/o:szd.ontology#Organisation,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#Person,https://gams.uni-graz.at/o:szd.ontology#Person,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#PersonalDocument,https://gams.uni-graz.at/o:szd.ontology#PersonalDocument,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#Place,https://gams.uni-graz.at/o:szd.ontology#Place,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#PlaceOfOrigin,https://gams.uni-graz.at/o:szd.ontology#Place,merged,deprecated in 2.2.0 and never in the data
+https://w3id.org/nachlass#ProvenanceEvent,https://gams.uni-graz.at/o:szd.ontology#ProvenanceEvent,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#ProvenanceFeatureInstance,https://gams.uni-graz.at/o:szd.ontology#ProvenanceFeatureInstance,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#PublicationEvent,,removed,"no data use it; publication is stated on the edition with date, place and publisher"
+https://w3id.org/nachlass#Record,https://gams.uni-graz.at/o:szd.ontology#Record,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#RecordSetBasisScheme,,removed,no data use it; Collection and Ensemble are enough for the data
+https://w3id.org/nachlass#Repository,https://gams.uni-graz.at/o:szd.ontology#Location,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#ScholarlyEvent,https://gams.uni-graz.at/o:szd.ontology#ScholarlyEvent,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#SecondaryLiterature,https://gams.uni-graz.at/o:szd.ontology#SecondaryLiterature,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#Typescript,https://gams.uni-graz.at/o:szd.ontology#Typescript,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#Work,https://gams.uni-graz.at/o:szd.ontology#WorkIndexEntry,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#affectedPerson,https://gams.uni-graz.at/o:szd.ontology#affectedPerson,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#archivalArrangement,,removed,no data use it; Collection and Ensemble are enough for the data
+https://w3id.org/nachlass#author,https://gams.uni-graz.at/o:szd.ontology#author,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#binding,https://gams.uni-graz.at/o:szd.ontology#binding,merged,same meaning as the szdo: term; now a link instead of a text
+https://w3id.org/nachlass#carbonCopy,,removed,"no data use it; the record types Typescript, CarbonCopyTypescript and Manuscript and the class DigitalObject are enough"
+https://w3id.org/nachlass#category,https://gams.uni-graz.at/o:szd.ontology#category,merged,same meaning as the szdo: term; now a link instead of a text
+https://w3id.org/nachlass#certainty,,removed,deprecated in 2.2.0 and never in the data; certainty stands at an assertion as statedCertainty
+https://w3id.org/nachlass#composer,https://gams.uni-graz.at/o:szd.ontology#composer,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#concernsPerson,https://gams.uni-graz.at/o:szd.ontology#concernsPerson,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#contains,https://gams.uni-graz.at/o:szd.ontology#contains,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#containsRecord,https://gams.uni-graz.at/o:szd.ontology#isPartOf,inverse,"no data use it; isPartOf says the same from the other side, so subject and object change places"
+https://w3id.org/nachlass#date,https://gams.uni-graz.at/o:szd.ontology#when,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#dateEvidence,,removed,deprecated in 2.2.0 and never in the data; evidence stands at an assertion as evidence
+https://w3id.org/nachlass#dateOfBirth,https://gams.uni-graz.at/o:szd.ontology#birth,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#dateOfCreation,https://gams.uni-graz.at/o:szd.ontology#when,merged,no data use it; same purpose as when
+https://w3id.org/nachlass#dateOfDeath,https://gams.uni-graz.at/o:szd.ontology#death,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#dateOfPublication,https://gams.uni-graz.at/o:szd.ontology#dateOfPublication,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#description,https://gams.uni-graz.at/o:szd.ontology#description,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#digitalSurrogate,,removed,"no data use it; the record types Typescript, CarbonCopyTypescript and Manuscript and the class DigitalObject are enough"
+https://w3id.org/nachlass#draft,,removed,"no data use it; the record types Typescript, CarbonCopyTypescript and Manuscript and the class DigitalObject are enough"
+https://w3id.org/nachlass#editor,https://gams.uni-graz.at/o:szd.ontology#editor,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#facsimile,,removed,"no data use it; the record types Typescript, CarbonCopyTypescript and Manuscript and the class DigitalObject are enough"
+https://w3id.org/nachlass#fairCopy,,removed,"no data use it; the record types Typescript, CarbonCopyTypescript and Manuscript and the class DigitalObject are enough"
+https://w3id.org/nachlass#forename,https://gams.uni-graz.at/o:szd.ontology#forename,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#format,https://gams.uni-graz.at/o:szd.ontology#format,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#geonamesIdentifier,https://gams.uni-graz.at/o:szd.ontology#geonamesIdentifier,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#gndIdentifier,https://gams.uni-graz.at/o:szd.ontology#gnd,merged,"second term for gnd, which the data use; now a link instead of a text"
+https://w3id.org/nachlass#hasBibliographicRecord,https://gams.uni-graz.at/o:szd.ontology#hasBibliographicRecord,moved,moved into the one namespace
+https://w3id.org/nachlass#hasDigitalObject,https://gams.uni-graz.at/o:szd.ontology#hasDigitalObject,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#hasEnclosure,https://gams.uni-graz.at/o:szd.ontology#enclosures,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#hasExpression,https://gams.uni-graz.at/o:szd.ontology#hasExpression,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#hasExtent,https://gams.uni-graz.at/o:szd.ontology#extent,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#hasFacsimile,,removed,"only a sample uses it; it linked a digital object to its image, and here the digital object is the facsimile"
+https://w3id.org/nachlass#hasFeatureType,https://gams.uni-graz.at/o:szd.ontology#hasFeatureType,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#hasInstantiation,https://gams.uni-graz.at/o:szd.ontology#hasInstantiation,moved,moved into the one namespace
+https://w3id.org/nachlass#hasItem,https://gams.uni-graz.at/o:szd.ontology#hasItem,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#hasManifestation,https://gams.uni-graz.at/o:szd.ontology#hasManifestation,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#hasManuscriptWitness,https://gams.uni-graz.at/o:szd.ontology#hasManuscriptWitness,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#hasPart,https://gams.uni-graz.at/o:szd.ontology#hasPart,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#hasPlace,https://gams.uni-graz.at/o:szd.ontology#hasPlace,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#hasPlaceOfOrigin,https://gams.uni-graz.at/o:szd.ontology#hasPlaceOfOrigin,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#hasProvenance,https://gams.uni-graz.at/o:szd.ontology#hasProvenance,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#hasProvenanceFeature,https://gams.uni-graz.at/o:szd.ontology#hasProvenanceFeature,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#hasPublicationPlace,https://gams.uni-graz.at/o:szd.ontology#hasPublicationPlace,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#hasPublisher,https://gams.uni-graz.at/o:szd.ontology#hasPublisher,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#identifyingInscription,https://gams.uni-graz.at/o:szd.ontology#identifyingInscription,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#illustrator,https://gams.uni-graz.at/o:szd.ontology#illustrator,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#incipit,https://gams.uni-graz.at/o:szd.ontology#incipit,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#instantiationKind,,removed,"no data use it; the record types Typescript, CarbonCopyTypescript and Manuscript and the class DigitalObject are enough"
+https://w3id.org/nachlass#isAdaptationOf,https://gams.uni-graz.at/o:szd.ontology#isAdaptationOf,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#isEmbodiedIn,https://gams.uni-graz.at/o:szd.ontology#isEmbodiedIn,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#isHeldAt,https://gams.uni-graz.at/o:szd.ontology#location,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#isManifestationOf,https://gams.uni-graz.at/o:szd.ontology#relationToWork,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#isPartOf,https://gams.uni-graz.at/o:szd.ontology#isPartOf,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#isPartOfWork,https://gams.uni-graz.at/o:szd.ontology#hasPart,inverse,"no data use it; hasPart says the same from the other side, so subject and object change places"
+https://w3id.org/nachlass#isReprintOf,https://gams.uni-graz.at/o:szd.ontology#isReprintOf,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#isSubjectOf,https://gams.uni-graz.at/o:szd.ontology#isSubjectOf,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#isTranslationOf,https://gams.uni-graz.at/o:szd.ontology#isTranslationOf,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#language,https://gams.uni-graz.at/o:szd.ontology#language,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#languageLabel,https://gams.uni-graz.at/o:szd.ontology#languageLabel,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#leafCount,https://gams.uni-graz.at/o:szd.ontology#leafCount,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#name,https://gams.uni-graz.at/o:szd.ontology#name,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#nameVariant,https://gams.uni-graz.at/o:szd.ontology#nameVariant,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#notAfter,https://gams.uni-graz.at/o:szd.ontology#notAfter,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#notBefore,https://gams.uni-graz.at/o:szd.ontology#notBefore,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#note,https://gams.uni-graz.at/o:szd.ontology#note,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#objectType,https://gams.uni-graz.at/o:szd.ontology#objectType,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#originalTitle,https://gams.uni-graz.at/o:szd.ontology#originaltitle,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#pageCount,https://gams.uni-graz.at/o:szd.ontology#page,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#partyInvolved,https://gams.uni-graz.at/o:szd.ontology#partyInvolved,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#pieceCount,https://gams.uni-graz.at/o:szd.ontology#piecesOfCorrespondence,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#previousOwner,https://gams.uni-graz.at/o:szd.ontology#previousOwner,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#receiver,https://gams.uni-graz.at/o:szd.ontology#receiver,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#recordSetBasis,,removed,no data use it; Collection and Ensemble are enough for the data
+https://w3id.org/nachlass#scribalHand,https://gams.uni-graz.at/o:szd.ontology#scribalHand,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#seeAlso,https://gams.uni-graz.at/o:szd.ontology#seeAlso,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#sender,https://gams.uni-graz.at/o:szd.ontology#sender,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#shelfmark,https://gams.uni-graz.at/o:szd.ontology#signature,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#subsequentOwner,https://gams.uni-graz.at/o:szd.ontology#subsequentOwner,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#summary,https://gams.uni-graz.at/o:szd.ontology#summary,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#surname,https://gams.uni-graz.at/o:szd.ontology#surname,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#thematicView,,removed,no data use it; Collection and Ensemble are enough for the data
+https://w3id.org/nachlass#title,https://gams.uni-graz.at/o:szd.ontology#title,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#translator,https://gams.uni-graz.at/o:szd.ontology#translator,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#transmittedOrder,,removed,no data use it; Collection and Ensemble are enough for the data
+https://w3id.org/nachlass#typescript,,removed,"no data use it; the record types Typescript, CarbonCopyTypescript and Manuscript and the class DigitalObject are enough"
+https://w3id.org/nachlass#viafIdentifier,,removed,the sources hold no VIAF number
+https://w3id.org/nachlass#wikidataIdentifier,https://gams.uni-graz.at/o:szd.ontology#wikidata,merged,"second term for wikidata, which the data use; now a link instead of a text"
+https://w3id.org/nachlass#writerAfterword,https://gams.uni-graz.at/o:szd.ontology#writerAfterword,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#writerForeword,https://gams.uni-graz.at/o:szd.ontology#writerForeword,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#writingInstrument,https://gams.uni-graz.at/o:szd.ontology#writingInstrument,merged,same meaning as the szdo: term
+https://w3id.org/nachlass#writingMaterial,https://gams.uni-graz.at/o:szd.ontology#writingMaterial,merged,same meaning as the szdo: term
+https://w3id.org/grounds#Assertion,https://gams.uni-graz.at/o:szd.ontology#Assertion,moved,moved into the one namespace
+https://w3id.org/grounds#CertaintyScheme,https://gams.uni-graz.at/o:szd.ontology#CertaintyScheme,moved,moved into the one namespace
+https://w3id.org/grounds#Gap,https://gams.uni-graz.at/o:szd.ontology#Gap,moved,moved into the one namespace
+https://w3id.org/grounds#GapKindScheme,https://gams.uni-graz.at/o:szd.ontology#GapKindScheme,moved,moved into the one namespace
+https://w3id.org/grounds#LLMAgent,https://gams.uni-graz.at/o:szd.ontology#LLMAgent,moved,moved into the one namespace
+https://w3id.org/grounds#RelationKindScheme,https://gams.uni-graz.at/o:szd.ontology#RelationKindScheme,moved,moved into the one namespace
+https://w3id.org/grounds#Release,https://gams.uni-graz.at/o:szd.ontology#Release,moved,moved into the one namespace
+https://w3id.org/grounds#Review,https://gams.uni-graz.at/o:szd.ontology#Review,moved,moved into the one namespace
+https://w3id.org/grounds#ReviewScopeScheme,https://gams.uni-graz.at/o:szd.ontology#ReviewScopeScheme,moved,moved into the one namespace
+https://w3id.org/grounds#RuleProgram,https://gams.uni-graz.at/o:szd.ontology#RuleProgram,moved,moved into the one namespace
+https://w3id.org/grounds#Run,https://gams.uni-graz.at/o:szd.ontology#Run,moved,moved into the one namespace
+https://w3id.org/grounds#StatusScheme,https://gams.uni-graz.at/o:szd.ontology#StatusScheme,moved,moved into the one namespace
+https://w3id.org/grounds#TaskKindScheme,https://gams.uni-graz.at/o:szd.ontology#TaskKindScheme,moved,moved into the one namespace
+https://w3id.org/grounds#UncertaintyCauseScheme,https://gams.uni-graz.at/o:szd.ontology#UncertaintyCauseScheme,moved,moved into the one namespace
+https://w3id.org/grounds#UseScheme,https://gams.uni-graz.at/o:szd.ontology#UseScheme,moved,moved into the one namespace
+https://w3id.org/grounds#VerdictScheme,https://gams.uni-graz.at/o:szd.ontology#VerdictScheme,moved,moved into the one namespace
+https://w3id.org/grounds#about,https://gams.uni-graz.at/o:szd.ontology#statementAbout,renamed,moved into the one namespace; the bare name says too little there
+https://w3id.org/grounds#cause-context,https://gams.uni-graz.at/o:szd.ontology#cause-context,moved,moved into the one namespace
+https://w3id.org/grounds#cause-instrument,https://gams.uni-graz.at/o:szd.ontology#cause-instrument,moved,moved into the one namespace
+https://w3id.org/grounds#cause-source,https://gams.uni-graz.at/o:szd.ontology#cause-source,moved,moved into the one namespace
+https://w3id.org/grounds#certainty,https://gams.uni-graz.at/o:szd.ontology#statedCertainty,renamed,moved into the one namespace; the bare name says too little there
+https://w3id.org/grounds#certainty-high,https://gams.uni-graz.at/o:szd.ontology#certainty-high,moved,moved into the one namespace
+https://w3id.org/grounds#certainty-low,https://gams.uni-graz.at/o:szd.ontology#certainty-low,moved,moved into the one namespace
+https://w3id.org/grounds#certainty-medium,https://gams.uni-graz.at/o:szd.ontology#certainty-medium,moved,moved into the one namespace
+https://w3id.org/grounds#certainty-unknown,https://gams.uni-graz.at/o:szd.ontology#certainty-unknown,moved,moved into the one namespace
+https://w3id.org/grounds#doubts,https://gams.uni-graz.at/o:szd.ontology#verdict-doubts,renamed,moved into the one namespace; the bare name says too little there
+https://w3id.org/grounds#earliest,https://gams.uni-graz.at/o:szd.ontology#earliestDate,renamed,moved into the one namespace; the bare name says too little there
+https://w3id.org/grounds#evidence,https://gams.uni-graz.at/o:szd.ontology#evidence,moved,moved into the one namespace
+https://w3id.org/grounds#gapKind,https://gams.uni-graz.at/o:szd.ontology#gapKind,moved,moved into the one namespace
+https://w3id.org/grounds#gapKind-absenceStated,https://gams.uni-graz.at/o:szd.ontology#gapKind-absenceStated,moved,moved into the one namespace
+https://w3id.org/grounds#gapKind-noResult,https://gams.uni-graz.at/o:szd.ontology#gapKind-noResult,moved,moved into the one namespace
+https://w3id.org/grounds#gapKind-notChecked,https://gams.uni-graz.at/o:szd.ontology#gapKind-notChecked,moved,moved into the one namespace
+https://w3id.org/grounds#inferring,https://gams.uni-graz.at/o:szd.ontology#task-inferring,renamed,moved into the one namespace; the bare name says too little there
+https://w3id.org/grounds#interpreting,https://gams.uni-graz.at/o:szd.ontology#task-interpreting,renamed,moved into the one namespace; the bare name says too little there
+https://w3id.org/grounds#latest,https://gams.uni-graz.at/o:szd.ontology#latestDate,renamed,moved into the one namespace; the bare name says too little there
+https://w3id.org/grounds#linking,https://gams.uni-graz.at/o:szd.ontology#task-linking,renamed,moved into the one namespace; the bare name says too little there
+https://w3id.org/grounds#method,https://gams.uni-graz.at/o:szd.ontology#method,moved,moved into the one namespace
+https://w3id.org/grounds#object,https://gams.uni-graz.at/o:szd.ontology#statedObject,renamed,moved into the one namespace; the bare name says too little there
+https://w3id.org/grounds#property,https://gams.uni-graz.at/o:szd.ontology#statedProperty,renamed,moved into the one namespace; the bare name says too little there
+https://w3id.org/grounds#quote,https://gams.uni-graz.at/o:szd.ontology#quote,moved,moved into the one namespace
+https://w3id.org/grounds#rationale,https://gams.uni-graz.at/o:szd.ontology#rationale,moved,moved into the one namespace
+https://w3id.org/grounds#refersTo,https://gams.uni-graz.at/o:szd.ontology#refersTo,moved,moved into the one namespace
+https://w3id.org/grounds#rejects,https://gams.uni-graz.at/o:szd.ontology#verdict-rejects,renamed,moved into the one namespace; the bare name says too little there
+https://w3id.org/grounds#relation-about,https://gams.uni-graz.at/o:szd.ontology#relation-about,moved,moved into the one namespace
+https://w3id.org/grounds#relation-adaptation,https://gams.uni-graz.at/o:szd.ontology#relation-adaptation,moved,moved into the one namespace
+https://w3id.org/grounds#relation-manifestation,https://gams.uni-graz.at/o:szd.ontology#relation-manifestation,moved,moved into the one namespace
+https://w3id.org/grounds#relation-none,https://gams.uni-graz.at/o:szd.ontology#relation-none,moved,moved into the one namespace
+https://w3id.org/grounds#relation-partOf,https://gams.uni-graz.at/o:szd.ontology#relation-partOf,moved,moved into the one namespace
+https://w3id.org/grounds#relation-performance,https://gams.uni-graz.at/o:szd.ontology#relation-performance,moved,moved into the one namespace
+https://w3id.org/grounds#relation-reference,https://gams.uni-graz.at/o:szd.ontology#relation-reference,moved,moved into the one namespace
+https://w3id.org/grounds#relationKind,https://gams.uni-graz.at/o:szd.ontology#relationKind,moved,moved into the one namespace
+https://w3id.org/grounds#releasedFor,https://gams.uni-graz.at/o:szd.ontology#releasedFor,moved,moved into the one namespace
+https://w3id.org/grounds#releases,https://gams.uni-graz.at/o:szd.ontology#releases,moved,moved into the one namespace
+https://w3id.org/grounds#rendering,https://gams.uni-graz.at/o:szd.ontology#task-rendering,renamed,moved into the one namespace; the bare name says too little there
+https://w3id.org/grounds#reviewScope,https://gams.uni-graz.at/o:szd.ontology#reviewScope,moved,moved into the one namespace
+https://w3id.org/grounds#reviews,https://gams.uni-graz.at/o:szd.ontology#reviews,moved,moved into the one namespace
+https://w3id.org/grounds#scope-descriptionComparison,https://gams.uni-graz.at/o:szd.ontology#scope-descriptionComparison,moved,moved into the one namespace
+https://w3id.org/grounds#scope-fullReview,https://gams.uni-graz.at/o:szd.ontology#scope-fullReview,moved,moved into the one namespace
+https://w3id.org/grounds#scope-spotCheck,https://gams.uni-graz.at/o:szd.ontology#scope-spotCheck,moved,moved into the one namespace
+https://w3id.org/grounds#score,https://gams.uni-graz.at/o:szd.ontology#score,moved,moved into the one namespace
+https://w3id.org/grounds#status,https://gams.uni-graz.at/o:szd.ontology#assertionStatus,renamed,moved into the one namespace; the bare name says too little there
+https://w3id.org/grounds#status-confirmed,https://gams.uni-graz.at/o:szd.ontology#status-confirmed,moved,moved into the one namespace
+https://w3id.org/grounds#status-confirmedByRule,https://gams.uni-graz.at/o:szd.ontology#status-confirmedByRule,moved,moved into the one namespace
+https://w3id.org/grounds#status-doubted,https://gams.uni-graz.at/o:szd.ontology#status-doubted,moved,moved into the one namespace
+https://w3id.org/grounds#status-proposal,https://gams.uni-graz.at/o:szd.ontology#status-proposal,moved,moved into the one namespace
+https://w3id.org/grounds#status-rejected,https://gams.uni-graz.at/o:szd.ontology#status-rejected,moved,moved into the one namespace
+https://w3id.org/grounds#structuring,https://gams.uni-graz.at/o:szd.ontology#task-structuring,renamed,moved into the one namespace; the bare name says too little there
+https://w3id.org/grounds#suggestedRelationKind,https://gams.uni-graz.at/o:szd.ontology#suggestedRelationKind,moved,moved into the one namespace
+https://w3id.org/grounds#supersedes,https://gams.uni-graz.at/o:szd.ontology#supersedes,moved,moved into the one namespace
+https://w3id.org/grounds#supports,https://gams.uni-graz.at/o:szd.ontology#verdict-supports,renamed,moved into the one namespace; the bare name says too little there
+https://w3id.org/grounds#taskKind,https://gams.uni-graz.at/o:szd.ontology#taskKind,moved,moved into the one namespace
+https://w3id.org/grounds#uncertaintyCause,https://gams.uni-graz.at/o:szd.ontology#uncertaintyCause,moved,moved into the one namespace
+https://w3id.org/grounds#use-aggregation,https://gams.uni-graz.at/o:szd.ontology#use-aggregation,moved,moved into the one namespace
+https://w3id.org/grounds#use-discovery,https://gams.uni-graz.at/o:szd.ontology#use-discovery,moved,moved into the one namespace
+https://w3id.org/grounds#use-quotation,https://gams.uni-graz.at/o:szd.ontology#use-quotation,moved,moved into the one namespace
+https://w3id.org/grounds#use-reuse,https://gams.uni-graz.at/o:szd.ontology#use-reuse,moved,moved into the one namespace
+https://w3id.org/grounds#validatedBy,https://gams.uni-graz.at/o:szd.ontology#validatedBy,moved,moved into the one namespace
+https://w3id.org/grounds#value,https://gams.uni-graz.at/o:szd.ontology#statedValue,renamed,moved into the one namespace; the bare name says too little there
+https://w3id.org/grounds#verdict,https://gams.uni-graz.at/o:szd.ontology#verdict,moved,moved into the one namespace
+https://gams.uni-graz.at/o:szd.ontology#AfterwordWrittenBy,https://gams.uni-graz.at/o:szd.ontology#writerAfterword,deprecated,published in version 1.0; no data use it
+https://gams.uni-graz.at/o:szd.ontology#ForewordWrittenBy,https://gams.uni-graz.at/o:szd.ontology#writerForeword,deprecated,published in version 1.0; no data use it
+https://gams.uni-graz.at/o:szd.ontology#Issue,https://gams.uni-graz.at/o:szd.ontology#Collection,deprecated,published in version 1.0; no data use it
+https://gams.uni-graz.at/o:szd.ontology#digitizedObject,https://gams.uni-graz.at/o:szd.ontology#digitizedObject,deprecated,published in version 1.0; no data use it; hasDigitalObject is related but means something else
+https://gams.uni-graz.at/o:szd.ontology#hasIllustrationsFrom,https://gams.uni-graz.at/o:szd.ontology#illustrator,deprecated,published in version 1.0; no data use it
+https://gams.uni-graz.at/o:szd.ontology#hatBeschreibstoff,https://gams.uni-graz.at/o:szd.ontology#writingMaterial,deprecated,published in version 1.0; no data use it
+https://gams.uni-graz.at/o:szd.ontology#hatSchreiberhand,https://gams.uni-graz.at/o:szd.ontology#hatSchreiberhand,deprecated,published in version 1.0; no data use it; scribalHand is related but means something else
+https://gams.uni-graz.at/o:szd.ontology#hatSchreibstoff,https://gams.uni-graz.at/o:szd.ontology#writingInstrument,deprecated,published in version 1.0; no data use it
+https://gams.uni-graz.at/o:szd.ontology#origin,https://gams.uni-graz.at/o:szd.ontology#origin,deprecated,published in version 1.0; no data use it; provenance is related but means something else
+https://gams.uni-graz.at/o:szd.ontology#originalSignatur,https://gams.uni-graz.at/o:szd.ontology#originalSignatur,deprecated,published in version 1.0; no data use it; originalShelfmark is related but means something else
+https://gams.uni-graz.at/o:szd.ontology#provenanceCriteria,https://gams.uni-graz.at/o:szd.ontology#provenanceCharacteristic,deprecated,published in version 1.0; no data use it
+https://gams.uni-graz.at/o:szd.ontology#wasComposedBy,https://gams.uni-graz.at/o:szd.ontology#composer,deprecated,published in version 1.0; no data use it
+https://gams.uni-graz.at/o:szd.ontology#wasEditedBy,https://gams.uni-graz.at/o:szd.ontology#editor,deprecated,published in version 1.0; no data use it
+https://gams.uni-graz.at/o:szd.ontology#wasTranslatedBy,https://gams.uni-graz.at/o:szd.ontology#translator,deprecated,published in version 1.0; no data use it
+,https://gams.uni-graz.at/o:szd.ontology#Binding,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#Essay,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#PhysicalDescription,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#acquisition,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#autograph,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#bookplate,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#connectedWithDocument,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#connectedWithPerson,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#correspondenceType,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#country,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#creation,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#creationStmt,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#furniturelocation,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#hasPhysicalRelation,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#hausexemplar,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#insertion,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#inventorynumbernew,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#inventorynumberold,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#isPartOfKonvolut,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#marginalia,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#marker,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#materialType,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#numbercollection,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#originalShelfmark,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#overpasting,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#physicalDescription,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#precision,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#presentationinscription,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#pubDateStmt,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#publicationStmt,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#removedpage,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#roomlocation,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#sentDate,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#sentLocation,defined,used by the search data or by version 1.0 and without a definition in 2.2.0
+,https://gams.uni-graz.at/o:szd.ontology#singleletter,defined,used by the search data or by version 1.0 and without a definition in 2.2.0

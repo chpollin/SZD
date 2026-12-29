@@ -1,0 +1,2250 @@
+@prefix szdo:     <https://gams.uni-graz.at/o:szd.ontology#> .
+@prefix szdg:     <https://gams.uni-graz.at/o:szd.glossar#> .
+@prefix rico:     <https://www.ica.org/standards/RiC/ontology#> .
+@prefix lrm:      <http://iflastandards.info/ns/lrm/lrmer/> .
+@prefix crm:      <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix findbuch: <https://chpollin.github.io/findbuch#> .
+@prefix foaf:     <http://xmlns.com/foaf/0.1/> .
+@prefix schema:   <https://schema.org/> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix vann:     <http://purl.org/vocab/vann/> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+
+# Draft of version 3.0.0: one ontology in one namespace. README.md in this folder says what changes.
+
+<https://gams.uni-graz.at/o:szd.ontology>
+    a owl:Ontology ;
+    owl:versionInfo "3.0.0-draft" ;
+    owl:priorVersion <https://gams.uni-graz.at/o:szd.ontology/2.2.0> ;
+    owl:incompatibleWith <https://gams.uni-graz.at/o:szd.ontology/2.2.0> ;
+    vann:preferredNamespacePrefix "szdo" ;
+    vann:preferredNamespaceUri "https://gams.uni-graz.at/o:szd.ontology#" ;
+    dcterms:title "Ontologie von Stefan Zweig Digital"@de , "Ontology of Stefan Zweig Digital"@en ;
+    dcterms:description "Begriffe für den Nachlass von Stefan Zweig, seine Werke und Ausgaben, Personen, Ereignisse und Herkunft, für Aussagen mit ihren Gründen und für die Suchdaten in GAMS. Angebunden an RiC-O, LRMer, CIDOC CRM und PROV-O."@de ,
+        "Terms for the estate of Stefan Zweig, his works and editions, persons, events and provenance, for assertions with their grounds and for the search data in GAMS. Aligned to RiC-O, LRMer, CIDOC CRM and PROV-O."@en ;
+    dcterms:creator "Christopher Pollin, Digital Humanities Craft OG" ;
+    dcterms:created "2026-03-29" ;
+    dcterms:modified "2026-12-29" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:seeAlso <https://stefanzweig.digital> .
+
+# Terms of other vocabularies used here
+
+crm:E21_Person a owl:Class .
+crm:E25_Human-Made_Feature a owl:Class .
+crm:E39_Actor a owl:Class .
+crm:E53_Place a owl:Class .
+crm:E54_Dimension a owl:Class .
+crm:E5_Event a owl:Class .
+crm:E74_Group a owl:Class .
+crm:E7_Activity a owl:Class .
+dcterms:BibliographicResource a owl:Class .
+foaf:Organization a owl:Class .
+foaf:Person a owl:Class .
+lrm:E2 a owl:Class .
+lrm:E3 a owl:Class .
+lrm:E4 a owl:Class .
+lrm:E5 a owl:Class .
+prov:Activity a owl:Class .
+prov:Entity a owl:Class .
+prov:Person a owl:Class .
+prov:SoftwareAgent a owl:Class .
+rico:Agent a owl:Class .
+rico:CorporateBody a owl:Class .
+rico:Extent a owl:Class .
+rico:Instantiation a owl:Class .
+rico:Person a owl:Class .
+rico:Place a owl:Class .
+rico:Record a owl:Class .
+rico:RecordPart a owl:Class .
+rico:RecordResource a owl:Class .
+rico:RecordSet a owl:Class .
+schema:CreativeWork a owl:Class .
+skos:Concept a owl:Class .
+crm:P22_transferred_title_to a owl:ObjectProperty .
+crm:P23_transferred_title_from a owl:ObjectProperty .
+crm:P2_has_type a owl:ObjectProperty .
+crm:P56_bears_feature a owl:ObjectProperty .
+dcterms:isReferencedBy a owl:ObjectProperty .
+lrm:R18 a owl:ObjectProperty .
+lrm:R2 a owl:ObjectProperty .
+lrm:R22 a owl:ObjectProperty .
+lrm:R24 a owl:ObjectProperty .
+lrm:R27i a owl:ObjectProperty .
+lrm:R3 a owl:ObjectProperty .
+lrm:R4 a owl:ObjectProperty .
+lrm:R7 a owl:ObjectProperty .
+prov:used a owl:ObjectProperty .
+prov:wasInfluencedBy a owl:ObjectProperty .
+prov:wasRevisionOf a owl:ObjectProperty .
+rico:hasAddressee a owl:ObjectProperty .
+rico:hasCreator a owl:ObjectProperty .
+rico:hasExtent a owl:ObjectProperty .
+rico:hasOrHadDigitalInstantiation a owl:ObjectProperty .
+rico:hasOrHadHolder a owl:ObjectProperty .
+rico:hasOrHadInstantiation a owl:ObjectProperty .
+rico:hasOrHadPart a owl:ObjectProperty .
+rico:hasOrHadSubject a owl:ObjectProperty .
+rico:hasSender a owl:ObjectProperty .
+rico:includesOrIncluded a owl:ObjectProperty .
+rico:isOrWasIncludedIn a owl:ObjectProperty .
+skos:inScheme a owl:ObjectProperty .
+skos:exactMatch a owl:ObjectProperty .
+skos:closeMatch a owl:ObjectProperty .
+dcterms:title a owl:AnnotationProperty .
+dcterms:description a owl:AnnotationProperty .
+dcterms:creator a owl:AnnotationProperty .
+dcterms:created a owl:AnnotationProperty .
+dcterms:modified a owl:AnnotationProperty .
+dcterms:license a owl:AnnotationProperty .
+dcterms:isReplacedBy a owl:AnnotationProperty .
+vann:preferredNamespacePrefix a owl:AnnotationProperty .
+vann:preferredNamespaceUri a owl:AnnotationProperty .
+skos:prefLabel a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+
+# The estate and its objects
+
+szdo:Estate
+    a owl:Class ;
+    rdfs:subClassOf rico:RecordSet ;
+    rdfs:label "Nachlass"@de , "Estate"@en ;
+    rdfs:comment "Der gesamte Nachlass als oberste Verzeichnungseinheit."@de ,
+        "The complete estate as the top unit of description."@en .
+
+szdo:Collection
+    a owl:Class ;
+    rdfs:subClassOf rico:RecordSet ;
+    rdfs:label "Sammlung"@de , "Collection"@en ;
+    rdfs:comment "Teil des Nachlasses nach Art des Materials oder Herkunft, etwa Werke, Korrespondenz oder Bibliothek. Auch die Themenseiten, die Objekte aus mehreren Beständen zusammenstellen, sind Sammlungen."@de ,
+        "Part of the estate by kind of material or origin, such as works, correspondence or library. The theme pages, which bring together objects from several holdings, are collections as well."@en .
+
+szdo:Ensemble
+    a owl:Class ;
+    rdfs:subClassOf rico:RecordSet ;
+    rdfs:label "Konvolut"@de , "Ensemble"@en ;
+    rdfs:comment "Gebündelte Dokumente verschiedener Art, etwa ein Typoskript mit Durchschlag und Umschlag. Eine Gruppe von Objekten und kein einzelnes Objekt."@de ,
+        "Documents of several kinds kept together, such as a typescript with its carbon copy and wrapper. A group of objects and not a single object."@en .
+
+szdo:BundleOfCorrespondence
+    a owl:Class ;
+    rdfs:subClassOf rico:RecordSet ;
+    szdo:correspondsToPID "o:szd.korrespondenzen" ;
+    rdfs:label "Korrespondenzkonvolut"@de , "Bundle of Correspondence"@en ;
+    rdfs:comment "Korrespondenzstücke zwischen Stefan Zweig und einer Person oder Einrichtung an einem Standort, meist nach Richtung getrennt. Zu einem Partner kann es mehrere geben."@de ,
+        "Pieces of correspondence between Stefan Zweig and one person or institution at one holder, mostly separated by direction. One correspondent can have several."@en .
+
+szdo:Record
+    a owl:Class ;
+    rdfs:subClassOf rico:Record ;
+    rdfs:label "Nachlassobjekt"@de , "Estate Object"@en ;
+    rdfs:comment "Einzelnes Objekt des Nachlasses, verstanden als Inhalt. Seine Träger sind Textzeugen (szdo:Instantiation). Angaben zum Träger dürfen verkürzt auch am Objekt stehen."@de ,
+        "A single object of the estate, understood as content. Its carriers are instantiations (szdo:Instantiation). Statements about the carrier may stand on the object as a shortcut."@en .
+
+szdo:Manuscript
+    a owl:Class ;
+    rdfs:subClassOf szdo:Record ;
+    rdfs:label "Manuskript"@de , "Manuscript"@en ;
+    rdfs:comment "Handschriftliches Dokument."@de ,
+        "Handwritten document."@en .
+
+szdo:Typescript
+    a owl:Class ;
+    rdfs:subClassOf szdo:Record ;
+    rdfs:label "Typoskript"@de , "Typescript"@en ;
+    rdfs:comment "Mit der Schreibmaschine geschriebenes Dokument."@de ,
+        "Typewritten document."@en .
+
+szdo:CarbonCopyTypescript
+    a owl:Class ;
+    rdfs:subClassOf szdo:Record ;
+    rdfs:label "Typoskriptdurchschlag"@de , "Carbon Copy Typescript"@en ;
+    rdfs:comment "Durchschlag eines Typoskripts."@de ,
+        "Carbon copy of a typescript."@en .
+
+szdo:Notebook
+    a owl:Class ;
+    rdfs:subClassOf szdo:Record ;
+    rdfs:label "Notizbuch"@de , "Notebook"@en ;
+    rdfs:comment "Notizbuch mit Entwürfen, Notizen oder Skizzen."@de ,
+        "Notebook with drafts, notes or sketches."@en .
+
+szdo:GalleyProof
+    a owl:Class ;
+    rdfs:subClassOf szdo:Record ;
+    rdfs:label "Korrekturfahne"@de , "Galley Proof"@en ;
+    rdfs:comment "Korrekturfahne, oft mit handschriftlichen Korrekturen."@de ,
+        "Galley proof, often with handwritten corrections."@en .
+
+szdo:Correspondence
+    a owl:Class ;
+    rdfs:subClassOf szdo:Record ;
+    rdfs:label "Korrespondenzstück"@de , "Correspondence Item"@en ;
+    rdfs:comment "Einzelner Brief, einzelne Postkarte oder einzelnes Telegramm."@de ,
+        "A single letter, postcard or telegram."@en .
+
+szdo:Autograph
+    a owl:Class ;
+    rdfs:subClassOf szdo:Record ;
+    szdo:correspondsToPID "o:szd.autographen" ;
+    rdfs:label "Autograph"@de , "Autograph"@en ;
+    rdfs:comment "Handschrift einer dritten Person aus Stefan Zweigs Autographensammlung."@de ,
+        "Manuscript by a third person from Stefan Zweig's autograph collection."@en .
+
+szdo:Book
+    a owl:Class ;
+    rdfs:subClassOf szdo:Item , szdo:Record ;
+    szdo:correspondsToPID "o:szd.bibliothek" ;
+    rdfs:label "Buch"@de , "Book"@en ;
+    rdfs:comment "Buch aus Stefan Zweigs Bibliothek. Es ist ein Exemplar einer Ausgabe und wird zugleich wie ein Objekt des Nachlasses verzeichnet."@de ,
+        "Book from Stefan Zweig's library. It is a copy of an edition and is described like an object of the estate as well."@en .
+
+szdo:PersonalDocument
+    a owl:Class ;
+    rdfs:subClassOf rico:RecordResource ;
+    szdo:correspondsToPID "o:szd.lebensdokumente" ;
+    rdfs:label "Lebensdokument"@de , "Personal Document"@en ;
+    rdfs:comment "Dokument der beruflichen oder privaten Lebensführung, etwa Vertrag, Urkunde oder Tagebuch. Auch Konvolute solcher Dokumente gehören dazu."@de ,
+        "Document of professional or private life, such as a contract, certificate or diary. Bundles of such documents are included."@en .
+
+szdo:Essay
+    a owl:Class ;
+    rdfs:subClassOf rico:RecordResource ;
+    szdo:correspondsToPID "o:szd.aufsatzablage" ;
+    rdfs:label "Objekt der Aufsatzablage"@de , "Object of the Essay Collection"@en ;
+    rdfs:comment "Objekt aus Stefan Zweigs Aufsatzablage, etwa Zeitungsausschnitt, Manuskript oder Registerblatt."@de ,
+        "Object from Stefan Zweig's essay collection, such as a newspaper clipping, manuscript or index sheet."@en .
+
+szdo:Enclosure
+    a owl:Class ;
+    rdfs:subClassOf rico:RecordPart ;
+    rdfs:label "Beilage"@de , "Enclosure"@en ;
+    rdfs:comment "Material, das einem Objekt beiliegt, etwa Umschlag oder Deckblatt."@de ,
+        "Material that accompanies an object, such as an envelope or cover sheet."@en .
+
+szdo:Extent
+    a owl:Class ;
+    rdfs:subClassOf crm:E54_Dimension , rico:Extent ;
+    rdfs:label "Umfang"@de , "Extent"@en ;
+    rdfs:comment "Angabe zum Umfang eines Objekts in Blättern, Seiten oder Stücken."@de ,
+        "Statement of the extent of an object in leaves, pages or pieces."@en .
+
+szdo:Instantiation
+    a owl:Class ;
+    rdfs:subClassOf rico:Instantiation ;
+    rdfs:label "Textzeuge"@de , "Instantiation"@en ;
+    rdfs:comment "Physischer oder digitaler Träger eines Objekts, etwa Handschrift, Durchschlag oder Digitalisat."@de ,
+        "Physical or digital carrier of an object, such as a manuscript, carbon copy or digital image."@en .
+
+szdo:DigitalObject
+    a owl:Class ;
+    rdfs:subClassOf szdo:Instantiation ;
+    rdfs:label "Digitalisat"@de , "Digital Object"@en ;
+    rdfs:comment "Digitale Wiedergabe eines Objekts, etwa ein Faksimile in GAMS."@de ,
+        "Digital reproduction of an object, such as a facsimile in GAMS."@en .
+
+szdo:contains
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf rico:includesOrIncluded ;
+    rdfs:label "enthält"@de , "contains"@en ;
+    rdfs:comment "Eine Verzeichnungseinheit enthält eine Sammlung."@de ,
+        "A record set contains a collection."@en ;
+    rdfs:domain rico:RecordSet ;
+    rdfs:range szdo:Collection .
+
+szdo:isPartOf
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf rico:isOrWasIncludedIn ;
+    rdfs:label "ist Teil von"@de , "is part of"@en ;
+    rdfs:comment "Ein Objekt oder eine Gruppe gehört zu einer Sammlung, einem Konvolut oder dem Nachlass. Mehrere Zugehörigkeiten sind möglich."@de ,
+        "An object or a group belongs to a collection, a bundle or the estate. Several memberships are possible."@en ;
+    rdfs:domain rico:RecordResource ;
+    rdfs:range rico:RecordSet .
+
+szdo:hasInstantiation
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf rico:hasOrHadInstantiation ;
+    rdfs:label "hat Textzeugen"@de , "has instantiation"@en ;
+    rdfs:comment "Verbindet ein Objekt mit einem seiner Träger."@de ,
+        "Links an object to one of its carriers."@en ;
+    rdfs:domain rico:RecordResource ;
+    rdfs:range szdo:Instantiation .
+
+szdo:hasDigitalObject
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf szdo:hasInstantiation , rico:hasOrHadDigitalInstantiation ;
+    rdfs:label "hat Digitalisat"@de , "has digital object"@en ;
+    rdfs:comment "Verbindet ein Objekt mit seinem Digitalisat."@de ,
+        "Links an object to its digital reproduction."@en ;
+    rdfs:domain rico:RecordResource ;
+    rdfs:range szdo:DigitalObject .
+
+szdo:enclosures
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf rico:hasOrHadPart ;
+    rdfs:label "hat Beilage"@de , "has enclosure"@en ;
+    rdfs:comment "Verbindet ein Objekt mit einer Beilage."@de ,
+        "Links an object to an enclosure."@en ;
+    rdfs:domain rico:RecordResource ;
+    rdfs:range szdo:Enclosure .
+
+szdo:extent
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf rico:hasExtent ;
+    rdfs:label "hat Umfang"@de , "has extent"@en ;
+    rdfs:comment "Verbindet ein Objekt mit der Angabe seines Umfangs."@de ,
+        "Links an object to the statement of its extent."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation szdo:PhysicalDescription ) ] ;
+    rdfs:range szdo:Extent .
+
+szdo:location
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf rico:hasOrHadHolder ;
+    rdfs:label "wird aufbewahrt in"@de , "is held at"@en ;
+    rdfs:comment "Verbindet ein Objekt mit der Einrichtung oder Person, die es verwahrt. Ist sie nicht bekannt, steht in den Suchdaten der Platzhalter context:szd#unknown."@de ,
+        "Links an object to the institution or person that holds it. Where it is not known, the search data give the placeholder context:szd#unknown."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation ) ] ;
+    rdfs:range szdo:Location .
+
+szdo:signature
+    a owl:DatatypeProperty ;
+    rdfs:label "Signatur"@de , "Shelfmark"@en ;
+    rdfs:comment "Signatur des Objekts am Standort, etwa SZ-AAP/W4.1."@de ,
+        "Shelfmark of the object at its holder, such as SZ-AAP/W4.1."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation ) ] ;
+    rdfs:range rdfs:Literal .
+
+szdo:category
+    a owl:ObjectProperty ;
+    rdfs:label "Gattung"@de , "Genre"@en ;
+    rdfs:comment "Gattung einer Handschrift oder eines Lebensdokuments als Begriff des Glossars, etwa Tagebuch. Die meisten dieser Begriffe fehlen dem Glossar noch."@de ,
+        "Genre of a manuscript or personal document as a glossary concept, such as diary. Most of these concepts are still missing from the glossary."@en ;
+    rdfs:domain owl:Thing ;
+    rdfs:range skos:Concept .
+
+szdo:objectType
+    a owl:DatatypeProperty ;
+    rdfs:label "Objekttyp"@de , "Object Type"@en ;
+    rdfs:comment "Art des Objekts in Worten, etwa Typoskript mit Korrekturen."@de ,
+        "Kind of object in words, such as typescript with corrections."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation ) ] ;
+    rdfs:range rdfs:Literal .
+
+szdo:leafCount
+    a owl:DatatypeProperty ;
+    rdfs:label "Blattanzahl"@de , "Leaf Count"@en ;
+    rdfs:comment "Anzahl der Blätter."@de ,
+        "Number of leaves."@en ;
+    rdfs:domain szdo:Extent ;
+    rdfs:range xsd:integer .
+
+szdo:page
+    a owl:DatatypeProperty ;
+    rdfs:label "Seitenanzahl"@de , "Page Count"@en ;
+    rdfs:comment "Anzahl der Seiten."@de ,
+        "Number of pages."@en ;
+    rdfs:domain szdo:Extent ;
+    rdfs:range rdfs:Literal .
+
+szdo:piecesOfCorrespondence
+    a owl:DatatypeProperty ;
+    rdfs:label "Stückanzahl"@de , "Piece Count"@en ;
+    rdfs:comment "Anzahl der Korrespondenzstücke eines Konvoluts."@de ,
+        "Number of pieces of correspondence in a bundle."@en ;
+    rdfs:domain szdo:Extent ;
+    rdfs:range rdfs:Literal .
+
+szdo:format
+    a owl:DatatypeProperty ;
+    rdfs:label "Format"@de , "Format"@en ;
+    rdfs:comment "Maße des Trägers."@de ,
+        "Dimensions of the carrier."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation szdo:Extent szdo:ProvenanceCharacteristic ) ] ;
+    rdfs:range rdfs:Literal .
+
+szdo:binding
+    a owl:ObjectProperty ;
+    rdfs:label "Einband"@de , "Binding"@en ;
+    rdfs:comment "Verbindet ein Objekt oder seinen Umfang mit der Angabe des Einbands (szdo:Binding)."@de ,
+        "Links an object or its extent to the statement of its binding (szdo:Binding)."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation szdo:Extent szdo:ProvenanceCharacteristic ) ] ;
+    rdfs:range owl:Thing .
+
+szdo:writingMaterial
+    a owl:DatatypeProperty ;
+    rdfs:label "Beschreibstoff"@de , "Writing Material"@en ;
+    rdfs:comment "Material, auf dem geschrieben wurde, auch dessen Zustand, etwa gelocht."@de ,
+        "Material that was written on, also its condition, such as hole punched."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation szdo:PhysicalDescription ) ] ;
+    rdfs:range rdfs:Literal .
+
+szdo:writingInstrument
+    a owl:DatatypeProperty ;
+    rdfs:label "Schreibstoff"@de , "Writing Instrument"@en ;
+    rdfs:comment "Material oder Gerät, mit dem geschrieben wurde, etwa violette Tinte."@de ,
+        "Substance or instrument used for writing, such as purple ink."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation szdo:PhysicalDescription ) ] ;
+    rdfs:range rdfs:Literal .
+
+szdo:identifyingInscription
+    a owl:DatatypeProperty ;
+    rdfs:label "Aufschrift"@de , "Identifying Inscription"@en ;
+    rdfs:comment "Aufschrift, die das Objekt bezeichnet."@de ,
+        "Inscription that identifies the object."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation ) ] ;
+    rdfs:range rdfs:Literal .
+
+szdo:incipit
+    a owl:DatatypeProperty ;
+    rdfs:label "Incipit"@de , "Incipit"@en ;
+    rdfs:comment "Die ersten Worte des Textes."@de ,
+        "The first words of the text."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation ) ] ;
+    rdfs:range rdfs:Literal .
+
+# Works and editions
+
+szdo:WorkIndexEntry
+    a owl:Class ;
+    rdfs:subClassOf lrm:E2 ;
+    szdo:correspondsToPID "o:szd.werkindex" ;
+    rdfs:label "Werk"@de , "Work"@en ;
+    rdfs:comment "Werk unabhängig von seinen Handschriften und Ausgaben. Entspricht einem Eintrag im Werkindex."@de ,
+        "A work independent of its manuscripts and editions. Corresponds to an entry of the work index."@en .
+
+szdo:Expression
+    a owl:Class ;
+    rdfs:subClassOf lrm:E3 ;
+    rdfs:label "Fassung"@de , "Expression"@en ;
+    rdfs:comment "Fassung eines Werks in einer Sprache oder Form, etwa Originaltext, Übersetzung oder Vertonung."@de ,
+        "A version of a work in one language or form, such as the original text, a translation or a setting to music."@en .
+
+szdo:Manifestation
+    a owl:Class ;
+    rdfs:subClassOf lrm:E4 ;
+    szdo:correspondsToPID "o:szd.klawiter" ;
+    rdfs:label "Ausgabe"@de , "Manifestation"@en ;
+    rdfs:comment "Veröffentlichung, etwa Erstausgabe, Nachdruck oder Beitrag in einer Zeitschrift. Auch die Einträge der Bibliographie nach Klawiter haben in den Suchdaten diese Klasse, obwohl ein Eintrag mehrere Ausgaben beschreiben kann."@de ,
+        "A publication, such as a first edition, a reprint or a contribution to a journal. The entries of the bibliography after Klawiter have this class in the search data as well, although one entry can describe several editions."@en .
+
+szdo:Item
+    a owl:Class ;
+    rdfs:subClassOf lrm:E5 ;
+    rdfs:label "Exemplar"@de , "Item"@en ;
+    rdfs:comment "Einzelnes Exemplar einer Ausgabe."@de ,
+        "A single copy of an edition."@en .
+
+szdo:SecondaryLiterature
+    a owl:Class ;
+    rdfs:subClassOf schema:CreativeWork ;
+    rdfs:label "Sekundärliteratur"@de , "Secondary Literature"@en ;
+    rdfs:comment "Arbeit über Stefan Zweig und sein Werk. Kein Teil des Nachlasses."@de ,
+        "A work about Stefan Zweig and his writings. Not part of the estate."@en .
+
+szdo:relationToWork
+    a owl:ObjectProperty ;
+    rdfs:label "gehört zu Werk"@de , "belongs to work"@en ;
+    rdfs:comment "Verbindet ein Objekt des Nachlasses mit einem Werk, das es überliefert, enthält oder nennt."@de ,
+        "Links an object of the estate to a work it transmits, contains or names."@en ;
+    rdfs:domain rico:RecordResource ;
+    rdfs:range szdo:WorkIndexEntry .
+
+szdo:hasManuscriptWitness
+    a owl:ObjectProperty ;
+    rdfs:label "ist überliefert in"@de , "is transmitted in"@en ;
+    rdfs:comment "Verbindet ein Werk mit einem Objekt des Nachlasses, das es überliefert."@de ,
+        "Links a work to an object of the estate that transmits it."@en ;
+    rdfs:domain szdo:WorkIndexEntry ;
+    rdfs:range rico:RecordResource .
+
+szdo:hasExpression
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf lrm:R2 ;
+    rdfs:label "hat Fassung"@de , "has expression"@en ;
+    rdfs:comment "Verbindet ein Werk mit einer seiner Fassungen."@de ,
+        "Links a work to one of its versions."@en ;
+    rdfs:domain szdo:WorkIndexEntry ;
+    rdfs:range szdo:Expression .
+
+szdo:isEmbodiedIn
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf lrm:R3 ;
+    rdfs:label "ist veröffentlicht in"@de , "is embodied in"@en ;
+    rdfs:comment "Verbindet eine Fassung mit einer Ausgabe, die sie enthält."@de ,
+        "Links a version to an edition that contains it."@en ;
+    rdfs:domain szdo:Expression ;
+    rdfs:range szdo:Manifestation .
+
+szdo:hasItem
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf lrm:R4 ;
+    rdfs:label "hat Exemplar"@de , "has item"@en ;
+    rdfs:comment "Verbindet eine Ausgabe mit einem Exemplar, etwa in Stefan Zweigs Bibliothek."@de ,
+        "Links an edition to a copy, for example in Stefan Zweig's library."@en ;
+    rdfs:domain szdo:Manifestation ;
+    rdfs:range szdo:Item .
+
+szdo:hasManifestation
+    a owl:ObjectProperty ;
+    rdfs:label "hat Ausgabe"@de , "has manifestation"@en ;
+    rdfs:comment "Verbindet ein Werk direkt mit einer Ausgabe, wenn die Fassung nicht beschrieben ist."@de ,
+        "Links a work directly to an edition where the version is not described."@en ;
+    rdfs:domain szdo:WorkIndexEntry ;
+    rdfs:range szdo:Manifestation .
+
+szdo:hasPart
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf lrm:R18 ;
+    rdfs:label "hat Teil"@de , "has part"@en ;
+    rdfs:comment "Verbindet ein Sammelwerk mit einem enthaltenen Werk."@de ,
+        "Links a compilation to a work it contains."@en ;
+    rdfs:domain szdo:WorkIndexEntry ;
+    rdfs:range szdo:WorkIndexEntry .
+
+szdo:isTranslationOf
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf lrm:R24 ;
+    rdfs:label "ist Übersetzung von"@de , "is translation of"@en ;
+    rdfs:comment "Verbindet eine Übersetzung mit der übersetzten Fassung."@de ,
+        "Links a translation to the version it translates."@en ;
+    rdfs:domain szdo:Expression ;
+    rdfs:range szdo:Expression .
+
+szdo:isAdaptationOf
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf lrm:R22 ;
+    rdfs:label "ist Bearbeitung von"@de , "is adaptation of"@en ;
+    rdfs:comment "Verbindet eine Bearbeitung, etwa einen Film, mit dem bearbeiteten Werk."@de ,
+        "Links an adaptation, such as a film, to the adapted work."@en ;
+    rdfs:domain szdo:WorkIndexEntry ;
+    rdfs:range szdo:WorkIndexEntry .
+
+szdo:isReprintOf
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf lrm:R27i ;
+    rdfs:label "ist Nachdruck von"@de , "is reprint of"@en ;
+    rdfs:comment "Verbindet einen Nachdruck mit der nachgedruckten Ausgabe."@de ,
+        "Links a reprint to the edition it reproduces."@en ;
+    rdfs:domain szdo:Manifestation ;
+    rdfs:range szdo:Manifestation .
+
+szdo:isSubjectOf
+    a owl:ObjectProperty ;
+    rdfs:label "wird behandelt in"@de , "is subject of"@en ;
+    rdfs:comment "Verbindet ein Werk mit einer Arbeit darüber."@de ,
+        "Links a work to a study about it."@en ;
+    rdfs:domain szdo:WorkIndexEntry ;
+    rdfs:range szdo:SecondaryLiterature .
+
+szdo:hasBibliographicRecord
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf dcterms:isReferencedBy ;
+    rdfs:label "hat bibliographischen Nachweis"@de , "has bibliographic record"@en ;
+    rdfs:comment "Verbindet ein Werk, eine Fassung oder eine Ausgabe mit einem Eintrag einer Bibliographie, der sie beschreibt. Der Eintrag ist nicht die Ausgabe selbst."@de ,
+        "Links a work, version or edition to a bibliography entry that describes it. The entry is not the edition itself."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( lrm:E2 lrm:E3 lrm:E4 ) ] ;
+    rdfs:range dcterms:BibliographicResource .
+
+szdo:hasPublisher
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf lrm:R7 ;
+    rdfs:label "hat Verlag"@de , "has publisher"@en ;
+    rdfs:comment "Verbindet eine Ausgabe mit ihrem Verlag."@de ,
+        "Links an edition to its publisher."@en ;
+    rdfs:domain szdo:Manifestation ;
+    rdfs:range szdo:Organisation .
+
+szdo:hasPublicationPlace
+    a owl:ObjectProperty ;
+    rdfs:label "hat Verlagsort"@de , "has publication place"@en ;
+    rdfs:comment "Verbindet eine Ausgabe mit dem Ort ihrer Veröffentlichung."@de ,
+        "Links an edition to its place of publication."@en ;
+    rdfs:domain szdo:Manifestation ;
+    rdfs:range szdo:Place .
+
+szdo:dateOfPublication
+    a owl:DatatypeProperty ;
+    rdfs:label "Erscheinungsdatum"@de , "Publication Date"@en ;
+    rdfs:comment "Erscheinungsdatum einer Ausgabe, auch unvollständig, etwa 1937. Bei Handschriften und Lebensdokumenten schreiben die Suchdaten hier das Datum der Entstehung."@de ,
+        "Date of publication of an edition, which may be partial, such as 1937. For manuscripts and personal documents the search data write the date of origin here."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( szdo:Manifestation rico:RecordResource ) ] ;
+    rdfs:range rdfs:Literal .
+
+# Persons and institutions
+
+szdo:Agent
+    a owl:Class ;
+    rdfs:subClassOf crm:E39_Actor , rico:Agent ;
+    szdo:correspondsToPID "o:szd.personen" ;
+    rdfs:label "Akteur"@de , "Agent"@en ;
+    rdfs:comment "Person oder Einrichtung. Die Einträge des Personenindex haben in den Suchdaten diese Klasse."@de ,
+        "Person or institution. The entries of the person index have this class in the search data."@en .
+
+szdo:Person
+    a owl:Class ;
+    rdfs:subClassOf szdo:Agent , crm:E21_Person , foaf:Person , rico:Person ;
+    rdfs:label "Person"@de , "Person"@en ;
+    rdfs:comment "Einzelne Person."@de ,
+        "A single person."@en .
+
+szdo:Organisation
+    a owl:Class ;
+    rdfs:subClassOf szdo:Agent , crm:E74_Group , foaf:Organization , rico:CorporateBody ;
+    szdo:correspondsToPID "o:szd.organisation" ;
+    rdfs:label "Organisation"@de , "Organisation"@en ;
+    rdfs:comment "Einrichtung, Verlag oder Verein. Entspricht einem Eintrag im Organisationsindex."@de ,
+        "Institution, publisher or association. Corresponds to an entry of the organisation index."@en .
+
+szdo:Location
+    a owl:Class ;
+    rdfs:subClassOf szdo:Agent ;
+    szdo:correspondsToPID "o:szd.standorte" ;
+    rdfs:label "Standort"@de , "Repository"@en ;
+    rdfs:comment "Archiv, Bibliothek oder Privatperson, die Objekte verwahrt. Ein Akteur und kein geographischer Ort."@de ,
+        "Archive, library or private person that holds objects. An agent and not a geographical place."@en .
+
+szdo:partyInvolved
+    a owl:ObjectProperty ;
+    rdfs:label "hat Beteiligte"@de , "has party involved"@en ;
+    rdfs:comment "Person oder Einrichtung, die an einem Objekt oder einer Ausgabe mitgewirkt hat. Oberbegriff aller Rollen. Bei Autographen stehen hier in den Suchdaten auch Personen, die nur als Schlagwort genannt sind."@de ,
+        "Person or institution that took part in an object or an edition. Superproperty of all roles. For autographs the search data also list persons here who are only given as a keyword."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation lrm:E2 lrm:E3 lrm:E4 ) ] ;
+    rdfs:range szdo:Agent .
+
+szdo:author
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf szdo:partyInvolved ;
+    rdfs:label "hat Verfasser:in"@de , "has author"@en ;
+    rdfs:comment "Wer den Text verfasst hat."@de ,
+        "Who wrote the text."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation lrm:E2 lrm:E3 lrm:E4 ) ] ;
+    rdfs:range szdo:Agent .
+
+szdo:editor
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf szdo:partyInvolved ;
+    rdfs:label "hat Herausgeber:in"@de , "has editor"@en ;
+    rdfs:comment "Wer die Ausgabe herausgegeben hat."@de ,
+        "Who edited the edition."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation lrm:E2 lrm:E3 lrm:E4 ) ] ;
+    rdfs:range szdo:Agent .
+
+szdo:translator
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf szdo:partyInvolved ;
+    rdfs:label "hat Übersetzer:in"@de , "has translator"@en ;
+    rdfs:comment "Wer den Text übersetzt hat."@de ,
+        "Who translated the text."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation lrm:E2 lrm:E3 lrm:E4 ) ] ;
+    rdfs:range szdo:Agent .
+
+szdo:composer
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf szdo:partyInvolved ;
+    rdfs:label "hat Komponist:in"@de , "has composer"@en ;
+    rdfs:comment "Wer die Musik komponiert hat."@de ,
+        "Who composed the music."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation lrm:E2 lrm:E3 lrm:E4 ) ] ;
+    rdfs:range szdo:Agent .
+
+szdo:illustrator
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf szdo:partyInvolved ;
+    rdfs:label "hat Illustrator:in"@de , "has illustrator"@en ;
+    rdfs:comment "Wer die Ausgabe illustriert hat."@de ,
+        "Who illustrated the edition."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation lrm:E2 lrm:E3 lrm:E4 ) ] ;
+    rdfs:range szdo:Agent .
+
+szdo:writerForeword
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf szdo:partyInvolved ;
+    rdfs:label "hat Verfasser:in des Vorworts"@de , "has author of foreword"@en ;
+    rdfs:comment "Wer das Vorwort geschrieben hat."@de ,
+        "Who wrote the foreword."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation lrm:E2 lrm:E3 lrm:E4 ) ] ;
+    rdfs:range szdo:Agent .
+
+szdo:writerAfterword
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf szdo:partyInvolved ;
+    rdfs:label "hat Verfasser:in des Nachworts"@de , "has author of afterword"@en ;
+    rdfs:comment "Wer das Nachwort geschrieben hat."@de ,
+        "Who wrote the afterword."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation lrm:E2 lrm:E3 lrm:E4 ) ] ;
+    rdfs:range szdo:Agent .
+
+szdo:sender
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf szdo:partyInvolved , rico:hasSender ;
+    rdfs:label "hat Absender:in"@de , "has sender"@en ;
+    rdfs:comment "Wer die Korrespondenz gesendet hat, am Konvolut oder am einzelnen Stück."@de ,
+        "Who sent the correspondence, on the bundle or the single piece."@en ;
+    rdfs:domain rico:RecordResource ;
+    rdfs:range szdo:Agent .
+
+szdo:receiver
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf szdo:partyInvolved , rico:hasAddressee ;
+    rdfs:label "hat Empfänger:in"@de , "has receiver"@en ;
+    rdfs:comment "An wen die Korrespondenz gerichtet ist."@de ,
+        "To whom the correspondence is addressed."@en ;
+    rdfs:domain rico:RecordResource ;
+    rdfs:range szdo:Agent .
+
+szdo:scribalHand
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf szdo:partyInvolved , rico:hasCreator ;
+    rdfs:label "hat Schreiberhand"@de , "has scribal hand"@en ;
+    rdfs:comment "Person, deren Handschrift auf einem Träger erkannt wurde. Sie muss den Text nicht verfasst haben."@de ,
+        "Person whose handwriting was identified on a carrier, which does not make them the author."@en ;
+    rdfs:domain rico:Instantiation ;
+    rdfs:range szdo:Person .
+
+szdo:affectedPerson
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf rico:hasOrHadSubject ;
+    rdfs:label "handelt von Person"@de , "is about person"@en ;
+    rdfs:comment "Person, um die es im Objekt geht, ohne dass sie mitgewirkt hat."@de ,
+        "Person the object is about, without having taken part in it."@en ;
+    rdfs:domain rico:RecordResource ;
+    rdfs:range szdo:Agent .
+
+szdo:surname
+    a owl:DatatypeProperty ;
+    rdfs:label "Nachname"@de , "Family Name"@en ;
+    rdfs:comment "Nachname einer Person."@de ,
+        "Family name of a person."@en ;
+    rdfs:domain szdo:Agent ;
+    rdfs:range rdfs:Literal .
+
+szdo:forename
+    a owl:DatatypeProperty ;
+    rdfs:label "Vorname"@de , "Given Name"@en ;
+    rdfs:comment "Vorname einer Person."@de ,
+        "Given name of a person."@en ;
+    rdfs:domain szdo:Agent ;
+    rdfs:range rdfs:Literal .
+
+szdo:name
+    a owl:DatatypeProperty ;
+    rdfs:label "Name"@de , "Name"@en ;
+    rdfs:comment "Vollständiger Name, wo Vor- und Nachname nicht getrennt sind."@de ,
+        "Full name where given and family name are not separated."@en ;
+    rdfs:range rdfs:Literal .
+
+szdo:nameVariant
+    a owl:DatatypeProperty ;
+    rdfs:label "Namensform"@de , "Name Variant"@en ;
+    rdfs:comment "Andere Schreibung oder Pseudonym."@de ,
+        "Other spelling or pseudonym."@en ;
+    rdfs:domain szdo:Agent ;
+    rdfs:range rdfs:Literal .
+
+szdo:birth
+    a owl:DatatypeProperty ;
+    rdfs:label "Geburtsdatum"@de , "Date of Birth"@en ;
+    rdfs:comment "Geburtsdatum, auch unvollständig."@de ,
+        "Date of birth, which may be partial."@en ;
+    rdfs:domain szdo:Agent ;
+    rdfs:range rdfs:Literal .
+
+szdo:death
+    a owl:DatatypeProperty ;
+    rdfs:label "Todesdatum"@de , "Date of Death"@en ;
+    rdfs:comment "Todesdatum, auch unvollständig."@de ,
+        "Date of death, which may be partial."@en ;
+    rdfs:domain szdo:Agent ;
+    rdfs:range rdfs:Literal .
+
+szdo:gnd
+    a owl:ObjectProperty ;
+    rdfs:label "GND"@de , "GND"@en ;
+    rdfs:comment "Eintrag in der Gemeinsamen Normdatei."@de ,
+        "Entry in the Integrated Authority File (GND)."@en ;
+    rdfs:domain szdo:Agent ;
+    rdfs:range owl:Thing .
+
+szdo:wikidata
+    a owl:ObjectProperty ;
+    rdfs:label "Wikidata"@de , "Wikidata"@en ;
+    rdfs:comment "Eintrag in Wikidata."@de ,
+        "Entry in Wikidata."@en ;
+    rdfs:domain owl:Thing ;
+    rdfs:range owl:Thing .
+
+# Events, places and provenance
+
+szdo:Event
+    a owl:Class ;
+    rdfs:subClassOf crm:E5_Event ;
+    rdfs:label "Ereignis"@de , "Event"@en ;
+    rdfs:comment "Zeitlich begrenztes Ereignis."@de ,
+        "An event limited in time."@en .
+
+szdo:BiographicalEvent
+    a owl:Class ;
+    rdfs:subClassOf szdo:Event ;
+    szdo:correspondsToPID "o:szd.lebenskalender" ;
+    rdfs:label "Biographisches Ereignis"@de , "Biographical Event"@en ;
+    rdfs:comment "Ereignis in Stefan Zweigs Leben. Entspricht einem Eintrag im Lebenskalender."@de ,
+        "Event in Stefan Zweig's life. Corresponds to an entry of the life calendar."@en .
+
+szdo:ScholarlyEvent
+    a owl:Class ;
+    rdfs:subClassOf szdo:Event ;
+    rdfs:label "Wissenschaftliche Veranstaltung"@de , "Scholarly Event"@en ;
+    rdfs:comment "Tagung oder Ausstellung über Stefan Zweig, wie sie die Bibliographie nach Klawiter verzeichnet."@de ,
+        "Conference or exhibition about Stefan Zweig, as recorded in the bibliography after Klawiter."@en .
+
+szdo:ProvenanceEvent
+    a owl:Class ;
+    rdfs:subClassOf szdo:Event , crm:E7_Activity ;
+    rdfs:label "Provenienzereignis"@de , "Provenance Event"@en ;
+    rdfs:comment "Ereignis in der Besitz- oder Verwahrgeschichte eines Objekts, etwa Verkauf, Schenkung, Leihe oder Beschlagnahme."@de ,
+        "Event in the history of ownership or custody of an object, such as a sale, gift, loan or confiscation."@en .
+
+szdo:ProvenanceFeatureInstance
+    a owl:Class ;
+    rdfs:subClassOf crm:E25_Human-Made_Feature ;
+    rdfs:label "Provenienzmerkmal"@de , "Provenance Feature"@en ;
+    rdfs:comment "Einzelnes Merkmal an einem Buch, das auf seine Herkunft schließen lässt, etwa ein Stempel oder eine Widmung."@de ,
+        "A single feature of a book that points to its provenance, such as a stamp or a presentation inscription."@en .
+
+szdo:Place
+    a owl:Class ;
+    rdfs:subClassOf crm:E53_Place , rico:Place ;
+    rdfs:label "Ort"@de , "Place"@en ;
+    rdfs:comment "Geographischer Ort."@de ,
+        "Geographical place."@en .
+
+szdo:concernsPerson
+    a owl:ObjectProperty ;
+    rdfs:label "hat beteiligte Person"@de , "has person involved"@en ;
+    rdfs:comment "Verbindet ein Ereignis mit einer beteiligten Person."@de ,
+        "Links an event to a person involved."@en ;
+    rdfs:domain szdo:Event ;
+    rdfs:range szdo:Person .
+
+szdo:hasPlace
+    a owl:ObjectProperty ;
+    rdfs:label "hat Ort"@de , "has place"@en ;
+    rdfs:comment "Verbindet ein Ereignis mit seinem Ort."@de ,
+        "Links an event to its place."@en ;
+    rdfs:domain szdo:Event ;
+    rdfs:range szdo:Place .
+
+szdo:hasPlaceOfOrigin
+    a owl:ObjectProperty ;
+    rdfs:label "hat Entstehungsort"@de , "has place of origin"@en ;
+    rdfs:comment "Verbindet ein Objekt mit dem Ort, an dem es entstanden ist."@de ,
+        "Links an object to the place where it was made."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation ) ] ;
+    rdfs:range szdo:Place .
+
+szdo:hasProvenance
+    a owl:ObjectProperty ;
+    rdfs:label "hat Provenienzereignis"@de , "has provenance event"@en ;
+    rdfs:comment "Verbindet ein Objekt mit einem Ereignis seiner Besitz- oder Verwahrgeschichte."@de ,
+        "Links an object to an event in the history of its ownership or custody."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation ) ] ;
+    rdfs:range szdo:ProvenanceEvent .
+
+szdo:previousOwner
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf crm:P23_transferred_title_from ;
+    rdfs:label "hat Vorbesitzer:in"@de , "has previous owner"@en ;
+    rdfs:comment "Wer das Objekt vor dem Ereignis besaß."@de ,
+        "Who owned the object before the event."@en ;
+    rdfs:domain szdo:ProvenanceEvent ;
+    rdfs:range szdo:Agent .
+
+szdo:subsequentOwner
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf crm:P22_transferred_title_to ;
+    rdfs:label "hat Nachbesitzer:in"@de , "has subsequent owner"@en ;
+    rdfs:comment "Wer das Objekt nach dem Ereignis besaß."@de ,
+        "Who owned the object after the event."@en ;
+    rdfs:domain szdo:ProvenanceEvent ;
+    rdfs:range szdo:Agent .
+
+szdo:hasProvenanceFeature
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf crm:P56_bears_feature ;
+    rdfs:label "hat Provenienzmerkmal"@de , "has provenance feature"@en ;
+    rdfs:comment "Verbindet ein Buch mit einem seiner Provenienzmerkmale."@de ,
+        "Links a book to one of its provenance features."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation ) ] ;
+    rdfs:range szdo:ProvenanceFeatureInstance .
+
+szdo:hasFeatureType
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf crm:P2_has_type ;
+    rdfs:label "hat Merkmaltyp"@de , "has feature type"@en ;
+    rdfs:comment "Art des Merkmals als Begriff des Glossars, etwa Stempel."@de ,
+        "Kind of feature as a glossary concept, such as stamp."@en ;
+    rdfs:domain szdo:ProvenanceFeatureInstance ;
+    rdfs:range skos:Concept .
+
+szdo:geonamesIdentifier
+    a owl:DatatypeProperty ;
+    rdfs:label "GeoNames"@de , "GeoNames"@en ;
+    rdfs:comment "Adresse des Ortes in GeoNames."@de ,
+        "Address of the place in GeoNames."@en ;
+    rdfs:domain szdo:Place ;
+    rdfs:range xsd:anyURI .
+
+# General statements
+
+szdo:title
+    a owl:DatatypeProperty ;
+    rdfs:label "Titel"@de , "Title"@en ;
+    rdfs:comment "Titel eines Objekts, Werks oder einer Ausgabe."@de ,
+        "Title of an object, a work or an edition."@en ;
+    rdfs:range rdfs:Literal .
+
+szdo:originaltitle
+    a owl:DatatypeProperty ;
+    rdfs:label "Einheits- oder Originaltitel"@de , "Uniform or Original Title"@en ;
+    rdfs:comment "Bei Objekten des Nachlasses der Einheitstitel, unter dem sie zusammengehören, etwa Clarissa. Bei übersetzten Büchern der Titel des Originals."@de ,
+        "For objects of the estate the uniform title that brings them together, such as Clarissa. For translated books the title of the original."@en ;
+    rdfs:range rdfs:Literal .
+
+szdo:description
+    a owl:DatatypeProperty ;
+    rdfs:label "Beschreibung"@de , "Description"@en ;
+    rdfs:comment "Beschreibung in Worten."@de ,
+        "Description in words."@en ;
+    rdfs:range rdfs:Literal .
+
+szdo:summary
+    a owl:DatatypeProperty ;
+    rdfs:label "Zusammenfassung"@de , "Summary"@en ;
+    rdfs:comment "Kurze Zusammenfassung des Inhalts."@de ,
+        "Short summary of the content."@en ;
+    rdfs:range rdfs:Literal .
+
+szdo:note
+    a owl:DatatypeProperty ;
+    rdfs:label "Anmerkung"@de , "Note"@en ;
+    rdfs:comment "Anmerkung zum beschriebenen Objekt. Bei Büchern der Bibliothek auch eine Notiz im Buch."@de ,
+        "Note on the described object. For books of the library also a note inscribed in the book."@en ;
+    rdfs:range rdfs:Literal .
+
+szdo:language
+    a owl:ObjectProperty ;
+    rdfs:label "Sprache"@de , "Language"@en ;
+    rdfs:comment "Sprache des Inhalts als Eintrag der Liste ISO 639-2."@de ,
+        "Language of the content as an entry of the list ISO 639-2."@en ;
+    rdfs:domain owl:Thing ;
+    rdfs:range owl:Thing .
+
+szdo:languageLabel
+    a owl:DatatypeProperty ;
+    rdfs:label "Sprachbezeichnung"@de , "Language Label"@en ;
+    rdfs:comment "Sprache in Worten, wenn die Liste ISO 639-2 keinen Eintrag hat. Die Suchdaten schreiben solche Texte bisher unter szdo:language."@de ,
+        "Language in words where the list ISO 639-2 has no entry. The search data so far write such texts under szdo:language."@en ;
+    rdfs:range rdfs:Literal .
+
+szdo:when
+    a owl:DatatypeProperty ;
+    rdfs:label "Datum"@de , "Date"@en ;
+    rdfs:comment "Datum, auch unvollständig, etwa 1892-04. Bei einem Ereignis über einen Zeitraum steht hier sein Beginn."@de ,
+        "Date, which may be partial, such as 1892-04. For an event over a period it is the beginning."@en ;
+    rdfs:range rdfs:Literal .
+
+szdo:notBefore
+    a owl:DatatypeProperty ;
+    rdfs:label "nicht vor"@de , "not before"@en ;
+    rdfs:comment "Frühestes mögliches Datum."@de ,
+        "Earliest possible date."@en ;
+    rdfs:range rdfs:Literal .
+
+szdo:notAfter
+    a owl:DatatypeProperty ;
+    rdfs:label "nicht nach"@de , "not after"@en ;
+    rdfs:comment "Spätestes mögliches Datum."@de ,
+        "Latest possible date."@en ;
+    rdfs:range rdfs:Literal .
+
+szdo:seeAlso
+    a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:label "siehe auch"@de , "see also"@en ;
+    rdfs:comment "Allgemeiner Querverweis."@de ,
+        "General cross-reference."@en ;
+    rdfs:domain owl:Thing ;
+    rdfs:range owl:Thing .
+
+szdo:pid
+    a owl:DatatypeProperty ;
+    rdfs:label "PID"@de , "PID"@en ;
+    rdfs:comment "Kennung in GAMS, etwa o:szd.271. Bei Briefen die Kennung des Faksimiles."@de ,
+        "Identifier in GAMS, such as o:szd.271. For letters the identifier of the facsimile."@en ;
+    rdfs:range rdfs:Literal .
+
+szdo:correspondsToPID
+    a owl:AnnotationProperty ;
+    rdfs:label "entspricht PID"@de , "corresponds to PID"@en ;
+    rdfs:comment "Kennung des Objekts in GAMS, dessen Einträge diese Klasse haben."@de ,
+        "Identifier of the object in GAMS whose entries have this class."@en .
+
+# Assertions and what they rest on
+
+szdo:Assertion
+    a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Aussage"@de , "Assertion"@en ;
+    rdfs:comment "Angabe zu einem Objekt, die eine Person, ein Regelprogramm oder ein LLM-Agent gemacht hat. Sie nennt einen Wert für eine Eigenschaft und gilt nur so weit, wie ihre Gründe reichen."@de ,
+        "A statement about an object made by a person, a rule program or an LLM agent. It proposes a value for a property and holds only as far as its grounds reach."@en .
+
+szdo:Gap
+    a owl:Class ;
+    rdfs:subClassOf szdo:Assertion ;
+    rdfs:label "Lücke"@de , "Gap"@en ;
+    rdfs:comment "Aussage, dass ein Wert nicht bekannt ist. Sie nennt die Art des Nichtwissens und keinen Wert."@de ,
+        "An assertion that a value is not known. It names the kind of not-knowing and no value."@en .
+
+szdo:Run
+    a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Lauf"@de , "Run"@en ;
+    rdfs:comment "Vorgang, der Aussagen erzeugt hat, etwa ein Skript, ein LLM-Lauf oder das Lesen durch eine Person."@de ,
+        "The activity that produced assertions, such as a script, an LLM run or a reading by a person."@en .
+
+szdo:Review
+    a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Prüfung"@de , "Review"@en ;
+    rdfs:comment "Prüfung einer Aussage mit Urteil, Begründung und Umfang. Nur die Prüfung durch eine Person kann eine Aussage bestätigen oder verwerfen. Die Prüfung durch einen LLM-Agenten ändert den Status nicht."@de ,
+        "An assessment of an assertion with verdict, reasons and scope. Only a review by a person can confirm or reject an assertion. A review by an LLM agent leaves the status unchanged."@en .
+
+szdo:Release
+    a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Freigabe"@de , "Release"@en ;
+    rdfs:comment "Freigabe einer bestätigten Aussage für eine Verwendung durch eine Person, die dafür verantwortlich ist."@de ,
+        "The release of a confirmed assertion for a use by a person who takes responsibility for it."@en .
+
+szdo:RuleProgram
+    a owl:Class ;
+    rdfs:subClassOf prov:SoftwareAgent ;
+    rdfs:label "Regelprogramm"@de , "Rule program"@en ;
+    rdfs:comment "Programm mit festen Regeln, bestimmt durch Repository, Pfad und Commit. Es darf nur bestätigen, wenn eine Person es an den echten Daten geprüft hat."@de ,
+        "Software with fixed rules, identified by repository, path and commit. It may confirm only where a person has validated it on the real data."@en .
+
+szdo:LLMAgent
+    a owl:Class ;
+    rdfs:subClassOf prov:SoftwareAgent ;
+    rdfs:label "LLM-Agent"@de , "LLM agent"@en ;
+    rdfs:comment "Large Language Model oder ein davon gesteuerter Agent, bestimmt durch Modellname und Version. Er kann vorschlagen und prüfen, aber nichts bestätigen."@de ,
+        "A Large Language Model or an agent driven by one, identified by model name and version. It can propose and review but confirm nothing."@en .
+
+szdo:statementAbout
+    a owl:ObjectProperty ;
+    rdfs:label "Aussage über"@de , "statement about"@en ;
+    rdfs:comment "Das Objekt, von dem die Aussage handelt."@de ,
+        "The object the assertion is about."@en ;
+    rdfs:domain szdo:Assertion ;
+    rdfs:range owl:Thing .
+
+szdo:statedProperty
+    a owl:AnnotationProperty ;
+    rdfs:label "betroffene Eigenschaft"@de , "stated property"@en ;
+    rdfs:comment "Die Eigenschaft, deren Wert die Aussage nennt oder als unbekannt meldet, etwa szdo:when."@de ,
+        "The property whose value the assertion proposes or reports as unknown, such as szdo:when."@en .
+
+szdo:statedObject
+    a owl:ObjectProperty ;
+    rdfs:label "vorgeschlagene Ressource"@de , "stated object"@en ;
+    rdfs:comment "Der vorgeschlagene Wert, wenn er eine Ressource ist."@de ,
+        "The proposed value where it is a resource."@en ;
+    rdfs:domain szdo:Assertion ;
+    rdfs:range owl:Thing .
+
+szdo:statedValue
+    a owl:DatatypeProperty ;
+    rdfs:label "vorgeschlagener Wert"@de , "stated value"@en ;
+    rdfs:comment "Der vorgeschlagene Wert, wenn er ein Text oder ein Datum ist."@de ,
+        "The proposed value where it is a text or a date."@en ;
+    rdfs:domain szdo:Assertion ;
+    rdfs:range rdfs:Literal .
+
+szdo:earliestDate
+    a owl:DatatypeProperty ;
+    rdfs:label "frühestes Datum"@de , "earliest date"@en ;
+    rdfs:comment "Früheste Grenze einer Datierung. Ein Zeitraum wird nie zu einem einzelnen Datum verkürzt."@de ,
+        "Lower bound of a dating. A range is never reduced to a single date."@en ;
+    rdfs:domain szdo:Assertion ;
+    rdfs:range rdfs:Literal .
+
+szdo:latestDate
+    a owl:DatatypeProperty ;
+    rdfs:label "spätestes Datum"@de , "latest date"@en ;
+    rdfs:comment "Späteste Grenze einer Datierung."@de ,
+        "Upper bound of a dating."@en ;
+    rdfs:domain szdo:Assertion ;
+    rdfs:range rdfs:Literal .
+
+szdo:refersTo
+    a owl:DatatypeProperty ;
+    rdfs:label "bezieht sich auf"@de , "refers to"@en ;
+    rdfs:comment "Teil des Objekts, um den es geht, etwa der Poststempel im Unterschied zum Briefdatum."@de ,
+        "The part of the object concerned, such as the postmark as opposed to the writing date."@en ;
+    rdfs:domain szdo:Assertion ;
+    rdfs:range rdfs:Literal .
+
+szdo:evidence
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:wasInfluencedBy ;
+    rdfs:label "Beleg"@de , "evidence"@en ;
+    rdfs:comment "Stelle, auf die sich die Aussage stützt, etwa Faksimile, Umschlag oder Katalogeintrag."@de ,
+        "The place the assertion rests on, such as a facsimile, an envelope or a catalogue entry."@en ;
+    rdfs:domain szdo:Assertion ;
+    rdfs:range owl:Thing .
+
+szdo:quote
+    a owl:DatatypeProperty ;
+    rdfs:label "Zitat"@de , "quote"@en ;
+    rdfs:comment "Wortlaut des Belegs."@de ,
+        "Wording of the evidence."@en ;
+    rdfs:domain szdo:Assertion ;
+    rdfs:range rdfs:Literal .
+
+szdo:method
+    a owl:DatatypeProperty ;
+    rdfs:label "Verfahren"@de , "method"@en ;
+    rdfs:comment "Schritt des Programms, der die Aussage erzeugt hat."@de ,
+        "The step of the program that produced the assertion."@en ;
+    rdfs:domain szdo:Assertion ;
+    rdfs:range rdfs:Literal .
+
+szdo:score
+    a owl:DatatypeProperty ;
+    rdfs:label "Sortierwert"@de , "score"@en ;
+    rdfs:comment "Wert, mit dem ein Programm Vorschläge sortiert. Keine Wahrscheinlichkeit."@de ,
+        "Value by which a program ranks proposals. Not a probability."@en ;
+    rdfs:domain szdo:Assertion ;
+    rdfs:range xsd:decimal .
+
+szdo:statedCertainty
+    a owl:ObjectProperty ;
+    rdfs:label "Sicherheit"@de , "stated certainty"@en ;
+    rdfs:comment "Wie sicher die Angabe nach der Quelle ist, entspricht cert in TEI."@de ,
+        "How certain the statement is according to the source, corresponds to cert in TEI."@en ;
+    rdfs:domain szdo:Assertion ;
+    rdfs:range skos:Concept .
+
+szdo:uncertaintyCause
+    a owl:ObjectProperty ;
+    rdfs:label "Ursache der Unsicherheit"@de , "cause of uncertainty"@en ;
+    rdfs:comment "Warum die Angabe unsicher ist."@de ,
+        "Why the statement is uncertain."@en ;
+    rdfs:domain szdo:Assertion ;
+    rdfs:range skos:Concept .
+
+szdo:gapKind
+    a owl:ObjectProperty ;
+    rdfs:label "Art des Nichtwissens"@de , "gap kind"@en ;
+    rdfs:comment "Ob niemand nachgesehen hat, ob ohne Ergebnis gesucht wurde oder ob das Fehlen bezeugt ist. Die drei Arten werden nie vermischt."@de ,
+        "Whether nobody looked, somebody looked without result, or the absence is attested. The three kinds are never merged."@en ;
+    rdfs:domain szdo:Gap ;
+    rdfs:range skos:Concept .
+
+szdo:relationKind
+    a owl:ObjectProperty ;
+    rdfs:label "Beziehungsart"@de , "relation kind"@en ;
+    rdfs:comment "Wie das Werk zu dem steht, was der verknüpfte Eintrag beschreibt."@de ,
+        "How the work relates to what the linked entry describes."@en ;
+    rdfs:domain szdo:Assertion ;
+    rdfs:range skos:Concept .
+
+szdo:suggestedRelationKind
+    a owl:ObjectProperty ;
+    rdfs:label "vorgeschlagene Beziehungsart"@de , "suggested relation kind"@en ;
+    rdfs:comment "Beziehungsart, die eine Prüfung statt der angegebenen vorschlägt."@de ,
+        "Relation kind a review suggests in place of the stated one."@en ;
+    rdfs:domain szdo:Review ;
+    rdfs:range skos:Concept .
+
+szdo:taskKind
+    a owl:ObjectProperty ;
+    rdfs:label "Aufgabenart"@de , "task kind"@en ;
+    rdfs:comment "Welche Art von Arbeit zur Aussage geführt hat."@de ,
+        "What kind of work led to the assertion."@en ;
+    rdfs:domain szdo:Assertion ;
+    rdfs:range skos:Concept .
+
+szdo:assertionStatus
+    a owl:ObjectProperty ;
+    rdfs:label "Status"@de , "assertion status"@en ;
+    rdfs:comment "Stand der Aussage, etwa Vorschlag oder bestätigt."@de ,
+        "State of the assertion, such as proposal or confirmed."@en ;
+    rdfs:domain szdo:Assertion ;
+    rdfs:range skos:Concept .
+
+szdo:supersedes
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:wasRevisionOf ;
+    rdfs:label "ersetzt"@de , "supersedes"@en ;
+    rdfs:comment "Frühere Aussage, an deren Stelle diese tritt."@de ,
+        "Earlier assertion that this one replaces."@en ;
+    rdfs:domain szdo:Assertion ;
+    rdfs:range szdo:Assertion .
+
+szdo:validatedBy
+    a owl:ObjectProperty ;
+    rdfs:label "geprüft von"@de , "validated by"@en ;
+    rdfs:comment "Person, die das Regelprogramm an den echten Daten und an bekannten Fällen geprüft hat."@de ,
+        "Person who ran the rule program over the real data and checked it against known cases."@en ;
+    rdfs:domain szdo:RuleProgram ;
+    rdfs:range prov:Person .
+
+szdo:reviews
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:used ;
+    rdfs:label "prüft"@de , "reviews"@en ;
+    rdfs:comment "Die geprüfte Aussage."@de ,
+        "The assertion under review."@en ;
+    rdfs:domain szdo:Review ;
+    rdfs:range szdo:Assertion .
+
+szdo:verdict
+    a owl:ObjectProperty ;
+    rdfs:label "Urteil"@de , "verdict"@en ;
+    rdfs:comment "Urteil der Prüfung über den vorgeschlagenen Wert."@de ,
+        "Verdict of the review on the proposed value."@en ;
+    rdfs:domain szdo:Review ;
+    rdfs:range skos:Concept .
+
+szdo:rationale
+    a owl:DatatypeProperty ;
+    rdfs:label "Begründung"@de , "rationale"@en ;
+    rdfs:comment "Gründe für das Urteil."@de ,
+        "Reasons for the verdict."@en ;
+    rdfs:domain szdo:Review ;
+    rdfs:range rdfs:Literal .
+
+szdo:reviewScope
+    a owl:ObjectProperty ;
+    rdfs:label "Prüfumfang"@de , "review scope"@en ;
+    rdfs:comment "Wie weit die Prüfung reichte."@de ,
+        "How far the review went."@en ;
+    rdfs:domain szdo:Review ;
+    rdfs:range skos:Concept .
+
+szdo:releases
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:used ;
+    rdfs:label "gibt frei"@de , "releases"@en ;
+    rdfs:comment "Die freigegebene Aussage."@de ,
+        "The released assertion."@en ;
+    rdfs:domain szdo:Release ;
+    rdfs:range szdo:Assertion .
+
+szdo:releasedFor
+    a owl:ObjectProperty ;
+    rdfs:label "freigegeben für"@de , "released for"@en ;
+    rdfs:comment "Verwendung, für die die Freigabe gilt."@de ,
+        "The use the release covers."@en ;
+    rdfs:domain szdo:Release ;
+    rdfs:range skos:Concept .
+
+szdo:StatusScheme
+    a skos:ConceptScheme ;
+    skos:prefLabel "Status einer Aussage"@de , "Status of an assertion"@en ;
+    skos:definition "Mögliche Stände einer Aussage."@de ,
+        "Possible states of an assertion."@en .
+
+szdo:status-proposal
+    a skos:Concept ;
+    skos:inScheme szdo:StatusScheme ;
+    skos:prefLabel "Vorschlag"@de , "proposal"@en ;
+    skos:definition "Vorgeschlagen und von niemandem bestätigt."@de ,
+        "Proposed and confirmed by nobody."@en ;
+    skos:exactMatch findbuch:status-proposal .
+
+szdo:status-doubted
+    a skos:Concept ;
+    skos:inScheme szdo:StatusScheme ;
+    skos:prefLabel "bezweifelt"@de , "doubted"@en ;
+    skos:definition "Es gibt einen Grund, die Aussage zu bezweifeln, und die Frage ist offen."@de ,
+        "There is reason to question the assertion, and the question is open."@en ;
+    skos:closeMatch findbuch:status-doubted .
+
+szdo:status-confirmed
+    a skos:Concept ;
+    skos:inScheme szdo:StatusScheme ;
+    skos:prefLabel "bestätigt"@de , "confirmed"@en ;
+    skos:definition "Von einer Person bestätigt."@de ,
+        "Confirmed by a person."@en ;
+    skos:exactMatch findbuch:status-confirmed .
+
+szdo:status-confirmedByRule
+    a skos:Concept ;
+    skos:inScheme szdo:StatusScheme ;
+    skos:prefLabel "durch Regel bestätigt"@de , "confirmed by rule"@en ;
+    skos:definition "Durch ein geprüftes Regelprogramm bestätigt. Kein Mensch hat den einzelnen Fall geprüft."@de ,
+        "Confirmed by a validated rule program. No person has checked the single case."@en ;
+    skos:closeMatch findbuch:status-confirmedByRule .
+
+szdo:status-rejected
+    a skos:Concept ;
+    skos:inScheme szdo:StatusScheme ;
+    skos:prefLabel "verworfen"@de , "rejected"@en ;
+    skos:definition "Von einer Person verworfen."@de ,
+        "Rejected by a person."@en ;
+    skos:exactMatch findbuch:status-rejected .
+
+szdo:GapKindScheme
+    a skos:ConceptScheme ;
+    skos:prefLabel "Arten des Nichtwissens"@de , "Kinds of not-knowing"@en ;
+    skos:definition "Warum ein Wert fehlt."@de ,
+        "Why a value is missing."@en .
+
+szdo:gapKind-notChecked
+    a skos:Concept ;
+    skos:inScheme szdo:GapKindScheme ;
+    skos:prefLabel "nicht geprüft"@de , "not checked"@en ;
+    skos:definition "Niemand hat nachgesehen."@de ,
+        "Nobody looked."@en ;
+    skos:exactMatch findbuch:gapKind-notChecked .
+
+szdo:gapKind-noResult
+    a skos:Concept ;
+    skos:inScheme szdo:GapKindScheme ;
+    skos:prefLabel "ohne Ergebnis geprüft"@de , "checked without result"@en ;
+    skos:definition "Es wurde gesucht und nichts gefunden. Das belegt kein Fehlen."@de ,
+        "Somebody looked and found nothing. This is no evidence of absence."@en ;
+    skos:exactMatch findbuch:gapKind-noResult .
+
+szdo:gapKind-absenceStated
+    a skos:Concept ;
+    skos:inScheme szdo:GapKindScheme ;
+    skos:prefLabel "Fehlen bezeugt"@de , "absence stated"@en ;
+    skos:definition "Die Quelle oder eine Person, die sie gelesen hat, bezeugt das Fehlen."@de ,
+        "The source, or a person who read it, attests the absence."@en ;
+    skos:closeMatch findbuch:gapKind-absenceStated .
+
+szdo:CertaintyScheme
+    a skos:ConceptScheme ;
+    skos:prefLabel "Grade der Sicherheit"@de , "Degrees of certainty"@en ;
+    skos:definition "Die vier Werte von cert in TEI."@de ,
+        "The four values of cert in TEI."@en .
+
+szdo:certainty-high
+    a skos:Concept ;
+    skos:inScheme szdo:CertaintyScheme ;
+    skos:prefLabel "hoch"@de , "high"@en ;
+    skos:definition "Die Angabe gilt als sicher."@de ,
+        "The statement counts as certain."@en .
+
+szdo:certainty-medium
+    a skos:Concept ;
+    skos:inScheme szdo:CertaintyScheme ;
+    skos:prefLabel "mittel"@de , "medium"@en ;
+    skos:definition "Die Angabe gilt als wahrscheinlich."@de ,
+        "The statement counts as probable."@en .
+
+szdo:certainty-low
+    a skos:Concept ;
+    skos:inScheme szdo:CertaintyScheme ;
+    skos:prefLabel "niedrig"@de , "low"@en ;
+    skos:definition "Die Angabe gilt als unsicher."@de ,
+        "The statement counts as uncertain."@en .
+
+szdo:certainty-unknown
+    a skos:Concept ;
+    skos:inScheme szdo:CertaintyScheme ;
+    skos:prefLabel "unbekannt"@de , "unknown"@en ;
+    skos:definition "Die Sicherheit ist nicht angegeben."@de ,
+        "The certainty is not stated."@en .
+
+szdo:UncertaintyCauseScheme
+    a skos:ConceptScheme ;
+    skos:prefLabel "Ursachen der Unsicherheit"@de , "Causes of uncertainty"@en ;
+    skos:definition "Woran eine sichere Angabe scheitert."@de ,
+        "What prevents a certain statement."@en .
+
+szdo:cause-source
+    a skos:Concept ;
+    skos:inScheme szdo:UncertaintyCauseScheme ;
+    skos:prefLabel "Quelle"@de , "source"@en ;
+    skos:definition "Die Quelle ist beschädigt, ungenau oder mehrdeutig."@de ,
+        "The source is damaged, vague or ambiguous."@en .
+
+szdo:cause-context
+    a skos:Concept ;
+    skos:inScheme szdo:UncertaintyCauseScheme ;
+    skos:prefLabel "Kontext"@de , "context"@en ;
+    skos:definition "Das nötige Kontextwissen fehlt oder ist umstritten."@de ,
+        "The context needed to decide is missing or contested."@en .
+
+szdo:cause-instrument
+    a skos:Concept ;
+    skos:inScheme szdo:UncertaintyCauseScheme ;
+    skos:prefLabel "Verfahren"@de , "instrument"@en ;
+    skos:definition "Das Verfahren, etwa Texterkennung oder LLM, kann es nicht entscheiden."@de ,
+        "The method, such as text recognition or an LLM, cannot decide."@en .
+
+szdo:TaskKindScheme
+    a skos:ConceptScheme ;
+    skos:prefLabel "Aufgabenarten"@de , "Task kinds"@en ;
+    skos:definition "Arten der Arbeit, aus denen Aussagen entstehen."@de ,
+        "Kinds of work that lead to assertions."@en .
+
+szdo:task-rendering
+    a skos:Concept ;
+    skos:inScheme szdo:TaskKindScheme ;
+    skos:prefLabel "Wiedergabe"@de , "rendering"@en ;
+    skos:definition "Den Text der Quelle wiedergeben."@de ,
+        "Reproducing the source text."@en .
+
+szdo:task-structuring
+    a skos:Concept ;
+    skos:inScheme szdo:TaskKindScheme ;
+    skos:prefLabel "Strukturierung"@de , "structuring"@en ;
+    skos:definition "Teile des Textes bestimmen und auszeichnen."@de ,
+        "Identifying and marking up parts of the text."@en .
+
+szdo:task-linking
+    a skos:Concept ;
+    skos:inScheme szdo:TaskKindScheme ;
+    skos:prefLabel "Verknüpfung"@de , "linking"@en ;
+    skos:definition "Eine Erwähnung mit Normdaten oder einer externen Beschreibung verbinden."@de ,
+        "Connecting a mention to an authority file or an external description."@en .
+
+szdo:task-inferring
+    a skos:Concept ;
+    skos:inScheme szdo:TaskKindScheme ;
+    skos:prefLabel "Erschließung"@de , "inferring"@en ;
+    skos:definition "Nicht genannte Angaben ableiten, etwa ein Briefdatum."@de ,
+        "Deriving unstated facts, such as the date of a letter."@en .
+
+szdo:task-interpreting
+    a skos:Concept ;
+    skos:inScheme szdo:TaskKindScheme ;
+    skos:prefLabel "Deutung"@de , "interpreting"@en ;
+    skos:definition "Bedeutungen oder Kategorien zuweisen."@de ,
+        "Assigning senses or categories."@en .
+
+szdo:RelationKindScheme
+    a skos:ConceptScheme ;
+    skos:prefLabel "Beziehungsarten"@de , "Relation kinds"@en ;
+    skos:definition "Wie ein Werk zu dem steht, was ein bibliographischer Eintrag beschreibt."@de ,
+        "How a work relates to what a bibliography entry describes."@en .
+
+szdo:relation-manifestation
+    a skos:Concept ;
+    skos:inScheme szdo:RelationKindScheme ;
+    skos:prefLabel "Ausgabe des Werks"@de , "manifestation of the work"@en ;
+    skos:definition "Der Eintrag beschreibt Ausgaben des Werks, im Original oder übersetzt."@de ,
+        "The entry describes editions of the work, in the original or in translation."@en .
+
+szdo:relation-partOf
+    a skos:Concept ;
+    skos:inScheme szdo:RelationKindScheme ;
+    skos:prefLabel "enthalten in"@de , "contained in"@en ;
+    skos:definition "Der Eintrag beschreibt eine größere Veröffentlichung, die das Werk enthält."@de ,
+        "The entry describes a larger publication that contains the work."@en .
+
+szdo:relation-adaptation
+    a skos:Concept ;
+    skos:inScheme szdo:RelationKindScheme ;
+    skos:prefLabel "Bearbeitung"@de , "adaptation"@en ;
+    skos:definition "Der Eintrag beschreibt eine Bearbeitung, etwa für Film oder Bühne."@de ,
+        "The entry describes an adaptation, for example for film or stage."@en .
+
+szdo:relation-performance
+    a skos:Concept ;
+    skos:inScheme szdo:RelationKindScheme ;
+    skos:prefLabel "Lesung oder Hörbuch"@de , "performance or audiobook"@en ;
+    skos:definition "Der Eintrag beschreibt eine gesprochene Fassung."@de ,
+        "The entry describes a spoken version."@en .
+
+szdo:relation-about
+    a skos:Concept ;
+    skos:inScheme szdo:RelationKindScheme ;
+    skos:prefLabel "Sekundärliteratur"@de , "about the work"@en ;
+    skos:definition "Der Eintrag beschreibt eine Arbeit über das Werk."@de ,
+        "The entry describes a publication about the work."@en .
+
+szdo:relation-reference
+    a skos:Concept ;
+    skos:inScheme szdo:RelationKindScheme ;
+    skos:prefLabel "nur Verweis"@de , "cross-reference only"@en ;
+    skos:definition "Der Eintrag enthält nur einen Verweis oder keine Beschreibung."@de ,
+        "The entry holds only a cross-reference or no description."@en .
+
+szdo:relation-none
+    a skos:Concept ;
+    skos:inScheme szdo:RelationKindScheme ;
+    skos:prefLabel "keine Beziehung"@de , "unrelated"@en ;
+    skos:definition "Der Eintrag beschreibt ein anderes Werk."@de ,
+        "The entry describes a different work."@en .
+
+szdo:VerdictScheme
+    a skos:ConceptScheme ;
+    skos:prefLabel "Prüfurteile"@de , "Verdicts"@en ;
+    skos:definition "Mögliche Urteile einer Prüfung."@de ,
+        "Possible verdicts of a review."@en .
+
+szdo:verdict-supports
+    a skos:Concept ;
+    skos:inScheme szdo:VerdictScheme ;
+    skos:prefLabel "stützt"@de , "supports"@en ;
+    skos:definition "Die Prüfung stützt den vorgeschlagenen Wert."@de ,
+        "The review supports the proposed value."@en .
+
+szdo:verdict-doubts
+    a skos:Concept ;
+    skos:inScheme szdo:VerdictScheme ;
+    skos:prefLabel "bezweifelt"@de , "doubts"@en ;
+    skos:definition "Die Prüfung bezweifelt den vorgeschlagenen Wert."@de ,
+        "The review doubts the proposed value."@en .
+
+szdo:verdict-rejects
+    a skos:Concept ;
+    skos:inScheme szdo:VerdictScheme ;
+    skos:prefLabel "verwirft"@de , "rejects"@en ;
+    skos:definition "Die Prüfung verwirft den vorgeschlagenen Wert."@de ,
+        "The review rejects the proposed value."@en .
+
+szdo:ReviewScopeScheme
+    a skos:ConceptScheme ;
+    skos:prefLabel "Prüfumfänge"@de , "Review scopes"@en ;
+    skos:definition "Wie weit eine Prüfung reichen kann."@de ,
+        "How far a review can go."@en .
+
+szdo:scope-fullReview
+    a skos:Concept ;
+    skos:inScheme szdo:ReviewScopeScheme ;
+    skos:prefLabel "Vollprüfung an der Quelle"@de , "full review against the source"@en ;
+    skos:definition "Die Angabe wurde vollständig mit der Quelle verglichen."@de ,
+        "The statement was compared with the source in full."@en .
+
+szdo:scope-spotCheck
+    a skos:Concept ;
+    skos:inScheme szdo:ReviewScopeScheme ;
+    skos:prefLabel "Stichprobe"@de , "spot check"@en ;
+    skos:definition "Nur ein Teil der Angaben wurde mit der Quelle verglichen."@de ,
+        "Only a part of the statements was compared with the source."@en .
+
+szdo:scope-descriptionComparison
+    a skos:Concept ;
+    skos:inScheme szdo:ReviewScopeScheme ;
+    skos:prefLabel "Abgleich der Beschreibungen"@de , "comparison of descriptions"@en ;
+    skos:definition "Titel und Beschreibungen wurden verglichen, ohne die Quelle zu sehen."@de ,
+        "Titles and descriptions were compared without consulting the source."@en .
+
+szdo:UseScheme
+    a skos:ConceptScheme ;
+    skos:prefLabel "Verwendungen"@de , "Uses"@en ;
+    skos:definition "Wofür eine Aussage freigegeben werden kann."@de ,
+        "What an assertion can be released for."@en .
+
+szdo:use-discovery
+    a skos:Concept ;
+    skos:inScheme szdo:UseScheme ;
+    skos:prefLabel "Auffinden"@de , "discovery"@en ;
+    skos:definition "Um Objekte zu finden."@de ,
+        "For finding objects."@en .
+
+szdo:use-aggregation
+    a skos:Concept ;
+    skos:inScheme szdo:UseScheme ;
+    skos:prefLabel "Auswertung"@de , "aggregation"@en ;
+    skos:definition "Um viele Angaben gemeinsam auszuwerten."@de ,
+        "For analysing many statements together."@en .
+
+szdo:use-quotation
+    a skos:Concept ;
+    skos:inScheme szdo:UseScheme ;
+    skos:prefLabel "Zitat"@de , "quotation"@en ;
+    skos:definition "Um die einzelne Angabe zu zitieren."@de ,
+        "For quoting the single statement."@en .
+
+szdo:use-reuse
+    a skos:Concept ;
+    skos:inScheme szdo:UseScheme ;
+    skos:prefLabel "Nachnutzung"@de , "reuse"@en ;
+    skos:definition "Um die Angabe in andere Daten zu übernehmen."@de ,
+        "For taking the statement into other data."@en .
+
+# Simplified statements of the search data
+
+szdo:Work
+    a owl:Class ;
+    rdfs:subClassOf rico:RecordResource ;
+    szdo:correspondsToPID "o:szd.werke" ;
+    rdfs:label "Objekt der Werksammlung"@de , "Object of the Works Collection"@en ;
+    rdfs:comment "Handschrift, Typoskript oder Konvolut aus dem Bestand Werke. Das Werk selbst ist szdo:WorkIndexEntry."@de ,
+        "Manuscript, typescript or bundle from the works collection. The work itself is szdo:WorkIndexEntry."@en ;
+    rdfs:seeAlso szdo:WorkIndexEntry .
+
+szdo:PublicationStmt
+    a owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    rdfs:label "Angaben zur Veröffentlichung"@de , "Publication Statement"@en ;
+    rdfs:comment "Verlag, Ort, Jahr und Ausgabevermerk eines Buches als eine Angabe."@de ,
+        "Publisher, place, year and edition statement of a book as one statement."@en ;
+    rdfs:seeAlso szdo:Manifestation .
+
+szdo:pubDateStmt
+    a owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    rdfs:label "Angabe des Erscheinungsdatums"@de , "Publication Date Statement"@en ;
+    rdfs:comment "Erscheinungsdatum eines Buches mit seiner Genauigkeit."@de ,
+        "Publication date of a book with its precision."@en ;
+    rdfs:seeAlso szdo:dateOfPublication .
+
+szdo:creationStmt
+    a owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    rdfs:label "Angabe der Entstehung"@de , "Creation Statement"@en ;
+    rdfs:comment "Angabe zur Entstehung eines Werks."@de ,
+        "Statement on the creation of a work."@en ;
+    rdfs:seeAlso szdo:when .
+
+szdo:ProvenanceCharacteristic
+    a owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    rdfs:label "Provenienzmerkmale eines Buches"@de , "Provenance Characteristics of a Book"@en ;
+    rdfs:comment "Alle Provenienzmerkmale eines Buches zusammen, jedes als Text."@de ,
+        "All provenance features of one book together, each as text."@en ;
+    rdfs:seeAlso szdo:ProvenanceFeatureInstance .
+
+szdo:OriginalShelfmark
+    a owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    rdfs:label "Originalsignaturen eines Buches"@de , "Original Shelfmarks of a Book"@en ;
+    rdfs:comment "Alle Signaturen und Standortangaben, die ein Buch in Stefan Zweigs Bibliothek hatte."@de ,
+        "All shelfmarks and location marks a book had in Stefan Zweig's library."@en ;
+    rdfs:seeAlso szdo:signature .
+
+szdo:PhysicalDescription
+    a owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    rdfs:label "Physische Beschreibung"@de , "Physical Description"@en ;
+    rdfs:comment "Beschreibstoff, Schreibstoff und Umfang eines Briefes."@de ,
+        "Writing material, writing instrument and extent of a letter."@en ;
+    rdfs:seeAlso szdo:Instantiation .
+
+szdo:Binding
+    a owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    rdfs:label "Einbandangabe"@de , "Binding Statement"@en ;
+    rdfs:comment "Wortlaut einer Einbandangabe. Alle Bücher mit demselben Wortlaut teilen sich eine."@de ,
+        "Wording of a binding statement. All books with the same wording share one."@en ;
+    rdfs:seeAlso szdo:binding .
+
+szdo:Enclosur
+    a owl:Class ;
+    owl:equivalentClass szdo:Enclosure ;
+    rdfs:label "Beilage"@de , "Enclosure"@en ;
+    rdfs:comment "Schreibung von szdo:Enclosure in den Suchdaten."@de ,
+        "Spelling of szdo:Enclosure in the search data."@en ;
+    rdfs:seeAlso szdo:Enclosure .
+
+szdo:text
+    a owl:DatatypeProperty ;
+    rdfs:label "Text"@de , "Text"@en ;
+    rdfs:comment "Wortlaut einer Angabe für Suche und Trefferliste."@de ,
+        "Wording of a statement for the search and the list of results."@en ;
+    rdfs:range rdfs:Literal .
+
+szdo:head
+    a owl:DatatypeProperty ;
+    rdfs:label "Überschrift"@de , "Heading"@en ;
+    rdfs:comment "Überschrift eines Ereignisses im Lebenskalender."@de ,
+        "Heading of an event in the life calendar."@en ;
+    rdfs:domain szdo:Event ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdo:title .
+
+szdo:content
+    a owl:DatatypeProperty ;
+    owl:equivalentProperty szdo:description ;
+    rdfs:label "Inhalt"@de , "Content"@en ;
+    rdfs:comment "Beschreibung eines Autographs oder Ereignisses."@de ,
+        "Description of an autograph or event."@en ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdo:description .
+
+szdo:desc
+    a owl:DatatypeProperty ;
+    owl:equivalentProperty szdo:description ;
+    rdfs:label "Beschreibung der Beilage"@de , "Description of Enclosure"@en ;
+    rdfs:comment "Beschreibung einer Beilage."@de ,
+        "Description of an enclosure."@en ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdo:description .
+
+szdo:objecttyp
+    a owl:DatatypeProperty ;
+    owl:equivalentProperty szdo:objectType ;
+    rdfs:label "Objekttyp"@de , "Object Type"@en ;
+    rdfs:comment "Schreibung von szdo:objectType in den Suchdaten."@de ,
+        "Spelling of szdo:objectType in the search data."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation ) ] ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdo:objectType .
+
+szdo:publicationStmt
+    a owl:ObjectProperty ;
+    rdfs:label "hat Angaben zur Veröffentlichung"@de , "has publication statement"@en ;
+    rdfs:comment "Verbindet ein Buch mit den Angaben zu seiner Veröffentlichung."@de ,
+        "Links a book to its publication statement."@en ;
+    rdfs:domain szdo:Book ;
+    rdfs:range szdo:PublicationStmt ;
+    rdfs:seeAlso szdo:hasItem .
+
+szdo:pubDate
+    a owl:ObjectProperty ;
+    rdfs:label "hat Angabe des Erscheinungsdatums"@de , "has publication date statement"@en ;
+    rdfs:comment "Verbindet die Angaben zur Veröffentlichung mit dem Erscheinungsdatum."@de ,
+        "Links a publication statement to the publication date."@en ;
+    rdfs:domain szdo:PublicationStmt ;
+    rdfs:range szdo:pubDateStmt ;
+    rdfs:seeAlso szdo:dateOfPublication .
+
+szdo:precision
+    a owl:DatatypeProperty ;
+    rdfs:label "Genauigkeit"@de , "Precision"@en ;
+    rdfs:comment "Genauigkeit des Erscheinungsdatums."@de ,
+        "Precision of the publication date."@en ;
+    rdfs:domain szdo:pubDateStmt ;
+    rdfs:range rdfs:Literal .
+
+szdo:pubPlace
+    a owl:DatatypeProperty ;
+    rdfs:label "Verlagsort"@de , "Publication Place"@en ;
+    rdfs:comment "Verlagsort als Text."@de ,
+        "Place of publication as text."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( szdo:Manifestation szdo:PublicationStmt ) ] ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdo:hasPublicationPlace .
+
+szdo:publisher
+    a owl:DatatypeProperty ;
+    rdfs:label "Verlag"@de , "Publisher"@en ;
+    rdfs:comment "Verlag als Text."@de ,
+        "Publisher as text."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( szdo:Manifestation szdo:PublicationStmt ) ] ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdo:hasPublisher .
+
+szdo:edition
+    a owl:DatatypeProperty ;
+    rdfs:label "Ausgabevermerk"@de , "Edition Statement"@en ;
+    rdfs:comment "Vermerk zu Auflage oder Ausgabe als Text, etwa 2. edition."@de ,
+        "Statement of the printing or edition as text, such as 2. edition."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( szdo:Manifestation szdo:PublicationStmt ) ] ;
+    rdfs:range rdfs:Literal .
+
+szdo:series
+    a owl:DatatypeProperty ;
+    rdfs:label "Reihe"@de , "Series"@en ;
+    rdfs:comment "Reihe, in der das Buch erschienen ist."@de ,
+        "Series in which the book was published."@en ;
+    rdfs:domain rico:RecordResource ;
+    rdfs:range rdfs:Literal .
+
+szdo:creation
+    a owl:ObjectProperty ;
+    rdfs:label "hat Angabe der Entstehung"@de , "has creation statement"@en ;
+    rdfs:comment "Verbindet ein Werk mit der Angabe zu seiner Entstehung."@de ,
+        "Links a work to the statement on its creation."@en ;
+    rdfs:domain szdo:WorkIndexEntry ;
+    rdfs:range szdo:creationStmt ;
+    rdfs:seeAlso szdo:when .
+
+szdo:isPartOfKonvolut
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf szdo:isPartOf ;
+    rdfs:label "gehört zum Konvolut"@de , "is part of bundle"@en ;
+    rdfs:comment "Verbindet einen Brief mit dem GAMS-Objekt, das die Briefe seines Konvoluts enthält. Der Eintrag des Konvoluts im Korrespondenzverzeichnis (szdo:BundleOfCorrespondence) hat eine eigene Adresse."@de ,
+        "Links a letter to the GAMS object that holds the letters of its bundle. The entry of the bundle in the list of correspondence (szdo:BundleOfCorrespondence) has an address of its own."@en ;
+    rdfs:domain szdo:Correspondence ;
+    rdfs:range rico:RecordSet ;
+    rdfs:seeAlso szdo:isPartOf .
+
+szdo:correspondenceType
+    a owl:DatatypeProperty ;
+    rdfs:label "Art der Korrespondenz"@de , "Type of Correspondence"@en ;
+    rdfs:comment "Art der Verzeichnung, bisher immer Einzelbrief, auch bei Postkarten. Ob es eine Postkarte ist, sagt der Umfang."@de ,
+        "Kind of description, so far always Einzelbrief (single letter), also for postcards. The extent says whether it is a postcard."@en ;
+    rdfs:domain szdo:Correspondence ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdo:objectType .
+
+szdo:sentDate
+    a owl:DatatypeProperty ;
+    rdfs:label "Datum der Absendung"@de , "Date Sent"@en ;
+    rdfs:comment "Datum, an dem das Stück geschrieben oder gesendet wurde."@de ,
+        "Date on which the piece was written or sent."@en ;
+    rdfs:domain szdo:Correspondence ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdo:when .
+
+szdo:sentLocation
+    a owl:DatatypeProperty ;
+    rdfs:label "Ort der Absendung"@de , "Place Sent"@en ;
+    rdfs:comment "Ort, an dem das Stück geschrieben oder gesendet wurde."@de ,
+        "Place where the piece was written or sent."@en ;
+    rdfs:domain szdo:Correspondence ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdo:hasPlaceOfOrigin .
+
+szdo:physicalDescription
+    a owl:ObjectProperty ;
+    rdfs:label "hat physische Beschreibung"@de , "has physical description"@en ;
+    rdfs:comment "Verbindet ein Korrespondenzstück mit der Beschreibung seines Trägers."@de ,
+        "Links a piece of correspondence to the description of its carrier."@en ;
+    rdfs:domain rico:RecordResource ;
+    rdfs:range szdo:PhysicalDescription ;
+    rdfs:seeAlso szdo:hasInstantiation .
+
+szdo:materialType
+    a owl:DatatypeProperty ;
+    rdfs:subPropertyOf szdo:writingMaterial ;
+    rdfs:label "Beschreibstoff eines Briefes"@de , "Writing Material of a Letter"@en ;
+    rdfs:comment "Beschreibstoff eines Briefes, etwa Schreibmaschinenpapier."@de ,
+        "Writing material of a letter, such as typewriter paper."@en ;
+    rdfs:domain szdo:PhysicalDescription ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdo:writingMaterial .
+
+szdo:secretarialHand
+    a owl:DatatypeProperty ;
+    rdfs:label "Hände im Dokument"@de , "Hands in the Document"@en ;
+    rdfs:comment "Handschriften in einem Dokument als Text, auch die des Verfassers, unsichere und nicht erkannte, etwa Stefan Zweig, fremde Hand."@de ,
+        "Hands in a document as text, including the author's own, uncertain and unidentified ones, such as Stefan Zweig, unidentified hand."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation ) ] ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdo:scribalHand .
+
+szdo:additionalMaterial
+    a owl:DatatypeProperty ;
+    rdfs:label "Zusatzmaterial"@de , "Additional Material"@en ;
+    rdfs:comment "Material anderer Personen, das nach Stefan Zweigs Tod dazukam."@de ,
+        "Material by other persons added after Stefan Zweig's death."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation ) ] ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdo:enclosures .
+
+szdo:piecesOfEnclosures
+    a owl:DatatypeProperty ;
+    rdfs:label "Beilagen in Worten"@de , "Enclosures in Words"@en ;
+    rdfs:comment "Anzahl und Art der Beilagen eines Korrespondenzkonvoluts als Text, etwa 1 Zeitungsausschnitt."@de ,
+        "Number and kind of the enclosures of a bundle of correspondence as text, such as 1 newspaper clipping."@en ;
+    rdfs:domain szdo:Extent ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdo:enclosures .
+
+szdo:facsimile
+    a owl:DatatypeProperty ;
+    rdfs:label "Faksimile"@de , "Facsimile"@en ;
+    rdfs:comment "Kennung des Faksimiles in GAMS als Text, bei Werken. Bei Briefen steht sie unter szdo:pid."@de ,
+        "Identifier of the facsimile in GAMS as text, for works. For letters it stands under szdo:pid."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation ) ] ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdo:hasDigitalObject .
+
+szdo:provenance
+    a owl:DatatypeProperty ;
+    rdfs:label "Herkunft oder Standort"@de , "Provenance or Holder"@en ;
+    rdfs:comment "Angabe zur Herkunft als Text. Bei Autographen nennt sie den heutigen Standort mit Signatur, bei Büchern einen späteren Besitzer, bei Werken, Aufsätzen, Briefen und Lebensdokumenten die Herkunft."@de ,
+        "Statement on the provenance as text. For autographs it names the present holder with shelfmark, for books a later owner, for works, essays, letters and personal documents the provenance."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation ) ] ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdo:hasProvenance .
+
+szdo:acquired
+    a owl:DatatypeProperty ;
+    rdfs:label "Erwerbung"@de , "Acquisition"@en ;
+    rdfs:comment "Angabe zum Erwerb als Text. Bei Autographen der Erwerb durch Stefan Zweig, bei Werken und Lebensdokumenten der Erwerb durch den heutigen Standort."@de ,
+        "Statement on the acquisition as text. For autographs the acquisition by Stefan Zweig, for works and personal documents the acquisition by the present holder."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation ) ] ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdo:hasProvenance .
+
+szdo:acquisition
+    a owl:DatatypeProperty ;
+    rdfs:label "Erwerb"@de , "Acquisition Statement"@en ;
+    rdfs:comment "Angabe zum Erwerb eines Objekts als Text. Die Suchdaten verwenden sie für Briefe, etwa Schenkung der Erben Stefan Zweigs."@de ,
+        "Statement on the acquisition of an object as text. The search data use it for letters, such as gift of the heirs of Stefan Zweig."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rico:RecordResource rico:Instantiation ) ] ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdo:hasProvenance .
+
+szdo:settlement
+    a owl:DatatypeProperty ;
+    rdfs:label "Stadt"@de , "City"@en ;
+    rdfs:comment "Stadt einer Einrichtung als Text."@de ,
+        "City of an institution as text."@en ;
+    rdfs:domain szdo:Agent ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdo:Place .
+
+szdo:country
+    a owl:DatatypeProperty ;
+    rdfs:label "Land"@de , "Country"@en ;
+    rdfs:comment "Land einer Einrichtung als Text."@de ,
+        "Country of an institution as text."@en ;
+    rdfs:domain szdo:Agent ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdo:Place .
+
+szdo:glossar
+    a owl:ObjectProperty ;
+    rdfs:label "Suchbegriff des Glossars"@de , "Glossary Term for Search"@en ;
+    rdfs:comment "Begriff des Glossars für eine Angabe, die das Objekt hat, etwa Stempel, Incipit oder Datum. Die Suche nach Glossarbegriffen liest ihn. Bei Büchern steht er an den Provenienzmerkmalen."@de ,
+        "Glossary concept for a feature the object has, such as stamp, incipit or date. The search by glossary terms reads it. For books it stands on the provenance characteristics."@en ;
+    rdfs:domain owl:Thing ;
+    rdfs:range skos:Concept ;
+    rdfs:seeAlso szdo:category .
+
+szdo:relationTo
+    a owl:ObjectProperty ;
+    rdfs:label "steht in Beziehung zu"@de , "related to"@en ;
+    rdfs:comment "Verbindet ein Ereignis mit einer genannten Person oder einem genannten Objekt des Nachlasses."@de ,
+        "Links an event to a person or an object of the estate it names."@en ;
+    rdfs:domain szdo:BiographicalEvent ;
+    rdfs:range owl:Thing ;
+    rdfs:seeAlso szdo:concernsPerson .
+
+szdo:relationToPerson
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf rico:hasOrHadSubject ;
+    rdfs:label "nennt Person"@de , "relation to person"@en ;
+    rdfs:comment "Person als Schlagwort eines Objekts."@de ,
+        "Person as a keyword of an object."@en ;
+    rdfs:domain rico:RecordResource ;
+    rdfs:range szdo:Agent ;
+    rdfs:seeAlso szdo:affectedPerson .
+
+szdo:connectedWithPerson
+    a owl:ObjectProperty ;
+    rdfs:label "nennt Person auf Themenseite"@de , "connected with person"@en ;
+    rdfs:comment "Person, die eine Themenseite nennt."@de ,
+        "Person named on a theme page."@en ;
+    rdfs:domain szdo:Collection ;
+    rdfs:range szdo:Agent ;
+    rdfs:seeAlso szdo:affectedPerson .
+
+szdo:connectedWithDocument
+    a owl:ObjectProperty ;
+    rdfs:label "nennt Objekt auf Themenseite"@de , "connected with document"@en ;
+    rdfs:comment "Objekt, das eine Themenseite zeigt oder nennt."@de ,
+        "Object shown or named on a theme page."@en ;
+    rdfs:domain szdo:Collection ;
+    rdfs:range owl:Thing ;
+    rdfs:seeAlso szdo:seeAlso .
+
+szdo:hasContentRelation
+    a owl:ObjectProperty ;
+    rdfs:label "hängt inhaltlich zusammen mit"@de , "has content relation"@en ;
+    rdfs:comment "Verbindet zwei Objekte, die inhaltlich zusammengehören."@de ,
+        "Links two objects that belong together by content."@en ;
+    rdfs:domain rico:RecordResource ;
+    rdfs:range rico:RecordResource ;
+    rdfs:seeAlso szdo:seeAlso .
+
+szdo:hasPhysicalRelation
+    a owl:ObjectProperty ;
+    rdfs:label "hängt physisch zusammen mit"@de , "has physical relation"@en ;
+    rdfs:comment "Verbindet zwei Objekte, die physisch zusammengehören."@de ,
+        "Links two objects that belong together physically."@en ;
+    rdfs:domain rico:RecordResource ;
+    rdfs:range rico:RecordResource ;
+    rdfs:seeAlso szdo:seeAlso .
+
+szdo:provenanceCharacteristic
+    a owl:ObjectProperty ;
+    rdfs:label "hat Provenienzmerkmale"@de , "has provenance characteristics"@en ;
+    rdfs:comment "Verbindet ein Buch mit der Sammelangabe seiner Provenienzmerkmale."@de ,
+        "Links a book to the joint statement of its provenance features."@en ;
+    rdfs:domain szdo:Book ;
+    rdfs:range szdo:ProvenanceCharacteristic ;
+    rdfs:seeAlso szdo:hasProvenanceFeature .
+
+szdo:originalShelfmark
+    a owl:ObjectProperty ;
+    rdfs:label "hat Originalsignaturen"@de , "has original shelfmarks"@en ;
+    rdfs:comment "Verbindet die Provenienzmerkmale eines Buches mit seinen Originalsignaturen."@de ,
+        "Links the provenance features of a book to its original shelfmarks."@en ;
+    rdfs:domain szdo:ProvenanceCharacteristic ;
+    rdfs:range szdo:OriginalShelfmark ;
+    rdfs:seeAlso szdo:hasProvenanceFeature .
+
+szdo:autograph
+    a owl:DatatypeProperty ;
+    rdfs:label "Autogramm"@de , "Signature in a Book"@en ;
+    rdfs:comment "Eigenhändiger Namenszug in einem Buch."@de ,
+        "Holograph signature in a book."@en ;
+    rdfs:domain szdo:ProvenanceCharacteristic ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdg:Autograph .
+
+szdo:bookplate
+    a owl:DatatypeProperty ;
+    rdfs:label "Exlibris"@de , "Bookplate"@en ;
+    rdfs:comment "Exlibris in einem Buch."@de ,
+        "Bookplate in a book."@en ;
+    rdfs:domain szdo:ProvenanceCharacteristic ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdg:Bookplate .
+
+szdo:insertion
+    a owl:DatatypeProperty ;
+    rdfs:label "Einlage"@de , "Insertion"@en ;
+    rdfs:comment "In das Buch eingelegtes Material."@de ,
+        "Material inserted in the book."@en ;
+    rdfs:domain szdo:ProvenanceCharacteristic ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdg:Insertion .
+
+szdo:marginalia
+    a owl:DatatypeProperty ;
+    rdfs:label "Marginalie"@de , "Marginalia"@en ;
+    rdfs:comment "Anmerkung am Rand einer Buchseite."@de ,
+        "Annotation in the margin of a book page."@en ;
+    rdfs:domain szdo:ProvenanceCharacteristic ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdg:Marginalia .
+
+szdo:marker
+    a owl:DatatypeProperty ;
+    rdfs:label "Merkzeichen"@de , "Marker"@en ;
+    rdfs:comment "Markierung einer Textstelle im Buch."@de ,
+        "Marked passage in the book."@en ;
+    rdfs:domain szdo:ProvenanceCharacteristic ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdg:Marker .
+
+szdo:overpasting
+    a owl:DatatypeProperty ;
+    rdfs:label "Tektur"@de , "Overpasting"@en ;
+    rdfs:comment "Überklebte Stelle im Buch."@de ,
+        "Overpasted passage in the book."@en ;
+    rdfs:domain szdo:ProvenanceCharacteristic ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdg:Overpasting .
+
+szdo:presentationinscription
+    a owl:DatatypeProperty ;
+    rdfs:label "Widmung"@de , "Presentation Inscription"@en ;
+    rdfs:comment "Handschriftliche Widmung im Buch."@de ,
+        "Handwritten presentation inscription in the book."@en ;
+    rdfs:domain szdo:ProvenanceCharacteristic ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdg:PresentationInscription .
+
+szdo:removedpage
+    a owl:DatatypeProperty ;
+    rdfs:label "Tilgung"@de , "Removed Page"@en ;
+    rdfs:comment "Herausgelöstes Blatt oder Fehlstelle im Buch."@de ,
+        "Removed leaf or missing part in the book."@en ;
+    rdfs:domain szdo:ProvenanceCharacteristic ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdg:RemovedPage .
+
+szdo:stamp
+    a owl:DatatypeProperty ;
+    rdfs:label "Stempel"@de , "Stamp"@en ;
+    rdfs:comment "Stempel im Buch."@de ,
+        "Stamp in the book."@en ;
+    rdfs:domain szdo:ProvenanceCharacteristic ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdg:Stamp .
+
+szdo:hausexemplar
+    a owl:DatatypeProperty ;
+    rdfs:label "Hausexemplar"@de , "Voucher Copy"@en ;
+    rdfs:comment "Vermerk zu einem Belegexemplar (Hausexemplar), meist wie es gekennzeichnet ist, etwa im Stempel oder handschriftlich. Die Nummer steht nur dort, wo das Buch keinen solchen Vermerk hat."@de ,
+        "Remark on a voucher copy (Hausexemplar), mostly how it is marked, such as within the stamp or handwritten. The number stands here only where the book has no such remark."@en ;
+    rdfs:domain szdo:OriginalShelfmark ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdg:Hausexemplar .
+
+szdo:singleletter
+    a owl:DatatypeProperty ;
+    rdfs:label "Einzelbuchstabe und Ziffer"@de , "Single Letter Plus Digit"@en ;
+    rdfs:comment "Standortangabe aus Buchstabe und Ziffer."@de ,
+        "Location mark of a letter and a digit."@en ;
+    rdfs:domain szdo:OriginalShelfmark ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdg:SingleLetter .
+
+szdo:inventorynumberold
+    a owl:DatatypeProperty ;
+    rdfs:label "Inventar- und Werknummer mit Standort"@de , "Inventory and Work Number plus Location"@en ;
+    rdfs:comment "Ältere Signatur aus Inventarnummer, Werknummer und Standort."@de ,
+        "Older shelfmark of inventory number, work number and location."@en ;
+    rdfs:domain szdo:OriginalShelfmark ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdg:InventoryNumberOld .
+
+szdo:inventorynumbernew
+    a owl:DatatypeProperty ;
+    rdfs:label "Inventarnummer"@de , "Inventory Number"@en ;
+    rdfs:comment "Fortlaufende Inventarnummer, ab 1920 vergeben."@de ,
+        "Consecutive inventory number, assigned from 1920."@en ;
+    rdfs:domain szdo:OriginalShelfmark ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdg:InventoryNumberNew .
+
+szdo:furniturelocation
+    a owl:DatatypeProperty ;
+    rdfs:label "Möbel als Standort"@de , "Furniture Location"@en ;
+    rdfs:comment "Möbelstück, auf oder in dem das Buch stand."@de ,
+        "Piece of furniture on or in which the book was kept."@en ;
+    rdfs:domain szdo:OriginalShelfmark ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdg:FurnitureLocation .
+
+szdo:roomlocation
+    a owl:DatatypeProperty ;
+    rdfs:label "Raum als Standort"@de , "Room Location"@en ;
+    rdfs:comment "Raum, in dem das Buch stand."@de ,
+        "Room where the book was kept."@en ;
+    rdfs:domain szdo:OriginalShelfmark ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdg:RoomLocation .
+
+szdo:numbercollection
+    a owl:DatatypeProperty ;
+    rdfs:label "Nummer im Sammlungsstempel"@de , "Number in Collection Stamp"@en ;
+    rdfs:comment "Nummer im Stempel „Sammlung Stefan Zweig“ oder, wo es einen gibt, der Vermerk dazu, etwa im Stempel."@de ,
+        "Number in the stamp “Sammlung Stefan Zweig” or, where there is one, the remark on it, such as within stamp."@en ;
+    rdfs:domain szdo:OriginalShelfmark ;
+    rdfs:range rdfs:Literal ;
+    rdfs:seeAlso szdg:NumberCollection .
+
+# Terms of version 1.0 that no data use
+
+szdo:AfterwordWrittenBy
+    a owl:ObjectProperty ;
+    owl:deprecated true ;
+    rdfs:label "Nachwort verfasst von"@de , "afterword written by"@en ;
+    rdfs:comment "Person, die ein Nachwort verfasst. Begriff der Version 1.0, den keine Daten verwenden."@de ,
+        "Person who writes an afterword. Term of version 1.0 that no data use."@en ;
+    dcterms:isReplacedBy szdo:writerAfterword .
+
+szdo:ForewordWrittenBy
+    a owl:ObjectProperty ;
+    owl:deprecated true ;
+    rdfs:label "Vorwort verfasst von"@de , "foreword written by"@en ;
+    rdfs:comment "Person, die ein Vorwort verfasst. Begriff der Version 1.0, den keine Daten verwenden."@de ,
+        "Person who writes a foreword. Term of version 1.0 that no data use."@en ;
+    dcterms:isReplacedBy szdo:writerForeword .
+
+szdo:Issue
+    a owl:Class ;
+    owl:deprecated true ;
+    rdfs:label "Thema"@de , "Issue"@en ;
+    rdfs:comment "Kommentierte Auswahl von Objekten zu einem Thema. Begriff der Version 1.0, den keine Daten verwenden."@de ,
+        "A commented selection of records on an issue. Term of version 1.0 that no data use."@en ;
+    dcterms:isReplacedBy szdo:Collection .
+
+szdo:digitizedObject
+    a owl:DatatypeProperty ;
+    owl:deprecated true ;
+    rdfs:label "hat Digitalisat"@de , "has digitized object"@en ;
+    rdfs:comment "Adresse des Digitalisats als Text. Begriff der Version 1.0, den keine Daten verwenden."@de ,
+        "Address of the digital reproduction as text. Term of version 1.0 that no data use."@en ;
+    rdfs:seeAlso szdo:hasDigitalObject .
+
+szdo:hasIllustrationsFrom
+    a owl:ObjectProperty ;
+    owl:deprecated true ;
+    rdfs:label "hat Illustrationen von"@de , "has illustrations from"@en ;
+    rdfs:comment "Person, die Druckerzeugnisse bebildert. Begriff der Version 1.0, den keine Daten verwenden."@de ,
+        "Person who illustrates printed works. Term of version 1.0 that no data use."@en ;
+    dcterms:isReplacedBy szdo:illustrator .
+
+szdo:hatBeschreibstoff
+    a owl:DatatypeProperty ;
+    owl:deprecated true ;
+    rdfs:label "hat Beschreibstoff"@de , "has writing surface"@en ;
+    rdfs:comment "Material, auf dem geschrieben wurde. Begriff der Version 1.0, den keine Daten verwenden."@de ,
+        "Material that was written on. Term of version 1.0 that no data use."@en ;
+    dcterms:isReplacedBy szdo:writingMaterial .
+
+szdo:hatSchreiberhand
+    a owl:ObjectProperty ;
+    owl:deprecated true ;
+    rdfs:label "hat Schreiberhand"@de , "has writer"@en ;
+    rdfs:comment "Person, die in einem Objekt als Schreiber vorkommt. Begriff der Version 1.0, den keine Daten verwenden."@de ,
+        "Person who occurs as a scribe in a record. Term of version 1.0 that no data use."@en ;
+    rdfs:seeAlso szdo:scribalHand .
+
+szdo:hatSchreibstoff
+    a owl:DatatypeProperty ;
+    owl:deprecated true ;
+    rdfs:label "hat Schreibstoff"@de , "has writing instrument"@en ;
+    rdfs:comment "Material, mit dem geschrieben wurde, etwa violette Tinte oder Bleistift. Begriff der Version 1.0, den keine Daten verwenden."@de ,
+        "Substance used for writing, such as purple ink or pencil. Term of version 1.0 that no data use."@en ;
+    dcterms:isReplacedBy szdo:writingInstrument .
+
+szdo:origin
+    a owl:DatatypeProperty ;
+    owl:deprecated true ;
+    rdfs:label "hat ursprung"@de , "origin"@en ;
+    rdfs:comment "Beschreibt den Ursprung eines Objekts, etwa Karteikarte und Auktionskatalog. Begriff der Version 1.0, den keine Daten verwenden."@de ,
+        "Describes the origin of a record, such as index card and auction catalogue. Term of version 1.0 that no data use."@en ;
+    rdfs:seeAlso szdo:provenance .
+
+szdo:originalSignatur
+    a owl:ObjectProperty ;
+    owl:deprecated true ;
+    rdfs:label "hat Originalsignatur"@de , "has original shelfmark"@en ;
+    rdfs:comment "Originalsignatur, aufgrund der ein Buch der Bibliothek Stefan Zweigs zugeordnet werden kann. Begriff der Version 1.0, den keine Daten verwenden."@de ,
+        "Original shelfmark by which a book can be assigned to Stefan Zweig's library. Term of version 1.0 that no data use."@en ;
+    rdfs:seeAlso szdo:originalShelfmark .
+
+szdo:provenanceCriteria
+    a owl:ObjectProperty ;
+    owl:deprecated true ;
+    rdfs:label "hat Provenienzkriterium"@de , "has provenance criteria"@en ;
+    rdfs:comment "Provenienzkriterium, aufgrund dessen ein Buch der Bibliothek Stefan Zweigs zugeordnet werden kann. Begriff der Version 1.0, den keine Daten verwenden."@de ,
+        "Provenance criterion by which a book can be assigned to Stefan Zweig's library. Term of version 1.0 that no data use."@en ;
+    dcterms:isReplacedBy szdo:provenanceCharacteristic .
+
+szdo:wasComposedBy
+    a owl:ObjectProperty ;
+    owl:deprecated true ;
+    rdfs:label "komponiert von"@de , "composed by"@en ;
+    rdfs:comment "Person, die die Musik komponiert hat. Begriff der Version 1.0, den keine Daten verwenden."@de ,
+        "Person who composed the music. Term of version 1.0 that no data use."@en ;
+    dcterms:isReplacedBy szdo:composer .
+
+szdo:wasEditedBy
+    a owl:ObjectProperty ;
+    owl:deprecated true ;
+    rdfs:label "herausgeben von"@de , "edited by"@en ;
+    rdfs:comment "Person, die Texte oder Werke anderer zur Veröffentlichung vorbereitet. Begriff der Version 1.0, den keine Daten verwenden."@de ,
+        "Person who prepares texts or works of others for publication. Term of version 1.0 that no data use."@en ;
+    dcterms:isReplacedBy szdo:editor .
+
+szdo:wasTranslatedBy
+    a owl:ObjectProperty ;
+    owl:deprecated true ;
+    rdfs:label "Übersetzung von"@de , "translated by"@en ;
+    rdfs:comment "Person, die einen Text in eine andere Sprache übersetzt. Begriff der Version 1.0, den keine Daten verwenden."@de ,
+        "Person who translates a text into another language. Term of version 1.0 that no data use."@en ;
+    dcterms:isReplacedBy szdo:translator .
+
+# Classes that share no member
+
+szdo:Person owl:disjointWith szdo:Organisation .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( szdo:Estate szdo:Collection szdo:Record szdo:WorkIndexEntry szdo:Agent szdo:Place szdo:Event szdo:DigitalObject ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( szdo:WorkIndexEntry szdo:Expression szdo:Manifestation szdo:Item ) .

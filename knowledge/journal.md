@@ -23,6 +23,14 @@ The heading carries the date or the period and mostly a state word, `integriert`
 
 The entries up to 2026-12-24 were joined into milestones on 2026-12-29. Their full wording stands in Git, in this file at commit `0e41075b`. Earlier wordings of the presentation-layer entries up to 2026-10-28 are in the history of gams-www.
 
+## 2026-12-29 integriert variant of one ontology in one namespace
+
+- Trigger: task of the operator to use the GAMS address of the ontology directly and to finish the model with its namespaces ([plan](plan.md#ontology)).
+- Changed: `ontology/variant-one-namespace/` holds the draft of version 3.0.0, which joins `szdo:`, `nachlass:` and `grounds:` under `o:szd.ontology`, a table with a decision for every term, and a check script. The present files stay valid until the operator decides.
+- Corrected: an LLM agent that did not know the reasons of the author compared the draft with the stylesheet, the data and version 1.0. Many definitions said what the name of a term promises and not what the search data hold, some mapped terms changed their meaning, and the check looked for contradictions but not for statements at the wrong kind of entry. The points used were checked in the built RDF.
+- Found: two faults of the search data ([plan](plan.md#known-findings-without-a-planned-fix)).
+- Evidence: the four parts of `check_variant.py` pass on the RDF of all holdings, and the new check fails on a planted fault. No person has read the definitions.
+
 ## 2026-12-29 verdichtet journal condensed after a comparison with the topic documents
 
 - Trigger: the operator asked for the journal to be condensed after its facts are carried into the topic documents.
