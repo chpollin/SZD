@@ -40,7 +40,7 @@ After the ingest one command compares both files with what GAMS serves, with thr
 python scripts/production_package/read_back.py compare --package <PROJECTS>/szd/ingest_produktion_2026-12-29 --work <PROJECTS>/szd/pruefung_2026-12-29 --fetch --part klawiter --part ontology
 ```
 
-`--part website` with two further requests shows after a GAMS update whether the correction of the permalink is served. Until the comparison is done, `data/Klawiter/SZDKLA.xml` keeps the file named above, although klawiter-rescue may already build a newer one.
+`--part website` with two further requests shows after a GAMS update whether the correction of the permalink is served. Until the comparison is done, `data/Klawiter/SZDKLA.xml` keeps the file named above, although klawiter-rescue has built a newer one ([next delivery](https://github.com/chpollin/klawiter-rescue/blob/main/knowledge/status.md#next-delivery)). That file names the author of a volume in `monogr/author`, which `szd-klawiter.xsl` does not show yet. The page needs this change, tested and released in gams-www, before the newer file is ingested.
 
 The 17 facsimile objects with missing pages or an unreadable manifest stay as they are, by operator decision of 2026-12-29. The duplicates `o:szd.3533` to `o:szd.3549` are deleted since the same day. The state of the 17 objects in production and the package that would repair them are described in the [README of the repair](../scripts/facsimile_repair_2026_12_28/README.md#decision-of-29-december-2026).
 
@@ -138,7 +138,7 @@ The lanes are generated from the complete Konvolute, and the corpus tests pin th
 
 - A reconciliation script adds Wikidata identifiers through the GND (Wikidata property P227) and writes only unambiguous hits, each with its provenance. It checks the existing GND numbers against the German National Library (DNB) or lobid for existence and redirects and reports contradictions to Wikidata. Persons without GND receive only a suggestion list. Corporate bodies carry no Wikidata identifier yet, and `szd-TORDF.xsl` has no `szd:wikidata` output for them (presentation layer).
 - A place list with GeoNames identifiers as the first step of a places index, starting with the autographs (proposed 2026-09-18, not begun).
-- The Klawiter links in `ontology/klawiter-assertions.ttl` are proposals of a title matcher, reviewed by an LLM agent alone. Open are the decision whether future proposals come only from the klawiter-rescue reconciliation, and the confirmation by a person.
+- The Klawiter links in `ontology/klawiter-assertions.ttl` are proposals of a title matcher, reviewed by an LLM agent alone. Open is the decision whether future proposals come only from the klawiter-rescue reconciliation.
 
 ### Scripts and documentation
 
