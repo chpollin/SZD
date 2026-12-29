@@ -74,7 +74,7 @@ The entries up to 2026-12-24 were joined into milestones on 2026-12-29. Their fu
 - Trigger: the operator asked for all old branches to be dissolved and everything to stand on the main branch.
 - Changed: deleted because their content stands completely on the main branch, in `SZD` on GitHub `chore/frontmatter-migration` (`aa1c2eae`), in `gams-www` `backup/develop-before-rebase-2026-12-09` (`75e418c`) and `wip-review-fixes` (`bb3bc67`), in klawiter-rescue on GitHub `wikidata-link-rule` (`eb16dad`). `gams-www-split` (`ab451ca5`) was already gone from GitHub.
 - Changed: `.gitignore` holds both ignore rules of `remove-unreleased-files`, for the print volumes before and for the mail draft now.
-- Evidence: comparison of every commit and every added line with the main branch. The remaining branches wait for the operator ([plan](plan.md#branches)).
+- Evidence: comparison of every commit and every added line with the main branch. The remaining branches wait for the operator.
 
 ## 2026-12-29 integriert variant of one ontology in one namespace
 
@@ -95,7 +95,7 @@ The entries up to 2026-12-24 were joined into milestones on 2026-12-29. Their fu
 
 - Trigger: the operator ended the pause. Earlier instructions, relayed by the coordinating session, asked for a leaner Klawiter file with links to the registers of this site and for the old branches to be cleaned up.
 - Changed: `data/Klawiter/SZDKLA.xml` comes from klawiter-rescue `4d2a1ce` ([plan](plan.md#production-ingest), item 3). The instructions of the ingest package name the website release as the first step.
-- Changed: the branches `ingest-2026-12-28` (`8bebf7dc`) and `ontology-assertion-layer` (`785637c9`) are deleted, both contained in `master`. The others stand with a recommendation in the [plan](plan.md#branches).
+- Changed: the branches `ingest-2026-12-28` (`8bebf7dc`) and `ontology-assertion-layer` (`785637c9`) are deleted, both contained in `master`. The others stood with a recommendation in the plan and are deleted since ([entry](#2026-12-29-entschieden-old-branches-deleted-two-rules-of-the-ontology-settled-for-acceptance)).
 - Evidence: `check_data.py`, the unit and page tests and `tordf-klawiter.smoke.mjs` pass with the new file. Its RDF differs from that of the version of 2026-12-28 only in added search text.
 
 ## 2026-12-29 integriert test of the Klawiter search data repaired, work paused
