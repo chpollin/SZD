@@ -18,7 +18,7 @@ The ontology defines the terms with which the data of Stefan Zweig Digital descr
 
 `szd-TORDF.xsl` in the presentation layer writes the search data of GAMS with terms of the same address and binds it to the prefix `szd:`. Both prefixes stand for the same terms.
 
-GAMS serves the ontology as RDF/XML from the datastream `ONTOLOGY` of `o:szd.ontology`. [build_gams_xml.py](../ontology/build_gams_xml.py) writes this file from the Turtle file and fails when a triple is lost. The page GAMS builds from it lists only the addresses of the terms, so names and definitions are read on the page above.
+GAMS serves the ontology as RDF/XML from the datastream `ONTOLOGY` of `o:szd.ontology`. [build_gams_xml.py](../ontology/build_gams_xml.py) writes this file from the Turtle file (`python ontology/build_gams_xml.py <output file>`), adds identifier, title and licence in Dublin Core for GAMS and fails when a triple is lost. The page GAMS builds from it lists only the addresses of the terms, so names and definitions are read on the page above.
 
 ## Parts
 
@@ -37,7 +37,7 @@ The parts are the headings of the Turtle file, in its order.
 
 ## Distinctions of the model
 
-- A record is the single object as the catalogue describes it, content and carrier together. Where a carrier is described for itself, for example a carbon copy or the facsimile, it is an instantiation (`szdo:Instantiation`). The hand of a scribe belongs to the carrier. RiC-O 1.1 defines `rico:hasCreator` on an instantiation as a contribution to its production, so a secretary is not inferred to be the author of the text.
+- A record is the single object as the catalogue describes it, content and carrier together. Where a carrier is described for itself, for example the facsimile, it is an instantiation (`szdo:Instantiation`). The hand of a scribe belongs to the carrier. RiC-O 1.1 defines `rico:hasCreator` on an instantiation as a contribution to its production, so a secretary is not inferred to be the author of the text.
 - A bundle, an ensemble and a collection are record sets, so none of them is inferred to be a single record.
 - The types of records are not disjoint, because they mix form (notebook, galley proof) and technique (manuscript, typescript), and one object can fall under several.
 - A work (`szdo:WorkIndexEntry`, one entry of the work index) is kept apart from the manuscript that witnesses it and from the edition that prints it. `szdo:Work` is the term of the search data for objects of the works collection and does not mean the work.
@@ -53,13 +53,13 @@ The parts are the headings of the Turtle file, in its order.
 
 The description of the estate says what the holdings contain. Where a statement needs grounds of its own, such as a dating, an identification, a contradiction between catalogues or a link to an external bibliography, it is a `szdo:Assertion`. It names the object (`szdo:statementAbout`), the property (`szdo:statedProperty`) with the value, the run that produced it, its evidence and its status. A `szdo:Gap` states that a value is not known and why, either because nobody looked (`notChecked`), because somebody looked without result (`noResult`) or because the absence is attested (`absenceStated`). Certainty and evidence stand only at an assertion. `szdo:refersTo` keeps the date of writing and the postmark apart.
 
-Only a person confirms, rejects or releases, and never against another person's opposite verdict. A rule program confirms only when a person has validated it (`szdo:validatedBy`), meaning that the person ran it over the real data and checked it against known cases. An LLM agent may propose and review, and its review leaves the status unchanged. The verdict of a review concerns the proposed value, while a correction of its qualification, such as the relation kind, goes into `szdo:suggestedRelationKind`. [assertion-shapes.ttl](../ontology/assertion-shapes.ttl) states these rules in SHACL.
+Only a person sets the status `status-confirmed` or `status-rejected` or releases an assertion, and never against another person's opposite verdict. A rule program sets a status of its own, `status-confirmedByRule`, and only when a person has validated it (`szdo:validatedBy`), meaning that the person ran it over the real data and checked it against known cases. An LLM agent may propose and review, and its review leaves the status unchanged. The verdict of a review concerns the proposed value, while a correction of its qualification, such as the relation kind, goes into `szdo:suggestedRelationKind`. [assertion-shapes.ttl](../ontology/assertion-shapes.ttl) states these rules in SHACL. Its check against an opposite verdict covers the two statuses set by persons, so an assertion confirmed by rule passes although a person rejected it. Only `status-confirmed` can be released, while [materialise-confirmed.rq](../ontology/materialise-confirmed.rq) copies both confirmed statuses into the data ([plan](plan.md#ontology)).
 
 [materialise-confirmed.rq](../ontology/materialise-confirmed.rq) copies confirmed assertions into the data as plain statements, except date ranges, which have no single value. A confirmed assertion leaves the data only when a confirmed later one supersedes it. The concepts for status and not-knowing are linked to their counterparts in the Findbuch core model with `skos:exactMatch` or `skos:closeMatch`.
 
 ## Naming
 
-- Identifiers are English and ASCII, classes in UpperCamelCase and properties in lowerCamelCase. `szd-shapes.ttl` enforces this. Exceptions are the spellings `pubDateStmt`, `creationStmt`, `ForewordWrittenBy` and `AfterwordWrittenBy`, which the search data or version 1.0 carry.
+- Identifiers are English and ASCII, classes in UpperCamelCase and properties in lowerCamelCase. `szd-shapes.ttl` checks ASCII and the case of the first letter, not the language. Exceptions in the case are `pubDateStmt`, `creationStmt`, `ForewordWrittenBy` and `AfterwordWrittenBy`, which the search data or version 1.0 carry and `validate.py` exempts. German names of version 1.0 stay as deprecated terms, for example `hatSchreibstoff` and `originalSignatur`.
 - Where the search data have a term, that term is used, also where another word would be nearer (`signature` for the shelfmark, `when` for the date, `page` for the page count). `glossar`, `objecttyp` and `Enclosur` stay for the same reason, each with a German and an English name.
 - A term of the assertions has a longer name where the bare word would be misread beside the estate, for example `statementAbout` and `statedCertainty`.
 - The glossary concepts (`szdg:`, [szd-Glossary.xml](../data/Glossary/szd-Glossary.xml)) keep their identifiers, for example `szdg:DatumEvidenz`. They belong to the glossary.
@@ -75,7 +75,7 @@ Only a person confirms, rejects or releases, and never against another person's 
 | Publication after Klawiter | `gams:o:szd.klawiter#{id}` | `gams:o:szd.klawiter#SZDKLA.3.1` |
 | Page of the bibliography | `klawiter:wiki-{id}` | `klawiter:wiki-6769` |
 
-`gams:` stands for `https://gams.uni-graz.at/` and `klawiter:` for `https://chpollin.github.io/klawiter-rescue/id/`. Turtle files write an address with `#` in full, because Turtle reads the sign in a prefixed name as the start of a comment. Persons and organisations point to GND (`szdo:gnd`) and Wikidata (`szdo:wikidata`), places to GeoNames.
+`gams:` stands for `https://gams.uni-graz.at/` and `klawiter:` for `https://chpollin.github.io/klawiter-rescue/id/`. Turtle files write an address with `#` in full, because Turtle reads the sign in a prefixed name as the start of a comment. In the search data persons and organisations point to GND with `szdo:gnd` and persons to Wikidata with `szdo:wikidata`. They hold no link to GeoNames.
 
 ## Data sources
 
@@ -94,6 +94,9 @@ Only a person confirms, rejects or releases, and never against another person's 
 | `Index/Location/SZDSTA.xml` | `o:szd.standorte` | `Location` | |
 | `Index/Werke/SZDWRK.xml` | `o:szd.werkindex` | `WorkIndexEntry` | |
 | `Klawiter/SZDKLA.xml` | `o:szd.klawiter` | `Manifestation` | |
+| theme pages | `o:szd.thema.*` | `Collection` | |
+
+The more precise classes belong to the model. The search data do not use them.
 
 The terms the search data use are listed in [search-terms.txt](../ontology/search-terms.txt), which `check_search_data.py` writes. How the stylesheet derives them is described in [rdf-mapping](rdf-mapping.md), the collections in [collections](collections.md).
 
@@ -110,11 +113,11 @@ The definitions say what `szd-TORDF.xsl` writes, also where the name of a term p
 - An autograph without a known holder points to the placeholder `context:szd#unknown`.
 - `Book` is both a copy of an edition and an object of the estate, because the library catalogue describes it in both ways. `editor`, `illustrator`, `writerForeword` and `writerAfterword` therefore have a domain that admits both.
 - Pages of the bibliography without a publication of their own have no class.
-- `gnd` stands at works and holders as well, and some terms come from other vocabularies, among them `gams:isMemberOfCollection` and coordinates of places.
+- Works and holders carry `gnd:gndIdentifier` of the GND vocabulary, persons and organisations `szdo:gnd`. Other terms of foreign vocabularies are `gams:isMemberOfCollection` and the coordinates of places.
 
 ## Klawiter integration
 
-The bibliography adds the history of publication and reception. Its publications are `szdo:Manifestation`, films and readings are expressions of the work, symposia are `szdo:ScholarlyEvent`, and writings about Zweig are `szdo:SecondaryLiterature`. Klawiter's historical studies are editions of works by Zweig (operator decision of 2026-11-29 in klawiter-rescue).
+The bibliography adds the history of publication and reception. In the search data every publication is a `szdo:Manifestation`, writings about Zweig included, and pages without a publication have no class. The model also provides `szdo:ScholarlyEvent` for symposia and `szdo:SecondaryLiterature` for writings about Zweig. Films and readings are meant as expressions of the work, which is doubted (agent, 2026-12-29), because `szdo:isAdaptationOf` links a film to the work as a work of its own ([plan](plan.md#ontology)). Klawiter's historical studies are editions of works by Zweig (operator decision of 2026-11-29 in klawiter-rescue).
 
 A page of the bibliography can describe several editions and is not the edition itself. A work links to the page with `szdo:hasBibliographicRecord` and to a single publication with `szdo:hasManifestation`.
 
@@ -144,7 +147,7 @@ In [klawiter-assertions.ttl](../ontology/klawiter-assertions.ttl), `a:klawiter-S
 
 ## Competency questions
 
-`ontology/validate.py` asks questions of the first kind at `sample-instances.ttl` after OWL 2 RL inference, `ontology/check_search_data.py` asks questions of the search at the search data of all holdings. Of the design questions below, numbers 8, 10, 11, 12, 14 and 15 have no query of their own yet.
+`ontology/validate.py` asks the design questions at `sample-instances.ttl` after OWL 2 RL inference, `ontology/check_search_data.py` asks questions of the search at the search data of all holdings. Of the design questions below, numbers 8, 10, 11, 12, 14, 15 and 17 have no query of their own yet, and number 13 is covered only by the query for the editions of a work.
 
 Archive
 1. Which collections does the estate comprise?
@@ -188,7 +191,7 @@ The operator decided on 2026-12-29 that one ontology under one address replaces 
 
 - One address, because only that of GAMS resolves. `https://w3id.org/nachlass#` and `https://w3id.org/grounds#` were never registered, almost every term of `nachlass:` had a counterpart in `szdo:`, and the search data used neither.
 - A term stays when the data use it, when version 1.0 online holds it, or when a check or an assertion file needs it. Everything else is merged or removed. [migration-v3.csv](../ontology/migration-v3.csv) gives decision and reason for every term.
-- `owl:deprecated` marks only terms of version 1.0 that no data use. They keep their definition and name their successor in `dcterms:isReplacedBy`, or a related term in `rdfs:seeAlso` where the successor would mean something else.
+- `owl:deprecated` marks only terms of version 1.0 that no data use. They keep their definition and name their successor in `dcterms:isReplacedBy`, or a related term in `rdfs:seeAlso` where the successor would mean something else. `origin` has neither, because `provenance` is only loosely related.
 - Genres, kinds of life events and the single collections are no classes. The work index names no genre, for manuscripts and personal documents the search data give it with `category`, and each collection is an object in GAMS.
 - `category`, `binding`, `gnd` and `wikidata` are links, as the data use them.
 

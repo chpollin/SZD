@@ -23,9 +23,17 @@ The heading carries the date or the period and mostly a state word, `integriert`
 
 The entries up to 2026-12-24 were joined into milestones on 2026-12-29. Their full wording stands in Git, in this file at commit `0e41075b`. Earlier wordings of the presentation-layer entries up to 2026-10-28 are in the history of gams-www.
 
+## 2026-12-29 korrigiert knowledge documents compared with code and data
+
+- Trigger: the operator asked for a curation of the knowledge base (`/promptotyping curate`, against the project). An agent compared the documents with code, data and Git, a second agent without the reasoning of the first read `ontology.md` and the Klawiter section of `rendering-architecture.md` against their sources. No person has checked the corrections.
+- Corrected: works and holders carry `gnd:gndIdentifier`, not `szdo:gnd`; the search data link no place to GeoNames; the theme pages were missing in the table of the holdings; a carbon copy is a record; rule-confirmed assertions have a status of their own; which wiki pages the bibliography leaves out ([ontology](ontology.md), [rendering-architecture](rendering-architecture.md#klawiter-bibliography)). In the [plan](plan.md) `klawiter-one-entry` counts as merged, and the release history of `b7b629a` moved into the entry on that release.
+- Doubted: whether a film is an expression or a work of its own, and whether an assertion confirmed by rule may stand against a person's rejection. Both wait for the operator in the [plan](plan.md#ontology).
+- Evidence: `szd-TORDF.xsl` lines 637 to 822, `szd-klawiter.xsl` line 402, `ontology/assertion-shapes.ttl`, `ontology/materialise-confirmed.rq`, `ontology/validate.py`. External sources were not consulted.
+
 ## 2026-12-29 integriert rebuilt Klawiter file and frontend release in production
 
 - Trigger: the operator ran the GAMS update and ingested the Klawiter file, the news page, the query and the glossary.
+- Changed: the release `b7b629a` labels the issue of a Klawiter entry once (`8f2fc51`), takes the bibliography out of the top navigation (`4701dc0`), leads permalinks to their entry and indexes entries without a publication (`1c99105`), and links the values of an entry to the registers (`a5974d7`).
 - Found: production serves gams-www `b7b629a`. TEI and RDF of `o:szd.klawiter` agree with the local files. Cirilo logged an error for the RDF in both ingests of the day, which was a 504 Gateway Time-out. The RDF was missing after the first and complete after the second.
 - Corrected: the [ingest procedure](deployment-architecture.md#ingesting-tei-with-cirilo) named the cause of this message as unknown and took a renewed ingest for the remedy. Only the comparison with GAMS decides.
 - Decided: the operator leaves the 17 facsimile objects as they are, does not ingest their packages and has deleted the 17 duplicates ([README of the repair](../scripts/facsimile_repair_2026_12_28/README.md#decision-of-29-december-2026)).
@@ -34,7 +42,7 @@ The entries up to 2026-12-24 were joined into milestones on 2026-12-29. Their fu
 ## 2026-12-29 korrigiert Klawiter permalinks ended at 404
 
 - Trigger: check of the new Klawiter page in production after the GAMS update.
-- Found: the served `szd-static.xsl`, `szd-klawiter.xsl` and `szd-Templates.xsl` equal gams-www `main` `6e49936`. The start page, one German and one Czech view and the autographs look as accepted. The permalink `https://gams.uni-graz.at/o:szd.klawiter#SZDKLA.212.1` ended at 404, a fault since the release of 28 December. The test had read the long address only.
+- Found: the served `szd-static.xsl`, `szd-klawiter.xsl` and `szd-Templates.xsl` equal gams-www `main` `6e49936`. The start page, one German and one Czech view and the autographs look as accepted. The permalink `https://gams.uni-graz.at/o:szd.klawiter#SZDKLA.212.1` ended at 404, a fault since the release `b7b629a` of 29 December. Before it a permalink stayed on the start page. The test had read the long address only.
 - Changed: `js/klawiter.js` leads to the method address (gams-www `17ca4be`), and `klawiter.smoke.mjs` tests the short address.
 - Evidence: the test fails on the former script and passes on the new one, the suites `unit` and `pages` pass. Production has the fault until the next GAMS update.
 
