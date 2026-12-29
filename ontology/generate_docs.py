@@ -26,9 +26,6 @@ import shutil
 import sys
 from html import escape
 
-from rdflib import OWL, RDF, RDFS, BNode, Graph, URIRef
-from rdflib.namespace import DCTERMS, SKOS
-
 import generate_graph
 from generate_graph import (
     HERE,
@@ -42,6 +39,9 @@ from generate_graph import (
     read_sections,
     union_members,
 )
+from rdflib import OWL, RDF, RDFS, BNode, Graph, URIRef
+from rdflib.compare import to_canonical_graph
+from rdflib.namespace import DCTERMS, SKOS
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -279,6 +279,16 @@ def sidebar(g: Graph, sections: list[dict]) -> str:
     return html + "  </div>\n</nav>\n"
 
 
+def in_fixed_order(node: object) -> object:
+    """JSON-LD with its unordered value lists sorted, so that an unchanged ontology gives an unchanged file."""
+    if isinstance(node, dict):
+        # The order inside @list carries meaning and stays.
+        return {key: value if key == "@list" else in_fixed_order(value) for key, value in node.items()}
+    if isinstance(node, list):
+        return sorted((in_fixed_order(item) for item in node), key=lambda item: json.dumps(item, sort_keys=True))
+    return node
+
+
 def json_ld(g: Graph, version: str) -> str:
     def values(p: URIRef) -> list[dict[str, str]]:
         return [{"@language": lang, "@value": text} for lang, text in sorted(by_language(g, ONTOLOGY_IRI, p).items())]
@@ -408,7 +418,13 @@ def main() -> None:
     for source in (ONTOLOGY_FILE, PROJECTION_QUERY):
         shutil.copy2(source, OUT_DIR / source.name)
     (OUT_DIR / "szd-ontology.jsonld").write_text(
-        g.serialize(format="json-ld", indent=2, sort_keys=True), encoding="utf-8"
+        json.dumps(
+            in_fixed_order(json.loads(to_canonical_graph(g).serialize(format="json-ld"))),
+            ensure_ascii=False,
+            indent=2,
+            sort_keys=True,
+        ),
+        encoding="utf-8",
     )
     generate_graph.main()
     print(f"Documentation -> {OUT_DIR}")
