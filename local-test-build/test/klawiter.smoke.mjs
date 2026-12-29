@@ -12,6 +12,9 @@ for (const locale of ['', '.en']) {
   const dom = new JSDOM(html, { runScripts: 'outside-only', url: 'https://gams.uni-graz.at/o:szd.klawiter/sdef:TEI/get' });
   const { window } = dom, { document } = window;
   window.matchMedia = () => ({ matches: true, addEventListener() {} });
+  // Bootstrap 4 fires its events through jQuery, of which the script needs on() only
+  let onShow = null;
+  window.jQuery = () => ({ on(type, selector, handler) { assert.equal(type, 'show.bs.collapse'); onShow = { selector, handler }; } });
   window.eval(readFileSync(resolve(root, 'js/klawiter.js'), 'utf8'));
   document.dispatchEvent(new window.Event('DOMContentLoaded'));
   assert.ok(document.querySelector('.kla-sidebar-mobile').open, 'sidebar open on a wide screen');
@@ -34,8 +37,9 @@ for (const locale of ['', '.en']) {
 
   const entry = document.querySelector('.entry[id^="SZDKLA."]');
   assert.ok(entry.querySelector('.kla-foot').href.endsWith('#' + entry.id), 'without the script the permalink is a plain link');
-  entry.open = true;
-  entry.dispatchEvent(new window.Event('toggle'));
+  const body = document.querySelector(entry.querySelector('a[data-toggle="collapse"]').getAttribute('href'));
+  assert.ok(entry.contains(body) && body.matches(onShow.selector), 'the title line opens the body of its own entry');
+  onShow.handler.call(body);
   const footer = entry.querySelector('.card-footer');
   assert.ok(footer && !entry.querySelector('.kla-foot'), 'the footer replaces the plain permalink');
   assert.ok(!/KLA(ID|REF|TITLE|IMPRINT)/.test(footer.outerHTML), 'no placeholder left');
@@ -43,20 +47,20 @@ for (const locale of ['', '.en']) {
   assert.equal(footer.querySelector('.kla-cite a').getAttribute('href'), `https://stefanzweig.digital/o:szd.klawiter/sdef:TEI/get?locale=${locale ? 'en' : 'de'}#${entry.id}`);
   for (const button of footer.querySelectorAll('[data-target]')) assert.ok(document.getElementById(button.dataset.target.slice(1)), button.dataset.target);
 
-  // The fragment of a publication opens its box and no other.
-  const other = [...document.querySelectorAll('.kla-head ~ .kla-box[id]')].pop();
-  window.location.hash = other.id;
-  window.dispatchEvent(new window.Event('hashchange'));
-  assert.deepEqual([...document.querySelectorAll('.kla-box[open]')].map(e => e.id), [entry.id, other.id]);
-
-  // Everything of a publication stands in its box: nothing in it opens again, and it ends with the text of Klawiter.
+  // The entries are those of the other collections (template Entry of szd-entry.xsl). Everything of a
+  // publication stands in its entry, which ends with the text of Klawiter.
+  const titleLines = [...document.querySelectorAll('.entry > .bg-light.row > h4 > a[data-toggle="collapse"]')];
+  assert.equal(titleLines.length, document.querySelectorAll('.entry').length, 'every entry opens by its title line');
+  assert.equal(new Set(titleLines.map(a => a.getAttribute('href'))).size, titleLines.length, 'each its own body');
+  for (const line of titleLines) assert.ok(line.closest('.entry').contains(document.querySelector(line.getAttribute('href'))), line.textContent);
+  assert.equal(document.querySelector('.db_entry, .entry input'), null, 'no checkbox for the data basket, which has no fields for a publication');
   for (const block of document.querySelectorAll('.kla-block')) {
-    const boxes = [...block.querySelectorAll('details')];
-    assert.ok(boxes.every(b => b.matches('.kla-box') && b.querySelector('dl > :last-child').matches('.kla-f-source')), block.id);
-    assert.equal(boxes.length === 1, !block.querySelector('.kla-head'), block.id + ' has a title of its own above several boxes only');
-    for (const box of boxes) {
-      const title = box.querySelector('.kla-f-title dd')?.textContent.trim();
-      assert.notEqual(title, box.querySelector('summary :is(h3, h4)').textContent.trim(), box.id + ' repeats its title');
+    const entries = [...block.querySelectorAll('.entry')];
+    assert.ok(entries.every(e => e.querySelector('dl > :last-child').matches('.kla-f-source')), block.id);
+    assert.equal(entries.length === 1, !block.querySelector(':scope > h3'), block.id + ' has a title of its own above several entries only');
+    for (const e of entries) {
+      const title = e.querySelector('.kla-f-title dd')?.textContent.trim();
+      assert.notEqual(title, e.querySelector('h4 a').textContent.replace('▼', '').trim(), e.id + ' repeats its title');
     }
   }
   const ids = [...document.querySelectorAll('[id]')].map(e => e.id);
@@ -69,7 +73,7 @@ const page = (mode) => new JSDOM(readFileSync(resolve(buildDir, `szd-klawiter${m
 const symposia = [...page('.kla.symposia-and-exhibitions.0.0').querySelectorAll('.kla-block')];
 const bare = symposia.filter(b => !b.querySelector('[id^="SZDKLA."]'));
 assert.ok(bare.length > 30, 'symposia without a publication are shown');
-assert.ok(bare.every(b => b.querySelector('h3').textContent.trim() && b.querySelector('.kla-f-source dd').textContent.trim()), 'each with title and text or a note');
+assert.ok(bare.every(b => b.querySelector('h4').textContent.trim() && b.querySelector('.kla-f-source dd').textContent.trim()), 'each with title and text or a note');
 // The text of a wiki page is divided among its publications, and the parts together are the whole text.
 // Wiki page 54 names two publications in one line, so both show it.
 const tei = new JSDOM(readFileSync(resolve(dataRoot, 'data/Klawiter/SZDKLA.xml'), 'utf8'), { contentType: 'text/xml' }).window.document;
@@ -118,6 +122,10 @@ const ownView = Object.keys(places).find(view => places[view].split(' ').include
 assert.equal(lead(`${base}/sdef:TEI/get?locale=en#${own}`), `${base}/sdef:TEI/get?locale=en&mode=kla.${ownView}#${own}`);
 assert.equal(lead(base), null, 'without a fragment the start page stays');
 assert.equal(lead(base + '#SZDKLA.999999.1'), null, 'and with an unknown one');
+// The German page names every language of the sidebar in German, also those without a code in the file.
+const languages = [...start.querySelectorAll('.kla-tree-langs .kla-tree-label')].map(e => e.textContent.trim());
+assert.ok(languages.includes('Aramäisch') && languages.includes('Serbokroatisch'));
+assert.deepEqual(languages.filter(l => /Aramaic|Croatian|Friulian|Kurdish|Irish|Swiss|Greenlandic|Romansh|Egyptian|^German/.test(l)), []);
 // The source often labels an issue itself ("No. 16", "Vol. 9"), the page labels it once.
 const authors = page('.kla.secondary-literature.authors.french').querySelector('.kla-block').parentElement.textContent;
 assert.ok(/, Nr\. \d/.test(authors), 'issues are labelled');
