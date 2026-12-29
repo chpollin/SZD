@@ -1,10 +1,10 @@
 // The sidebar filter and the footer template of the Klawiter bibliography (js/klawiter.js), on the
 // rendered category page and in jsdom.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { JSDOM } from 'jsdom';
-import { root } from '../harness.mjs';
+import { root, dataRoot } from '../harness.mjs';
 import { buildDir } from './paths.mjs';
 
 for (const locale of ['', '.en']) {
@@ -43,35 +43,53 @@ for (const locale of ['', '.en']) {
   assert.equal(footer.querySelector('.kla-cite a').getAttribute('href'), `https://stefanzweig.digital/o:szd.klawiter/sdef:TEI/get?locale=${locale ? 'en' : 'de'}#${entry.id}`);
   for (const button of footer.querySelectorAll('[data-target]')) assert.ok(document.getElementById(button.dataset.target.slice(1)), button.dataset.target);
 
-  // Among several publications each line is cited on its own, and its fragment opens the entry around it.
-  const line = document.querySelector('.kla-editions > li');
-  line.querySelector('.kla-foot').dispatchEvent(new window.MouseEvent('click', { bubbles: true, cancelable: true }));
-  assert.ok(line.querySelector('.permalink-box').textContent.includes('#' + line.id));
-  assert.ok(!line.closest('details').open);
-  window.location.hash = line.id;
+  // The fragment of a publication opens its box and no other.
+  const other = [...document.querySelectorAll('.kla-head ~ .kla-box[id]')].pop();
+  window.location.hash = other.id;
   window.dispatchEvent(new window.Event('hashchange'));
-  assert.ok(line.closest('details').open, 'a permalink opens its entry');
+  assert.deepEqual([...document.querySelectorAll('.kla-box[open]')].map(e => e.id), [entry.id, other.id]);
 
-  // One page of the wiki is one entry: one row opens all of it, and nothing in it opens again.
+  // Everything of a publication stands in its box: nothing in it opens again, and it ends with the text of Klawiter.
   for (const block of document.querySelectorAll('.kla-block')) {
-    assert.equal(block.querySelectorAll('details').length, 1, block.id);
-    assert.equal(block.querySelectorAll('.kla-quote').length, 1, block.id + ' shows the text of Klawiter once');
-    const heading = block.querySelector('h3').textContent.trim();
-    for (const title of block.querySelectorAll('.kla-f-title')) {
-      assert.ok(title.querySelector('dd').textContent.trim() !== heading || title.matches('.kla-line > :only-child'), block.id + ' repeats its title');
+    const boxes = [...block.querySelectorAll('details')];
+    assert.ok(boxes.every(b => b.matches('.kla-box') && b.querySelector('dl > :last-child').matches('.kla-f-source')), block.id);
+    assert.equal(boxes.length === 1, !block.querySelector('.kla-head'), block.id + ' has a title of its own above several boxes only');
+    for (const box of boxes) {
+      const title = box.querySelector('.kla-f-title dd')?.textContent.trim();
+      assert.notEqual(title, box.querySelector('summary :is(h3, h4)').textContent.trim(), box.id + ' repeats its title');
     }
-    for (const list of block.querySelectorAll('.kla-line')) assert.ok(list.textContent.trim(), block.id + ' has an empty line');
   }
   const ids = [...document.querySelectorAll('[id]')].map(e => e.id);
   assert.equal(new Set(ids).size, ids.length, 'ids are unique');
 }
 // An entry from which no publication was read is shown with Klawiter's text, and an entry without a
 // category is reachable: the start page counts as many as its view shows.
+const klawiterModes = readdirSync(buildDir).map(f => /^szd-klawiter(\..+?)(?<!\.en)\.html$/.exec(f)?.[1]).filter(Boolean);
 const page = (mode) => new JSDOM(readFileSync(resolve(buildDir, `szd-klawiter${mode}.html`), 'utf8')).window.document;
 const symposia = [...page('.kla.symposia-and-exhibitions.0.0').querySelectorAll('.kla-block')];
-const bare = symposia.filter(b => !b.querySelector('.szd-metadata, .kla-editions'));
+const bare = symposia.filter(b => !b.querySelector('[id^="SZDKLA."]'));
 assert.ok(bare.length > 30, 'symposia without a publication are shown');
-assert.ok(bare.every(b => b.querySelector('h3').textContent.trim() && (b.querySelector('.kla-quote')?.textContent.trim() || b.querySelector('.card-body > p:not(.kla-evidence)'))), 'each with title and text or a note');
+assert.ok(bare.every(b => b.querySelector('h3').textContent.trim() && b.querySelector('.kla-f-source dd').textContent.trim()), 'each with title and text or a note');
+// The text of a wiki page is divided among its publications, and the parts together are the whole text.
+// Wiki page 54 names two publications in one line, so both show it.
+const tei = new JSDOM(readFileSync(resolve(dataRoot, 'data/Klawiter/SZDKLA.xml'), 'utf8'), { contentType: 'text/xml' }).window.document;
+const squash = (text) => text.replace(/\s+/g, '');
+const wiki = new Map([...tei.querySelectorAll('bibl[type="wikiPage"]')].map(b => [b.getAttribute('xml:id'), squash(b.querySelector('quote')?.textContent || '')]));
+let divided = 0;
+for (const mode of klawiterModes) {
+  for (const block of page(mode).querySelectorAll('.kla-block')) {
+    const parts = [...block.querySelectorAll('.kla-quote')].map(q => squash(q.textContent));
+    let rest = wiki.get(block.id);
+    for (const part of new Set(parts)) {
+      assert.ok(part && rest.includes(part), `${block.id}: "${part.slice(0, 60)}"`);
+      rest = rest.replace(part, () => '');
+    }
+    assert.equal(rest, '', block.id + ' loses text');
+    if (parts.length > 1) divided++;
+    if (parts.length !== new Set(parts).size) assert.equal(block.id, 'src-wiki-54');
+  }
+}
+assert.ok(divided > 50, 'pages with several publications are among them');
 const count = page('').querySelector('.kla-genres a[href*="mode=kla.uncategorised&"]').parentElement.querySelector('.kla-count').textContent;
 assert.equal(parseInt(count, 10), page('.kla.uncategorised').querySelectorAll('.kla-block').length);
 // A permalink names the entry only, and the start page leads on to the view that shows it.
