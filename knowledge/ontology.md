@@ -37,7 +37,7 @@ The parts are the headings of the Turtle file, in its order.
 
 ## Distinctions of the model
 
-- A record is the content, an instantiation (`szdo:Instantiation`) one of its carriers, for example the typescript, a carbon copy or the facsimile. The hand of a scribe belongs to the carrier. RiC-O 1.1 defines `rico:hasCreator` on an instantiation as a contribution to its production, so a secretary is not inferred to be the author of the text.
+- A record is the single object as the catalogue describes it, content and carrier together. Where a carrier is described for itself, for example a carbon copy or the facsimile, it is an instantiation (`szdo:Instantiation`). The hand of a scribe belongs to the carrier. RiC-O 1.1 defines `rico:hasCreator` on an instantiation as a contribution to its production, so a secretary is not inferred to be the author of the text.
 - A bundle, an ensemble and a collection are record sets, so none of them is inferred to be a single record.
 - The types of records are not disjoint, because they mix form (notebook, galley proof) and technique (manuscript, typescript), and one object can fall under several.
 - A work (`szdo:WorkIndexEntry`, one entry of the work index) is kept apart from the manuscript that witnesses it and from the edition that prints it. `szdo:Work` is the term of the search data for objects of the works collection and does not mean the work.
