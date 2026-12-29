@@ -80,21 +80,9 @@ The lanes are generated from the complete Konvolute, and the corpus tests pin th
 ### Ontology
 
 - Version 3.0.0 joins the three former files under `https://gams.uni-graz.at/o:szd.ontology` (operator decision of 2026-12-29, [ontology](ontology.md#versions)). Open are the acceptance of the terms and definitions by the operator, who reads them on https://chpollin.github.io/SZD/ontology/, and after it the ingest into `o:szd.ontology`, where version 1.0 is served. GAMS takes RDF/XML there, which `ontology/build_gams_xml.py` writes from the Turtle file. It lies ready in `PROJECTS/szd/ingest_produktion_2026-12-29/2-ontologie-erst-nach-abnahme`. Data, stylesheets and queries stay as they are.
-- Two questions of the model wait for the operator (agent, 2026-12-29). Is a film after Zweig a work of its own, as `szdo:isAdaptationOf` has it, or an expression of the work, as [ontology](ontology.md#klawiter-integration) says? May an assertion confirmed by rule stand when a person rejects it? The recommendation is a work of its own for the film, and for the assertion that the verdict of the person wins and `ontology/assertion-shapes.ttl` checks it.
 - Decide whether the [RiC-O extension proposal](RICO-EXTENSION-PROPOSAL.md) is continued. It describes the former generic part, whose terms now stand under the address of the project, and needs either those terms or an address of its own.
 - If it is continued, ground it with a survey of published RiC-O 1.x extensions beyond BoDi 1.0.1 and M3GIM 0.2, build the SKOS profiles for literary archives, and read Giagnolini et al. (2025) in full before it is cited.
 - Measure on the anchor cases of `ontology/szd-anchor-assertions.ttl` what is lost between TEI, RDF and the Correspondence Metadata Interchange Format (CMIF).
-
-### Branches
-
-The operator wants every old branch of `SZD`, `gams-www` and klawiter-rescue dissolved and everything needed on the main branch (2026-12-29). A branch whose content stands completely on the main branch is deleted and noted with its commit in the journal. The others are shown to the operator with what stands only there, before they are deleted. Left on 2026-12-29:
-
-- `SZD`, local `gams-www-split` (`deb9e74d`): an older wording of the question on the project ODD, which this plan holds. Recommendation: delete.
-- `SZD`, `remove-unreleased-files` (`7bde0729`, also on GitHub): the files it removes are gone from `master`, and its ignore rules stand in `.gitignore`. Recommendation: delete.
-- `SZD`, `archiv/master-2026-12-28` (`703638b1`): older wording of theme page 8 and of knowledge documents that `master` holds in a newer version. The image of a private letter on it is the same file as `data/Issue/Familienkorrespondenz/img/1.jpg` on `master`. Recommendation: delete. Whether that image stays in the public repository is a separate decision of the operator.
-- `gams-www`, `laptop-develop` (`041254c`): types of contributors and the language code `cmn` for the bibliography, which `develop` solves in another way. Recommendation: delete. `server-gamsdev-snapshot-2026-09-11` on GitLab (`38b4b2e`) records the state of the staging server. Recommendation: keep.
-- klawiter-rescue: a stash of 2026-11-29, an unverified start of a stopped agent, whose three topics were built in another way on 2026-12-16. Recommendation: delete.
-- `klawiter-one-entry` in `SZD` and `gams-www`, both only local: merged completely into the main branches on 2026-12-29. Recommendation: delete.
 
 ### Person index
 

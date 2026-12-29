@@ -281,6 +281,13 @@ fx:invalid-release-without-use a szdo:Release ;
 fx:invalid-person-and-software a prov:Person , szdo:LLMAgent ;
     fx:expects "not also a software agent" .
 
+fx:invalid-rule-contested a szdo:Assertion ;
+    fx:expects "contradicts a review by a person" ;
+    szdo:statementAbout fx:work-1 ; szdo:statedProperty szdo:hasBibliographicRecord ; szdo:statedObject fx:record-6 ;
+    szdo:assertionStatus szdo:status-confirmedByRule ; prov:wasGeneratedBy fx:rule-run .
+fx:review-rule-contested a szdo:Review ; szdo:reviews fx:invalid-rule-contested ; szdo:verdict szdo:verdict-rejects ;
+    prov:wasAssociatedWith fx:person .
+
 fx:invalid-object-level a szdo:Record ;
     fx:expects "Certainty stands only at an assertion" ;
     szdo:statedCertainty szdo:certainty-high .

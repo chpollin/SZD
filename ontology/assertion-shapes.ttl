@@ -120,11 +120,13 @@ szdo:AssertionShape
     ] ;
     sh:sparql [
         a sh:SPARQLConstraint ;
-        sh:message "Status confirmed or rejected contradicts a review by a person with the opposite verdict." ;
+        sh:message "Status confirmed, confirmedByRule or rejected contradicts a review by a person with the opposite verdict." ;
         sh:prefixes szdo:assertionShapePrefixes ;
         sh:select """
             SELECT $this WHERE {
                 { $this szdo:assertionStatus szdo:status-confirmed . BIND(szdo:verdict-rejects AS ?opposite) }
+                UNION
+                { $this szdo:assertionStatus szdo:status-confirmedByRule . BIND(szdo:verdict-rejects AS ?opposite) }
                 UNION
                 { $this szdo:assertionStatus szdo:status-rejected . BIND(szdo:verdict-supports AS ?opposite) }
                 ?r szdo:reviews $this ; szdo:verdict ?opposite ;

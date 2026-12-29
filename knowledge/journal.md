@@ -23,6 +23,13 @@ The heading carries the date or the period and mostly a state word, `integriert`
 
 The entries up to 2026-12-24 were joined into milestones on 2026-12-29. Their full wording stands in Git, in this file at commit `0e41075b`. Earlier wordings of the presentation-layer entries up to 2026-10-28 are in the history of gams-www.
 
+## 2026-12-29 entschieden old branches deleted, two rules of the ontology settled for acceptance
+
+- Trigger: the operator asked to finish the open points of the day, among them the deletion of the old branches.
+- Decided: the operator approved the deletion. Deleted are `gams-www-split` (`deb9e74d`), `remove-unreleased-files` (`7bde0729`, also on GitHub), `archiv/master-2026-12-28` (`703638b1`) and `klawiter-one-entry` (`b9eb82e6`) in `SZD`, and `laptop-develop` (`041254c`) and `klawiter-one-entry` (`7ba1afd`) in `gams-www`. `server-gamsdev-snapshot-2026-09-11` stays on GitLab as the record of the staging server. The image on the archive branch is the same Git object as `data/Issue/Familienkorrespondenz/img/1.jpg`.
+- Changed: `ontology/assertion-shapes.ttl` reports an assertion confirmed by rule that a person rejects. The description of the model names a film as a work of its own. Both follow the recommendation of the agent and are accepted or rejected with the ontology. `szd-ontology.ttl` is unchanged, so the file for GAMS stays valid.
+- Evidence: `fx:invalid-rule-contested` in `ontology/assertion-fixtures.ttl` fails with the former shape and passes with the present one, `ontology/validate.py` passes.
+
 ## 2026-12-29 korrigiert knowledge documents compared with code and data
 
 - Trigger: the operator asked for a curation of the knowledge base (`/promptotyping curate`, against the project). An agent compared the documents with code, data and Git, a second agent without the reasoning of the first read `ontology.md` and the Klawiter section of `rendering-architecture.md` against their sources. No person has checked the corrections.
