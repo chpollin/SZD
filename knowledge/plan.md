@@ -31,8 +31,16 @@ Production holds the ingests of 28 and 29 December ([journal](journal.md#2026-12
 
 Two files wait for the ingest by the operator, in `PROJECTS/szd/ingest_produktion_2026-12-29`. They do not depend on each other.
 
-- `1-klawiter/SZDKLA.xml` for `o:szd.klawiter`, from klawiter-rescue `8179f0c` (LF SHA-256 `aa2bf2e2e08e8965ff2f3ba14ab925f69adeb5727fbf2e90d30a644082931cf8`), the same as `data/Klawiter/SZDKLA.xml`. It keeps every publication and identifier of the file in production. What it adds stands in the [status of klawiter-rescue](https://github.com/chpollin/klawiter-rescue/blob/main/knowledge/status.md#file-waiting-for-ingest). It goes in through the [dialog for TEI documents](deployment-architecture.md#ingesting-tei-with-cirilo). After the ingest a session runs the [read-back of klawiter-rescue](https://github.com/chpollin/klawiter-rescue/blob/main/knowledge/testing.md#szd-read-back), and the RDF must hold the 73,139 triples of the local build.
+- `1-klawiter/SZDKLA.xml` for `o:szd.klawiter`, from klawiter-rescue `8179f0c` (LF SHA-256 `aa2bf2e2e08e8965ff2f3ba14ab925f69adeb5727fbf2e90d30a644082931cf8`), the same as `data/Klawiter/SZDKLA.xml`. It keeps every publication and identifier of the file in production. What it adds stands in the [status of klawiter-rescue](https://github.com/chpollin/klawiter-rescue/blob/main/knowledge/status.md#file-waiting-for-ingest). It goes in through the [dialog for TEI documents](deployment-architecture.md#ingesting-tei-with-cirilo). The RDF must then hold the 73,139 triples of the local build.
 - `2-ontologie/szd-ontology.xml` for the datastream `ONTOLOGY` of `o:szd.ontology`. No document describes the dialog for this object, which has a content model of its own, so its steps are recorded at the ingest. Afterwards the datastream must name version 3.0.0, and GAMS renders the page of the object from it.
+
+After the ingest one command compares both files with what GAMS serves, with three requests ([deployment architecture](deployment-architecture.md#reading-back-an-ingest)). The expected RDF lies ready in `PROJECTS/szd/pruefung_2026-12-29`.
+
+```bash
+python scripts/production_package/read_back.py compare --package <PROJECTS>/szd/ingest_produktion_2026-12-29 --work <PROJECTS>/szd/pruefung_2026-12-29 --fetch --part klawiter --part ontology
+```
+
+`--part website` with two further requests shows after a GAMS update whether the correction of the permalink is served. Until the comparison is done, `data/Klawiter/SZDKLA.xml` keeps the file named above, although klawiter-rescue may already build a newer one.
 
 The 17 facsimile objects with missing pages or an unreadable manifest stay as they are, by operator decision of 2026-12-29. The duplicates `o:szd.3533` to `o:szd.3549` are deleted since the same day. The state of the 17 objects in production and the package that would repair them are described in the [README of the repair](../scripts/facsimile_repair_2026_12_28/README.md#decision-of-29-december-2026).
 

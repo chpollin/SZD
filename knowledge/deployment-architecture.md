@@ -88,6 +88,12 @@ A new object takes its datastream references from the content model object `ciri
 
 Facsimiles are separate `cm:dfgMETS` book objects (`o:szd.<number>`) whose IIIF manifests feed the Mirador viewer. Catalogue entries link them through `altIdentifier/idno[@type="PID"]`, see [collections.md](collections.md#rendering-contract-grouped-lists).
 
+### Reading back an ingest
+
+`scripts/production_package/read_back.py` compares what GAMS serves with the ingested files. `prepare` runs before the ingest without a server, keeps the hash of the package and builds the RDF of the Klawiter file with the `szd-TORDF.xsl` of `main`, also for the file that was in production before. `compare` runs after it. It asks GAMS only with `--fetch`, once for each file, and keeps the answers, so every further comparison is offline.
+
+The TEI is compared element by element and an RDF graph statement by statement. Where GAMS still serves the former file or its RDF, the report says so. Building the RDF of a large file can fail while the TEI is already new, because the gateway of GAMS gives up first, and then the ingest is repeated.
+
 ### Delivery folders of the facsimile objects
 
 Cirilo creates one GAMS object from each subfolder of a facsimile delivery. This section describes new objects. An object that exists is updated with a METS, see below. An object folder is ready for ingest when it holds only the viewer XML and the page images this file references. The format of the viewer XML, the `book` element in the namespace `http://gams.uni-graz.at/viewer`, is shown in the README of the [Processing Pipeline](../scripts/Processing%20Pipeline/README.md#output). These invariants hold for every object folder.

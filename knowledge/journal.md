@@ -23,6 +23,13 @@ The heading carries the date or the period and mostly a state word, `integriert`
 
 The entries up to 2026-12-24 were joined into milestones on 2026-12-29. Their full wording stands in Git, in this file at commit `0e41075b`. Earlier wordings of the presentation-layer entries up to 2026-10-28 are in the history of gams-www.
 
+## 2026-12-29 integriert comparison after the ingest prepared
+
+- Trigger: Mission Control asked to prepare everything so that the ingest can be checked at once and with few requests.
+- Changed: `scripts/production_package/read_back.py` and its tests ([deployment architecture](deployment-architecture.md#reading-back-an-ingest)).
+- Found: a trial that was meant to run on local files asked GAMS six times, three times each for the TEI and the RDF of `o:szd.klawiter`, because the files were missing and the script fetched what it did not find. It now asks no server without `--fetch`. The answers show that production serves the file from klawiter-rescue `4d2a1ce` and its RDF without any difference.
+- Evidence: the comparison passes on the delivered files, names a single changed word in TEI and RDF, and recognises the state before the ingest.
+
 ## 2026-12-29 korrigiert knowledge base compared with sources outside the project
 
 - Trigger: the operator asked again to curate and distil the knowledge base. The grounding was the part left out before.
