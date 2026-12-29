@@ -153,7 +153,7 @@ The asset-version and download fixes are in production since the release of 2026
 
 ### Frontend release of 2026-12-29
 
-Production serves `main` `6e49936` of gams-www (`develop` `7ba1afd`, asset version `20261229-1`) since 2026-12-29. In it the short address of a Klawiter permalink ends at 404, because GAMS answers `/o:szd.klawiter` with a query that way. `develop` `17ca4be` (asset version `20261229-2`) leads to the method address and waits for the merge into `main` and a GAMS update, without an ingest. The release `6e49936` shows the Klawiter entries in the shared frame of the other collections and aligns their page with the header ([Klawiter bibliography](rendering-architecture.md#klawiter-bibliography)). What the release `b7b629a` before it brought stands in the [journal](journal.md#2026-12-29-integriert-rebuilt-klawiter-file-and-frontend-release-in-production).
+Production serves `main` `6e49936` of gams-www (`develop` `7ba1afd`, asset version `20261229-1`) since 2026-12-29. In it the short address of a Klawiter permalink ends at 404, because GAMS answers `/o:szd.klawiter` with a query that way. `develop` `17ca4be` (asset version `20261229-2`) leads to the method address. It is merged into the local `main` (`5fa9c3e`) with the operator's approval and waits for the push, which needs the VPN of the university, and a GAMS update without an ingest. The release `6e49936` shows the Klawiter entries in the shared frame of the other collections and aligns their page with the header ([Klawiter bibliography](rendering-architecture.md#klawiter-bibliography)). What the release `b7b629a` before it brought stands in the [journal](journal.md#2026-12-29-integriert-rebuilt-klawiter-file-and-frontend-release-in-production).
 
 ### GAMS objects and references
 
