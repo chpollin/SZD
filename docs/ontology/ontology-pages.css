@@ -1,6 +1,9 @@
-/* Additions for the three generated ontology pages (SZDO, Nachlass Ontology,
-   assertion layer). Loaded after ../css/szd-ontology.css, which carries the
-   shared visual language; this file only adds what the new pages need. */
+/* Additions for the generated ontology page. Loaded after
+   ../css/szd-ontology.css, which holds the shared visual language. */
+
+#overview p + p { margin-top: 0.75rem; }
+.onto-content h2 + p { margin-bottom: 1.25rem; }
+.entity-card, .onto-content h2, .prop-table tr { scroll-margin-top: calc(var(--header-height) + 1rem); }
 
 .skip-link {
   position: absolute;
@@ -27,31 +30,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   margin-bottom: 1rem;
 }
 
-/* --- Switch between the three ontology pages --- */
-.page-switch {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 0.75rem;
-  margin: 0 0 1.25rem;
-}
-.page-switch a {
-  display: block;
-  padding: 0.6rem 0.85rem;
-  background: var(--sz-white);
-  border: 1px solid var(--sz-border);
-  border-radius: 6px;
-  color: var(--sz-text);
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-}
-.page-switch a:hover { border-color: var(--sz-burgundy-light); text-decoration: none; }
-.page-switch a[aria-current="page"] {
-  border-color: var(--sz-burgundy);
-  box-shadow: inset 4px 0 0 var(--sz-burgundy);
-}
-.page-switch strong { display: block; color: var(--sz-burgundy); font-size: 0.9rem; font-weight: 600; }
-.page-switch code { font-family: var(--font-mono); font-size: 0.72rem; color: var(--sz-text-light); }
-
 /* --- Sidebar --- */
 .onto-sidebar details { margin: 0.2rem 0; }
 .onto-sidebar summary {
@@ -65,21 +43,19 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .onto-sidebar h3 a { display: inline; padding: 0; border: 0; font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; }
 .onto-sidebar h3 a:hover { color: var(--sz-burgundy); }
-.onto-sidebar a[aria-current="page"] { color: var(--sz-burgundy); font-weight: 600; border-left-color: var(--sz-burgundy); }
 .onto-sidebar .download-links a { display: block; margin: 0.25rem 0; }
 
 /* --- Badges --- */
 .badge-prov { background: #1f6f8b; color: #fff; }
 .badge-findbuch { background: #7d6608; color: #fff; }
-.badge-deprecated { background: #8a3b2a; color: #fff; margin-left: 0.4rem; }
-.badge-pillar { background: var(--sz-gold); color: #2D2D2D; margin-left: 0.4rem; }
-.badge-audit { background: var(--sz-border-light); color: var(--sz-text); border: 1px solid var(--sz-border); margin-left: 0.4rem; }
 .gloss { font-family: var(--font-sans); font-size: 0.72rem; color: var(--sz-text-light); }
-.absent { color: var(--sz-text-light); }
 
 /* --- Cards --- */
+.entity-card .entity-title { margin: 0; font-size: 1.1rem; color: var(--sz-burgundy); }
+.entity-card .entity-uri { font-family: var(--font-sans); color: var(--sz-text-light); }
+.badge-used { background: var(--sz-gold); color: #2D2D2D; margin-left: 0.4rem; }
 .entity-card.is-deprecated { background: #f7f3ec; }
-.entity-card.is-deprecated .entity-name { text-decoration: line-through; text-decoration-thickness: 1px; }
+.entity-card.is-deprecated .entity-title { text-decoration: line-through; text-decoration-thickness: 1px; }
 .entity-card .prop-table th { width: 11rem; white-space: nowrap; }
 .entity-card .prop-table.grid th { width: auto; }
 .prop-table tr:target td, .prop-table tr:target th { background: #f6edd9; }
@@ -98,45 +74,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .onto-section p, .onto-section ol, .onto-section ul { margin-bottom: 0.9rem; max-width: 72ch; }
 .onto-section ol, .onto-section ul { padding-left: 1.4rem; }
 .onto-section li { margin-bottom: 0.4rem; }
-.onto-section .src { font-family: var(--font-sans); font-size: 0.75rem; color: var(--sz-text-light); }
 .onto-section .note { font-size: 0.85rem; color: var(--sz-text-light); }
-.onto-section .table-scroll { margin: 0.5rem 0 1rem; }
 .onto-section code, .onto-prose code, .entity-comment code {
   font-family: var(--font-mono);
   font-size: 0.82em;
   color: var(--sz-burgundy);
 }
-.onto-section pre {
-  overflow-x: auto;
-  padding: 0.9rem 1rem;
-  background: var(--sz-cream);
-  border: 1px solid var(--sz-border);
-  border-radius: 4px;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  line-height: 1.5;
-}
-
-/* --- Layer A and layer B figure --- */
-.layer-flow {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 0.75rem;
-  padding: 0;
-  margin: 1rem 0;
-}
-.layer-flow li {
-  padding: 0.7rem 0.9rem;
-  border: 1px solid var(--sz-border);
-  border-radius: 6px;
-  background: var(--sz-cream);
-  font-family: var(--font-sans);
-  font-size: 0.82rem;
-  margin: 0;
-}
-.layer-flow strong { display: block; color: var(--sz-burgundy); }
-.layer-flow code { font-size: 0.75rem; }
 
 .concept-table td:first-child { white-space: nowrap; }
 

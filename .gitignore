@@ -78,3 +78,5 @@ data/derived/
 klawiter/*.pdf
 # Local cache of external standard ontologies fetched for OWL-RL verification
 ontology/.vocab-cache/
+# Drafts of circular mails stay out of the public repository
+mail.md

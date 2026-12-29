@@ -86,12 +86,13 @@ A build directory whose path contains `--` breaks the build, because the path en
 
 ## Data repository and ontology checks
 
-Outside `local-test-build/`, the data repository runs five separate checks from the repository root:
+Outside `local-test-build/`, the data repository runs these checks from the repository root:
 
 - `python scripts/check_data.py` — read-only TEI check over all holdings (well-formedness, encoding, dangling references, GND form, dates, Konvolut PIDs; does not yet check trailing whitespace in `xml:id` values or `correspDesc/@type` direction, which `set_direction.py --verify` checks).
 - `python -m pytest -q scripts` — unit tests for shared helpers (`_szd_io.py`), data checks and timeline lanes, and for the rules of `set_direction.py`.
-- `python ontology/validate.py` runs the eight-stage validation of the ontologies, shapes, sample instances and assertions described in [ontology](ontology.md#14-validation).
-- `python ontology/check_alignment_owlrl.py --fetch` checks the ontologies against the full RiC-O 1.1, LRMer and CIDOC CRM vocabularies, after a change of an alignment, a domain or a range.
+- `python ontology/validate.py` runs the eight-stage validation of the ontology, shapes, sample instances and assertions described in [ontology](ontology.md#validation).
+- `python ontology/check_alignment_owlrl.py --fetch` checks the ontology against the full RiC-O 1.1, LRMer and CIDOC CRM vocabularies, after a change of an alignment, a domain or a range.
+- `python ontology/check_search_data.py data --rdf <dir>` and `reason --rdf <dir>` check the search data of all holdings, built with `local-test-build/build-rdf.mjs`, against the ontology, after a change of the ontology or of `szd-TORDF.xsl`. With `--write-terms` the first one renews `ontology/search-terms.txt`.
 - `klawiter-rescue` `pipeline/szd_preflight.py` — validates `data/Klawiter/SZDKLA.xml`, renders DE/EN HTML via `szd-klawiter.xsl`, and runs `szd-TORDF.xsl` + SHACL (`data/schema/szd-pilot-shapes.ttl`) for `o:szd.klawiter`. In `local-test-build/`, `npm run test:frontend` checks its page with `klawiter.smoke.mjs` and `npm run test:data` its search data with `tordf-klawiter.smoke.mjs`. `npm run test:rdf` and `npm run test:pages` leave it out.
 
 ## Cross-check with the Java processor

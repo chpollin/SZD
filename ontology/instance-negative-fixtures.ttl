@@ -8,7 +8,7 @@
 # raise a sh:Violation matching its fx:expects substring, and no other resource
 # may raise a Violation.
 
-fx:good-collection a szdo:CorrespondenceCollection ;
+fx:good-collection a szdo:Collection ;
     szdo:title "Korrespondenzen"@de .
 
 fx:bad-person a szdo:Person ;

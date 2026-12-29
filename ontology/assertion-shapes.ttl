@@ -1,0 +1,280 @@
+@prefix sh:       <http://www.w3.org/ns/shacl#> .
+@prefix szdo:     <https://gams.uni-graz.at/o:szd.ontology#> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+
+# SHACL shapes for the assertions of szd-ontology.ttl.
+#
+# The shapes enforce the acceptance rules deterministically: only a person
+# confirms or rejects, and not against another person's opposite verdict; only
+# a run of a rule program a person validated confirms by rule; only a
+# confirmed assertion is released, a gap names its kind of not-knowing and
+# carries no value, and szdo:supersedes is acyclic. Run with inference="none"
+# so that rdfs:range axioms (for example on szdo:validatedBy, szdo:reviews or
+# szdo:relationKind) never infer a required class onto a mis-typed resource and
+# mask an epistemic violation. SHACL Core sh:class already follows
+# rdfs:subClassOf*, and SPARQL rules traverse rdf:type/rdfs:subClassOf*
+# explicitly. PROV-O itself is not loaded, so agent classes are listed with
+# sh:or instead of relying on prov:Agent subsumption.
+
+szdo:assertionShapePrefixes
+    a owl:Ontology ;
+    sh:declare
+        [ sh:prefix "szdo" ;     sh:namespace "https://gams.uni-graz.at/o:szd.ontology#"^^xsd:anyURI ] ,
+        [ sh:prefix "prov" ;     sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ] ,
+        [ sh:prefix "rdf" ;      sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ] ,
+        [ sh:prefix "rdfs" ;     sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ] .
+
+
+szdo:AssertionShape
+    a sh:NodeShape ;
+    sh:targetClass szdo:Assertion ;
+    sh:property [
+        sh:path szdo:statementAbout ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:not [ sh:class szdo:Assertion ] ;
+        sh:message "An assertion is about exactly one resource (an IRI that is not itself an assertion)." ;
+    ] ;
+    sh:property [
+        sh:path szdo:statedProperty ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "An assertion names exactly one property." ;
+    ] ;
+    sh:property [
+        sh:path szdo:assertionStatus ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( szdo:status-proposal szdo:status-confirmedByRule szdo:status-confirmed
+                szdo:status-doubted szdo:status-rejected ) ;
+        sh:message "An assertion has exactly one status from szdo:StatusScheme." ;
+    ] ;
+    sh:property [ sh:path szdo:statedObject ;   sh:maxCount 1 ; sh:message "An assertion proposes one value." ] ;
+    sh:property [ sh:path szdo:statedValue ;    sh:maxCount 1 ; sh:message "An assertion proposes one value." ] ;
+    sh:property [ sh:path szdo:earliestDate ; sh:maxCount 1 ] ;
+    sh:property [ sh:path szdo:latestDate ;   sh:maxCount 1 ] ;
+    sh:property [
+        sh:path szdo:taskKind ;
+        sh:maxCount 1 ;
+        sh:in ( szdo:task-rendering szdo:task-structuring szdo:task-interpreting szdo:task-linking szdo:task-inferring ) ;
+    ] ;
+    sh:property [
+        sh:path szdo:statedCertainty ;
+        sh:maxCount 1 ;
+        sh:in ( szdo:certainty-high szdo:certainty-medium szdo:certainty-low szdo:certainty-unknown ) ;
+    ] ;
+    sh:property [
+        sh:path szdo:uncertaintyCause ;
+        sh:in ( szdo:cause-source szdo:cause-context szdo:cause-instrument ) ;
+    ] ;
+    sh:property [
+        sh:path szdo:relationKind ;
+        sh:maxCount 1 ;
+        sh:class skos:Concept ;
+        sh:message "A relation kind must be a single skos:Concept." ;
+    ] ;
+    sh:property [
+        sh:path szdo:score ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:message "A score is one xsd:decimal and serves only for sorting." ;
+    ] ;
+    sh:property [
+        sh:path prov:wasGeneratedBy ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "An assertion names the one activity that produced it." ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An assertion proposes either a resource (szdo:statedObject) or a literal (szdo:statedValue), not both." ;
+        sh:prefixes szdo:assertionShapePrefixes ;
+        sh:select """
+            SELECT $this WHERE { $this szdo:statedObject ?o ; szdo:statedValue ?v . }""" ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An assertion that is not a gap proposes a value: szdo:statedObject, szdo:statedValue, szdo:earliestDate or szdo:latestDate." ;
+        sh:prefixes szdo:assertionShapePrefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                FILTER NOT EXISTS { $this rdf:type/rdfs:subClassOf* szdo:Gap }
+                FILTER NOT EXISTS { $this szdo:statedObject|szdo:statedValue|szdo:earliestDate|szdo:latestDate ?v }
+            }""" ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Status confirmed requires a review by a person with verdict supports." ;
+        sh:prefixes szdo:assertionShapePrefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this szdo:assertionStatus szdo:status-confirmed .
+                FILTER NOT EXISTS {
+                    ?r szdo:reviews $this ; szdo:verdict szdo:verdict-supports ;
+                       prov:wasAssociatedWith ?p . ?p rdf:type/rdfs:subClassOf* prov:Person .
+                }
+            }""" ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Status confirmed or rejected contradicts a review by a person with the opposite verdict." ;
+        sh:prefixes szdo:assertionShapePrefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                { $this szdo:assertionStatus szdo:status-confirmed . BIND(szdo:verdict-rejects AS ?opposite) }
+                UNION
+                { $this szdo:assertionStatus szdo:status-rejected . BIND(szdo:verdict-supports AS ?opposite) }
+                ?r szdo:reviews $this ; szdo:verdict ?opposite ;
+                   prov:wasAssociatedWith ?p . ?p rdf:type/rdfs:subClassOf* prov:Person .
+            }""" ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Status rejected requires a review by a person with verdict rejects." ;
+        sh:prefixes szdo:assertionShapePrefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this szdo:assertionStatus szdo:status-rejected .
+                FILTER NOT EXISTS {
+                    ?r szdo:reviews $this ; szdo:verdict szdo:verdict-rejects ;
+                       prov:wasAssociatedWith ?p . ?p rdf:type/rdfs:subClassOf* prov:Person .
+                }
+            }""" ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Status confirmedByRule requires generation by a run of a rule program that a person validated, and of no other agent." ;
+        sh:prefixes szdo:assertionShapePrefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this szdo:assertionStatus szdo:status-confirmedByRule .
+                FILTER (
+                    NOT EXISTS {
+                        $this prov:wasGeneratedBy ?run .
+                        ?run prov:wasAssociatedWith ?agent .
+                        ?agent rdf:type/rdfs:subClassOf* szdo:RuleProgram ; szdo:validatedBy ?person .
+                        ?person rdf:type/rdfs:subClassOf* prov:Person .
+                    }
+                    || EXISTS {
+                        $this prov:wasGeneratedBy ?run2 .
+                        ?run2 prov:wasAssociatedWith ?other .
+                        FILTER NOT EXISTS { ?other rdf:type/rdfs:subClassOf* szdo:RuleProgram }
+                    }
+                )
+            }""" ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "szdo:supersedes must be acyclic: an assertion cannot supersede itself directly or transitively." ;
+        sh:prefixes szdo:assertionShapePrefixes ;
+        sh:select """
+            SELECT $this WHERE { $this szdo:supersedes+ $this . }""" ;
+    ] .
+
+
+szdo:GapShape
+    a sh:NodeShape ;
+    sh:targetClass szdo:Gap ;
+    sh:property [
+        sh:path szdo:gapKind ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( szdo:gapKind-notChecked szdo:gapKind-noResult szdo:gapKind-absenceStated ) ;
+        sh:message "A gap has exactly one kind of not-knowing from szdo:GapKindScheme." ;
+    ] ;
+    sh:property [ sh:path szdo:statedObject ;   sh:maxCount 0 ; sh:message "A gap carries no value." ] ;
+    sh:property [ sh:path szdo:statedValue ;    sh:maxCount 0 ; sh:message "A gap carries no value." ] ;
+    sh:property [ sh:path szdo:earliestDate ; sh:maxCount 0 ; sh:message "A gap carries no value." ] ;
+    sh:property [ sh:path szdo:latestDate ;   sh:maxCount 0 ; sh:message "A gap carries no value." ] .
+
+
+szdo:ReviewShape
+    a sh:NodeShape ;
+    sh:targetClass szdo:Review ;
+    sh:property [
+        sh:path szdo:reviews ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class szdo:Assertion ;
+        sh:message "A review assesses exactly one assertion." ;
+    ] ;
+    sh:property [
+        sh:path szdo:verdict ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( szdo:verdict-supports szdo:verdict-doubts szdo:verdict-rejects ) ;
+        sh:message "A review has exactly one verdict: supports, doubts or rejects." ;
+    ] ;
+    sh:property [
+        sh:path szdo:reviewScope ;
+        sh:maxCount 1 ;
+        sh:in ( szdo:scope-fullReview szdo:scope-spotCheck szdo:scope-descriptionComparison ) ;
+    ] ;
+    sh:property [
+        sh:path prov:wasAssociatedWith ;
+        sh:minCount 1 ;
+        sh:or ( [ sh:class prov:Person ] [ sh:class prov:SoftwareAgent ]
+                [ sh:class prov:Organization ] [ sh:class prov:Agent ] ) ;
+        sh:message "A review names its reviewer." ;
+    ] .
+
+
+szdo:ReleaseShape
+    a sh:NodeShape ;
+    sh:targetClass szdo:Release ;
+    sh:property [
+        sh:path szdo:releasedFor ;
+        sh:minCount 1 ;
+        sh:in ( szdo:use-discovery szdo:use-aggregation szdo:use-quotation szdo:use-reuse ) ;
+        sh:message "A release names the use it covers." ;
+    ] ;
+    sh:property [
+        sh:path prov:wasAssociatedWith ;
+        sh:minCount 1 ;
+        sh:class prov:Person ;
+        sh:message "Only a person releases an assertion." ;
+    ] ;
+    sh:property [
+        sh:path szdo:releases ;
+        sh:minCount 1 ;
+        sh:class szdo:Assertion ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Only a confirmed assertion is released." ;
+        sh:prefixes szdo:assertionShapePrefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this szdo:releases ?a .
+                FILTER NOT EXISTS { ?a szdo:assertionStatus szdo:status-confirmed }
+            }""" ;
+    ] .
+
+
+szdo:RunShape
+    a sh:NodeShape ;
+    sh:targetClass szdo:Run ;
+    sh:property [
+        sh:path prov:wasAssociatedWith ;
+        sh:minCount 1 ;
+        sh:or ( [ sh:class prov:Person ] [ sh:class prov:SoftwareAgent ]
+                [ sh:class prov:Organization ] [ sh:class prov:Agent ] ) ;
+        sh:message "A run names the agent that carried it out." ;
+    ] .
+
+
+# Persons and software are kept apart, so that an LLM agent cannot confirm by
+# being typed a person as well.
+szdo:PersonShape
+    a sh:NodeShape ;
+    sh:targetClass prov:Person ;
+    sh:not [ sh:class prov:SoftwareAgent ] ;
+    sh:message "A person is not also a software agent." .
+
+
+# Certainty belongs to a statement with grounds and never to the object itself.
+szdo:CertaintyShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf szdo:statedCertainty ;
+    sh:class szdo:Assertion ;
+    sh:message "Certainty stands only at an assertion." .

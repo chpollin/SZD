@@ -1,12 +1,11 @@
 """
-Reproducible OWL-RL Alignment & Consistency Checker for SZDO and Nachlass-Ontologie.
+OWL RL check of the ontology against the vocabularies it is aligned to.
 
 Regime: script pipeline (flat script inside ontology/, sharing rdflib and owlrl
 with ontology/validate.py; never installed as a package).
 
 Purpose and data flow:
-Loads the local ontology modules (nachlass-ontology.ttl, szd-ontology.ttl,
-grounds.ttl), optional external reference vocabularies (RiC-O 1.1,
+Loads szd-ontology.ttl, optional external reference vocabularies (RiC-O 1.1,
 IFLA LRMer, CIDOC CRM 7.1.3) verified by pinned SHA-256 digests, sample instance
 data, and a dedicated Probe ABox covering the alignments since v2.0.0. Runs a
 canary self-test to prove OWL-RL contradiction detection is active, expands the
@@ -52,7 +51,6 @@ USER_AGENT = "SZD-ontology-owlrl-checker/1.0 (https://github.com/chpollin/SZD)"
 HTTP_TIMEOUT_SECONDS = 60
 
 SZDO = Namespace("https://gams.uni-graz.at/o:szd.ontology#")
-NACHLASS = Namespace("https://w3id.org/nachlass#")
 RICO = Namespace("https://www.ica.org/standards/RiC/ontology#")
 LRM = Namespace("http://iflastandards.info/ns/lrm/lrmer/")
 CRM = Namespace("http://www.cidoc-crm.org/cidoc-crm/")
@@ -93,15 +91,12 @@ EXTERNAL_VOCABS: tuple[ExternalVocab, ...] = (
 )
 
 LOCAL_MODULES: tuple[Path, ...] = (
-    ONTO_DIR / "nachlass-ontology.ttl",
     ONTO_DIR / "szd-ontology.ttl",
-    ONTO_DIR / "grounds.ttl",
     ONTO_DIR / "sample-instances.ttl",
 )
 
 PROBE_ABOX_TURTLE = """
 @prefix szdo:     <https://gams.uni-graz.at/o:szd.ontology#> .
-@prefix nachlass: <https://w3id.org/nachlass#> .
 @prefix rico:     <https://www.ica.org/standards/RiC/ontology#> .
 @prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
 @prefix dcterms:  <http://purl.org/dc/terms/> .
@@ -112,18 +107,17 @@ PROBE_ABOX_TURTLE = """
 probe:estate a szdo:Estate ;
     szdo:contains probe:col-works , probe:col-corr , probe:col-bib , probe:col-thema .
 
-probe:col-works a szdo:WorksCollection .
-probe:col-corr  a szdo:CorrespondenceCollection .
-probe:col-bib   a szdo:LibraryCollection .
-probe:col-thema a szdo:ThematicCollection .
+probe:col-works a szdo:Collection .
+probe:col-corr  a szdo:Collection .
+probe:col-bib   a szdo:Collection .
+probe:col-thema a szdo:Collection .
 
 probe:ensemble-1 a szdo:Ensemble ;
-    szdo:isPartOf probe:col-works ;
-    szdo:containsRecord probe:ms-1 .
+    szdo:isPartOf probe:col-works .
 
 probe:ms-1 a szdo:Manuscript ;
     szdo:isPartOf probe:ensemble-1 , probe:col-thema ;
-    nachlass:hasInstantiation probe:inst-1 ;
+    szdo:hasInstantiation probe:inst-1 ;
     szdo:hasDigitalObject probe:facs-1 ;
     szdo:relationToWork probe:work-1 ;
     szdo:affectedPerson probe:person-montaigne ;
@@ -132,13 +126,12 @@ probe:ms-1 a szdo:Manuscript ;
     szdo:hasProvenance probe:prov-event-1 ;
     szdo:enclosures probe:encl-1 ;
     szdo:extent probe:ext-1 ;
-    szdo:dateOfCreation "1941-05" .
+    szdo:when "1941-05" .
 
-probe:inst-1 a nachlass:Instantiation ;
-    nachlass:instantiationKind nachlass:typescript ;
+probe:inst-1 a szdo:Instantiation ;
     szdo:scribalHand probe:person-scribe ;
     szdo:hasProvenanceFeature probe:stamp-1 ;
-    szdo:dateOfCreation "1941-05-06" .
+    szdo:when "1941-05-06" .
 
 probe:book-1 a szdo:Book ;
     szdo:isPartOf probe:col-bib ;
@@ -151,25 +144,23 @@ probe:bundle-1 a szdo:BundleOfCorrespondence ;
     szdo:sender probe:org-publisher ;
     szdo:receiver probe:person-zweig .
 
-probe:facs-1 a szdo:Facsimile .
-probe:mets-1 a szdo:METSObject ; szdo:hasFacsimile probe:facs-1 .
-probe:iiif-1 a szdo:IIIFManifest ; szdo:hasFacsimile probe:facs-1 .
+probe:facs-1 a szdo:DigitalObject .
 
 probe:encl-1 a szdo:Enclosure .
 probe:ext-1 a szdo:Extent ; szdo:leafCount 4 .
 
 # WEMI + LRMer + secondary literature
-probe:work-1 a szdo:FictionalWork ;
+probe:work-1 a szdo:WorkIndexEntry ;
     szdo:author probe:person-zweig ;
     szdo:hasExpression probe:expr-orig ;
     szdo:hasManifestation probe:manif-1 ;
     szdo:hasPart probe:work-part ;
     szdo:isSubjectOf probe:sec-lit ;
-    nachlass:hasBibliographicRecord probe:bib-rec-1 .
+    szdo:hasBibliographicRecord probe:bib-rec-1 .
 
-probe:work-part a szdo:EssayisticWork .
+probe:work-part a szdo:WorkIndexEntry .
 
-probe:work-adapted a szdo:DramaticWork ;
+probe:work-adapted a szdo:WorkIndexEntry ;
     szdo:isAdaptationOf probe:work-1 .
 
 probe:expr-orig a szdo:Expression .
@@ -197,11 +188,11 @@ probe:person-montaigne a szdo:Person ; szdo:surname "Montaigne" .
 probe:org-publisher a szdo:Organisation .
 probe:repo-salzburg a szdo:Location ;
     rico:agentHasOrHadLocation probe:place-salzburg .
-probe:place-salzburg a szdo:GeographicalPlace .
-probe:place-london a szdo:GeographicalPlace .
+probe:place-salzburg a szdo:Place .
+probe:place-london a szdo:Place .
 
 # Events and provenance
-probe:bio-1 a szdo:Birth ;
+probe:bio-1 a szdo:BiographicalEvent ;
     szdo:when "1881-11-28" ;
     szdo:hasPlace probe:place-salzburg ;
     szdo:concernsPerson probe:person-zweig .
@@ -267,7 +258,6 @@ def _collect_contradictions(g: Graph) -> list[str]:
 def _run_canary_self_test(report: CheckReport) -> None:
     """Prove OWL-RL contradiction detection fires on a known disjointness violation."""
     canary = Graph()
-    canary.parse(str(ONTO_DIR / "nachlass-ontology.ttl"), format="turtle")
     canary.parse(str(ONTO_DIR / "szd-ontology.ttl"), format="turtle")
     bad = URIRef(str(PROBE) + "canary-person-and-org")
     canary.add((bad, RDF.type, SZDO.Person))
@@ -286,9 +276,9 @@ def _check_type_bleed_and_inferences(g: Graph, external_loaded: bool, report: Ch
     """Verify negative type-bleed guards and positive alignment entailments."""
     # Negative type-bleed assertions: none of these may become rico:Record.
     must_not_be_record = (
-        ("WorksCollection", PROBE["col-works"]),
-        ("CorrespondenceCollection", PROBE["col-corr"]),
-        ("LibraryCollection", PROBE["col-bib"]),
+        ("Collection", PROBE["col-works"]),
+        ("Collection", PROBE["col-corr"]),
+        ("Collection", PROBE["col-bib"]),
         ("WorkIndexEntry", PROBE["work-1"]),
         ("Ensemble", PROBE["ensemble-1"]),
         ("BundleOfCorrespondence", PROBE["bundle-1"]),
@@ -307,15 +297,14 @@ def _check_type_bleed_and_inferences(g: Graph, external_loaded: bool, report: Ch
     if (repo, RDF.type, RICO.Agent) not in g:
         report.errors.append("Missing entailment: szdo:Location not inferred as rico:Agent")
 
+    # A study about a work is described by its edition, so it must not become a work itself.
+    if (PROBE["sec-lit"], RDF.type, LRM.E2) in g:
+        report.errors.append("Type bleed: SecondaryLiterature inferred as lrm:E2")
+
     # Organisation sender must never become a Person.
     org = PROBE["org-publisher"]
     if (org, RDF.type, SZDO.Person) in g or (org, RDF.type, RICO.Person) in g:
         report.errors.append("Type bleed: Organisation sender inferred as Person")
-
-    # Digital surrogate container documents must never become rico:Instantiation.
-    for label, node in (("METSObject", PROBE["mets-1"]), ("IIIFManifest", PROBE["iiif-1"])):
-        if (node, RDF.type, RICO.Instantiation) in g:
-            report.errors.append(f"Type bleed: {label} inferred as rico:Instantiation")
 
     # ProvenanceFeatureInstance must be crm:E25_Human-Made_Feature, never crm:E13.
     stamp = PROBE["stamp-1"]
@@ -333,7 +322,6 @@ def _check_type_bleed_and_inferences(g: Graph, external_loaded: bool, report: Ch
         ("isTranslationOf -> lrm:R24", (PROBE["expr-trans"], LRM.R24, PROBE["expr-orig"])),
         ("isReprintOf -> lrm:R27i", (PROBE["manif-reprint"], LRM.R27i, PROBE["manif-1"])),
         ("hasPublisher -> lrm:R7", (PROBE["manif-1"], LRM.R7, PROBE["org-publisher"])),
-        ("isSubjectOf -> lrm:R12i", (PROBE["work-1"], LRM.R12i, PROBE["sec-lit"])),
         ("isAdaptationOf -> lrm:R22", (PROBE["work-adapted"], LRM.R22, PROBE["work-1"])),
         ("scribalHand -> rico:hasCreator", (PROBE["inst-1"], RICO.hasCreator, PROBE["person-scribe"])),
         ("hasProvenanceFeature -> crm:P56_bears_feature", (PROBE["book-1"], CRM["P56_bears_feature"], PROBE["stamp-1"])),
@@ -342,7 +330,6 @@ def _check_type_bleed_and_inferences(g: Graph, external_loaded: bool, report: Ch
     if external_loaded:
         expected_triples.extend([
             ("CRM entailment E25 -> E26", (PROBE["stamp-1"], RDF.type, CRM["E26_Physical_Feature"])),
-            ("LRM entailment R12i range -> E2", (PROBE["sec-lit"], RDF.type, LRM.E2)),
             ("LRM entailment R7 range -> E6", (PROBE["org-publisher"], RDF.type, LRM.E6)),
         ])
     for desc, triple in expected_triples:
@@ -350,13 +337,13 @@ def _check_type_bleed_and_inferences(g: Graph, external_loaded: bool, report: Ch
             report.errors.append(f"Missing alignment entailment ({desc}): {triple}")
 
     report.info.append(
-        f"Alignment & type-bleed guards checked ({len(must_not_be_record) + 6} negative, "
+        f"Alignment & type-bleed guards checked ({len(must_not_be_record) + 5} negative, "
         f"{len(expected_triples)} positive entailments)"
     )
 
 
 def _load_graph(cache_dir: Path, fetch: bool, local_only: bool, report: CheckReport) -> Graph:
-    """Assemble local ontologies, optional external vocabularies, and the Probe ABox."""
+    """Assemble the ontology, optional external vocabularies, and the Probe ABox."""
     g = Graph()
     for path in LOCAL_MODULES:
         if not path.exists():
@@ -407,7 +394,7 @@ def run_check(cache_dir: Path, fetch: bool, local_only: bool) -> CheckReport:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Reproducible OWL-RL alignment and consistency checker for SZDO + nachlass-ontology."
+        description="Reproducible OWL-RL alignment and consistency checker for szd-ontology.ttl."
     )
     parser.add_argument(
         "--fetch",
@@ -423,7 +410,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--local-only",
         action="store_true",
-        help="Run OWL-RL check on local ontologies and Probe ABox only (skip external vocabularies).",
+        help="Run OWL-RL check on the ontology and Probe ABox only (skip external vocabularies).",
     )
     args = parser.parse_args(argv)
 
@@ -434,7 +421,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     print("=" * 72)
-    print("  SZDO / NACHLASS OWL-RL ALIGNMENT REPORT")
+    print("  OWL-RL ALIGNMENT REPORT")
     print("=" * 72)
     for line in report.info:
         print(f"  [OK] {line}")

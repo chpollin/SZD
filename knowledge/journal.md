@@ -31,10 +31,26 @@ The entries up to 2026-12-24 were joined into milestones on 2026-12-29. Their fu
 - Decided: the operator leaves the 17 facsimile objects as they are, does not ingest their packages and has deleted the 17 duplicates ([README of the repair](../scripts/facsimile_repair_2026_12_28/README.md#decision-of-29-december-2026)).
 - Evidence: comparison by the coordinating session. A second session compared the TEI again, counted the publications in the RDF and read one view of the bibliography in both languages.
 
+## 2026-12-29 integriert one ontology under one address
+
+- Trigger: the operator agreed to replace the three ontology files by the draft with one address and asked for a better version of it.
+- Changed: `ontology/szd-ontology.ttl` is version 3.0.0 and holds the terms of the estate and of the assertions. `nachlass-ontology.ttl`, `grounds.ttl` and the draft folder are removed, shapes, samples, assertions, scripts and the documentation page follow. [ontology](ontology.md) is written anew and shorter.
+- Changed: `ontology/check_search_data.py` compares the search data of all holdings with the ontology. The former plan item of such a check is done.
+- Corrected: the draft counted the extent as text in a few places only. It is text at every single letter.
+- Decided: `isSubjectOf` loses its link to LRMer `R12i`, because that would type a study as a work while the data describe it as an edition.
+- Evidence: `validate.py`, `check_alignment_owlrl.py` and both parts of `check_search_data.py` pass, the latter on the RDF of all holdings built locally. An LLM agent without knowledge of the project read the page and named contradictions and unclear wording, of which the evidenced ones are corrected. No person has read the definitions yet, and GAMS still serves version 1.0.
+
+## 2026-12-29 integriert old branches dissolved
+
+- Trigger: the operator asked for all old branches to be dissolved and everything to stand on the main branch.
+- Changed: deleted because their content stands completely on the main branch, in `SZD` on GitHub `chore/frontmatter-migration` (`aa1c2eae`), in `gams-www` `backup/develop-before-rebase-2026-12-09` (`75e418c`) and `wip-review-fixes` (`bb3bc67`), in klawiter-rescue on GitHub `wikidata-link-rule` (`eb16dad`). `gams-www-split` (`ab451ca5`) was already gone from GitHub.
+- Changed: `.gitignore` holds both ignore rules of `remove-unreleased-files`, for the print volumes before and for the mail draft now.
+- Evidence: comparison of every commit and every added line with the main branch. The remaining branches wait for the operator ([plan](plan.md#branches)).
+
 ## 2026-12-29 integriert variant of one ontology in one namespace
 
 - Trigger: task of the operator to use the GAMS address of the ontology directly and to finish the model with its namespaces ([plan](plan.md#ontology)).
-- Changed: `ontology/variant-one-namespace/` holds the draft of version 3.0.0, which joins `szdo:`, `nachlass:` and `grounds:` under `o:szd.ontology`, a table with a decision for every term, and a check script. The present files stay valid until the operator decides.
+- Changed: a folder `ontology/variant-one-namespace/` held the draft of version 3.0.0, which joins `szdo:`, `nachlass:` and `grounds:` under `o:szd.ontology`, a table with a decision for every term, and a check script.
 - Corrected: an LLM agent that did not know the reasons of the author compared the draft with the stylesheet, the data and version 1.0. Many definitions said what the name of a term promises and not what the search data hold, some mapped terms changed their meaning, and the check looked for contradictions but not for statements at the wrong kind of entry. The points used were checked in the built RDF.
 - Found: two faults of the search data ([plan](plan.md#known-findings-without-a-planned-fix)).
 - Evidence: the four parts of `check_variant.py` pass on the RDF of all holdings, and the new check fails on a planted fault. No person has read the definitions.
@@ -164,7 +180,7 @@ The entries up to 2026-12-24 were joined into milestones on 2026-12-29. Their fu
 ## 2026-12-24 korrigiert estate ontology in OWL 2 DL and Klawiter delivery
 
 - Trigger: an audit of the estate ontology, of the live `szd-TORDF.xsl` and of the Klawiter vocabularies by three subagents, the operator's go to repair the core of the ontology, an independent read-only review, and the data pass in klawiter-rescue (`949eea4`).
-- Corrected: `szdo:` 2.1.0 and `nachlass:` 0.3.0 remove the violations of OWL 2 DL, replace invented `lrm:Work` IRIs by the official element numbers, remove the non-existent `rico:hasOrHadContributor`, turn conflicting RiC-O equivalences into subclass and subproperty relations and give `szdo:EssayCollection` the PID `o:szd.aufsatzablage` ([ontology](ontology.md#111-versions)).
+- Corrected: `szdo:` 2.1.0 and `nachlass:` 0.3.0 remove the violations of OWL 2 DL, replace invented `lrm:Work` IRIs by the official element numbers, remove the non-existent `rico:hasOrHadContributor`, turn conflicting RiC-O equivalences into subclass and subproperty relations and give `szdo:EssayCollection` the PID `o:szd.aufsatzablage` ([ontology](ontology.md#versions)).
 - Decided: `szdo:name` becomes an active property again and Shape 7 accepts it, which settles the conflict with gams-www `041254c`. `szd-Glossary.xml` keeps the non-standard `skos:Schema`, because `szd-static.xsl` matches it.
 - Changed: `ontology/validate.py` checks the OWL 2 DL profile and runs a reasoner with a planted clash as self-test. `gams/query/fulltext_search.sparql` extends `?d` with `szd:dateOfPublication` (`cdd600e2`). Klawiter contributors carry an explicit type and `cmn` maps to `chi` (gams-www `041254c`).
 - Evidence: `5213f05a`, `65befa5f`, `python ontology/validate.py` without errors. `tordf.strict.mjs` shows the RDF of the six other holdings byte-identical to gams-www `e2b13a5`.
@@ -205,14 +221,14 @@ The entries up to 2026-12-24 were joined into milestones on 2026-12-29. Their fu
 
 ## 2026-12-12 Source recovery experiment
 
-- Trigger: the separate local project `szd-rico-evaluation` at `be4f355` tested description recovery against this checkout at `e7838ac5`. The [schema questions](ontology.md#10-competency-questions) and [fixture checks](ontology.md#14-validation) establish structural conditions, source tests ask which distinctions can be retrieved.
+- Trigger: the separate local project `szd-rico-evaluation` at `be4f355` tested description recovery against this checkout at `e7838ac5`. The [schema questions](ontology.md#competency-questions) and [fixture checks](ontology.md#validation) establish structural conditions, source tests ask which distinctions can be retrieved.
 - Found: in [AK.31](../data/Correspondence/konvolute/szd.korrespondenzen.bull-wolfgang.xml#L74) the uncertainty note sits outside the sender field. The positive test requires the sent relation, the person reference and the note in one description, and removing the target edge or the note fails it. The scope of the uncertainty is an archival question. The qualified relation test uses a local convention for roles. The result leaves the need for additional vocabulary open.
 - Found: a local XML identifier can repeat across files. The [calendar exporter](../scripts/lebenskalender_lanes/build_lanes.py) appends the file slug for affected rows, which resolves the apparent join loss and changes no GAMS PID.
 - Evidence: `be4f355` of `szd-rico-evaluation`. No ontology, source data or publication output changed.
 
 ## 2026-12-12 Selection by bibliographic relation
 
-An agent reproduced the [candidate comparison](ontology.md#81-comparing-candidate-sets-for-publication-history) at `f2aaaf4a` with a one-to-one join of 119 work and page pairs. Of 14 pairs dated 1934–1942, each of the first two criteria selected 13, with 12 in common. The retrospective type rule selected exactly the same pairs as the LLM review in that interval. Across all years the rule retained 105 pairs, including all 69 supported by the LLM agent and 36 others. The review recorded 29 doubts and 21 rejections across the full set. These are selection differences among proposals. No human adjudication or independent test of the retrospective rule took place.
+An agent reproduced the [candidate comparison](ontology.md#comparing-candidate-sets-for-publication-history) at `f2aaaf4a` with a one-to-one join of 119 work and page pairs. Of 14 pairs dated 1934–1942, each of the first two criteria selected 13, with 12 in common. The retrospective type rule selected exactly the same pairs as the LLM review in that interval. Across all years the rule retained 105 pairs, including all 69 supported by the LLM agent and 36 others. The review recorded 29 doubts and 21 rejections across the full set. These are selection differences among proposals. No human adjudication or independent test of the retrospective rule took place.
 
 ## 2026-12-11 to 2026-12-12 integriert assertion module and RiC-O extension proposal on a branch
 

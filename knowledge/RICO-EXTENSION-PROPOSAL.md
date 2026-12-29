@@ -9,10 +9,12 @@ method:
 status: draft
 language: en
 created: 2026-12-11
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 
 # Nachlass Ontology: A RiC-O Extension for Literary and Personal Archives
+
+This draft describes the ontology as it stood until 2026-12-29, with a generic part `nachlass:` and an assertion module `grounds:` under addresses of their own. Version 3.0.0 joined both with `szdo:` under `https://gams.uni-graz.at/o:szd.ontology#`, and [migration-v3.csv](../ontology/migration-v3.csv) gives the present term for every earlier one. Whether the proposal is continued is an open question in the [plan](plan.md#ontology).
 
 The Nachlass Ontology specifies a modular domain extension of the International Council on Archives (ICA) Records in Contexts Ontology (RiC-O 1.1) for literary, scholarly and personal archives. Designed as a Work Package 3 and Research Question 2 (WP3 / RQ2) research output and community extension proposal for the International Council on Archives Expert Group on Archival Description (ICA EGAD), it follows the extension rules of the Records in Contexts Application Guidelines (RiC-AG) in sections 4, 6b, 6c, 6f, 6g, 8.8 and 8.10. Empirical validation rests on Stefan Zweig Digital (SZD), a dispersed exile estate held across Literaturarchiv Salzburg, the Reed Library at State University of New York at Fredonia and the National Library of Israel in Jerusalem, joined with the Randolph J. Klawiter bibliography. Its modular separation is structured for cross-domain validation against performing-arts archives in M3GIM.
 

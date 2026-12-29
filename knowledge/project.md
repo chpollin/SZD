@@ -126,6 +126,7 @@ The ontology thereby joins three perspectives, the archival perspective of SZD w
 | 19 December 2026 | The Klawiter bibliography goes to production as `o:szd.klawiter` |
 | 27 December 2026 | SZDO 2.2.0 with the generic `nachlass:` 0.4.0 as a RiC-O 1.1 extension and the assertion module `grounds:` 0.2.0 |
 | 28 December 2026 | Staging taken out of use. Refactored frontend released and all TEI files ingested again into production |
+| 29 December 2026 | SZDO 3.0.0 joins the three ontologies under the address `o:szd.ontology` |
 
 ## 10. Participants
 

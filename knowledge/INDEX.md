@@ -39,8 +39,8 @@ Entry point to the project knowledge of Stefan Zweig Digital, for scholars and d
 | [konvolut-csv-mapping](konvolut-csv-mapping.md) | Material | How does each column of the correspondence catalogue CSV map to the TEI of the Konvolut files? |
 | [konvolut-title-curation](konvolut-title-curation.md) | Material (snapshot of 2026-09-10) | Which B shelfmark groups need a curated title? |
 | [lebenskalender-lanes](lebenskalender-lanes.md) | Material | How are the timeline lanes derived from the TEI, with which event schema and dating rules, and where are they delivered? |
-| [ontology](ontology.md) | Domain knowledge | How is SZDO built, with its two object layers, the assertion module `grounds:`, alignments, validation and competency questions? |
-| [RICO-EXTENSION-PROPOSAL](RICO-EXTENSION-PROPOSAL.md) | Domain knowledge | Which gaps of RiC-O 1.1 does the generic `nachlass:` address for literary and personal archives, how does it stand beside BoDi and M3GIM, and how is `grounds:` governed? |
+| [ontology](ontology.md) | Domain knowledge | How is the ontology built, which decisions shaped it, how do the search data deviate from it, and how is it checked? |
+| [RICO-EXTENSION-PROPOSAL](RICO-EXTENSION-PROPOSAL.md) | Domain knowledge | Draft for the ontology as it stood before version 3.0.0. Which gaps of RiC-O 1.1 concern literary and personal archives, and how does the draft stand beside BoDi and M3GIM? |
 | [rdf-mapping](rdf-mapping.md) | Domain knowledge | How does TEI map to the `szd:` RDF of the search, and which findings are open? |
 | [testing](testing.md) | Quality assurance | What is checked locally, what only GAMS shows, and which rule applies before a push? |
 | [plan](plan.md) | Planning | Which work and which operator and archive questions are open, on the data side and on the presentation side? |

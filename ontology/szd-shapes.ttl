@@ -1,6 +1,5 @@
 @prefix sh:       <http://www.w3.org/ns/shacl#> .
 @prefix szdo:     <https://gams.uni-graz.at/o:szd.ontology#> .
-@prefix nachlass: <https://w3id.org/nachlass#> .
 @prefix rico:     <https://www.ica.org/standards/RiC/ontology#> .
 @prefix lrm:      <http://iflastandards.info/ns/lrm/lrmer/> .
 @prefix crm:      <http://www.cidoc-crm.org/cidoc-crm/> .
@@ -12,13 +11,12 @@
 @prefix dcterms:  <http://purl.org/dc/terms/> .
 
 # =============================================================================
-# SHACL Shapes for the Stefan Zweig Digital Estate Ontology (SZDO v2.2.0)
-# and Generic Estate Ontology (nachlass: v0.4.0)
+# SHACL shapes for the Estate Ontology of Stefan Zweig Digital (szd-ontology.ttl)
 # Validates structural constraints, naming conventions, and instance data.
 # =============================================================================
 
 # -----------------------------------------------------------------------------
-# Shape 1: Every non-deprecated szdo:/nachlass: OWL Class must have labels & comment
+# Shape 1: Every non-deprecated szdo: OWL Class must have labels & comment
 # -----------------------------------------------------------------------------
 
 szdo:ClassShape
@@ -32,8 +30,7 @@ szdo:ClassShape
                 FILTER NOT EXISTS { $this rdfs:label ?l }
                 FILTER NOT EXISTS { $this owl:deprecated true }
                 FILTER(isIRI($this))
-                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#')
-                    || STRSTARTS(STR($this), 'https://w3id.org/nachlass#'))
+                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#'))
             }
         """ ;
     ] ;
@@ -45,8 +42,7 @@ szdo:ClassShape
                 FILTER NOT EXISTS { $this rdfs:comment ?c }
                 FILTER NOT EXISTS { $this owl:deprecated true }
                 FILTER(isIRI($this))
-                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#')
-                    || STRSTARTS(STR($this), 'https://w3id.org/nachlass#'))
+                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#'))
             }
         """ ;
     ] .
@@ -62,8 +58,7 @@ szdo:ClassBilingualLabelShape
                 FILTER NOT EXISTS { $this rdfs:label ?labelDe . FILTER(lang(?labelDe) = 'de') }
                 FILTER NOT EXISTS { $this owl:deprecated true }
                 FILTER(isIRI($this))
-                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#')
-                    || STRSTARTS(STR($this), 'https://w3id.org/nachlass#'))
+                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#'))
             }
         """ ;
     ] ;
@@ -75,14 +70,13 @@ szdo:ClassBilingualLabelShape
                 FILTER NOT EXISTS { $this rdfs:label ?labelEn . FILTER(lang(?labelEn) = 'en') }
                 FILTER NOT EXISTS { $this owl:deprecated true }
                 FILTER(isIRI($this))
-                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#')
-                    || STRSTARTS(STR($this), 'https://w3id.org/nachlass#'))
+                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#'))
             }
         """ ;
     ] .
 
 # -----------------------------------------------------------------------------
-# Shape 2: Every non-deprecated szdo:/nachlass: ObjectProperty must have a label
+# Shape 2: Every non-deprecated szdo: ObjectProperty must have a label
 # -----------------------------------------------------------------------------
 
 szdo:ObjectPropertyShape
@@ -96,14 +90,13 @@ szdo:ObjectPropertyShape
                 FILTER NOT EXISTS { $this rdfs:label ?l }
                 FILTER NOT EXISTS { $this owl:deprecated true }
                 FILTER(isIRI($this))
-                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#')
-                    || STRSTARTS(STR($this), 'https://w3id.org/nachlass#'))
+                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#'))
             }
         """ ;
     ] .
 
 # -----------------------------------------------------------------------------
-# Shape 3: Every non-deprecated szdo:/nachlass: DatatypeProperty must have a label
+# Shape 3: Every non-deprecated szdo: DatatypeProperty must have a label
 # -----------------------------------------------------------------------------
 
 szdo:DatatypePropertyShape
@@ -117,8 +110,7 @@ szdo:DatatypePropertyShape
                 FILTER NOT EXISTS { $this rdfs:label ?l }
                 FILTER NOT EXISTS { $this owl:deprecated true }
                 FILTER(isIRI($this))
-                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#')
-                    || STRSTARTS(STR($this), 'https://w3id.org/nachlass#'))
+                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#'))
             }
         """ ;
     ] .
@@ -138,8 +130,7 @@ szdo:ObjectPropertyDomainRangeShape
                 FILTER NOT EXISTS { $this rdfs:domain ?d }
                 FILTER NOT EXISTS { $this owl:deprecated true }
                 FILTER(isIRI($this))
-                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#')
-                    || STRSTARTS(STR($this), 'https://w3id.org/nachlass#'))
+                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#'))
             }
         """ ;
     ] ;
@@ -151,8 +142,7 @@ szdo:ObjectPropertyDomainRangeShape
                 FILTER NOT EXISTS { $this rdfs:range ?r }
                 FILTER NOT EXISTS { $this owl:deprecated true }
                 FILTER(isIRI($this))
-                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#')
-                    || STRSTARTS(STR($this), 'https://w3id.org/nachlass#'))
+                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#'))
             }
         """ ;
     ] .
@@ -213,7 +203,7 @@ szdo:PersonInstanceShape
 
 szdo:BundleOfCorrespondenceInstanceShape
     a sh:NodeShape ;
-    sh:targetClass szdo:BundleOfCorrespondence , szdo:CorrespondenceItem ;
+    sh:targetClass szdo:BundleOfCorrespondence , szdo:Correspondence ;
     sh:property [
         sh:path szdo:sender ;
         sh:minCount 1 ;
@@ -255,7 +245,7 @@ szdo:BiographicalEventInstanceShape
     ] .
 
 # -----------------------------------------------------------------------------
-# Shape 11: Naming convention, szdo: and nachlass: classes are UpperCamelCase
+# Shape 11: Naming convention, szdo: classes are UpperCamelCase
 # -----------------------------------------------------------------------------
 
 szdo:NamingConventionClassShape
@@ -267,8 +257,7 @@ szdo:NamingConventionClassShape
             SELECT $this WHERE {
                 $this a owl:Class .
                 FILTER(isIRI($this))
-                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#')
-                    || STRSTARTS(STR($this), 'https://w3id.org/nachlass#'))
+                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#'))
                 BIND(REPLACE(STR($this), '^.*#', '') AS ?local)
                 FILTER(!REGEX(?local, '^[A-Z][A-Za-z0-9]*$'))
             }
@@ -276,7 +265,7 @@ szdo:NamingConventionClassShape
     ] .
 
 # -----------------------------------------------------------------------------
-# Shape 12: Naming convention, szdo: and nachlass: properties are lowerCamelCase
+# Shape 12: Naming convention, szdo: properties are lowerCamelCase
 # -----------------------------------------------------------------------------
 
 szdo:NamingConventionPropertyShape
@@ -291,8 +280,7 @@ szdo:NamingConventionPropertyShape
                 UNION { $this a owl:AnnotationProperty }
                 UNION { $this a rdf:Property }
                 FILTER(isIRI($this))
-                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#')
-                    || STRSTARTS(STR($this), 'https://w3id.org/nachlass#'))
+                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#'))
                 BIND(REPLACE(STR($this), '^.*#', '') AS ?local)
                 FILTER(!REGEX(?local, '^[a-z][A-Za-z0-9]*$'))
             }
@@ -312,18 +300,13 @@ szdo:OrphanClassShape
             SELECT $this WHERE {
                 $this a owl:Class .
                 FILTER(isIRI($this))
-                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#')
-                    || STRSTARTS(STR($this), 'https://w3id.org/nachlass#'))
+                FILTER(STRSTARTS(STR($this), 'https://gams.uni-graz.at/o:szd.ontology#'))
                 FILTER NOT EXISTS { $this rdfs:subClassOf ?parent }
                 FILTER NOT EXISTS { $this owl:equivalentClass ?eq }
                 FILTER NOT EXISTS { $this owl:deprecated true }
             }
         """ ;
     ] .
-
-# Shape 14 is retired. szdo:dateEvidence is deprecated since 2.2.0: date
-# evidence is a grounds:evidence of an assertion, and grounds-shapes.ttl
-# rejects the object-level property on data.
 
 # -----------------------------------------------------------------------------
 # Shape 15: Manifestation instance constraints (Klawiter & published editions)

@@ -1,88 +1,40 @@
-# Stefan Zweig Digital Estate Ontology (SZDO)
+# Estate Ontology of Stefan Zweig Digital (SZDO)
 
-Formal OWL ontology for the digital estate (Nachlass) of Stefan Zweig.
+Formal OWL ontology for the estate of Stefan Zweig, in German *Nachlass-Ontologie von Stefan Zweig Digital*. All terms stand in one file under one address.
 
-- Namespace `https://gams.uni-graz.at/o:szd.ontology#`, prefix `szdo:`
-- Version 2.2.0 (`nachlass:` 0.4.0, `grounds:` 0.2.0), English identifiers, bilingual (de/en) labels and definitions
+- Namespace `https://gams.uni-graz.at/o:szd.ontology#`, prefix `szdo:` (in the search data of GAMS `szd:`)
+- Version 3.0.0, English identifiers, name and definition of every term in German and English
 - Licence CC BY 4.0
-- Live documentation at https://chpollin.github.io/SZD/ontology/
+- Documentation at https://chpollin.github.io/SZD/ontology/
 
-## Versions
-
-| Version | Location | Change |
-|---------|----------|--------|
-| v0.x | GAMS (stefanzweig.digital) | Implicit in `szd-TORDF.xsl` of the presentation layer, English camelCase terms, in production |
-| v1.0.0 | this repository | Formal OWL ontology with German identifiers and a compatibility layer for the GAMS terms |
-| v1.1.0 | this repository | Date evidence, agent role hierarchy, RiC-O alignments, Klawiter corrections |
-| v1.2.0 | this repository | Two layers, generic `nachlass:` ontology imported by `szdo:` |
-| v2.0.0 | this repository | English identifiers only. Where the GAMS vocabulary already has an English term with the same meaning, that term is canonical. GAMS terms with a different meaning stay as `owl:deprecated` in PART 10 of `szd-ontology.ttl`. The German v1.2.0 identifiers are dropped, [migration-v2.csv](migration-v2.csv) maps them to the new ones. `nachlass:` moves to 0.2.0 with the same renaming. |
-| v2.1.0 | this repository | Strict OWL 2 DL remediation (W3C OWL 2 Datatype Map, §5.8.1 external entity declarations), complete `szdo:` to `nachlass:` alignment, official IFLA LRM-ER IRIs (`E2`–`E5`, `R2`–`R4`), non-conflicting RiC-O 1.0 `subClassOf`/`subPropertyOf` alignments (`rico:hasOrHadInstantiation`), taxonomic fixes (`Extent`, `Enclosure`, `ProvenanceEvent`, `ProvenanceFeatureInstance`, `Event`, `CorrespondenceItem`, `SecondaryLiterature`), active `szdo:name` and `owl:ObjectProperty` `szdo:language` (+ `szdo:languageLabel`), 16 SHACL shapes and 7-stage OWL 2 DL/RL validation. `nachlass:` moves to 0.3.0. |
-| v2.2.0 | this repository | The OWL 2 DL repair of 2.1.0 joined with the alignment to RiC-O 1.1, LRMer and CIDOC CRM 7.1.3 (repositories as agents, ensembles and bundles as record sets, records and instantiations separated, `scribalHand` on carriers, provenance features as `crm:E25_Human-Made_Feature`). Object-level certainty and date evidence are deprecated in favour of the assertion module `grounds:`, and the Klawiter links become assertions. SHACL runs without inference. `nachlass:` moves to 0.4.0 and is titled *Nachlass Ontology: A RiC-O Extension for Literary and Personal Archives*. |
-
-## Layers
-
-- `nachlass-ontology.ttl` (`https://w3id.org/nachlass#`) is the generic core for any estate project, *Nachlass Ontology: A RiC-O Extension for Literary and Personal Archives*. The design and the proposal for the ICA community are in [../knowledge/RICO-EXTENSION-PROPOSAL.md](../knowledge/RICO-EXTENSION-PROPOSAL.md).
-- `szd-ontology.ttl` (`https://gams.uni-graz.at/o:szd.ontology#`) specialises it for Stefan Zweig Digital and imports it via `owl:imports`.
-- `grounds.ttl` (`https://w3id.org/grounds#`) is the assertion module for statements about any resource with producer, evidence, status and kind of not-knowing, on W3C PROV-O. Only assertions confirmed by a person or by a rule program a person validated reach the object layer, through `materialise-confirmed.rq`.
+The model, its decisions, the earlier versions and the checks are described in [../knowledge/ontology.md](../knowledge/ontology.md).
 
 ## Files
 
 | File | Content |
 |------|---------|
-| `nachlass-ontology.ttl` | Generic estate ontology, a RiC-O extension for literary and personal archives |
-| `szd-ontology.ttl` | SZD ontology with GAMS PIDs, Klawiter integration and the legacy GAMS terms |
-| `szd-shapes.ttl` | SHACL shapes, including the ASCII naming convention |
-| `sample-instances.ttl` | Curated sample instances exercising every SHACL instance shape and ABox competency question, maintained by hand |
-| `grounds.ttl` | Assertion module `grounds:` |
-| `grounds-shapes.ttl` | SHACL rules of the assertion layer (who may confirm, reject, release; gaps; deprecated object-level certainty) |
-| `materialise-confirmed.rq` | CONSTRUCT query projecting confirmed assertions into the object layer |
-| `assertion-fixtures.ttl` | Valid and invalid test cases for the assertion shapes and the projection |
-| `instance-negative-fixtures.ttl` | Mistyped objects that `szd-shapes.ttl` must reject without inference |
-| `szd-anchor-assertions.ttl` | Assertions for real SZD cases (dating, postmark, duplicate record, scribal hand, library copy) as proposals, doubts and gaps, none projected into the object layer |
-| `klawiter-assertions.ttl` | Klawiter links of SZDWRK as proposals with an LLM review, and gaps for unmatched works, generated by `scripts/build_klawiter_assertions.py` |
-| `klawiter-link-review-2026-12-11.csv` | LLM review of every matcher link (verdict on the link, suggested relation kind, grounds), input of the generator |
-| `migration-v2.csv` | Mapping of every retired `szdo:` v1.2.0 and `nachlass:` 0.1.0 identifier to its v2.0.0 successor |
-| `validate.py` | Eight-stage validation, described in [../knowledge/ontology.md](../knowledge/ontology.md#14-validation) |
-| `check_alignment_owlrl.py` | OWL 2 RL closure over the ontologies, probe instances and the full RiC-O 1.1, LRMer and CIDOC CRM vocabularies, with a planted contradiction as self-test. A clean closure is evidence of consistency and not a proof for OWL 2 DL. |
-| `generate_docs.py`, `generate_graph.py` | Build the HTML documentation, the JSON-LD and the graph JSON in `../docs/ontology/` |
-
-## Foundations
-
-- Records in Contexts (RiC-O) for the archival structure (estate, collection, record, instantiation)
-- IFLA Library Reference Model (LRM) for the work layer (work, expression, manifestation, item)
-- CIDOC Conceptual Reference Model (CRM) for events, provenance and biography
+| `szd-ontology.ttl` | The ontology |
+| `szd-shapes.ttl` | SHACL shapes for the description of the estate and the naming convention |
+| `assertion-shapes.ttl` | SHACL rules for assertions, who may confirm, reject and release, and for gaps |
+| `materialise-confirmed.rq` | CONSTRUCT query that copies confirmed assertions into the data |
+| `sample-instances.ttl` | Sample instances for the shapes and competency questions, maintained by hand |
+| `instance-negative-fixtures.ttl`, `assertion-fixtures.ttl` | Wrong and right cases that the shapes must reject and accept |
+| `szd-anchor-assertions.ttl` | Assertions for real cases of the estate (dating, postmark, duplicate record, scribal hand, library copy) as proposals, doubts and gaps |
+| `klawiter-assertions.ttl` | Links of the work index to the Klawiter bibliography as proposals with an LLM review, and gaps for works without a match, generated by `scripts/build_klawiter_assertions.py` |
+| `klawiter-link-review-2026-12-11.csv` | LLM review of every matcher link, input of the generator |
+| `migration-v2.csv`, `migration-v3.csv` | Every term replaced with version 2.0.0 and every earlier term with its decision in version 3.0.0 |
+| `search-terms.txt` | Terms the search data use, written by `check_search_data.py` |
+| `validate.py` | Validation in eight stages |
+| `check_alignment_owlrl.py` | Check against the full vocabularies of RiC-O 1.1, LRMer and CIDOC CRM 7.1.3 |
+| `check_search_data.py` | Check of the search data that `szd-TORDF.xsl` writes against the ontology |
+| `generate_docs.py`, `generate_graph.py`, `graph-config.json` | Build the page, the JSON-LD and the graph in `../docs/ontology/` |
 
 ## Usage
 
 ```bash
 python ontology/validate.py
 python ontology/check_alignment_owlrl.py --fetch   # first run downloads the vocabularies into ontology/.vocab-cache
+python ontology/check_search_data.py data --rdf <directory with the built RDF>
 python ontology/generate_docs.py
 python -m http.server -d docs 8000   # http://localhost:8000/ontology/
 ```
-
-## Class overview
-
-```
-szdo:Estate (fonds)
-├── szdo:Collection (works, correspondence, autographs, library, ...)
-│   ├── szdo:Ensemble, szdo:BundleOfCorrespondence (rico:RecordSet)
-│   └── szdo:Record (Manuscript, Typescript, Book, Autograph, CorrespondenceItem, ...)
-│       ├── szdo:DigitalObject (facsimile, described by METS and IIIF documents)
-│       ├── szdo:Extent (rico:Extent, crm:E54_Dimension)
-│       └── szdo:Enclosure (rico:RecordPart)
-│
-szdo:WorkIndexEntry (work index SZDWRK, lrm:E2)
-├── szdo:Expression (translation, adaptation, lrm:E3)
-├── szdo:Manifestation (published edition, Klawiter, lrm:E4)
-├── szdo:Item (physical copy, lrm:E5)
-└── szdo:SecondaryLiterature (Klawiter, schema:CreativeWork)
-│
-szdo:Agent: szdo:Person, szdo:Organisation (SZDPER, SZDORG)
-szdo:Event: szdo:BiographicalEvent (SZDBIO), szdo:PublicationEvent, szdo:ScholarlyEvent, szdo:ProvenanceEvent (crm:E7_Activity)
-szdo:Place: szdo:GeographicalPlace
-szdo:Location (repository, SZDSTA) is an agent
-szdo:ProvenanceFeatureInstance (crm:E25_Human-Made_Feature)
-```
-
-The design document with alignments, competency questions and the decisions since v2.0.0 is [../knowledge/ontology.md](../knowledge/ontology.md).
