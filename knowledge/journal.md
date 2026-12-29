@@ -31,6 +31,13 @@ The entries up to 2026-12-24 were joined into milestones on 2026-12-29. Their fu
 - Decided: the operator leaves the 17 facsimile objects as they are, does not ingest their packages and has deleted the 17 duplicates ([README of the repair](../scripts/facsimile_repair_2026_12_28/README.md#decision-of-29-december-2026)).
 - Evidence: comparison by the coordinating session. A second session compared the TEI again, counted the publications in the RDF and read one view of the bibliography in both languages.
 
+## 2026-12-29 korrigiert Klawiter permalinks ended at 404
+
+- Trigger: check of the new Klawiter page in production after the GAMS update.
+- Found: the served `szd-static.xsl`, `szd-klawiter.xsl` and `szd-Templates.xsl` equal gams-www `main` `6e49936`. The start page, one German and one Czech view and the autographs look as accepted. The permalink `https://gams.uni-graz.at/o:szd.klawiter#SZDKLA.212.1` ended at 404, a fault since the release of 28 December. The test had read the long address only.
+- Changed: `js/klawiter.js` leads to the method address (gams-www `17ca4be`), and `klawiter.smoke.mjs` tests the short address.
+- Evidence: the test fails on the former script and passes on the new one, the suites `unit` and `pages` pass. Production has the fault until the next GAMS update.
+
 ## 2026-12-29 integriert editors and series in the Klawiter file, ontology as RDF/XML
 
 - Trigger: the operator asked to finish both remaining ingests now.

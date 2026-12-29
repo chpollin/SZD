@@ -120,6 +120,8 @@ const own = page('.kla.fiction.volumes.german').querySelector('.entry[id^="SZDKL
 const base = 'https://stefanzweig.digital/o:szd.klawiter';
 const ownView = Object.keys(places).find(view => places[view].split(' ').includes(own.split('.')[1]));
 assert.equal(lead(`${base}/sdef:TEI/get?locale=en#${own}`), `${base}/sdef:TEI/get?locale=en&mode=kla.${ownView}#${own}`);
+// GAMS answers the short address of the permalink with 404 as soon as it has a query.
+assert.equal(lead(`${base}#${own}`), `${base}/sdef:TEI/get?mode=kla.${ownView}#${own}`);
 assert.equal(lead(base), null, 'without a fragment the start page stays');
 assert.equal(lead(base + '#SZDKLA.999999.1'), null, 'and with an unknown one');
 // The German page names every language of the sidebar in German, also those without a code in the file.
