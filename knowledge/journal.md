@@ -23,6 +23,14 @@ The heading carries the date or the period and mostly a state word, `integriert`
 
 The entries up to 2026-12-24 were joined into milestones on 2026-12-29. Their full wording stands in Git, in this file at commit `0e41075b`. Earlier wordings of the presentation-layer entries up to 2026-10-28 are in the history of gams-www.
 
+## 2026-12-29 integriert rebuilt Klawiter file and frontend release in production
+
+- Trigger: the operator ran the GAMS update and ingested the Klawiter file, the news page, the query and the glossary.
+- Found: production serves gams-www `b7b629a`. TEI and RDF of `o:szd.klawiter` agree with the local files. Cirilo logged an error for the RDF in both ingests of the day, which was a 504 Gateway Time-out. The RDF was missing after the first and complete after the second.
+- Corrected: the [ingest procedure](deployment-architecture.md#ingesting-tei-with-cirilo) named the cause of this message as unknown and took a renewed ingest for the remedy. Only the comparison with GAMS decides.
+- Open: the facsimile objects ([plan](plan.md#production-ingest)).
+- Evidence: comparison by the coordinating session. A second session compared the TEI again, counted the publications in the RDF and read one view of the bibliography in both languages.
+
 ## 2026-12-29 integriert variant of one ontology in one namespace
 
 - Trigger: task of the operator to use the GAMS address of the ontology directly and to finish the model with its namespaces ([plan](plan.md#ontology)).
