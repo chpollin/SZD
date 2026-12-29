@@ -31,6 +31,13 @@ The entries up to 2026-12-24 were joined into milestones on 2026-12-29. Their fu
 - Decided: the operator leaves the 17 facsimile objects as they are, does not ingest their packages and has deleted the 17 duplicates ([README of the repair](../scripts/facsimile_repair_2026_12_28/README.md#decision-of-29-december-2026)).
 - Evidence: comparison by the coordinating session. A second session compared the TEI again, counted the publications in the RDF and read one view of the bibliography in both languages.
 
+## 2026-12-29 integriert editors and series in the Klawiter file, ontology as RDF/XML
+
+- Trigger: the operator asked to finish both remaining ingests now.
+- Changed: `data/Klawiter/SZDKLA.xml` comes from klawiter-rescue `b728810` and holds 87 further persons and 27 series in 94 publications. The other changed lines renumber references to the source text.
+- Changed: `ontology/build_gams_xml.py` writes the ontology in the form GAMS serves.
+- Evidence: `check_data.py`, `pytest scripts` and the RDF tests pass on the new file. The search data grow by 261 triples, three for each person. The ontology file read back holds the triples of the Turtle file, and the stylesheet of GAMS renders it locally. Neither file is ingested yet.
+
 ## 2026-12-29 integriert one ontology under one address
 
 - Trigger: the operator agreed to replace the three ontology files by the draft with one address and asked for a better version of it.

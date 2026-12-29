@@ -18,6 +18,8 @@ The ontology defines the terms with which the data of Stefan Zweig Digital descr
 
 `szd-TORDF.xsl` in the presentation layer writes the search data of GAMS with terms of the same address and binds it to the prefix `szd:`. Both prefixes stand for the same terms.
 
+GAMS serves the ontology as RDF/XML from the datastream `ONTOLOGY` of `o:szd.ontology`. [build_gams_xml.py](../ontology/build_gams_xml.py) writes this file from the Turtle file and fails when a triple is lost. The page GAMS builds from it lists only the addresses of the terms, so names and definitions are read on the page above.
+
 ## Parts
 
 The parts are the headings of the Turtle file, in its order.

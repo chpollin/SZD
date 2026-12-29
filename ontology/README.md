@@ -27,6 +27,7 @@ The model, its decisions, the earlier versions and the checks are described in [
 | `validate.py` | Validation in eight stages |
 | `check_alignment_owlrl.py` | Check against the full vocabularies of RiC-O 1.1, LRMer and CIDOC CRM 7.1.3 |
 | `check_search_data.py` | Check of the search data that `szd-TORDF.xsl` writes against the ontology |
+| `build_gams_xml.py` | Writes the ontology as RDF/XML for the ingest into `o:szd.ontology` |
 | `generate_docs.py`, `generate_graph.py`, `graph-config.json` | Build the page, the JSON-LD and the graph in `../docs/ontology/` |
 
 ## Usage
