@@ -33,21 +33,45 @@ for (const locale of ['', '.en']) {
   assert.equal(tree.querySelectorAll('details[open]').length, openBefore, 'and restores the open groups');
 
   const entry = document.querySelector('.entry[id^="SZDKLA."]');
-  entry.querySelector('h4 a').dispatchEvent(new window.MouseEvent('click', { bubbles: true, cancelable: true }));
+  assert.ok(entry.querySelector('.kla-foot').href.endsWith('#' + entry.id), 'without the script the permalink is a plain link');
+  entry.open = true;
+  entry.dispatchEvent(new window.Event('toggle'));
   const footer = entry.querySelector('.card-footer');
   assert.ok(footer && !entry.querySelector('.kla-foot'), 'the footer replaces the plain permalink');
   assert.ok(!/KLA(ID|REF|TITLE|IMPRINT)/.test(footer.outerHTML), 'no placeholder left');
   assert.ok(footer.querySelector('.permalink-box').textContent.includes('https://stefanzweig.digital/o:szd.klawiter#' + entry.id));
   assert.equal(footer.querySelector('.kla-cite a').getAttribute('href'), `https://stefanzweig.digital/o:szd.klawiter/sdef:TEI/get?locale=${locale ? 'en' : 'de'}#${entry.id}`);
   for (const button of footer.querySelectorAll('[data-target]')) assert.ok(document.getElementById(button.dataset.target.slice(1)), button.dataset.target);
+
+  // Among several publications each line is cited on its own, and its fragment opens the entry around it.
+  const line = document.querySelector('.kla-editions > li');
+  line.querySelector('.kla-foot').dispatchEvent(new window.MouseEvent('click', { bubbles: true, cancelable: true }));
+  assert.ok(line.querySelector('.permalink-box').textContent.includes('#' + line.id));
+  assert.ok(!line.closest('details').open);
+  window.location.hash = line.id;
+  window.dispatchEvent(new window.Event('hashchange'));
+  assert.ok(line.closest('details').open, 'a permalink opens its entry');
+
+  // One page of the wiki is one entry: one row opens all of it, and nothing in it opens again.
+  for (const block of document.querySelectorAll('.kla-block')) {
+    assert.equal(block.querySelectorAll('details').length, 1, block.id);
+    assert.equal(block.querySelectorAll('.kla-quote').length, 1, block.id + ' shows the text of Klawiter once');
+    const heading = block.querySelector('h3').textContent.trim();
+    for (const title of block.querySelectorAll('.kla-f-title')) {
+      assert.ok(title.querySelector('dd').textContent.trim() !== heading || title.matches('.kla-line > :only-child'), block.id + ' repeats its title');
+    }
+    for (const list of block.querySelectorAll('.kla-line')) assert.ok(list.textContent.trim(), block.id + ' has an empty line');
+  }
+  const ids = [...document.querySelectorAll('[id]')].map(e => e.id);
+  assert.equal(new Set(ids).size, ids.length, 'ids are unique');
 }
 // An entry from which no publication was read is shown with Klawiter's text, and an entry without a
 // category is reachable: the start page counts as many as its view shows.
 const page = (mode) => new JSDOM(readFileSync(resolve(buildDir, `szd-klawiter${mode}.html`), 'utf8')).window.document;
 const symposia = [...page('.kla.symposia-and-exhibitions.0.0').querySelectorAll('.kla-block')];
-const bare = symposia.filter(b => !b.querySelector('.entry, .kla-contribs'));
+const bare = symposia.filter(b => !b.querySelector('.szd-metadata, .kla-editions'));
 assert.ok(bare.length > 30, 'symposia without a publication are shown');
-assert.ok(bare.every(b => b.querySelector('h3').textContent.trim() && (b.querySelector('.kla-quote')?.textContent.trim() || b.querySelector('p.kla-entry-head'))), 'each with title and text or a note');
+assert.ok(bare.every(b => b.querySelector('h3').textContent.trim() && (b.querySelector('.kla-quote')?.textContent.trim() || b.querySelector('.card-body > p:not(.kla-evidence)'))), 'each with title and text or a note');
 const count = page('').querySelector('.kla-genres a[href*="mode=kla.uncategorised&"]').parentElement.querySelector('.kla-count').textContent;
 assert.equal(parseInt(count, 10), page('.kla.uncategorised').querySelectorAll('.kla-block').length);
 // A permalink names the entry only, and the start page leads on to the view that shows it.
