@@ -23,6 +23,12 @@ The heading carries the date or the period and mostly a state word, `integriert`
 
 The entries up to 2026-12-24 were joined into milestones on 2026-12-29. Their full wording stands in Git, in this file at commit `0e41075b`. Earlier wordings of the presentation-layer entries up to 2026-10-28 are in the history of gams-www.
 
+## 2026-12-29 integriert Klawiter file with further towns and volumes
+
+- Trigger: the operator asked to close the remaining gaps of the Klawiter data that follow a clear pattern, before the ingest.
+- Changed: `data/Klawiter/SZDKLA.xml` comes from klawiter-rescue `f17be56` and replaces the file from `fb82c17`, which was never ingested ([plan](plan.md#production-ingest), item 3). It names the town and the volume in more entries and puts the editor of a volume with the volume.
+- Evidence: `check_data.py`, the unit, page and RDF tests and `szd_preflight.py` of klawiter-rescue pass with the new file. No person has checked its values.
+
 ## 2026-12-29 integriert ontology and Klawiter file finished for the ingest
 
 - Trigger: the operator asked to finish the data and the ontology, with the two rules on films and on the rejection by a person.
