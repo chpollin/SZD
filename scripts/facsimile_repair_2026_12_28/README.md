@@ -14,7 +14,8 @@ The operator leaves the facsimiles as they are and does not ingest the packages 
 
 - Ten objects lack pages, `o:szd.95`, `o:szd.227`, `o:szd.267`, `o:szd.268`, `o:szd.315`, `o:szd.351`, `o:szd.1440`, `o:szd.2213`, `o:szd.2574` and `o:szd.2743`. On the missing pages that were looked at, the manifest names only a file without an address, for example page 108 of `o:szd.267`.
 - The manifest of seven objects is not valid JSON, `o:szd.67`, `o:szd.174`, `o:szd.314`, `o:szd.939`, `o:szd.2291`, `o:szd.2409` and `o:szd.2935`. `o:szd.939` lacks pages as well.
-- The duplicates `o:szd.3533` to `o:szd.3549` still exist. The operator has said nothing about deleting them. Deleting them does not depend on the ingest, because the old objects stay untouched.
+
+The operator deleted the duplicates `o:szd.3533` to `o:szd.3549` in Cirilo on the same day. At 12:40 the coordinating session found that all 17 answer with 404 for the manifest and the first image, while the 17 original objects answer with 200 and still stand in the facsimile gallery.
 
 ## Why METS
 

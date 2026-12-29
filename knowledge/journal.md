@@ -28,7 +28,7 @@ The entries up to 2026-12-24 were joined into milestones on 2026-12-29. Their fu
 - Trigger: the operator ran the GAMS update and ingested the Klawiter file, the news page, the query and the glossary.
 - Found: production serves gams-www `b7b629a`. TEI and RDF of `o:szd.klawiter` agree with the local files. Cirilo logged an error for the RDF in both ingests of the day, which was a 504 Gateway Time-out. The RDF was missing after the first and complete after the second.
 - Corrected: the [ingest procedure](deployment-architecture.md#ingesting-tei-with-cirilo) named the cause of this message as unknown and took a renewed ingest for the remedy. Only the comparison with GAMS decides.
-- Decided: the operator leaves the 17 facsimile objects as they are and does not ingest their packages ([README of the repair](../scripts/facsimile_repair_2026_12_28/README.md#decision-of-29-december-2026)).
+- Decided: the operator leaves the 17 facsimile objects as they are, does not ingest their packages and has deleted the 17 duplicates ([README of the repair](../scripts/facsimile_repair_2026_12_28/README.md#decision-of-29-december-2026)).
 - Evidence: comparison by the coordinating session. A second session compared the TEI again, counted the publications in the RDF and read one view of the bibliography in both languages.
 
 ## 2026-12-29 integriert variant of one ontology in one namespace
