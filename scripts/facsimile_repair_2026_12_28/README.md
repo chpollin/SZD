@@ -8,6 +8,14 @@ python scripts/facsimile_repair_2026_12_28/build_packages.py --mets <GAMS downlo
 
 `--mets` is a download of all objects with their METS and the images GAMS served in October 2025. `--current` is a folder with the METS each object serves today. `--scans` is the archive of the original scans under `Documents/PROJECTS/szd`. All three lie outside the repository. `report.json` names each object built, its folder and the pages added.
 
+## Decision of 29 December 2026
+
+The operator leaves the facsimiles as they are and does not ingest the packages (decision relayed by the coordinating session). The package folder `6b-faksimiles-mets` and the script stay, so the repair can be taken up again. Production therefore keeps this state, as the coordinating session read it on 29 December at 12:35:
+
+- Ten objects lack pages, `o:szd.95`, `o:szd.227`, `o:szd.267`, `o:szd.268`, `o:szd.315`, `o:szd.351`, `o:szd.1440`, `o:szd.2213`, `o:szd.2574` and `o:szd.2743`. On the missing pages that were looked at, the manifest names only a file without an address, for example page 108 of `o:szd.267`.
+- The manifest of seven objects is not valid JSON, `o:szd.67`, `o:szd.174`, `o:szd.314`, `o:szd.939`, `o:szd.2291`, `o:szd.2409` and `o:szd.2935`. `o:szd.939` lacks pages as well.
+- The duplicates `o:szd.3533` to `o:szd.3549` still exist. The operator has said nothing about deleting them. Deleting them does not depend on the ingest, because the old objects stay untouched.
+
 ## Why METS
 
 The first version of the package held viewer XML. Its ingest on 28 December 2026 created 17 new objects, `o:szd.3533` to `o:szd.3549`, instead of updating the old ones. Cirilo transforms viewer XML into METS first and reads the PID from the result, and `szd-TOMETS.xsl` does not write the shelfmark and PID it looks for. A METS whose `mods:identifier` of type `urn` names an existing PID updates that object. Pages whose reference begins with `http://` stay as they are, so the package holds only the missing images and their thumbnails. The build removes the entries `FContent` and `CONTENTIDS` of these pages, because Cirilo writes the first anew without removing an old one and the second only where none exists.
@@ -29,7 +37,7 @@ The same defect is in five labels of `o:szd.939`, whose package adds missing pag
 
 ## Check after the ingest
 
-Fetch `https://gams.uni-graz.at/<PID>/sdef:IIIF/getManifest` once for each object. It has to be valid JSON with the expected number of pages. Then open the object in the viewer and look at labels and images.
+This applies if the packages are ingested after all. Fetch `https://gams.uni-graz.at/<PID>/sdef:IIIF/getManifest` once for each object. It has to be valid JSON with the expected number of pages. Then open the object in the viewer and look at labels and images.
 
 ## Not built, the scan is missing locally as well
 
