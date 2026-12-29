@@ -14,9 +14,9 @@ updated: 2026-12-29
 
 # Nachlass Ontology: A RiC-O Extension for Literary and Personal Archives
 
-This draft describes the ontology as it stood until 2026-12-29, with a generic part `nachlass:` and an assertion module `grounds:` under addresses of their own. Version 3.0.0 joined both with `szdo:` under `https://gams.uni-graz.at/o:szd.ontology#`, and [migration-v3.csv](../ontology/migration-v3.csv) gives the present term for every earlier one. Whether the proposal is continued is an open question in the [plan](plan.md#ontology).
+This draft describes the ontology as it stood until 2026-12-29, with a generic part `nachlass:` and an assertion module `grounds:` under addresses of their own. Version 3.0.0 joined both with `szdo:` under `https://gams.uni-graz.at/o:szd.ontology#`, and [migration-v3.csv](../ontology/migration-v3.csv) gives the present term for every earlier one. Whether the proposal is continued is an open question in the [plan](plan.md#ontology). Its statements about RiC-O, the application guidelines, LRMer and CIDOC CRM were compared with the published files on 2026-12-29 and corrected (LLM agents, [journal](journal.md)). The triple counts of the audit and the use of the prefix `nla:` were not confirmed.
 
-The Nachlass Ontology specifies a modular domain extension of the International Council on Archives (ICA) Records in Contexts Ontology (RiC-O 1.1) for literary, scholarly and personal archives. Designed as a Work Package 3 and Research Question 2 (WP3 / RQ2) research output and community extension proposal for the International Council on Archives Expert Group on Archival Description (ICA EGAD), it follows the extension rules of the Records in Contexts Application Guidelines (RiC-AG) in sections 4, 6b, 6c, 6f, 6g, 8.8 and 8.10. Empirical validation rests on Stefan Zweig Digital (SZD), a dispersed exile estate held across Literaturarchiv Salzburg, the Reed Library at State University of New York at Fredonia and the National Library of Israel in Jerusalem, joined with the Randolph J. Klawiter bibliography. Its modular separation is structured for cross-domain validation against performing-arts archives in M3GIM.
+The Nachlass Ontology specifies a modular domain extension of the International Council on Archives (ICA) Records in Contexts Ontology (RiC-O 1.1) for literary, scholarly and personal archives. Designed as a Work Package 3 and Research Question 2 (WP3 / RQ2) research output and community extension proposal for the International Council on Archives Expert Group on Archival Description (ICA EGAD), it follows the advice of the Records in Contexts Application Guidelines (RiC-AG, version 0.1, October 2025) on extending RiC (section 6g), on vocabularies (6f) and on other standards for cultural heritage objects (4.8). Empirical validation rests on Stefan Zweig Digital (SZD), a dispersed exile estate held across Literaturarchiv Salzburg, the Reed Library at State University of New York at Fredonia and the National Library of Israel in Jerusalem, joined with the Randolph J. Klawiter bibliography. Its modular separation is structured for cross-domain validation against performing-arts archives in M3GIM.
 
 ## 1. Architecture and RiC-O 1.1 baseline
 
@@ -25,8 +25,8 @@ An empirical audit conducted on 2026-12-11 checked the current estate schema (`n
 Checking RiC-O 1.1 directly establishes which modelling needs the core archival standard already covers and prevents redundant extension terms:
 
 - Temporal expressions use a single `rico:Date` class qualified by `rico:hasDateType`, `rico:expressedDate`, `rico:normalizedDateValue` and `rico:dateQualifier`. RiC-O 1.1 defines no separate `SingleDate` or `DateRange` classes.
-- Epistemic certainty has no `rico:certainty` property in RiC-O 1.1. The core ontology provides only flat literal strings on `rico:dateQualifier` and `rico:relationCertainty`, without structured provenance, review verdicts or kinds of not-knowing.
-- Carrier-level physical description lives on `rico:Instantiation` through `rico:physicalCharacteristicsNote` and `rico:hasExtent`, keeping intellectual content (`rico:Record`) separate from physical or digital carriers.
+- Epistemic certainty has no `rico:certainty` property in RiC-O 1.1. The core ontology qualifies dates and relations with literals (`rico:dateQualifier`, `rico:relationCertainty`, `rico:relationSource`) and links a relation to a record resource as evidence (`rico:isEvidencedBy`). It models no review verdicts and no kinds of not-knowing.
+- Carrier-level physical description lives on `rico:Instantiation` through `rico:physicalCharacteristicsNote`, while `rico:hasExtent` is open to record resources as well, keeping intellectual content (`rico:Record`) separate from physical or digital carriers.
 - Controlled type vocabularies built into RiC-O 1.1 already supply Simple Knowledge Organization System (SKOS) concepts under `rico:RecordSetType` (`Fonds`, `Series`, `File`, `Collection`) and `rico:DocumentaryFormType` (`AuthorityRecord`, `FindingAid`, `IIIFManifest`).
 
 The target architecture separates the archival object layer (Layer A) from an orthogonal provenance and assertion layer (Layer B) and splits project-specific terms and controlled SKOS profiles into dedicated modules:
@@ -84,12 +84,12 @@ The eleven conceptual defect clusters identified in `nachlass:` 0.3.0 and their 
 | Seven physical and editorial `Record` subclasses (`Manuscript`, `Typescript`, `CarbonCopyTypescript`, `Notebook`, `GalleyProof`, `Autograph`, `PersonalDocument`) | Conflates production technique, carrier type, editorial state and documentary form into rigid OWL subclasses | Decompose into orthogonal SKOS concepts in `nachlass-vocab.ttl` populating RiC-O `ProductionTechniqueType`, `CarrierType`, `RecordState` and `DocumentaryFormType` |
 | `SecondaryLiterature` and `PlaceOfOrigin` | Models relational roles as standalone OWL classes | Replace with typed bibliographic relations (`lrm:R12i`) and event or agent place relations (`rico:hasOrHadLocation`) |
 | `PublicationEvent` | Subclassed under `BiographicalEvent`, collapsing bibliographic publication history into personal life events | Model publication events as bibliographic production activities separate from personal biographical events |
-| `ProvenanceFeatureInstance` | Typed under `crm:E13_Attribute_Assignment` (an assertion act) instead of a physical feature | Realign under `crm:E25_Human-Made_Feature` (and `crm:E37_Mark`), linked via `crm:P56_bears_feature` and `crm:P2_has_type`, and keep attribution acts on Layer B |
+| `ProvenanceFeatureInstance` | Typed under `crm:E13_Attribute_Assignment` (an assertion act) instead of a physical feature | Realign under `crm:E25_Human-Made_Feature`, linked via `crm:P56_bears_feature` and `crm:P2_has_type`, and keep attribution acts on Layer B |
 | `scribalHand` | Accepted `rico:RecordResource` in its domain and sat under `rico:hasCreator`, inferring a copyist or secretary to be the intellectual creator | Scope exclusively to `rico:Instantiation`. The superproperty `rico:hasCreator` stays, because RiC-O 1.1 defines it on an instantiation as a contribution to its production |
 | `sender` and `receiver` | Over-restricted in domain to `BundleOfCorrespondence`, blocking direct attachment to individual letters | Widen domain to `rico:RecordResource` (matching `rico:hasSender` and `rico:hasAddressee`) |
 | `hasManifestation` | Links `lrm:E2` (Work) directly to `lrm:E4` (Manifestation), skipping `lrm:E3` (Expression) | Preserve full WEMI chaining (`lrm:R2`, `lrm:R3`, `lrm:R4`) in the generic core and treat direct work-to-manifestation shortcuts as project-level convenience properties |
 | `isAdaptationOf` | Scoped to `lrm:E3` (Expression), whereas LRMer `lrm:R22` relates two works (`lrm:E2`) | Scope `isAdaptationOf` to `lrm:E2` as a subproperty of `lrm:R22` |
-| `editor`, `illustrator`, `writerForeword`, `writerAfterword` | Scoped to `Manifestation` with intended alignment to `lrm:R7`, whereas `lrm:R7` denotes physical production (publisher, printer) | Align `hasPublisher` with `lrm:R7` and model editorial, illustrative and prefatory intellectual contributions on `lrm:E3` via `lrm:R6` or `lrm:R25` |
+| `editor`, `illustrator`, `writerForeword`, `writerAfterword` | Scoped to `Manifestation` with intended alignment to `lrm:R7`, whereas `lrm:R7` covers the creation of a manifestation including its publication | Align `hasPublisher` with `lrm:R7` and model editorial, illustrative and prefatory intellectual contributions on `lrm:E3` via `lrm:R6` |
 | Physical description properties (`writingMaterial`, `writingInstrument`, `format`, `binding`, `identifyingInscription`, `hasExtent`) | Attached to `RecordResource` instead of `Instantiation`, blurring intellectual record and carrier | Scope physical carrier properties solely to `rico:Instantiation` in the clean extension |
 
 Defects that could be corrected while preserving backwards compatibility with GAMS production data (`ProvenanceFeatureInstance`, `scribalHand`, `isAdaptationOf`, verified LRMer alignments and SHACL inference) are corrected in `szdo:` 2.2.0 and `nachlass:` 0.4.0. `nachlass:Book` no longer falls under `nachlass:Record`, while `szdo:Book` keeps `szdo:Record` as a documented bridge to the GAMS data. Retiring redundant RiC-O wrappers and extracting `nachlass-vocab.ttl` belong to `nachlass:` 0.5.0.
@@ -116,8 +116,8 @@ All WEMI relations in `nachlass:` align to canonical LRMer element IRIs (`http:/
 | `hasPart` | `lrm:E2` | `lrm:E2` | `lrm:R18` (`has part`) | Collected works and constituent works |
 | `author` | `lrm:E2` | `rico:Agent` | `lrm:R5` (`was created by`) | Work-level creator |
 | `translator`, `composer` | `lrm:E3` | `rico:Agent` | `lrm:R6` (`was created by`) | Expression-level creator |
-| `editor`, `illustrator`, `writerForeword`, `writerAfterword` | `lrm:E3` | `rico:Agent` | `lrm:R6` / `lrm:R25` | Intellectual contribution to an expression, distinct from manifestation production (`lrm:R7`) |
-| `hasPublisher` | `lrm:E4` | `rico:Agent` | `lrm:R7` (`was created by` [manifestation]) | Manifestation production responsibility |
+| `editor`, `illustrator`, `writerForeword`, `writerAfterword` | `lrm:E3` | `rico:Agent` | `lrm:R6` | Intellectual contribution to an expression, distinct from the creation of a manifestation (`lrm:R7`). `lrm:R25` relates two expressions and takes no agent |
+| `hasPublisher` | `lrm:E4` | `rico:Agent` | `lrm:R7` (`was created by` [manifestation]) | Responsibility for creating and publishing a manifestation. Manufacture, for example by a printer, is `lrm:R8` |
 | `isSubjectOf` | `lrm:E2` | `lrm:E2` | `lrm:R12i` (`is subject of`) | Connects a work or entity to secondary literature written about it |
 | `isAdaptationOf` | `lrm:E2` | `lrm:E2` | `lrm:R22` (`is transformation of`) | Work-to-work transformation (for example dramatisation or film adaptation) |
 | `isTranslationOf` | `lrm:E3` | `lrm:E3` | `lrm:R24` (`is derivation of`) | Derived expression points to source expression |
@@ -145,7 +145,7 @@ Rather than expanding the OWL class hierarchy with rigid subclasses of `rico:Rec
 | `rico:ProductionTechniqueType` | `rico:hasProductionTechniqueType` | handwritten, typewritten, carbon copy, hectograph, letterpress |
 | `rico:CarrierType` | `rico:hasCarrierType` | notebook, loose leaf, flap binder, postcard, telegram, bound volume |
 | `rico:DocumentaryFormType` | `rico:hasDocumentaryFormType` | literary manuscript, letter, enclosure, contract, diary, autograph album |
-| `rico:RoleType` | `rico:hasRoleType` (on relations) | scribe, secretary, editor, illustrator, annotator, dedicatee |
+| `rico:RoleType` | `rico:creationWithRole` (on `rico:CreationRelation`, which may not fit a dedicatee) | scribe, secretary, editor, illustrator, annotator, dedicatee |
 | `rico:EventType` | `rico:hasEventType` | exile move, acquisition, bequest, custody transfer, publication |
 
 Complementing the SKOS profiles, `nachlass:incipit` captures the opening text of an untitled or fragmentary literary witness, while structured carrier-description properties (`writingMaterial`, `writingInstrument`, `binding`, `format`, `identifyingInscription`, `scribalHand`) attach exclusively to `rico:Instantiation`.
@@ -157,13 +157,13 @@ Literary estates frequently include a reconstructed personal library whose volum
 Pillar 4 adopts two established CIDOC CRM 7.1.3 patterns directly on `rico:Instantiation` (multi-typed with `lrm:E5` for books):
 
 - Ownership and custody history uses `crm:E8_Acquisition` (`crm:P23_transferred_title_from`, `crm:P22_transferred_title_to`) for legal title changes and `crm:E10_Transfer_of_Custody` (`crm:P28_custody_surrendered_by`, `crm:P29_custody_received_by`) for physical custody movements without transfer of ownership, such as wartime safe-keeping or institutional loans.
-- Physical provenance features (stamps, bookplates, marginalia, presentation inscriptions, markers, notes, overpastings, removed pages) are instances of `crm:E25_Human-Made_Feature` (or `crm:E37_Mark` for stamps and bookplates), attached to the carrier via `crm:P56_bears_feature` and typed via `crm:P2_has_type` to a SKOS provenance feature scheme (such as `szdg:ProvenanceFeature`).
+- Physical provenance features (stamps, bookplates, marginalia, presentation inscriptions, markers, notes, overpastings, removed pages) are instances of `crm:E25_Human-Made_Feature`, attached to the carrier via `crm:P56_bears_feature` and typed via `crm:P2_has_type` to a SKOS provenance feature scheme (such as `szdg:ProvenanceFeature`). Where the sign itself is described, it is a `crm:E37_Mark`, a visual item that the feature shows with `crm:P65_shows_visual_item`.
 
 Separating the physical mark (`crm:E25_Human-Made_Feature`) on Layer A from the scholarly attribution of who made or owned the mark on Layer B resolves the `E13_Attribute_Assignment` conflation of `nachlass:` 0.3.0.
 
 ### 3.5 Orthogonal provenance and assertion layer (Layer B)
 
-Archival description routinely records provisional datings, disputed hands, contradictory catalogue titles, automated reconciliation proposals and attested absences. RiC-O 1.1 provides only flat literal fields (`rico:dateQualifier`, `rico:relationCertainty`) that cannot track competing readings, review histories or producer authority.
+Archival description routinely records provisional datings, disputed hands, contradictory catalogue titles, automated reconciliation proposals and attested absences. RiC-O 1.1 provides literals and a link to evidence (`rico:dateQualifier`, `rico:relationCertainty`, `rico:isEvidencedBy`) that cannot track competing readings, review histories or producer authority.
 
 Pillar 5 places all qualified statements on an orthogonal Layer B built on the World Wide Web Consortium Provenance Ontology (W3C PROV-O) and validated with Shapes Constraint Language (SHACL) under `inference="none"` (preventing RDFS range axioms from masking `sh:class` violations):
 
@@ -171,7 +171,7 @@ Pillar 5 places all qualified statements on an orthogonal Layer B built on the W
 - Three-valued not-knowing lives on `Gap` (`rdfs:subClassOf Assertion`), carrying no value and one `gapKind` chosen from `notChecked` (the source or linkage has not yet been inspected), `noResult` (a documented search yielded no match) or `absenceStated` (the source explicitly records that an item or enclosure is missing).
 - Authority separation distinguishes `prov:Person` (permitted to confirm, reject or release assertions and to validate rule programs via `validatedBy`), `RuleProgram` (`prov:SoftwareAgent`, deterministic code identified by repository, path and commit, permitted to confirm by rule only when a person has validated it) and `LLMAgent` (`prov:SoftwareAgent`, a Large Language Model or agent driven by one, identified by model name and version, permitted to propose and review with a verdict and `suggestedRelationKind` while leaving assertion status unchanged).
 - Deterministic projection via `materialise-confirmed.rq` (SPARQL CONSTRUCT) copies only human-confirmed assertions and assertions confirmed by a human-validated rule program into Layer A as plain triples, excluding confirmed date ranges (which have no single scalar value) and superseded assertions.
-- The Extended World Assumption (EWA) and Conjectures non-assertion guarantee ensures that unconfirmed proposals, doubts, rejections and gaps never appear as asserted Layer-A triples. Validation Stage 7d checks this invariant automatically on every run.
+- In the sense of expressing without asserting (EWA) (Daquino et al., 2022), unconfirmed proposals, doubts, rejections and gaps never appear as asserted Layer-A triples. The conjectures proposed in that paper are another way to the same end and are not used here. Validation Stage 7d checks this invariant automatically on every run.
 
 ## 4. Namespace of the assertion module
 
@@ -194,7 +194,7 @@ Two contemporary RiC-O 1.1 domain extensions provide direct architectural benchm
 | Target archival domain | Born-digital archives and digital forensics (Giagnolini, 2025) | Performing-arts and concert archives | Literary, scholarly and personal estates (analog and hybrid) |
 | Schema footprint | 11 classes, zero redundant RiC-O wrappers | RiC-O 1.1-native core, zero wrapper classes, separate SKOS vocabularies | Compact core over 5 pillars (after retiring 0.3.0 wrappers) + `nachlass-vocab.ttl` |
 | External standard integration | PREMIS 3 for bitstreams, fixity and software environments | RiC-O 1.1 + SKOS domain profiles | LRMer (WEMI work bridge), CIDOC CRM 7.1.3 (library provenance), W3C PROV-O |
-| Uncertainty and AI provenance | Lightweight extraction properties (`bodi:confidenceScore`, `bodi:hasHumanValidation`, `bodi:generatedBy`, `bodi:revisedBy`) | Project-level editorial notes | Full Layer-B assertion model with `Run`, `Review`, `Release`, validated `RuleProgram` vs `LLMAgent`, three-valued `Gap`, EWA projection |
+| Uncertainty and AI provenance | Lightweight extraction properties (`bodi:confidenceScore`, `bodi:hasHumanValidation`, `bodi:generatedBy`, `bodi:revisedBy`) | Properties for the scope and evidence of a dating and for the source of added values, no assertion model | Full Layer-B assertion model with `Run`, `Review`, `Release`, validated `RuleProgram` vs `LLMAgent`, three-valued `Gap`, EWA projection |
 | Co-existence with Nachlass | Directly complementary, co-import over RiC-O 1.1 covers hybrid estates | Second validation corpus testing transferability of `recordSetBasis`, LRM bridge and `grounds:` | Supplies the literary/editorial, bibliographic and assertion layers |
 
 Following BoDi 1.0.1 and M3GIM 0.2 directly confirms the architectural rule of avoiding wrapper classes that merely rename `rico:Record`, `rico:Agent` or `rico:Place`. In hybrid literary estates containing both paper notebooks and born-digital correspondence or word-processor files, BoDi 1.0.1 handles forensic acquisition and PREMIS preservation while the Nachlass Ontology handles literary genesis, LRM bibliographic links, physical library provenance and Layer-B assertion governance.
@@ -231,7 +231,7 @@ Stefan Zweig's late monograph *Montaigne* (`SZDWRK.4`) connects archival textual
 - `SZDMSK.8` (`o:szd.273`, `SZ-AAP/W4.3`) is a *Konvolut* comprising a 113-leaf corrected typescript, a 3-leaf carbon copy and a flap binder bearing the uncertain hand attribution `Lotte Zweig (?)` alongside Richard Friedenthal.
 - `SZDBIB.212`, Zweig's personal copy of *Essais de Montaigne : 1* held in Petrópolis (`SZDSTA.20`), bears six physical provenance features, namely a presentation inscription by Max Martersteig, a posthumous Petrópolis bookplate, pencil marginalia by Stefan Zweig, a bookmark marker, an extensive note and an unidentified stamp reading `"Apfel"`.
 
-This case tests Pillar 1 (multiple `rico:Instantiation` witnesses linked to `SZDWRK.4`, paired with `SZDBIB.212` multi-typed as `rico:Instantiation` and `lrm:E5`), Pillar 3 (editorial states and production techniques in SKOS plus `scribalHand` scoped strictly to `rico:Instantiation` so Friedenthal and Lotte Zweig are never inferred as intellectual creators of *Montaigne*), Pillar 4 (the six marks modelled as `crm:E25_Human-Made_Feature` / `crm:E37_Mark` via `crm:P56_bears_feature`), and Pillar 5 (the uncertain `Lotte Zweig (?)` hand and the unidentified `"Apfel"` stamp recorded on Layer B without premature Layer-A projection).
+This case tests Pillar 1 (multiple `rico:Instantiation` witnesses linked to `SZDWRK.4`, paired with `SZDBIB.212` multi-typed as `rico:Instantiation` and `lrm:E5`), Pillar 3 (editorial states and production techniques in SKOS plus `scribalHand` scoped strictly to `rico:Instantiation` so Friedenthal and Lotte Zweig are never inferred as intellectual creators of *Montaigne*), Pillar 4 (the six marks modelled as `crm:E25_Human-Made_Feature` via `crm:P56_bears_feature`), and Pillar 5 (the uncertain `Lotte Zweig (?)` hand and the unidentified `"Apfel"` stamp recorded on Layer B without premature Layer-A projection).
 
 ### 6.4 Klawiter automated linking errors (Case D)
 
@@ -244,17 +244,17 @@ Both cases stay exclusively on Layer B until human validation confirms or reject
 
 ## 7. ICA EGAD alignment and engagement roadmap
 
-The extension design maps explicitly to the Records in Contexts Application Guidelines (RiC-AG):
+The extension design maps to the Records in Contexts Application Guidelines (RiC-AG, version 0.1). The first column names the section that gives the advice, or none where the requirement is the project's own.
 
 | RiC-AG section | Guideline requirement | Compliance in Nachlass Ontology |
 |---|---|---|
-| §4 | Extend RiC-O only where domain requirements exceed the core model | 30 classes, 27 object properties and 26 datatype properties identified as replaceable wrappers; extension reduced to five verified pillars |
-| §6b | Specialise RiC-O via `rdfs:subClassOf` and `rdfs:subPropertyOf` without altering core axioms | All alignments use subclass and subproperty axioms, verified under OWL RL closure with `check_alignment_owlrl.py` |
-| §6c | Express domain typologies as SKOS concept schemes populating RiC-O type classes | `nachlass-vocab.ttl` populates `RecordState`, `ProductionTechniqueType`, `CarrierType`, `DocumentaryFormType`, `RoleType` and `EventType`; `RecordSetBasisScheme` populates `RecordSetType` |
-| §6f | Reuse external reference models where domains intersect | LRMer for bibliographic WEMI entities, CIDOC CRM 7.1.3 for physical provenance and custody transfers, W3C PROV-O for assertion provenance, BoDi 1.0.1 for born-digital co-import |
-| §6g | Provide persistent, dereferenceable namespaces with clear governance | Not met. `https://w3id.org/nachlass#` for the estate extension and `https://w3id.org/grounds#` for the assertion layer are not registered and answer with 404 ([plan](plan.md#ontology)) |
-| §8.8 | Support multi-level and multi-membership record sets | `recordSetBasis` explicitly distinguishes provenance order, archival arrangement and thematic views across overlapping `rico:RecordSet`s |
-| §8.10 | Document provenance, attribution and uncertainty of archival descriptions | Orthogonal Layer B (`grounds:`) separates object facts from evidenced assertions, reviews and three-valued gaps |
+| §6g | Check that an extension is necessary before developing it | 30 classes, 27 object properties and 26 datatype properties identified as replaceable wrappers; extension reduced to five verified pillars |
+| §6g | Specialise RiC-O via `rdfs:subClassOf` and `rdfs:subPropertyOf` without altering core axioms | All alignments use subclass and subproperty axioms, verified under OWL RL closure with `check_alignment_owlrl.py` |
+| §6f | Express domain typologies as SKOS concept schemes populating RiC-O type classes | `nachlass-vocab.ttl` populates `RecordState`, `ProductionTechniqueType`, `CarrierType`, `DocumentaryFormType`, `RoleType` and `EventType`; `RecordSetBasisScheme` populates `RecordSetType` |
+| §4.8, §6g | Combine RiC with other models where their scope complements it | LRMer for bibliographic WEMI entities, CIDOC CRM 7.1.3 for physical provenance and custody transfers, W3C PROV-O for assertion provenance, BoDi 1.0.1 for born-digital co-import |
+| none | Persistent, dereferenceable namespaces with clear governance | Not met. `https://w3id.org/nachlass#` for the estate extension and `https://w3id.org/grounds#` for the assertion layer are not registered and answer with 404 ([plan](plan.md#ontology)) |
+| none | Multi-level and multi-membership record sets | `recordSetBasis` explicitly distinguishes provenance order, archival arrangement and thematic views across overlapping `rico:RecordSet`s |
+| §8.6 | Provenance, attribution and uncertainty of archival descriptions | Orthogonal Layer B (`grounds:`) separates object facts from evidenced assertions, reviews and three-valued gaps |
 
 The implementation and community standardisation path proceeds in four phases:
 
@@ -266,12 +266,13 @@ The implementation and community standardisation path proceeds in four phases:
 ## References
 
 - ICA EGAD, Records in Contexts Ontology (RiC-O) 1.1 (`2025-05-22`), https://www.ica.org/standards/RiC/ontology
-- ICA EGAD, Records in Contexts Application Guidelines (RiC-AG), https://www.ica.org/resource/records-in-contexts-application-guidelines/
+- ICA EGAD, Records in Contexts Application Guidelines (RiC-AG), version 0.1, October 2025, https://ica-egad.github.io/RiC-AG/
 - IFLA Library Reference Model Element Set (LRMer), http://iflastandards.info/ns/lrm/lrmer/
 - CIDOC Conceptual Reference Model (CRM) 7.1.3, https://www.cidoc-crm.org/
 - W3C Provenance Ontology (PROV-O), https://www.w3.org/TR/prov-o/
 - W3C Shapes Constraint Language (SHACL), https://www.w3.org/TR/shacl/
+- Daquino, M. et al. (2022), Expressing Without Asserting in the Arts, IRCDL 2022, CEUR-WS 3160, https://ceur-ws.org/Vol-3160/short14.pdf
 - Giagnolini, L. (2025), Born-Digital Archives Ontology (BoDi) 1.0.1, http://w3id.org/bodi#
-- M3GIM Ontology 0.2, https://dhcraft.org/m3gim/ontology#
+- M3GIM Ontology 0.2, namespace `https://dhcraft.org/m3gim/ontology#` (does not answer), file https://github.com/DigitalHumanitiesCraft/m3gim/blob/main/vocab/m3gim.ttl
 - Findbuch Core Model (`findbuch-template` 0.9.1), https://chpollin.github.io/findbuch
 - Stefan Zweig Digital Estate Ontology documentation, [ontology.md](ontology.md)

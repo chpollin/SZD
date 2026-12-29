@@ -25,14 +25,14 @@ The accepted open technical work on the data repository and on the presentation 
 
 Staging is out of use. The operator decided on 2026-12-28 to test everything locally and to ingest directly into production, and checks the corrections there himself instead of the archive approving them on staging. What goes online is his decision alone, and no approval by the archive is asked for ([governance](governance.md#roles)).
 
-The package comes from `scripts/production_package/build_production_package.py`, with METS packages for the facsimiles beside it from `scripts/facsimile_repair_2026_12_28/`. Its option `--base` takes the commit of the last ingest (`cd6d950f` holds the state after the ingest of 28 December, `5f6389dc` the Klawiter file ingested on 29 December). Konvolute and theme pages are included when they changed since then, and indexes, holdings, the news page and the query always. It writes the current Klawiter file as `1-klawiter` and does not write the glossary. The folder `10-klawiter-neu` of the package of 28 December was added by hand.
+The package comes from `scripts/production_package/build_production_package.py`, with METS packages for the facsimiles beside it from `scripts/facsimile_repair_2026_12_28/`. The folder `ingest_produktion_2026-12-29` was put together by hand and holds the two waiting files only. The option `--base` takes the commit of the last ingest (`cd6d950f` holds the state after the ingest of 28 December, `5f6389dc` the Klawiter file ingested on 29 December). Konvolute and theme pages are included when they changed since then, and indexes, holdings, the news page and the query always. It writes the current Klawiter file as `1-klawiter` and does not write the glossary. The folder `10-klawiter-neu` of the package of 28 December was added by hand.
 
-Production holds the ingests of 28 and 29 December ([journal](journal.md#2026-12-29-integriert-rebuilt-klawiter-file-and-frontend-release-in-production)). Its Klawiter file comes from klawiter-rescue `4d2a1ce` and stands in Git at `5f6389dc`. What the measurements by LLM agents found in it stands in the [status of klawiter-rescue](https://github.com/chpollin/klawiter-rescue/blob/main/knowledge/status.md#what-is-known-about-the-correctness). No person has checked the data.
+Production holds the ingests of 28 and 29 December ([journal](journal.md#2026-12-29-integriert-rebuilt-klawiter-file-and-frontend-release-in-production)). Its Klawiter file comes from klawiter-rescue `4d2a1ce` and stands in Git at `5f6389dc`. What the measurements by LLM agents found in two earlier versions of it stands in the [status of klawiter-rescue](https://github.com/chpollin/klawiter-rescue/blob/main/knowledge/status.md#what-is-known-about-the-correctness). No person has checked the data.
 
-Two files wait for the ingest by the operator, in `PROJECTS/szd/ingest_produktion_2026-12-29`.
+Two files wait for the ingest by the operator, in `PROJECTS/szd/ingest_produktion_2026-12-29`. They do not depend on each other.
 
-- `1-klawiter/SZDKLA.xml` for `o:szd.klawiter`, from klawiter-rescue `8179f0c` (LF SHA-256 `aa2bf2e2e08e8965ff2f3ba14ab925f69adeb5727fbf2e90d30a644082931cf8`), the same as `data/Klawiter/SZDKLA.xml`. It keeps every publication and identifier of the file in production. What it adds stands in the [status of klawiter-rescue](https://github.com/chpollin/klawiter-rescue/blob/main/knowledge/status.md#file-waiting-for-ingest). After the ingest the RDF must hold the 73,139 triples of the local build.
-- `2-ontologie/szd-ontology.xml` for `o:szd.ontology` ([Ontology](#ontology)).
+- `1-klawiter/SZDKLA.xml` for `o:szd.klawiter`, from klawiter-rescue `8179f0c` (LF SHA-256 `aa2bf2e2e08e8965ff2f3ba14ab925f69adeb5727fbf2e90d30a644082931cf8`), the same as `data/Klawiter/SZDKLA.xml`. It keeps every publication and identifier of the file in production. What it adds stands in the [status of klawiter-rescue](https://github.com/chpollin/klawiter-rescue/blob/main/knowledge/status.md#file-waiting-for-ingest). It goes in through the [dialog for TEI documents](deployment-architecture.md#ingesting-tei-with-cirilo). After the ingest a session runs the [read-back of klawiter-rescue](https://github.com/chpollin/klawiter-rescue/blob/main/knowledge/testing.md#szd-read-back), and the RDF must hold the 73,139 triples of the local build.
+- `2-ontologie/szd-ontology.xml` for the datastream `ONTOLOGY` of `o:szd.ontology`. No document describes the dialog for this object, which has a content model of its own, so its steps are recorded at the ingest. Afterwards the datastream must name version 3.0.0, and GAMS renders the page of the object from it.
 
 The 17 facsimile objects with missing pages or an unreadable manifest stay as they are, by operator decision of 2026-12-29. The duplicates `o:szd.3533` to `o:szd.3549` are deleted since the same day. The state of the 17 objects in production and the package that would repair them are described in the [README of the repair](../scripts/facsimile_repair_2026_12_28/README.md#decision-of-29-december-2026).
 
@@ -44,9 +44,9 @@ The production readings of October 2026 are in [Production](#production) on the 
 
 189 entries of `SZDKLA.xml` describe neither a publication nor a person. The page shows them with title and Klawiter's text since 2026-12-28 ([Klawiter bibliography](rendering-architecture.md#klawiter-bibliography)), and `szd-TORDF.xsl` writes 185 of them into the search data with title, text and categories. The other four are empty category pages, which the page leaves out as well. Production holds these data since 2026-12-29. Errors of the bibliography, among them those found in a reading of the pages on *Die Welt von Gestern*, are corrected and measured in [klawiter-rescue](https://github.com/chpollin/klawiter-rescue/blob/main/knowledge/plan.md).
 
-Left over from the decisions made for staging. Whether production holds `o:szd.375`, `o:szd.263` and the two Konvolute was not read. Further objects to delete stand under [Production](#production).
+Left over from the decisions made for staging. Whether production holds `o:szd.375` and `o:szd.263` was not read. Further objects to delete stand under [Production](#production).
 
-- Delete `o:szd.375`, `o:szd.263` and two sister Konvolute, which no document names, and carry signature and date into `o:szd.2939` (decisions of 2026-09-22 and 2026-09-23). The sheet of `SZ-AP2/W-H206`, which `o:szd.2939` shows, also lies as the first two images in `o:szd.220` (noted on 2026-09-22, not read again since).
+- Delete `o:szd.375` and `o:szd.263` and carry signature and date of the latter into `o:szd.2939` ([decisions of 2026-09-22](journal.md)). The two superseded Konvolute of the same decision stand under [Production](#production). The sheet of `SZ-AP2/W-H206`, which `o:szd.2939` shows, also lies as the first two images in `o:szd.220` (noted on 2026-09-22, not read again since).
 - Upload the corrected `webpage/ABOUT.xml` when the operator decides to ([scripts/audit_2026_10_13_teil2/](../scripts/audit_2026_10_13_teil2/README.md)).
 - Theme page 2 links the notebook image `SZ_AAP_W45_081` (H1/2 of example 1, German and English) to the Beilage `o:szd.234`, as its pre-2022 PID did, while the other notebook images link `o:szd.233`. Whether the link should go to the notebook, editorial.
 
@@ -82,9 +82,15 @@ The lanes are generated from the complete Konvolute, and the corpus tests pin th
 
 ### Ontology
 
-- Version 3.0.0 joins the three former files under `https://gams.uni-graz.at/o:szd.ontology` (operator decision of 2026-12-29, [ontology](ontology.md#versions)). It is finished for the ingest. Open is the ingest into `o:szd.ontology` by the operator, where version 1.0 is served. GAMS takes RDF/XML there, which `ontology/build_gams_xml.py` writes from the Turtle file. It lies ready in `PROJECTS/szd/ingest_produktion_2026-12-29/2-ontologie`. Data, stylesheets and queries stay as they are.
+- Version 3.0.0 joins the three former files under `https://gams.uni-graz.at/o:szd.ontology` (operator decision of 2026-12-29, [ontology](ontology.md#versions)). It waits for its ingest ([Production ingest](#production-ingest)), and until then version 1.0 is served. Data, stylesheets and queries stay as they are.
 - Decide whether the [RiC-O extension proposal](RICO-EXTENSION-PROPOSAL.md) is continued. It describes the former generic part, whose terms now stand under the address of the project, and needs either those terms or an address of its own.
 - If it is continued, ground it with a survey of published RiC-O 1.x extensions beyond BoDi 1.0.1 and M3GIM 0.2, build the SKOS profiles for literary archives, and read Giagnolini et al. (2025) in full before it is cited.
+- Doubts from the comparison with the published definitions of 2026-12-29 (LLM agent). No source contradicts these mappings, and whether they fit is the operator's judgement.
+  - `hasProvenanceFeature` falls under `crm:P56`, whose domain is the physical object, so a `rico:RecordResource` that bears a mark is inferred to be one.
+  - `Enclosure` falls under `rico:RecordPart`, which RiC-O defines by its contribution to the intellectual completeness of the record. An envelope may not meet that.
+  - `supersedes` falls under `prov:wasRevisionOf`, although an assertion with an entirely different value is hardly a revision.
+  - `isPartOf` admits every `rico:RecordResource`, while `rico:isOrWasIncludedIn` has only record and record set.
+  - `isAdaptationOf` includes film, which the definition of `lrm:R22` does not name.
 - Measure on the anchor cases of `ontology/szd-anchor-assertions.ttl` what is lost between TEI, RDF and the Correspondence Metadata Interchange Format (CMIF).
 
 ### Person index
@@ -116,6 +122,7 @@ The lanes are generated from the complete Konvolute, and the corpus tests pin th
 
 ### Organisation and location index
 
+- Websites that no longer answer. `szd-Standortliste.xsl` and the holdings link the address in `org/@corresp`. Of the addresses outside the project, seven lead nowhere (checked on 2026-12-29), `SZDSTA.1` with `SZDORG.31` (Literaturarchiv Salzburg), `SZDSTA.2` with `SZDORG.40` (Fredonia), `SZDSTA.3` with `SZDORG.53` (National Library of Israel), `SZDSTA.10` with `SZDORG.18`, `SZDSTA.17` with `SZDORG.1`, `SZDSTA.34` with `SZDORG.45` and `SZDSTA.36` with `SZDORG.27`. `SZDSTA.33` with `SZDORG.26` gave no answer in time. The new addresses have to be looked up and enter with the next ingest of the two indexes. The address of the Literaturarchiv also stands in the headers of the TEI files ([data model](data-model.md)).
 - Entries still without country or place after the GND reconciliation, because their GND record gives no geographic code, names several places (Herbert Reichner Verlag, `SZDORG.24`) or is missing.
 - `SZDSTA.xml` has had no `geo` elements since the data update of June 2021 (`1ed133c2`), so the location RDF carries no coordinates.
 
@@ -140,7 +147,7 @@ The lanes are generated from the complete Konvolute, and the corpus tests pin th
 
 ### Cache and image download deployment
 
-The asset-version and download fixes are in production since the release of 2026-12-28. The GAMS operators, asked in September 2026, still need to apply the response policy in [deployment architecture](deployment-architecture.md#asset-releases-and-cache-headers). A check of the download on the SZD domain after the release is not recorded. Other hosts do not expose its cross-origin failure.
+The asset-version and download fixes are in production since the release of 2026-12-28. The GAMS operators were asked in September 2026 about compression and cache control for JavaScript. Whether they know the full response policy is not recorded. It stands in [deployment architecture](deployment-architecture.md#asset-releases-and-cache-headers). A check of the download on the SZD domain after the release is not recorded. Other hosts do not expose its cross-origin failure.
 
 ### Frontend release of 2026-12-29
 
@@ -217,6 +224,15 @@ The order is fixed. Every step keeps the [global functions](rendering-architectu
 
   The ODD also has to allow the provenance of accepted agent proposals (handed over on 2026-10-31 from szd-teiCrafter, ADR-016 and `knowledge/annotation.md`). The editor writes them with `@resp="#resp-agent-annotation #resp-editor-review"` on `persName`, `placeName`, `orgName` and `date` in the body and declares both roles as `respStmt` in `titleStmt`, a part of the header this repository owns. A Schematron rule should check that every `@resp` token resolves, since RELAX NG does not. References to persons are written as `#SZDPER.n` as in the holdings, places as GND and GeoNames in one `@ref`, organisations as the GND of the index entry or the SZDORG URI. These annotation rules are proposed as part of the ODD.
 - Project lead. The former data-repository knowledge named the Literaturarchiv Salzburg as project lead, the former presentation-layer knowledge, following the About and Imprint datastreams, DHCraft since 2022 ([project](project.md#10-participants)). Which statement holds? This question arose from the merge of the two knowledge bases on 2026-10-28.
+
+### Changes to instruction documents
+
+Proposed by an agent on 2026-12-29 and not decided.
+
+- `CLAUDE.md` calls the approval of a state by the archive an open question. Since 2026-12-28 none is asked for ([governance](governance.md#roles)).
+- `CLAUDE.md` lists the checks without `check_alignment_owlrl.py` and `check_search_data.py` and speaks of search RDF of "GAMS v0.x".
+- `CLAUDE.md` asks for `check-instance.py` in general, although it is needed only after an ingest or a changed reference.
+- The README of gams-www still describes staging as the place for checks and names the project lead, which is an open question above.
 
 ### Presentation questions
 

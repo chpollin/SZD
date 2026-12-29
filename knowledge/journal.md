@@ -23,13 +23,22 @@ The heading carries the date or the period and mostly a state word, `integriert`
 
 The entries up to 2026-12-24 were joined into milestones on 2026-12-29. Their full wording stands in Git, in this file at commit `0e41075b`. Earlier wordings of the presentation-layer entries up to 2026-10-28 are in the history of gams-www.
 
+## 2026-12-29 korrigiert knowledge base compared with sources outside the project
+
+- Trigger: the operator asked again to curate and distil the knowledge base. The grounding was the part left out before.
+- Found: an LLM agent compared the ontology, the [RiC-O proposal](RICO-EXTENSION-PROPOSAL.md) and the institutional facts with the published sources. The central objections were checked again in the RDF files of RiC-O 1.1, LRMer and CIDOC CRM 7.1.3, in the guidelines of RiC-AG and in the GND. Every term the ontology maps to exists as used, and no definition contradicts a mapping, so the ontology file is unchanged. The errors stood in the proposal.
+- Corrected: in the proposal the sections of RiC-AG, a property RiC-O does not have, the use of `lrm:R7`, `lrm:R25` and `crm:E37`, and the meaning of EWA. In [project](project.md) the successor of RNA and the present name of the institute in Graz. Three passages of the [plan](plan.md) that named the ingest and two objects to delete imprecisely.
+- Distilled: addresses of holding institutions that no longer answer ([plan](plan.md#organisation-and-location-index)) and five doubts about mappings for the operator's judgement ([plan](plan.md#ontology)).
+- Not confirmed: the triple counts in the proposal, the takeover of the project lead in 2022 and the statements on Fotohof and on the funding. GAMS was not queried.
+- Evidence: the link check of the knowledge base finds no fault. No person has checked the corrections.
+
 ## 2026-12-29 korrigiert knowledge base read by an independent agent and condensed
 
 - Trigger: the operator asked to curate and distil the knowledge base (`/promptotyping curate and distill`).
 - Found: an LLM agent without the reasoning of the author compared all documents with the data, the code and Git and named 25 points. Each was checked in the files before it was taken over. Several documents still announced steps that were finished on 2026-12-29, two sent a reader to an ingest of facsimiles the operator has declined, and [rdf-mapping](rdf-mapping.md) described version 2.1.0 of the ontology.
 - Corrected: these passages, the terms the search data use ([ontology](ontology.md#data-sources)), the sorting of the catalogue lists ([testing](testing.md#cross-check-with-the-java-processor)) and checks of September that read like a verification by a person although nobody is recorded for them.
 - Condensed: finished steps left the [plan](plan.md#production-ingest), and the entries of this day on the Klawiter file and on the ontology are joined below. The full wording stands in Git, in this file at commit `8149cf1e`.
-- Proposed to the operator: three changes in `CLAUDE.md` and one in the README of gams-www.
+- Proposed to the operator: three changes in `CLAUDE.md` and one in the README of gams-www ([plan](plan.md#changes-to-instruction-documents)).
 - Not done: grounding against external sources and a new reading of GAMS. No person has checked the corrections.
 
 ## 2026-12-29 integriert Klawiter file for the next ingest

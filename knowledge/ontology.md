@@ -113,7 +113,7 @@ The definitions say what `szd-TORDF.xsl` writes, also where the name of a term p
 - An autograph without a known holder points to the placeholder `context:szd#unknown`.
 - `Book` is both a copy of an edition and an object of the estate, because the library catalogue describes it in both ways. `editor`, `illustrator`, `writerForeword` and `writerAfterword` therefore have a domain that admits both.
 - Pages of the bibliography without a publication of their own have no class.
-- Works and holders carry `gnd:gndIdentifier` of the GND vocabulary, persons and organisations `szdo:gnd`. Other terms of foreign vocabularies are `gams:isMemberOfCollection` and the coordinates of places.
+- Works and holders carry `gnd:gndIdentifier` of the GND vocabulary, persons and organisations `szdo:gnd`. The GND ontology defines `gndIdentifier` for a literal, while the search data write a link. Other terms of foreign vocabularies are `gams:isMemberOfCollection` and the coordinates of places.
 
 ## Klawiter integration
 
@@ -238,9 +238,9 @@ A missing shelfmark is a warning, because books in private ownership have invent
 
 - [Nachlass Ontology, RiC-O extension proposal](RICO-EXTENSION-PROPOSAL.md)
 - Records in Contexts (RiC-O) 1.1, https://www.ica.org/standards/RiC/ontology
-- IFLA LRM, https://www.ifla.org/publications/ifla-library-reference-model
+- IFLA LRM, https://repository.ifla.org/handle/20.500.14598/40, and its element set LRMer, http://iflastandards.info/ns/lrm/lrmer
 - CIDOC CRM, https://www.cidoc-crm.org/
 - PROV-O, https://www.w3.org/TR/prov-o/
 - SKOS, https://www.w3.org/TR/skos-reference/
 - TEI P5, https://tei-c.org/guidelines/
-- Regeln zur Erschließung von Nachlässen und Autographen (RNA), http://kalliope-verbund.info
+- Regeln zur Erschließung von Nachlässen und Autographen (RNA), in use from 1997 to 2018, and the successor RNAB, https://koop-litera.onb.ac.at/rnab

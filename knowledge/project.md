@@ -43,7 +43,7 @@ The description of the subject in the presentation layer follows the About and I
 
 The project rests on four methodological pillars.
 
-1. Archival description after the Regeln zur Erschließung von Nachlässen und Autographen (RNA) and international archival standards.
+1. Archival description after the Regeln zur Erschließung von Nachlässen und Autographen (RNA) and international archival standards. RNA was succeeded in 2019 by RNAB (Ressourcenerschließung mit Normdaten in Archiven und Bibliotheken). Which of the two the archive follows today is not recorded.
 2. Semantic modelling in a formal ontology (SZDO) based on Records in Context (RiC-O), IFLA LRM and CIDOC-CRM.
 3. Linked Open Data with links to authority files (GND, Wikidata, and GeoNames for places in the autograph collection) and controlled vocabularies (SKOS). The ontology also defines a property for VIAF, which the TEI files do not use.
 4. Long-term preservation in GAMS and as a Zenodo backup with DOI versioning.
@@ -141,7 +141,7 @@ The website (https://stefanzweig.digital) names the participants, this document 
 | Institution | Role |
 |-------------|------|
 | Literaturarchiv Salzburg (LAS), Paris Lodron University of Salzburg | Academic publisher of the portal, administration of the domain, sources, digitisation, cataloguing and curation of the catalogue data |
-| Zentrum für Informationsmodellierung (Centre for Information Modelling, ZIM), University of Graz | Provider of the information and services, digital infrastructure and operator of the GAMS platform, development of the portal from 2016 to 2021 |
+| Zentrum für Informationsmodellierung (Centre for Information Modelling, ZIM), University of Graz, since August 2024 Institut für Digitale Geisteswissenschaften ([GND](https://d-nb.info/gnd/1392817188)) | Provider of the information and services, digital infrastructure and operator of the GAMS platform, development of the portal from 2016 to 2021 |
 | Digital Humanities Craft OG (DHCraft) | Development since 2022 (project lead see the open question above), data modelling, ontology, technical implementation |
 | Fotohof Salzburg | Production of the digital facsimiles of the Salzburg holdings |
 | Daniel A. Reed Library (SUNY Fredonia) | Partner, holdings |
