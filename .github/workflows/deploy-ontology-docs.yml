@@ -5,9 +5,8 @@ on:
     branches: [master]
     paths:
       - 'ontology/szd-ontology.ttl'
-      - 'ontology/nachlass-ontology.ttl'
-      - 'ontology/grounds.ttl'
-      - 'ontology/grounds-shapes.ttl'
+      - 'ontology/assertion-shapes.ttl'
+      - 'ontology/search-terms.txt'
       - 'ontology/materialise-confirmed.rq'
       - 'ontology/graph-config.json'
       - 'docs/ontology/ontology-pages.css'
@@ -37,9 +36,6 @@ jobs:
 
       - name: Generate documentation
         run: python ontology/generate_docs.py
-
-      - name: Generate graph data
-        run: python ontology/generate_graph.py
 
       - name: Commit generated docs
         run: |

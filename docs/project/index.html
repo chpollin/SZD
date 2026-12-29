@@ -94,7 +94,7 @@
         </div>
         <div class="card card-static">
           <h2>Semantic Modelling</h2>
-          <p>Formal OWL ontology (SZDO) on a generic RiC-O extension for literary and personal archives, aligned with IFLA LRM and CIDOC CRM. A separate assertion layer records producer, evidence and status of uncertain statements. SKOS-controlled vocabularies.</p>
+          <p>Formal OWL ontology (SZDO) based on RiC-O and aligned with IFLA LRM and CIDOC CRM. Uncertain statements are recorded with their producer, evidence and status. SKOS-controlled vocabularies.</p>
           <span class="card-meta">OWL 2, SKOS, Linked Data</span>
         </div>
         <div class="card card-static">
@@ -120,14 +120,10 @@
     <!-- Ontology -->
     <section class="landing-about">
       <h2>Estate Ontology (SZDO)</h2>
-      <p>The <a href="../ontology/">Stefan Zweig Digital Estate Ontology</a> (version 2.2.0) formalises the project's data model in three parts:</p>
-      <ul class="list-indented">
-        <li>The generic layer <code>nachlass:</code> (0.4.0), <em>Nachlass Ontology: A RiC-O Extension for Literary and Personal Archives</em>, which any estate project can reuse, and the SZD-specific layer <code>szdo:</code> on top of it.</li>
-        <li>An assertion layer <code>grounds:</code> (0.2.0) for statements about estate resources, each with its producer, evidence, status and kind of not-knowing. Only statements confirmed by a person, or by a rule that a person validated, reach the object layer.</li>
-        <li>English identifiers throughout. Where the GAMS vocabulary already had an English term of the same meaning, that term is canonical. The RDF in production on GAMS remains an earlier search vocabulary in the same namespace.</li>
-      </ul>
-      <p>The alignments are Records in Contexts 1.1 for the archival structure, IFLA LRM (as LRMer) for the work layer and CIDOC CRM for events and provenance. An eight-stage validation (syntax, alignment, SHACL, OWL 2 checks, OntoClean, competency questions, assertion layer, glossary) and an OWL-RL check against the three vocabularies verify the ontology.</p>
-      <p><a href="../ontology/">→ Go to Ontology Documentation</a>. Further pages: <a href="../ontology/nachlass-ontology.html">Nachlass Ontology, a RiC-O extension</a> and <a href="../ontology/grounds.html">Assertion layer</a>.</p>
+      <p>The <a href="../ontology/">Estate Ontology of Stefan Zweig Digital</a> defines the terms with which the data describe manuscripts, letters, books and personal documents, the works and their editions, persons, events and provenance. Each term has a name and a definition in German and English, and all terms stand under one address.</p>
+      <p>Uncertain or inferred statements, such as the date of a letter, are recorded with their evidence, their producer and their status. Only a person, or a rule that a person validated, can confirm them.</p>
+      <p>The ontology follows Records in Contexts for archival material, IFLA LRM for works and editions and CIDOC CRM for events and provenance. Automatic checks compare it with these standards and with the search data of the portal.</p>
+      <p><a href="../ontology/">→ Go to Ontology Documentation</a></p>
     </section>
 
     <!-- Network -->
@@ -160,7 +156,7 @@
         <tr><td>March 2026</td><td>SZDO v1.0.0, formal estate ontology and GitHub Pages</td></tr>
         <tr><td>March 2026</td><td>SZDO v1.2.0 with the generic Nachlass ontology, two-layer architecture and date normalisation in the library, autograph and correspondence data</td></tr>
         <tr><td>September 2026</td><td>SZDO 2.0.0 with English identifiers</td></tr>
-        <tr><td>December 2026</td><td>SZDO 2.2.0 and <code>nachlass:</code> 0.4.0, aligned with RiC-O 1.1, LRMer and CIDOC CRM, with an assertion layer and a proposal for a RiC-O extension for literary and personal archives</td></tr>
+        <tr><td>December 2026</td><td>SZDO 3.0.0, one ontology under one address, aligned with RiC-O 1.1, LRMer and CIDOC CRM</td></tr>
       </table>
     </section>
 

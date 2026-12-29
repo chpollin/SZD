@@ -44,7 +44,7 @@
     <!-- Ontology -->
     <section class="landing-about">
       <h2>Estate Ontology (SZDO)</h2>
-      <p>Formal OWL ontology for the digital estate of Stefan Zweig, which imports the generic Nachlass ontology, with alignments to RiC-O, IFLA LRM and CIDOC CRM. The ontology files below are the Turtle and JSON-LD serialisations published with the documentation. The generic layer and the assertion layer are offered as Turtle as well. The SHACL shapes are in the ontology folder of the GitHub repository.</p>
+      <p>Formal OWL ontology for the digital estate of Stefan Zweig, with alignments to RiC-O, IFLA LRM and CIDOC CRM. The ontology files below are the Turtle and JSON-LD serialisations published with the documentation. The SHACL shapes are in the ontology folder of the GitHub repository.</p>
       <table class="prop-table">
         <tr><th scope="col">Format</th><th scope="col">File</th><th scope="col">Description</th></tr>
         <tr>
@@ -58,22 +58,12 @@
           <td>JSON-LD serialization for web APIs</td>
         </tr>
         <tr>
-          <td><span class="badge badge-rico">Turtle</span></td>
-          <td><a href="../ontology/nachlass-ontology.ttl">nachlass-ontology.ttl</a></td>
-          <td>Generic layer, a RiC-O extension for literary and personal archives</td>
-        </tr>
-        <tr>
-          <td><span class="badge badge-rico">Turtle</span></td>
-          <td><a href="../ontology/grounds.ttl">grounds.ttl</a></td>
-          <td>Assertion layer for statements with producer, evidence, status and kind of not-knowing</td>
-        </tr>
-        <tr>
           <td><span class="badge badge-dc">SPARQL</span></td>
           <td><a href="../ontology/materialise-confirmed.rq">materialise-confirmed.rq</a></td>
-          <td>SPARQL CONSTRUCT query projecting confirmed assertions into the object layer</td>
+          <td>SPARQL CONSTRUCT query copying confirmed assertions into the data</td>
         </tr>
       </table>
-      <p class="link-row"><a href="../ontology/">→ SZDO documentation</a> | <a href="../ontology/nachlass-ontology.html">→ Nachlass ontology</a> | <a href="../ontology/grounds.html">→ Assertion layer</a> | <a href="https://github.com/chpollin/SZD/tree/master/ontology">→ Source code on GitHub</a></p>
+      <p class="link-row"><a href="../ontology/">→ SZDO documentation</a> | <a href="https://github.com/chpollin/SZD/tree/master/ontology">→ Source code on GitHub</a></p>
     </section>
 
     <!-- TEI-XML Collections -->

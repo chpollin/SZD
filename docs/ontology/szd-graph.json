@@ -1,134 +1,79 @@
 {
   "nodes": [
     {
-      "id": "Estate",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#Estate",
-      "label_de": "Nachlass",
-      "label_en": "Estate",
-      "comment_de": "Der Gesamtnachlass als archivischer Fonds. Entspricht der obersten Verzeichnungsstufe.",
-      "comment_en": "The complete estate as an archival fonds. Corresponds to the top-level description unit.",
-      "layer": "archival",
+      "id": "Agent",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Agent",
+      "label_de": "Akteur",
+      "label_en": "Agent",
+      "comment_de": "Person oder Einrichtung. Die Einträge des Personenindex haben in den Suchdaten diese Klasse.",
+      "comment_en": "Person or institution. The entries of the person index have this class in the search data.",
+      "layer": "persons",
+      "color": "#e67e22",
+      "properties": 8
+    },
+    {
+      "id": "Assertion",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Assertion",
+      "label_de": "Aussage",
+      "label_en": "Assertion",
+      "comment_de": "Angabe zu einem Objekt, die eine Person, ein Regelprogramm oder ein LLM-Agent gemacht hat. Sie nennt den Wert einer Eigenschaft oder, als Lücke (szdo:Gap), dass er nicht bekannt ist. Wie weit sie gilt, zeigen Beleg, Begründung und Status.",
+      "comment_en": "Statement about an object made by a person, a rule program or an LLM agent. It gives the value of a property or, as a gap (szdo:Gap), says that the value is not known. Evidence, reasons and status show how far it holds.",
+      "layer": "assertions",
+      "color": "#9b3a4e",
+      "properties": 16
+    },
+    {
+      "id": "Autograph",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Autograph",
+      "label_de": "Autograph",
+      "label_en": "Autograph",
+      "comment_de": "Handschrift einer dritten Person, die Stefan Zweig gesammelt hat. Ein Namenszug in einem Buch ist szdo:autograph.",
+      "comment_en": "Manuscript by a third person that Stefan Zweig collected. A signature in a book is szdo:autograph.",
+      "layer": "estate",
       "color": "#1a6b47",
       "properties": 0
     },
     {
-      "id": "Collection",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#Collection",
-      "label_de": "Sammlung",
-      "label_en": "Collection",
-      "comment_de": "Teilbestand des Nachlasses, organisiert nach Materialtyp oder Provenienz.",
-      "comment_en": "Sub-collection of the estate, organized by material type or provenance. Its basis (transmitted order, archival arrangement, thematic view) is stated with nachlass:recordSetBasis.",
-      "layer": "archival",
-      "color": "#1a6b47",
+      "id": "Binding",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Binding",
+      "label_de": "Einbandangabe",
+      "label_en": "Binding Statement",
+      "comment_de": "Wortlaut einer Einbandangabe. Alle Bücher mit demselben Wortlaut teilen sich eine.",
+      "comment_en": "Wording of a binding statement. All books with the same wording share one.",
+      "layer": "search",
+      "color": "#2c7da0",
       "properties": 0
     },
     {
-      "id": "WorksCollection",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#WorksCollection",
-      "label_de": "Werksammlung",
-      "label_en": "Works Collection",
-      "comment_de": "Sammlung von Manuskripten, Typoskripten und Entwürfen literarischer Werke.",
-      "comment_en": "Collection of manuscripts, typescripts, and drafts of literary works.",
-      "layer": "archival",
-      "color": "#1a6b47",
-      "properties": 0
+      "id": "BiographicalEvent",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#BiographicalEvent",
+      "label_de": "Biographisches Ereignis",
+      "label_en": "Biographical Event",
+      "comment_de": "Ereignis in Stefan Zweigs Leben. Entspricht einem Eintrag im Lebenskalender.",
+      "comment_en": "Event in Stefan Zweig's life. Corresponds to an entry of the life calendar.",
+      "layer": "events",
+      "color": "#8b5e3c",
+      "properties": 1
     },
     {
-      "id": "CorrespondenceCollection",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#CorrespondenceCollection",
-      "label_de": "Korrespondenzsammlung",
-      "label_en": "Correspondence Collection",
-      "comment_de": "Sammlung der Korrespondenz-Konvolute (Briefe an und von Stefan Zweig).",
-      "comment_en": "Collection of correspondence bundles (letters to and from Stefan Zweig).",
-      "layer": "archival",
+      "id": "Book",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Book",
+      "label_de": "Buch",
+      "label_en": "Book",
+      "comment_de": "Buch aus Stefan Zweigs Bibliothek. Es ist ein Exemplar einer Ausgabe und wird zugleich wie ein Objekt des Nachlasses verzeichnet.",
+      "comment_en": "Book from Stefan Zweig's library. It is a copy of an edition and is described like an object of the estate as well.",
+      "layer": "estate",
       "color": "#1a6b47",
-      "properties": 0
+      "properties": 2
     },
     {
-      "id": "AutographCollection",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#AutographCollection",
-      "label_de": "Autographensammlung",
-      "label_en": "Autograph Collection",
-      "comment_de": "Zweigs Sammlung handschriftlicher Dokumente anderer Autoren und Persönlichkeiten.",
-      "comment_en": "Zweig's collection of handwritten documents by other authors and public figures.",
-      "layer": "archival",
-      "color": "#1a6b47",
-      "properties": 0
-    },
-    {
-      "id": "LibraryCollection",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#LibraryCollection",
-      "label_de": "Bibliothekssammlung",
-      "label_en": "Library Collection",
-      "comment_de": "Rekonstruierte Privatbibliothek Stefan Zweigs mit Provenienzmerkmalen.",
-      "comment_en": "Reconstructed personal library of Stefan Zweig with provenance features.",
-      "layer": "archival",
-      "color": "#1a6b47",
-      "properties": 0
-    },
-    {
-      "id": "PersonalDocumentsCollection",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#PersonalDocumentsCollection",
-      "label_de": "Lebensdokumentesammlung",
-      "label_en": "Personal Documents Collection",
-      "comment_de": "Persönliche Dokumente: Verträge, Urkunden, Tagebücher, Ephemera.",
-      "comment_en": "Personal documents: contracts, certificates, diaries, ephemera.",
-      "layer": "archival",
-      "color": "#1a6b47",
-      "properties": 0
-    },
-    {
-      "id": "EssayCollection",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#EssayCollection",
-      "label_de": "Aufsatzsammlung",
-      "label_en": "Essay Collection",
-      "comment_de": "Sammlung von Essays, Feuilletons und journalistischen Beiträgen (Aufsatzablage).",
-      "comment_en": "Collection of essays, feuilletons, and journalistic contributions (Aufsatzablage).",
-      "layer": "archival",
-      "color": "#1a6b47",
-      "properties": 0
-    },
-    {
-      "id": "ThematicCollection",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#ThematicCollection",
-      "label_de": "Thematische Sammlung",
-      "label_en": "Thematic Collection",
-      "comment_de": "Kuratierte, themenbasierte Zusammenstellung aus verschiedenen Beständen.",
-      "comment_en": "Curated, theme-based compilation from various holdings: a thematic view (nachlass:thematicView). Its records keep their membership in the provenance-based collections.",
-      "layer": "archival",
-      "color": "#1a6b47",
-      "properties": 0
-    },
-    {
-      "id": "Record",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#Record",
-      "label_de": "Nachlassobjekt",
-      "label_en": "Estate Object",
-      "comment_de": "Einzelne Verzeichnungseinheit des Nachlasses: der Record als Informationsinhalt. Seine physischen oder digitalen Textzeugen sind nachlass:Instantiation.",
-      "comment_en": "Single described unit of the estate: the record as information content (rico:Record). Its physical or digital witnesses are nachlass:Instantiation. Physical-description properties stated on the record are a documented shortcut and describe its carrier.",
-      "layer": "archival",
-      "color": "#1a6b47",
-      "properties": 0
-    },
-    {
-      "id": "Manuscript",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#Manuscript",
-      "label_de": "Manuskript",
-      "label_en": "Manuscript",
-      "comment_de": "Handschriftliches Werkmanuskript.",
-      "comment_en": "Handwritten work manuscript.",
-      "layer": "archival",
-      "color": "#1a6b47",
-      "properties": 0
-    },
-    {
-      "id": "Typescript",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#Typescript",
-      "label_de": "Typoskript",
-      "label_en": "Typescript",
-      "comment_de": "Maschinschriftliches Dokument.",
-      "comment_en": "Typewritten document.",
-      "layer": "archival",
+      "id": "BundleOfCorrespondence",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#BundleOfCorrespondence",
+      "label_de": "Korrespondenzkonvolut",
+      "label_en": "Bundle of Correspondence",
+      "comment_de": "Die Korrespondenzstücke, die ein Standort zu einer Person oder Einrichtung verwahrt, meist nur in einer Richtung, etwa von Stefan Zweig an sie. Zu derselben Person kann es daher mehrere Konvolute geben.",
+      "comment_en": "The pieces of correspondence one holder has for one person or institution, mostly in one direction only, such as from Stefan Zweig to them. The same person can therefore have several bundles.",
+      "layer": "estate",
       "color": "#1a6b47",
       "properties": 0
     },
@@ -137,9 +82,218 @@
       "uri": "https://gams.uni-graz.at/o:szd.ontology#CarbonCopyTypescript",
       "label_de": "Typoskriptdurchschlag",
       "label_en": "Carbon Copy Typescript",
-      "comment_de": "Durchschlag (Kohlepapier-Kopie) eines Typoskripts.",
-      "comment_en": "Carbon copy of a typescript.",
-      "layer": "archival",
+      "comment_de": "Mit Kohlepapier hergestellter Durchschlag eines Typoskripts.",
+      "comment_en": "Copy of a typescript made with carbon paper.",
+      "layer": "estate",
+      "color": "#1a6b47",
+      "properties": 0
+    },
+    {
+      "id": "Collection",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Collection",
+      "label_de": "Sammlung",
+      "label_en": "Collection",
+      "comment_de": "Teil des Nachlasses nach Art des Materials, etwa Werke, Korrespondenz oder Bibliothek. In den Suchdaten hat auch jede Themenseite der Website diese Klasse. Eine Themenseite ist eine Auswahl der Redaktion aus mehreren Beständen und sagt nichts über die Ordnung des Nachlasses.",
+      "comment_en": "Part of the estate by kind of material, such as works, correspondence or library. In the search data every theme page of the website has this class as well. A theme page is a selection made by the editors from several holdings and says nothing about the order of the estate.",
+      "layer": "estate",
+      "color": "#1a6b47",
+      "properties": 2
+    },
+    {
+      "id": "Correspondence",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Correspondence",
+      "label_de": "Korrespondenzstück",
+      "label_en": "Correspondence Item",
+      "comment_de": "Einzelner Brief, einzelne Postkarte oder einzelnes Telegramm.",
+      "comment_en": "A single letter, postcard or telegram.",
+      "layer": "estate",
+      "color": "#1a6b47",
+      "properties": 4
+    },
+    {
+      "id": "DigitalObject",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#DigitalObject",
+      "label_de": "Digitalisat",
+      "label_en": "Digital Object",
+      "comment_de": "Digitale Wiedergabe eines Objekts, etwa ein Faksimile in GAMS.",
+      "comment_en": "Digital reproduction of an object, such as a facsimile in GAMS.",
+      "layer": "estate",
+      "color": "#1a6b47",
+      "properties": 0
+    },
+    {
+      "id": "Enclosur",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Enclosur",
+      "label_de": "Beilage",
+      "label_en": "Enclosure",
+      "comment_de": "Dasselbe wie szdo:Enclosure. In den Suchdaten steht der Begriff in dieser Schreibung.",
+      "comment_en": "The same as szdo:Enclosure. The search data use the term in this spelling.",
+      "layer": "search",
+      "color": "#2c7da0",
+      "properties": 0
+    },
+    {
+      "id": "Enclosure",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Enclosure",
+      "label_de": "Beilage",
+      "label_en": "Enclosure",
+      "comment_de": "Material von Stefan Zweig oder aus seiner Lebenszeit, das einem Objekt beiliegt, etwa Umschlag oder Deckblatt. Später Hinzugefügtes ist szdo:additionalMaterial.",
+      "comment_en": "Material by Stefan Zweig or from his lifetime that accompanies an object, such as an envelope or cover sheet. What was added later is szdo:additionalMaterial.",
+      "layer": "estate",
+      "color": "#1a6b47",
+      "properties": 0
+    },
+    {
+      "id": "Ensemble",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Ensemble",
+      "label_de": "Konvolut",
+      "label_en": "Ensemble",
+      "comment_de": "Gebündelte Dokumente verschiedener Art, etwa ein Typoskript mit Durchschlag und Umschlag. Eine Gruppe von Objekten und kein einzelnes Objekt.",
+      "comment_en": "Documents of several kinds kept together, such as a typescript with its carbon copy and wrapper. A group of objects and not a single object.",
+      "layer": "estate",
+      "color": "#1a6b47",
+      "properties": 0
+    },
+    {
+      "id": "Essay",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Essay",
+      "label_de": "Objekt der Aufsatzablage",
+      "label_en": "Object of the Essay Collection",
+      "comment_de": "Objekt aus Stefan Zweigs Aufsatzablage, etwa Zeitungsausschnitt, Manuskript oder Registerblatt. Auch Konvolute gehören dazu, deshalb ist die Klasse kein szdo:Record.",
+      "comment_en": "Object from Stefan Zweig's essay collection, such as a newspaper clipping, manuscript or index sheet. Bundles are included, which is why the class is no szdo:Record.",
+      "layer": "estate",
+      "color": "#1a6b47",
+      "properties": 0
+    },
+    {
+      "id": "Estate",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Estate",
+      "label_de": "Nachlass",
+      "label_en": "Estate",
+      "comment_de": "Die Schriftstücke, die Stefan Zweig bei seinem Tod besaß, heute auf Einrichtungen in Salzburg, Fredonia und Jerusalem aufgeteilt. Seine Bibliothek und seine Autographensammlung werden mit dem Nachlass verzeichnet, obwohl sie verstreut sind und Teile davon ihm schon zu Lebzeiten nicht mehr gehörten.",
+      "comment_en": "The papers Stefan Zweig owned at his death, today divided among institutions in Salzburg, Fredonia and Jerusalem. His library and his autograph collection are described with the estate, although they are dispersed and parts of them had left his possession during his lifetime.",
+      "layer": "estate",
+      "color": "#1a6b47",
+      "properties": 0
+    },
+    {
+      "id": "Event",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Event",
+      "label_de": "Ereignis",
+      "label_en": "Event",
+      "comment_de": "Etwas, das zu einer bestimmten Zeit geschah.",
+      "comment_en": "Something that happened at a certain time.",
+      "layer": "events",
+      "color": "#8b5e3c",
+      "properties": 3
+    },
+    {
+      "id": "Expression",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Expression",
+      "label_de": "Fassung",
+      "label_en": "Expression",
+      "comment_de": "Fassung eines Werks in einer Sprache oder Form, etwa Originaltext, Übersetzung oder Vertonung.",
+      "comment_en": "A version of a work in one language or form, such as the original text, a translation or a setting to music.",
+      "layer": "works",
+      "color": "#2c5aa0",
+      "properties": 2
+    },
+    {
+      "id": "Extent",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Extent",
+      "label_de": "Umfang",
+      "label_en": "Extent",
+      "comment_de": "Angabe zum Umfang eines Objekts, etwa Zahl und Art der Blätter, Seiten oder Stücke wie 1 Postkarte.",
+      "comment_en": "Statement of the extent of an object, such as number and kind of leaves, pages or pieces like 1 postcard.",
+      "layer": "estate",
+      "color": "#1a6b47",
+      "properties": 6
+    },
+    {
+      "id": "GalleyProof",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#GalleyProof",
+      "label_de": "Korrekturfahne",
+      "label_en": "Galley Proof",
+      "comment_de": "Probeabzug eines gesetzten Textes vor der Veröffentlichung, oft mit handschriftlichen Korrekturen.",
+      "comment_en": "Trial print of a typeset text before publication, often with handwritten corrections.",
+      "layer": "estate",
+      "color": "#1a6b47",
+      "properties": 0
+    },
+    {
+      "id": "Gap",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Gap",
+      "label_de": "Lücke",
+      "label_en": "Gap",
+      "comment_de": "Aussage, dass ein Wert nicht bekannt ist. Sie nennt die Art des Nichtwissens und keinen Wert.",
+      "comment_en": "An assertion that a value is not known. It names the kind of not-knowing and no value.",
+      "layer": "assertions",
+      "color": "#9b3a4e",
+      "properties": 1
+    },
+    {
+      "id": "Instantiation",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Instantiation",
+      "label_de": "Träger",
+      "label_en": "Instantiation",
+      "comment_de": "Einzelner physischer oder digitaler Träger eines Objekts, wo er für sich beschrieben wird. In den Suchdaten hat kein Träger einen eigenen Eintrag.",
+      "comment_en": "A single physical or digital carrier of an object, where it is described by itself. In the search data no carrier has an entry of its own.",
+      "layer": "estate",
+      "color": "#1a6b47",
+      "properties": 0
+    },
+    {
+      "id": "Item",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Item",
+      "label_de": "Exemplar",
+      "label_en": "Item",
+      "comment_de": "Einzelnes Exemplar einer Ausgabe.",
+      "comment_en": "A single copy of an edition.",
+      "layer": "works",
+      "color": "#2c5aa0",
+      "properties": 0
+    },
+    {
+      "id": "LLMAgent",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#LLMAgent",
+      "label_de": "LLM-Agent",
+      "label_en": "LLM agent",
+      "comment_de": "Large Language Model oder ein davon gesteuerter Agent, bestimmt durch Modellname und Version. Er kann vorschlagen und prüfen, aber nichts bestätigen.",
+      "comment_en": "A Large Language Model or an agent driven by one, identified by model name and version. It can propose and review but confirm nothing.",
+      "layer": "assertions",
+      "color": "#9b3a4e",
+      "properties": 0
+    },
+    {
+      "id": "Location",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Location",
+      "label_de": "Standort",
+      "label_en": "Repository",
+      "comment_de": "Archiv, Bibliothek oder anderer Besitzer, der Objekte verwahrt. Kein geographischer Ort. Nicht genannter Privatbesitz hat einen Eintrag je Land.",
+      "comment_en": "Archive, library or other owner that holds objects. Not a geographic place. Private owners who are not named have one entry per country.",
+      "layer": "persons",
+      "color": "#e67e22",
+      "properties": 0
+    },
+    {
+      "id": "Manifestation",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Manifestation",
+      "label_de": "Ausgabe",
+      "label_en": "Manifestation",
+      "comment_de": "Eine Veröffentlichung, etwa Erstausgabe, Nachdruck oder Beitrag in einer Zeitschrift. Jede Publikation der Bibliographie nach Klawiter hat in den Suchdaten diese Klasse, auch Arbeiten über Stefan Zweig.",
+      "comment_en": "One publication, such as a first edition, a reprint or a contribution to a journal. Every publication of the bibliography after Klawiter has this class in the search data, works about Stefan Zweig included.",
+      "layer": "works",
+      "color": "#2c5aa0",
+      "properties": 10
+    },
+    {
+      "id": "Manuscript",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Manuscript",
+      "label_de": "Manuskript",
+      "label_en": "Manuscript",
+      "comment_de": "Handschriftliches Dokument.",
+      "comment_en": "Handwritten document.",
+      "layer": "estate",
       "color": "#1a6b47",
       "properties": 0
     },
@@ -149,129 +303,217 @@
       "label_de": "Notizbuch",
       "label_en": "Notebook",
       "comment_de": "Notizbuch mit Entwürfen, Notizen oder Skizzen.",
-      "comment_en": "Notebook with drafts, notes, or sketches.",
-      "layer": "archival",
+      "comment_en": "Notebook with drafts, notes or sketches.",
+      "layer": "estate",
       "color": "#1a6b47",
       "properties": 0
     },
     {
-      "id": "Ensemble",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#Ensemble",
-      "label_de": "Konvolut",
-      "label_en": "Ensemble",
-      "comment_de": "Zusammengestelltes Ensemble aus mehreren Dokumententypen (z.B. Typoskript + Durchschlag + Umschlag).",
-      "comment_en": "Assembled ensemble of multiple document types (e.g., typescript + carbon copy + wrapper). An aggregation, therefore a record set at file level (RiC record set type https://www.ica.org/standards/RiC/vocabularies/recordSetTypes#File), not a single record.",
-      "layer": "archival",
-      "color": "#1a6b47",
+      "id": "Organisation",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Organisation",
+      "label_de": "Organisation",
+      "label_en": "Organisation",
+      "comment_de": "Einrichtung, etwa Archiv, Verlag oder Verein. Entspricht einem Eintrag im Organisationsindex.",
+      "comment_en": "Institution, such as an archive, publisher or association. Corresponds to an entry of the organisation index.",
+      "layer": "persons",
+      "color": "#e67e22",
       "properties": 0
     },
     {
-      "id": "GalleyProof",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#GalleyProof",
-      "label_de": "Korrekturfahne",
-      "label_en": "Galley Proof",
-      "comment_de": "Druckfahne mit handschriftlichen Korrekturen.",
-      "comment_en": "Galley proof with handwritten corrections.",
-      "layer": "archival",
-      "color": "#1a6b47",
-      "properties": 0
+      "id": "OriginalShelfmark",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#OriginalShelfmark",
+      "label_de": "Originalsignaturen eines Buches",
+      "label_en": "Original Shelfmarks of a Book",
+      "comment_de": "Alle Signaturen und Standortangaben, die ein Buch in Stefan Zweigs Bibliothek hatte.",
+      "comment_en": "All shelfmarks and location marks a book had in Stefan Zweig's library.",
+      "layer": "search",
+      "color": "#2c7da0",
+      "properties": 7
     },
     {
-      "id": "CorrespondenceItem",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#CorrespondenceItem",
-      "label_de": "Korrespondenzstück",
-      "label_en": "Correspondence Item",
-      "comment_de": "Einzelnes Korrespondenzstück (Brief, Postkarte, Telegramm) innerhalb eines Korrespondenzkonvoluts.",
-      "comment_en": "Individual piece of correspondence (letter, postcard, telegram) within a correspondence bundle.",
-      "layer": "archival",
-      "color": "#1a6b47",
+      "id": "Person",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Person",
+      "label_de": "Person",
+      "label_en": "Person",
+      "comment_de": "Ein Mensch. Die Suchdaten geben diese Klasse nur Beteiligten in der Bibliographie nach Klawiter. Die Personen des Personenindex stehen dort als szdo:Agent.",
+      "comment_en": "A human being. The search data give this class only to contributors in the bibliography after Klawiter. The persons of the person index stand there as szdo:Agent.",
+      "layer": "persons",
+      "color": "#e67e22",
       "properties": 0
-    },
-    {
-      "id": "BundleOfCorrespondence",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#BundleOfCorrespondence",
-      "label_de": "Korrespondenzkonvolut",
-      "label_en": "Bundle of Correspondence",
-      "comment_de": "Bündel von Korrespondenzstücken zwischen Stefan Zweig und einem Korrespondenzpartner.",
-      "comment_en": "Bundle of correspondence pieces between Stefan Zweig and a correspondence partner. An aggregation of letters, therefore a record set at file level (RiC record set type https://www.ica.org/standards/RiC/vocabularies/recordSetTypes#File), not a single record.",
-      "layer": "archival",
-      "color": "#1a6b47",
-      "properties": 0
-    },
-    {
-      "id": "Autograph",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#Autograph",
-      "label_de": "Autograph",
-      "label_en": "Autograph",
-      "comment_de": "Handschriftliches Dokument eines Dritten aus Zweigs Autographensammlung.",
-      "comment_en": "Handwritten document by a third party from Zweig's autograph collection.",
-      "layer": "archival",
-      "color": "#1a6b47",
-      "properties": 0
-    },
-    {
-      "id": "Book",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#Book",
-      "label_de": "Buch",
-      "label_en": "Book",
-      "comment_de": "Buch aus Stefan Zweigs rekonstruierter Privatbibliothek.",
-      "comment_en": "Book from Stefan Zweig's reconstructed personal library: an exemplar (LRM-E5 Item) and physical carrier (nachlass:Book / rico:Instantiation) of a published manifestation. Keeps rdfs:subClassOf szdo:Record as a GAMS-level compatibility bridge for o:szd.bibliothek (where live entries use szdo:isPartOf and szdo:RecordInstanceShape); the generic RiC-O extension (nachlass:Book) separates carrier (rico:Instantiation + lrm:E5) from record content (rico:Record).",
-      "layer": "archival",
-      "color": "#1a6b47",
-      "properties": 1
     },
     {
       "id": "PersonalDocument",
       "uri": "https://gams.uni-graz.at/o:szd.ontology#PersonalDocument",
       "label_de": "Lebensdokument",
       "label_en": "Personal Document",
-      "comment_de": "Persönliches Dokument: Vertrag, Urkunde, Tagebuch, Plakat, Einladung, etc.",
-      "comment_en": "Personal document: contract, certificate, diary, poster, invitation, etc.",
-      "layer": "archival",
+      "comment_de": "Dokument der beruflichen oder privaten Lebensführung, etwa Vertrag, Urkunde oder Tagebuch. Auch Konvolute solcher Dokumente gehören dazu, deshalb ist die Klasse kein szdo:Record.",
+      "comment_en": "Document of professional or private life, such as a contract, certificate or diary. Bundles of such documents are included, which is why the class is no szdo:Record.",
+      "layer": "estate",
       "color": "#1a6b47",
       "properties": 0
     },
     {
-      "id": "DigitalObject",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#DigitalObject",
-      "label_de": "Digitales Objekt",
-      "label_en": "Digital Object",
-      "comment_de": "Digitale Repräsentation eines physischen Nachlassobjekts.",
-      "comment_en": "Digital instantiation of an estate record.",
-      "layer": "digital",
+      "id": "PhysicalDescription",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#PhysicalDescription",
+      "label_de": "Physische Beschreibung",
+      "label_en": "Physical Description",
+      "comment_de": "Beschreibstoff, Schreibstoff und Umfang eines Briefes.",
+      "comment_en": "Writing material, writing instrument and extent of a letter.",
+      "layer": "search",
       "color": "#2c7da0",
+      "properties": 4
+    },
+    {
+      "id": "Place",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Place",
+      "label_de": "Ort",
+      "label_en": "Place",
+      "comment_de": "Geographischer Ort.",
+      "comment_en": "Geographical place.",
+      "layer": "events",
+      "color": "#8b5e3c",
+      "properties": 1
+    },
+    {
+      "id": "ProvenanceCharacteristic",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#ProvenanceCharacteristic",
+      "label_de": "Provenienzmerkmale eines Buches",
+      "label_en": "Provenance Characteristics of a Book",
+      "comment_de": "Alle Provenienzmerkmale eines Buches zusammen, jedes als Text.",
+      "comment_en": "All provenance features of one book together, each as text.",
+      "layer": "search",
+      "color": "#2c7da0",
+      "properties": 12
+    },
+    {
+      "id": "ProvenanceEvent",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#ProvenanceEvent",
+      "label_de": "Provenienzereignis",
+      "label_en": "Provenance Event",
+      "comment_de": "Ereignis in der Besitz- oder Verwahrgeschichte eines Objekts, etwa Verkauf, Schenkung, Leihe oder Beschlagnahme. Vorbesitz und Nachbesitz stehen nur dort, wo das Eigentum wechselte, also nicht bei einer Leihe.",
+      "comment_en": "Event in the history of ownership or custody of an object, such as sale, gift, loan or seizure. Previous and subsequent owner are given only where ownership changed, so not for a loan.",
+      "layer": "events",
+      "color": "#8b5e3c",
+      "properties": 2
+    },
+    {
+      "id": "ProvenanceFeatureInstance",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#ProvenanceFeatureInstance",
+      "label_de": "Provenienzmerkmal",
+      "label_en": "Provenance Feature",
+      "comment_de": "Einzelnes Merkmal an einem Buch, das auf seine Herkunft schließen lässt, etwa ein Stempel oder eine Widmung.",
+      "comment_en": "A single feature of a book that points to its provenance, such as a stamp or a presentation inscription.",
+      "layer": "events",
+      "color": "#8b5e3c",
+      "properties": 1
+    },
+    {
+      "id": "PublicationStmt",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#PublicationStmt",
+      "label_de": "Angaben zur Veröffentlichung",
+      "label_en": "Publication Statement",
+      "comment_de": "Verlag, Ort, Jahr und Ausgabevermerk eines Buches als eine Angabe.",
+      "comment_en": "Publisher, place, year and edition statement of a book as one statement.",
+      "layer": "search",
+      "color": "#2c7da0",
+      "properties": 4
+    },
+    {
+      "id": "Record",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Record",
+      "label_de": "Einzelobjekt",
+      "label_en": "Single Object",
+      "comment_de": "Einzelnes Objekt, wie der Katalog es verzeichnet, mit Inhalt und Träger zusammen. Nur wo Träger getrennt beschrieben werden, etwa das Digitalisat, stehen sie als eigene Einträge (szdo:Instantiation).",
+      "comment_en": "A single object as the catalogue describes it, content and carrier together. Only where carriers are described separately, such as the digital images, do they have entries of their own (szdo:Instantiation).",
+      "layer": "estate",
+      "color": "#1a6b47",
       "properties": 0
     },
     {
-      "id": "METSObject",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#METSObject",
-      "label_de": "METS-Objekt",
-      "label_en": "METS Object",
-      "comment_de": "METS-Container mit strukturellen Metadaten und Seitenverweisen (DFG-METS).",
-      "comment_en": "METS container with structural metadata and page references (DFG-METS). A digital surrogate document that packages the facsimiles of a record, not itself an instantiation of the record.",
-      "layer": "digital",
-      "color": "#2c7da0",
+      "id": "Release",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Release",
+      "label_de": "Freigabe",
+      "label_en": "Release",
+      "comment_de": "Entscheidung einer Person, dass eine bestätigte Aussage für einen bestimmten Zweck verwendet werden darf. Die Person ist dafür verantwortlich.",
+      "comment_en": "Decision of a person that a confirmed assertion may be used for a certain purpose. The person takes responsibility for it.",
+      "layer": "assertions",
+      "color": "#9b3a4e",
+      "properties": 2
+    },
+    {
+      "id": "Review",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Review",
+      "label_de": "Prüfung",
+      "label_en": "Review",
+      "comment_de": "Prüfung einer Aussage mit Urteil, Begründung und Umfang. Bestätigt wird eine Aussage, wenn eine Person sie prüft und den Wert stützt, verworfen, wenn eine Person ihn verwirft. Die Prüfung durch einen LLM-Agenten ändert den Status nicht. Der Weg ohne Prüfung des Einzelfalls ist szdo:status-confirmedByRule.",
+      "comment_en": "Review of an assertion with verdict, reasons and scope. An assertion is confirmed when a person reviews it and supports the value, and rejected when a person rejects it. A review by an LLM agent does not change the status. The way without a review of the single case is szdo:status-confirmedByRule.",
+      "layer": "assertions",
+      "color": "#9b3a4e",
+      "properties": 5
+    },
+    {
+      "id": "RuleProgram",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#RuleProgram",
+      "label_de": "Regelprogramm",
+      "label_en": "Rule program",
+      "comment_de": "Programm mit festen Regeln, bestimmt durch Repository, Pfad und Commit. Es darf nur bestätigen, wenn eine Person es validiert hat (szdo:validatedBy).",
+      "comment_en": "Software with fixed rules, identified by repository, path and commit. It may confirm only where a person has validated it (szdo:validatedBy).",
+      "layer": "assertions",
+      "color": "#9b3a4e",
+      "properties": 1
+    },
+    {
+      "id": "Run",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Run",
+      "label_de": "Lauf",
+      "label_en": "Run",
+      "comment_de": "Vorgang, der Aussagen erzeugt hat, etwa die Ausführung eines Skripts, ein LLM-Lauf oder das Lesen durch eine Person.",
+      "comment_en": "The activity that produced assertions, such as the execution of a script, an LLM run or a reading by a person.",
+      "layer": "assertions",
+      "color": "#9b3a4e",
       "properties": 0
     },
     {
-      "id": "IIIFManifest",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#IIIFManifest",
-      "label_de": "IIIF-Manifest",
-      "label_en": "IIIF Manifest",
-      "comment_de": "IIIF Presentation API Manifest für die Darstellung in Viewern (z.B. Mirador).",
-      "comment_en": "IIIF Presentation API manifest for rendering in viewers (e.g., Mirador). A digital surrogate document, not itself an instantiation of the record.",
-      "layer": "digital",
-      "color": "#2c7da0",
+      "id": "ScholarlyEvent",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#ScholarlyEvent",
+      "label_de": "Tagung oder Ausstellung",
+      "label_en": "Conference or Exhibition",
+      "comment_de": "Veranstaltung über Stefan Zweig. Die Bibliographie nach Klawiter nennt solche Veranstaltungen, die Suchdaten geben ihnen keine Klasse.",
+      "comment_en": "Event about Stefan Zweig. The bibliography after Klawiter names such events, the search data give them no class.",
+      "layer": "events",
+      "color": "#8b5e3c",
       "properties": 0
     },
     {
-      "id": "Facsimile",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#Facsimile",
-      "label_de": "Faksimile",
-      "label_en": "Facsimile",
-      "comment_de": "Einzelnes hochauflösendes digitales Bild einer Seite.",
-      "comment_en": "Single high-resolution digital image of a page.",
-      "layer": "digital",
+      "id": "SecondaryLiterature",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#SecondaryLiterature",
+      "label_de": "Sekundärliteratur",
+      "label_en": "Secondary Literature",
+      "comment_de": "Arbeit über Stefan Zweig und sein Werk. Kein Teil des Nachlasses. Die Suchdaten unterscheiden sie nicht von anderen Veröffentlichungen (szdo:Manifestation).",
+      "comment_en": "A work about Stefan Zweig and his writings. Not part of the estate. The search data do not tell it from other publications (szdo:Manifestation).",
+      "layer": "works",
+      "color": "#2c5aa0",
+      "properties": 0
+    },
+    {
+      "id": "Typescript",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Typescript",
+      "label_de": "Typoskript",
+      "label_en": "Typescript",
+      "comment_de": "Mit der Schreibmaschine geschriebenes Dokument.",
+      "comment_en": "Typewritten document.",
+      "layer": "estate",
+      "color": "#1a6b47",
+      "properties": 0
+    },
+    {
+      "id": "Work",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#Work",
+      "label_de": "Objekt der Werksammlung",
+      "label_en": "Object of the Works Collection",
+      "comment_de": "Handschrift, Typoskript oder Konvolut aus dem Bestand Werke. Das Werk selbst ist szdo:WorkIndexEntry.",
+      "comment_en": "Manuscript, typescript or bundle from the works collection. The work itself is szdo:WorkIndexEntry.",
+      "layer": "search",
       "color": "#2c7da0",
       "properties": 0
     },
@@ -280,424 +522,59 @@
       "uri": "https://gams.uni-graz.at/o:szd.ontology#WorkIndexEntry",
       "label_de": "Werk",
       "label_en": "Work",
-      "comment_de": "Abstraktes intellektuelles Werk (IFLA LRM-ER E2), unabhängig von physischen Trägern. Entspricht SZDWRK-Einträgen im Werkindex.",
-      "comment_en": "Abstract intellectual work (IFLA LRM-ER E2), independent of physical carriers. Corresponds to SZDWRK entries in the work index.",
-      "layer": "work",
+      "comment_de": "Werk unabhängig von seinen Handschriften und Ausgaben, etwa die Schachnovelle. Die Adresse im Werkindex steht für das Werk selbst und nicht für den Text des Eintrags. szdo:Work meint dagegen ein Objekt der Werksammlung, etwa eine Handschrift.",
+      "comment_en": "A work independent of its manuscripts and editions, such as Schachnovelle. The address in the work index stands for the work itself and not for the text of the entry. szdo:Work, by contrast, means an object of the works collection, such as a manuscript.",
+      "layer": "works",
       "color": "#2c5aa0",
       "properties": 7
     },
     {
-      "id": "Expression",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#Expression",
-      "label_de": "Werkexpression",
-      "label_en": "Work Expression",
-      "comment_de": "Sprachliche oder mediale Realisierung eines Werks (IFLA LRM-ER E3): Originaltext, Übersetzung, Verfilmung, Vertonung.",
-      "comment_en": "Linguistic or medial realization of a work: original text, translation, film adaptation, musical setting (LRM-E3). A translation is an expression of the translated work, linked with szdo:isTranslationOf and szdo:translator; its category can be stated with lrm:E3A1 (has category of expression).",
-      "layer": "work",
-      "color": "#2c5aa0",
-      "properties": 3
-    },
-    {
-      "id": "Manifestation",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#Manifestation",
-      "label_de": "Manifestation",
-      "label_en": "Manifestation",
-      "comment_de": "Publizierte Ausgabe eines Werks (IFLA LRM-ER E4): Erstausgabe, Neuauflage, Übersetzungsausgabe. Brücke zu Klawiter-Einträgen (o:szd.klawiter).",
-      "comment_en": "Published edition of a work: first edition, reprint, translation edition (LRM-E4). Klawiter bibliography records are descriptions of manifestations, expressions or works, not the manifestations themselves; they are linked with nachlass:hasBibliographicRecord. Their identifiers use the namespace https://chpollin.github.io/klawiter-rescue/id/ (prefix klawiter:), which replaces the non-resolving https://klawiter-rescue.github.io/vocab/.",
-      "layer": "work",
-      "color": "#2c5aa0",
-      "properties": 10
-    },
-    {
-      "id": "Item",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#Item",
-      "label_de": "Exemplar",
-      "label_en": "Item",
-      "comment_de": "Konkretes physisches Exemplar einer Manifestation (IFLA LRM-ER E5). Brücke zu szdo:Record (z.B. ein bestimmtes Buch in Zweigs Bibliothek).",
-      "comment_en": "Concrete physical copy of a manifestation (LRM-E5). Bridge to szdo:Record: szdo:Book is both (e.g., a specific book in Zweig's library).",
-      "layer": "work",
-      "color": "#2c5aa0",
+      "id": "creationStmt",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#creationStmt",
+      "label_de": "Angabe der Entstehung",
+      "label_en": "Creation Statement",
+      "comment_de": "Angabe zur Entstehung eines Werks.",
+      "comment_en": "Statement on the creation of a work.",
+      "layer": "search",
+      "color": "#2c7da0",
       "properties": 0
     },
     {
-      "id": "FictionalWork",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#FictionalWork",
-      "label_de": "Belletristisches Werk",
-      "label_en": "Fiction",
-      "comment_de": "Novellen, Romane, Erzählungen.",
-      "comment_en": "Novellas, novels, short stories.",
-      "layer": "work",
-      "color": "#2c5aa0",
-      "properties": 0
-    },
-    {
-      "id": "EssayisticWork",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#EssayisticWork",
-      "label_de": "Essayistisches Werk",
-      "label_en": "Essay",
-      "comment_de": "Essays, Feuilletons, Rezensionen.",
-      "comment_en": "Essays, feuilletons, reviews.",
-      "layer": "work",
-      "color": "#2c5aa0",
-      "properties": 0
-    },
-    {
-      "id": "BiographicalWork",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#BiographicalWork",
-      "label_de": "Biographisches Werk",
-      "label_en": "Biographical Work",
-      "comment_de": "Biographien (Fouché, Marie Antoinette, Erasmus, Magellan, etc.).",
-      "comment_en": "Biographies (Fouché, Marie Antoinette, Erasmus, Magellan, etc.).",
-      "layer": "work",
-      "color": "#2c5aa0",
-      "properties": 0
-    },
-    {
-      "id": "HistoricalWork",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#HistoricalWork",
-      "label_de": "Historisches Werk",
-      "label_en": "Historical Work",
-      "comment_de": "Historische Miniaturen und Darstellungen (z.B. Sternstunden der Menschheit).",
-      "comment_en": "Historical miniatures and depictions (e.g., Decisive Moments in History).",
-      "layer": "work",
-      "color": "#2c5aa0",
-      "properties": 0
-    },
-    {
-      "id": "DramaticWork",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#DramaticWork",
-      "label_de": "Dramatisches Werk",
-      "label_en": "Dramatic Work",
-      "comment_de": "Theaterstücke, Libretti.",
-      "comment_en": "Plays, libretti.",
-      "layer": "work",
-      "color": "#2c5aa0",
-      "properties": 0
-    },
-    {
-      "id": "PoeticWork",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#PoeticWork",
-      "label_de": "Lyrisches Werk",
-      "label_en": "Poetry",
-      "comment_de": "Gedichte, Gedichtsammlungen.",
-      "comment_en": "Poems, poetry collections.",
-      "layer": "work",
-      "color": "#2c5aa0",
-      "properties": 0
-    },
-    {
-      "id": "CollectedWork",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#CollectedWork",
-      "label_de": "Sammelwerk",
-      "label_en": "Collected Works",
-      "comment_de": "Kompilationen, gesammelte Werke, Anthologien.",
-      "comment_en": "Compilations, collected works, anthologies.",
-      "layer": "work",
-      "color": "#2c5aa0",
-      "properties": 0
-    },
-    {
-      "id": "ForewordAfterword",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#ForewordAfterword",
-      "label_de": "Vorwort/Nachwort",
-      "label_en": "Foreword/Afterword",
-      "comment_de": "Vorworte, Nachworte, Einleitungen zu Werken anderer.",
-      "comment_en": "Forewords, afterwords, introductions to works by others.",
-      "layer": "work",
-      "color": "#2c5aa0",
-      "properties": 0
-    },
-    {
-      "id": "SecondaryLiterature",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#SecondaryLiterature",
-      "label_de": "Sekundärliteratur",
-      "label_en": "Secondary Literature",
-      "comment_de": "Wissenschaftliche oder publizistische Arbeiten (Aufsätze, Monographien, Rezensionen) über Stefan Zweig und sein Werk. Nicht Teil des Nachlasses, aber des Forschungskontexts (primär aus der Klawiter-Bibliographie).",
-      "comment_en": "Scholarly or journalistic works (articles, monographs, reviews) about Stefan Zweig and his oeuvre. Not part of the estate, but of the research context (primarily from the Klawiter bibliography).",
-      "layer": "work",
-      "color": "#2c5aa0",
-      "properties": 0
-    },
-    {
-      "id": "Agent",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#Agent",
-      "label_de": "Akteur",
-      "label_en": "Agent",
-      "comment_de": "Person oder Organisation mit Bezug zum Nachlass.",
-      "comment_en": "Person or organization related to the estate.",
-      "layer": "agent",
-      "color": "#e67e22",
-      "properties": 0
-    },
-    {
-      "id": "Person",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#Person",
-      "label_de": "Person",
-      "label_en": "Person",
-      "comment_de": "Person mit Normdatenverknüpfung (GND, Wikidata, VIAF). Entspricht SZDPER-Einträgen.",
-      "comment_en": "Person with authority file links (GND, Wikidata, VIAF). Corresponds to SZDPER entries.",
-      "layer": "agent",
-      "color": "#e67e22",
-      "properties": 5
-    },
-    {
-      "id": "Organisation",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#Organisation",
-      "label_de": "Organisation",
-      "label_en": "Organization",
-      "comment_de": "Institution, Verlag, Archiv, Bibliothek. Entspricht den Einträgen des Organisationsindex SZDORG.",
-      "comment_en": "Institution, publisher, archive, library. Corresponds to the entries of the organisation index SZDORG.",
-      "layer": "agent",
-      "color": "#e67e22",
-      "properties": 0
-    },
-    {
-      "id": "Event",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#Event",
-      "label_de": "Ereignis",
-      "label_en": "Event",
-      "comment_de": "Zeitlich verortetes Ereignis mit Bezug zu Stefan Zweigs Leben, Werk oder Rezeption.",
-      "comment_en": "Temporally bounded event related to Stefan Zweig's life, work, or reception.",
-      "layer": "biography",
-      "color": "#8b5e3c",
-      "properties": 2
-    },
-    {
-      "id": "BiographicalEvent",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#BiographicalEvent",
-      "label_de": "Biographisches Ereignis",
-      "label_en": "Biographical Event",
-      "comment_de": "Ereignis im Leben Stefan Zweigs. Entspricht SZDBIO-Einträgen im Lebenskalender.",
-      "comment_en": "Event in Stefan Zweig's life. Corresponds to SZDBIO entries in the life calendar.",
-      "layer": "biography",
-      "color": "#8b5e3c",
-      "properties": 0
-    },
-    {
-      "id": "Birth",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#Birth",
-      "label_de": "Geburt",
-      "label_en": "Birth",
-      "comment_de": "Geburtsereignis einer Person.",
-      "comment_en": "Birth event of a person.",
-      "layer": "biography",
-      "color": "#8b5e3c",
-      "properties": 0
-    },
-    {
-      "id": "Death",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#Death",
-      "label_de": "Tod",
-      "label_en": "Death",
-      "comment_de": "Todesereignis einer Person.",
-      "comment_en": "Death event of a person.",
-      "layer": "biography",
-      "color": "#8b5e3c",
-      "properties": 0
-    },
-    {
-      "id": "Journey",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#Journey",
-      "label_de": "Reise",
-      "label_en": "Journey",
-      "comment_de": "Reisen, Aufenthalte, Ortswechsel.",
-      "comment_en": "Journeys, stays, relocations.",
-      "layer": "biography",
-      "color": "#8b5e3c",
-      "properties": 0
-    },
-    {
-      "id": "Encounter",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#Encounter",
-      "label_de": "Begegnung",
-      "label_en": "Encounter",
-      "comment_de": "Treffen mit Personen.",
-      "comment_en": "Meeting with persons.",
-      "layer": "biography",
-      "color": "#8b5e3c",
-      "properties": 0
-    },
-    {
-      "id": "InstitutionalEvent",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#InstitutionalEvent",
-      "label_de": "Institutionelles Ereignis",
-      "label_en": "Institutional Event",
-      "comment_de": "Verleihungen, Ehrungen, Mitgliedschaften.",
-      "comment_en": "Awards, honors, memberships.",
-      "layer": "biography",
-      "color": "#8b5e3c",
-      "properties": 0
-    },
-    {
-      "id": "ExileEvent",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#ExileEvent",
-      "label_de": "Exilereignis",
-      "label_en": "Exile Event",
-      "comment_de": "Emigration, Flucht, Exilstationen.",
-      "comment_en": "Emigration, flight, exile stations.",
-      "layer": "biography",
-      "color": "#8b5e3c",
-      "properties": 0
-    },
-    {
-      "id": "PublicationEvent",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#PublicationEvent",
-      "label_de": "Publikationsereignis",
-      "label_en": "Publication Event",
-      "comment_de": "Veröffentlichung eines Werks (zu Lebzeiten oder postum).",
-      "comment_en": "Publication of a work (lifetime or posthumous).",
-      "layer": "biography",
-      "color": "#8b5e3c",
-      "properties": 0
-    },
-    {
-      "id": "ScholarlyEvent",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#ScholarlyEvent",
-      "label_de": "Wissenschaftliches Ereignis",
-      "label_en": "Scholarly Event",
-      "comment_de": "Symposien, Konferenzen, Ausstellungen zu Stefan Zweig.",
-      "comment_en": "Symposia, conferences, exhibitions about Stefan Zweig.",
-      "layer": "biography",
-      "color": "#8b5e3c",
-      "properties": 0
-    },
-    {
-      "id": "Place",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#Place",
-      "label_de": "Ort",
-      "label_en": "Place",
-      "comment_de": "Geographischer Ort.",
-      "comment_en": "Geographical place. Repositories (szdo:Location) are agents, not places.",
-      "layer": "place",
-      "color": "#6a5acd",
-      "properties": 0
-    },
-    {
-      "id": "GeographicalPlace",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#GeographicalPlace",
-      "label_de": "Geographischer Ort",
-      "label_en": "Geographical Place",
-      "comment_de": "Stadt, Land, Region (GeoNames-verknüpft).",
-      "comment_en": "City, country, region (GeoNames-linked).",
-      "layer": "place",
-      "color": "#6a5acd",
-      "properties": 0
-    },
-    {
-      "id": "Location",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#Location",
-      "label_de": "Aufbewahrungsort",
-      "label_en": "Repository",
-      "comment_de": "Archiv, Bibliothek, Museum oder Privatbesitz als Verwahrer von Nachlassobjekten. Entspricht den Einträgen der Standortliste SZDSTA.",
-      "comment_en": "Archive, library, museum or private owner holding estate objects. Corresponds to the entries of the repository list SZDSTA. A holder in the sense of rico:hasOrHadHolder, hence an agent and not a place; its city is linked with rico:agentHasOrHadLocation.",
-      "layer": "agent",
-      "color": "#e67e22",
-      "properties": 0
-    },
-    {
-      "id": "ProvenanceEvent",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#ProvenanceEvent",
-      "label_de": "Provenienzereignis",
-      "label_en": "Provenance Event",
-      "comment_de": "Ereignis in der Besitz-, Verwahrungs- oder Überlieferungsgeschichte eines Objekts (Erwerbung, Leihgabe, Depositum, Beschlagnahme).",
-      "comment_en": "Event in the ownership, custody, or transmission history of an object (acquisition, loan, deposit, confiscation).",
-      "layer": "provenance",
-      "color": "#9b3a4e",
-      "properties": 2
-    },
-    {
-      "id": "ProvenanceFeatureInstance",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#ProvenanceFeatureInstance",
-      "label_de": "Provenienzmerkmalsinstanz",
-      "label_en": "Provenance Feature Instance",
-      "comment_de": "Konkretes physisches Provenienzmerkmal an einem Objekt (Stempel, Exlibris, Marginalie, etc.). Über szdo:hasFeatureType mit einem SKOS-Konzept unter szdg:ProvenanceFeature verknüpft.",
-      "comment_en": "Concrete physical provenance feature on an object (stamp, bookplate, marginalia, etc.), modelled as crm:E25_Human-Made_Feature (such as crm:E37_Mark) on layer A and linked to a narrower concept of szdg:ProvenanceFeature (SKOS). Attribution and interpretation acts (who placed it, what it proves) belong to the assertion layer (https://w3id.org/grounds#).",
-      "layer": "provenance",
-      "color": "#9b3a4e",
+      "id": "pubDateStmt",
+      "uri": "https://gams.uni-graz.at/o:szd.ontology#pubDateStmt",
+      "label_de": "Angabe des Erscheinungsdatums",
+      "label_en": "Publication Date Statement",
+      "comment_de": "Erscheinungsdatum eines Buches mit seiner Genauigkeit.",
+      "comment_en": "Publication date of a book with its precision.",
+      "layer": "search",
+      "color": "#2c7da0",
       "properties": 1
-    },
-    {
-      "id": "Extent",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#Extent",
-      "label_de": "Umfang",
-      "label_en": "Extent",
-      "comment_de": "Umfangsangabe eines Nachlassobjekts (Blatt, Seiten, Stücke).",
-      "comment_en": "Extent statement of an estate object (leaves, pages, pieces).",
-      "layer": "archival",
-      "color": "#1a6b47",
-      "properties": 3
-    },
-    {
-      "id": "Enclosure",
-      "uri": "https://gams.uni-graz.at/o:szd.ontology#Enclosure",
-      "label_de": "Beilage",
-      "label_en": "Enclosure",
-      "comment_de": "Physische Beilage oder Zusatzmaterial zu einem Nachlassobjekt (Kuvert, Deckblatt, Flügelmappe).",
-      "comment_en": "Enclosure or supplementary material of an estate object (envelope, cover sheet, flap binder), modelled as a rico:RecordPart of the record it accompanies.",
-      "layer": "archival",
-      "color": "#1a6b47",
-      "properties": 0
     }
   ],
   "edges": [
     {
-      "source": "WorksCollection",
-      "target": "Collection",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "CorrespondenceCollection",
-      "target": "Collection",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "AutographCollection",
-      "target": "Collection",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "LibraryCollection",
-      "target": "Collection",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "PersonalDocumentsCollection",
-      "target": "Collection",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "EssayCollection",
-      "target": "Collection",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "ThematicCollection",
-      "target": "Collection",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "Manuscript",
+      "source": "Autograph",
       "target": "Record",
       "type": "subClassOf",
       "label": "subClassOf",
       "color": "#999"
     },
     {
-      "source": "Typescript",
+      "source": "BiographicalEvent",
+      "target": "Event",
+      "type": "subClassOf",
+      "label": "subClassOf",
+      "color": "#999"
+    },
+    {
+      "source": "Book",
+      "target": "Item",
+      "type": "subClassOf",
+      "label": "subClassOf",
+      "color": "#999"
+    },
+    {
+      "source": "Book",
       "target": "Record",
       "type": "subClassOf",
       "label": "subClassOf",
@@ -711,8 +588,15 @@
       "color": "#999"
     },
     {
-      "source": "Notebook",
+      "source": "Correspondence",
       "target": "Record",
+      "type": "subClassOf",
+      "label": "subClassOf",
+      "color": "#999"
+    },
+    {
+      "source": "DigitalObject",
+      "target": "Instantiation",
       "type": "subClassOf",
       "label": "subClassOf",
       "color": "#999"
@@ -725,106 +609,29 @@
       "color": "#999"
     },
     {
-      "source": "CorrespondenceItem",
-      "target": "Record",
+      "source": "Gap",
+      "target": "Assertion",
       "type": "subClassOf",
       "label": "subClassOf",
       "color": "#999"
     },
     {
-      "source": "Autograph",
-      "target": "Record",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "Book",
-      "target": "Item",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "Book",
-      "target": "Record",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "PersonalDocument",
-      "target": "Record",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "Facsimile",
-      "target": "DigitalObject",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "FictionalWork",
-      "target": "WorkIndexEntry",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "EssayisticWork",
-      "target": "WorkIndexEntry",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "BiographicalWork",
-      "target": "WorkIndexEntry",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "HistoricalWork",
-      "target": "WorkIndexEntry",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "DramaticWork",
-      "target": "WorkIndexEntry",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "PoeticWork",
-      "target": "WorkIndexEntry",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "CollectedWork",
-      "target": "WorkIndexEntry",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "ForewordAfterword",
-      "target": "WorkIndexEntry",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "Person",
+      "source": "Location",
       "target": "Agent",
+      "type": "subClassOf",
+      "label": "subClassOf",
+      "color": "#999"
+    },
+    {
+      "source": "Manuscript",
+      "target": "Record",
+      "type": "subClassOf",
+      "label": "subClassOf",
+      "color": "#999"
+    },
+    {
+      "source": "Notebook",
+      "target": "Record",
       "type": "subClassOf",
       "label": "subClassOf",
       "color": "#999"
@@ -837,77 +644,7 @@
       "color": "#999"
     },
     {
-      "source": "BiographicalEvent",
-      "target": "Event",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "Birth",
-      "target": "BiographicalEvent",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "Death",
-      "target": "BiographicalEvent",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "Journey",
-      "target": "BiographicalEvent",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "Encounter",
-      "target": "BiographicalEvent",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "InstitutionalEvent",
-      "target": "BiographicalEvent",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "ExileEvent",
-      "target": "BiographicalEvent",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "PublicationEvent",
-      "target": "Event",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "ScholarlyEvent",
-      "target": "Event",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "GeographicalPlace",
-      "target": "Place",
-      "type": "subClassOf",
-      "label": "subClassOf",
-      "color": "#999"
-    },
-    {
-      "source": "Location",
+      "source": "Person",
       "target": "Agent",
       "type": "subClassOf",
       "label": "subClassOf",
@@ -921,11 +658,57 @@
       "color": "#999"
     },
     {
-      "source": "WorkIndexEntry",
-      "target": "Manifestation",
+      "source": "ScholarlyEvent",
+      "target": "Event",
+      "type": "subClassOf",
+      "label": "subClassOf",
+      "color": "#999"
+    },
+    {
+      "source": "Typescript",
+      "target": "Record",
+      "type": "subClassOf",
+      "label": "subClassOf",
+      "color": "#999"
+    },
+    {
+      "source": "Event",
+      "target": "Person",
       "type": "property",
-      "label": "hasManifestation",
-      "label_de": "hat Manifestation",
+      "label": "concernsPerson",
+      "label_de": "hat beteiligte Person",
+      "color": "#8b5e3c"
+    },
+    {
+      "source": "Collection",
+      "target": "Agent",
+      "type": "property",
+      "label": "connectedWithPerson",
+      "label_de": "nennt Person auf Themenseite",
+      "color": "#1a6b47"
+    },
+    {
+      "source": "WorkIndexEntry",
+      "target": "creationStmt",
+      "type": "property",
+      "label": "creation",
+      "label_de": "hat Angabe der Entstehung",
+      "color": "#2c5aa0"
+    },
+    {
+      "source": "PhysicalDescription",
+      "target": "Extent",
+      "type": "property",
+      "label": "extent",
+      "label_de": "hat Umfang",
+      "color": "#2c7da0"
+    },
+    {
+      "source": "Manifestation",
+      "target": "Extent",
+      "type": "property",
+      "label": "extent",
+      "label_de": "hat Umfang",
       "color": "#2c5aa0"
     },
     {
@@ -933,15 +716,7 @@
       "target": "Expression",
       "type": "property",
       "label": "hasExpression",
-      "label_de": "hat Expression",
-      "color": "#2c5aa0"
-    },
-    {
-      "source": "Expression",
-      "target": "Manifestation",
-      "type": "property",
-      "label": "isEmbodiedIn",
-      "label_de": "ist verkörpert in",
+      "label_de": "hat Fassung",
       "color": "#2c5aa0"
     },
     {
@@ -954,6 +729,14 @@
     },
     {
       "source": "WorkIndexEntry",
+      "target": "Manifestation",
+      "type": "property",
+      "label": "hasManifestation",
+      "label_de": "hat Ausgabe",
+      "color": "#2c5aa0"
+    },
+    {
+      "source": "WorkIndexEntry",
       "target": "WorkIndexEntry",
       "type": "property",
       "label": "hasPart",
@@ -961,11 +744,51 @@
       "color": "#2c5aa0"
     },
     {
+      "source": "Event",
+      "target": "Place",
+      "type": "property",
+      "label": "hasPlace",
+      "label_de": "hat Ort",
+      "color": "#8b5e3c"
+    },
+    {
+      "source": "Manifestation",
+      "target": "Place",
+      "type": "property",
+      "label": "hasPublicationPlace",
+      "label_de": "hat Verlagsort",
+      "color": "#2c5aa0"
+    },
+    {
+      "source": "Manifestation",
+      "target": "Organisation",
+      "type": "property",
+      "label": "hasPublisher",
+      "label_de": "hat Verlag",
+      "color": "#2c5aa0"
+    },
+    {
       "source": "WorkIndexEntry",
       "target": "WorkIndexEntry",
       "type": "property",
-      "label": "isPartOfWork",
-      "label_de": "ist Teil von Werk",
+      "label": "isAdaptationOf",
+      "label_de": "ist Bearbeitung von",
+      "color": "#2c5aa0"
+    },
+    {
+      "source": "Expression",
+      "target": "Manifestation",
+      "type": "property",
+      "label": "isEmbodiedIn",
+      "label_de": "ist veröffentlicht in",
+      "color": "#2c5aa0"
+    },
+    {
+      "source": "Manifestation",
+      "target": "Manifestation",
+      "type": "property",
+      "label": "isReprintOf",
+      "label_de": "ist Nachdruck von",
       "color": "#2c5aa0"
     },
     {
@@ -985,67 +808,59 @@
       "color": "#2c5aa0"
     },
     {
-      "source": "Manifestation",
-      "target": "Manifestation",
+      "source": "ProvenanceCharacteristic",
+      "target": "OriginalShelfmark",
       "type": "property",
-      "label": "isReprintOf",
-      "label_de": "ist Nachdruck von",
-      "color": "#2c5aa0"
-    },
-    {
-      "source": "WorkIndexEntry",
-      "target": "WorkIndexEntry",
-      "type": "property",
-      "label": "isAdaptationOf",
-      "label_de": "ist Adaption von",
-      "color": "#2c5aa0"
-    },
-    {
-      "source": "Manifestation",
-      "target": "Agent",
-      "type": "property",
-      "label": "editor",
-      "label_de": "hat Herausgeber",
-      "color": "#2c5aa0"
-    },
-    {
-      "source": "Expression",
-      "target": "Agent",
-      "type": "property",
-      "label": "composer",
-      "label_de": "hat Komponist",
-      "color": "#2c5aa0"
-    },
-    {
-      "source": "Manifestation",
-      "target": "Agent",
-      "type": "property",
-      "label": "illustrator",
-      "label_de": "hat Illustrator",
-      "color": "#2c5aa0"
-    },
-    {
-      "source": "Manifestation",
-      "target": "Agent",
-      "type": "property",
-      "label": "writerForeword",
-      "label_de": "hat Vorwort-Autor",
-      "color": "#2c5aa0"
-    },
-    {
-      "source": "Manifestation",
-      "target": "Agent",
-      "type": "property",
-      "label": "writerAfterword",
-      "label_de": "hat Nachwort-Autor",
-      "color": "#2c5aa0"
+      "label": "originalShelfmark",
+      "label_de": "hat Originalsignaturen",
+      "color": "#2c7da0"
     },
     {
       "source": "ProvenanceEvent",
       "target": "Agent",
       "type": "property",
       "label": "previousOwner",
-      "label_de": "hat Vorbesitzer",
+      "label_de": "hat Vorbesitzer:in",
+      "color": "#8b5e3c"
+    },
+    {
+      "source": "Book",
+      "target": "ProvenanceCharacteristic",
+      "type": "property",
+      "label": "provenanceCharacteristic",
+      "label_de": "hat Provenienzmerkmale",
+      "color": "#1a6b47"
+    },
+    {
+      "source": "PublicationStmt",
+      "target": "pubDateStmt",
+      "type": "property",
+      "label": "pubDate",
+      "label_de": "hat Angabe des Erscheinungsdatums",
+      "color": "#2c7da0"
+    },
+    {
+      "source": "Book",
+      "target": "PublicationStmt",
+      "type": "property",
+      "label": "publicationStmt",
+      "label_de": "hat Angaben zur Veröffentlichung",
+      "color": "#1a6b47"
+    },
+    {
+      "source": "Release",
+      "target": "Assertion",
+      "type": "property",
+      "label": "releases",
+      "label_de": "gibt frei",
+      "color": "#9b3a4e"
+    },
+    {
+      "source": "Review",
+      "target": "Assertion",
+      "type": "property",
+      "label": "reviews",
+      "label_de": "prüft",
       "color": "#9b3a4e"
     },
     {
@@ -1053,77 +868,50 @@
       "target": "Agent",
       "type": "property",
       "label": "subsequentOwner",
-      "label_de": "hat Nachbesitzer",
+      "label_de": "hat Nachbesitzer:in",
+      "color": "#8b5e3c"
+    },
+    {
+      "source": "Assertion",
+      "target": "Assertion",
+      "type": "property",
+      "label": "supersedes",
+      "label_de": "ersetzt",
       "color": "#9b3a4e"
-    },
-    {
-      "source": "Manifestation",
-      "target": "Place",
-      "type": "property",
-      "label": "hasPublicationPlace",
-      "label_de": "hat Publikationsort",
-      "color": "#2c5aa0"
-    },
-    {
-      "source": "Manifestation",
-      "target": "Organisation",
-      "type": "property",
-      "label": "hasPublisher",
-      "label_de": "hat Verlag",
-      "color": "#2c5aa0"
-    },
-    {
-      "source": "Event",
-      "target": "Place",
-      "type": "property",
-      "label": "hasPlace",
-      "label_de": "hat Ort",
-      "color": "#8b5e3c"
-    },
-    {
-      "source": "Event",
-      "target": "Person",
-      "type": "property",
-      "label": "concernsPerson",
-      "label_de": "betrifft Person",
-      "color": "#8b5e3c"
     }
   ],
   "layers": {
-    "archival": "Archivschicht",
-    "digital": "Digitale Objekte",
-    "work": "Werkschicht",
-    "agent": "Akteure",
-    "biography": "Biographie & Ereignisse",
-    "place": "Orte",
-    "provenance": "Provenienz"
+    "estate": "Der Nachlass und seine Objekte",
+    "works": "Werke und Ausgaben",
+    "persons": "Personen und Einrichtungen",
+    "events": "Ereignisse, Orte und Herkunft",
+    "assertions": "Aussagen und ihre Gründe",
+    "search": "Vereinfachte Angaben der Suchdaten"
   },
   "layersEn": {
-    "archival": "Archival layer",
-    "digital": "Digital objects",
-    "work": "Work layer",
-    "agent": "Agents",
-    "biography": "Biography & events",
-    "place": "Places",
-    "provenance": "Provenance"
+    "estate": "The estate and its objects",
+    "works": "Works and editions",
+    "persons": "Persons and institutions",
+    "events": "Events, places and provenance",
+    "assertions": "Assertions and what they rest on",
+    "search": "Simplified statements of the search data"
   },
   "layerColors": {
-    "archival": "#1a6b47",
-    "digital": "#2c7da0",
-    "work": "#2c5aa0",
-    "agent": "#e67e22",
-    "biography": "#8b5e3c",
-    "place": "#6a5acd",
-    "provenance": "#9b3a4e"
+    "estate": "#1a6b47",
+    "works": "#2c5aa0",
+    "persons": "#e67e22",
+    "events": "#8b5e3c",
+    "assertions": "#9b3a4e",
+    "search": "#2c7da0"
   },
   "meta": {
-    "title": "Stefan Zweig Digital Estate Ontology",
+    "title": "Estate Ontology of Stefan Zweig Digital",
     "titles": {
-      "de": "Stefan Zweig Digital Nachlass-Ontologie",
-      "en": "Stefan Zweig Digital Estate Ontology"
+      "de": "Nachlass-Ontologie von Stefan Zweig Digital",
+      "en": "Estate Ontology of Stefan Zweig Digital"
     },
-    "version": "2.2.0",
-    "nodeCount": 58,
-    "edgeCount": 61
+    "version": "3.0.0",
+    "nodeCount": 50,
+    "edgeCount": 43
   }
 }

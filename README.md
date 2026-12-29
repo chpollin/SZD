@@ -48,18 +48,17 @@ The [szd-zenodo-backup/](szd-zenodo-backup/) directory holds the archival pipeli
 
 The [scripts/](scripts/) directory contains the data processing, repair, import and reconciliation scripts and the generator of the production ingest package. The overview is in [knowledge/INDEX.md](knowledge/INDEX.md#scripts). `python -m pytest -q scripts` runs their tests.
 
-### Estate ontology (SZDO) and RiC-O extension
+### Estate ontology (SZDO)
 
-The [ontology/](ontology/) directory contains the Stefan Zweig Digital Estate Ontology (SZDO, Nachlass-Ontologie), a formal OWL 2 DL ontology for the digital estate based on Records in Contexts (RiC-O 1.1), IFLA LRM and CIDOC CRM 7.1.3, and the generic *Nachlass Ontology: A RiC-O Extension for Literary and Personal Archives* it builds on.
+The [ontology/](ontology/) directory contains the Estate Ontology of Stefan Zweig Digital (SZDO, Nachlass-Ontologie), a formal OWL 2 DL ontology based on Records in Contexts (RiC-O 1.1), IFLA LRM and CIDOC CRM 7.1.3.
 
 - Live documentation: https://chpollin.github.io/SZD/ontology/
-- Namespace: `https://gams.uni-graz.at/o:szd.ontology#`
-- Version 2.2.0 with English identifiers and three parts, the generic `nachlass:` 0.4.0 in `nachlass-ontology.ttl` (`https://w3id.org/nachlass#`), reusable for any estate project, the SZD-specific `szdo:`, and the assertion module `grounds:` 0.2.0 in `grounds.ttl` (`https://w3id.org/grounds#`) for statements with producer, evidence, status and kind of not-knowing
-- Shared canonical names coincide with the production GAMS vocabulary wherever the meaning is the same, while live GAMS RDF (`szd-TORDF.xsl`) remains a legacy v0.x search projection
-- Validation with `python ontology/validate.py` (syntax, alignment, SHACL without inference, OWL 2 DL and OWL 2 RL, OntoClean, competency questions, assertion layer, glossary) and `python ontology/check_alignment_owlrl.py` (OWL 2 RL closure against RiC-O 1.1, LRMer and CIDOC CRM)
+- Namespace: `https://gams.uni-graz.at/o:szd.ontology#`, shared with the search data of GAMS that `szd-TORDF.xsl` writes
+- Version 3.0.0, with terms for statements that name their producer, evidence and status
+- Validation with `python ontology/validate.py`, `python ontology/check_alignment_owlrl.py` (against the three standards) and `python ontology/check_search_data.py` (against the search data)
 - Design document: [knowledge/ontology.md](knowledge/ontology.md)
-- [Worked example of a Klawiter title match](knowledge/ontology.md#8-klawiter-integration) and its [machine-readable proposal and review](ontology/klawiter-assertions.ttl)
-- Proposal for extending RiC-O for literary and personal archives: [knowledge/RICO-EXTENSION-PROPOSAL.md](knowledge/RICO-EXTENSION-PROPOSAL.md)
+- [Worked example of a Klawiter title match](knowledge/ontology.md#klawiter-integration) and its [machine-readable proposal and review](ontology/klawiter-assertions.ttl)
+- Draft proposal for extending RiC-O for literary and personal archives: [knowledge/RICO-EXTENSION-PROPOSAL.md](knowledge/RICO-EXTENSION-PROPOSAL.md)
 
 ### GitHub Pages
 

@@ -129,16 +129,16 @@ The pipeline in [szd-zenodo-backup/](../szd-zenodo-backup/README.md) downloads t
 
 ## GitHub Pages
 
-The `docs/` folder is served from the `master` branch at https://chpollin.github.io/SZD/ without a build step. The only workflow, `.github/workflows/deploy-ontology-docs.yml`, regenerates the three ontology pages (`index.html`, `nachlass-ontology.html`, `grounds.html`), the Turtle and JSON-LD downloads and `docs/ontology/szd-graph.json` from the sources in `ontology/`. The site holds the ontology reference, the project page, downloads and the Lebenskalender prototype.
+The `docs/` folder is served from the `master` branch at https://chpollin.github.io/SZD/ without a build step. The only workflow, `.github/workflows/deploy-ontology-docs.yml`, regenerates the ontology page, the Turtle and JSON-LD downloads and `docs/ontology/szd-graph.json` from the sources in `ontology/`. The site holds the ontology reference, the project page, downloads and the Lebenskalender prototype.
 
 The design is aligned to the Stefan Zweig Digital GAMS site as one visual family with the Klawiter Bibliography.
 
 - Palette from GAMS, burgundy `#631a34` for header, links and primary accent, gold `#C2A360` for metadata labels, cream `#FAF8F3` as page background. The ontology site is burgundy-forward with section headings in burgundy, the Klawiter site gold-forward.
 - Typography Source Serif 4 for headings and body, Source Sans 3 for UI elements and navigation, JetBrains Mono for URIs and code.
-- The landing page is an ontology dashboard with a stats row, three primary cards (reference, visualisation, downloads) and a row of secondary links. All pages are in English.
+- The landing page has three primary cards (reference, visualisation, downloads) and a row of secondary links. All pages are in English.
 - A slim bar above the header connects Stefan Zweig Digital (GAMS), the Klawiter Bibliography and this site.
-- `docs/ontology/visualize.html` is a fullscreen force-directed D3.js graph with layer toggles and hover highlighting.
-- `docs/css/szd-ontology.css` is the base stylesheet for all pages except `visualize.html`, which has inline styles for its fullscreen layout. The three generated ontology pages also load `docs/ontology/ontology-pages.css`.
+- `docs/ontology/visualize.html` is a fullscreen force-directed D3.js graph with section toggles and hover highlighting.
+- `docs/css/szd-ontology.css` is the base stylesheet for all pages except `visualize.html`, which has inline styles for its fullscreen layout. The generated ontology page also loads `docs/ontology/ontology-pages.css`.
 
 ## Repository structure
 

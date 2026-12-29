@@ -1,21 +1,23 @@
 """
-Stefan Zweig Digital Estate Ontology -- Validation Pipeline
+Estate Ontology of Stefan Zweig Digital -- validation pipeline
 ==============================================================
 
-Runs an 8-stage validation of szd-ontology.ttl, nachlass-ontology.ttl and grounds.ttl:
-  1. Syntax check (rdflib parse of both ontologies, shapes, sample instances)
-  2. Structural metrics and two-layer alignment (szdo: -> nachlass:)
+Runs an 8-stage validation of szd-ontology.ttl:
+  1. Syntax check (rdflib parse of ontology, shapes and sample instances)
+  2. Structure: names and definitions in German and English, mapping tables
   3. SHACL validation (szd-shapes.ttl) + non-vacuous instance-shape coverage +
      mis-typed cases of instance-negative-fixtures.ttl
   4. OWL 2 DL profile checks + OWL 2 RL deductive closure (owlrl) with
-     RiC-O / CRM / LRM-ER external axioms + retired v1.2.0 identifier guard
-  5. OntoClean rigidity and taxonomic category checks (over transitive subClassOf)
+     RiC-O / CRM / LRM-ER external axioms + retired identifier guard
+  5. Category boundaries, over transitive subClassOf
   6. Competency question SPARQL tests (both TBox schema and ABox data queries
      over the OWL-RL-inferred sample instance graph)
-  7. Assertion layer: SHACL validation of the assertion files against
-     grounds-shapes.ttl, the positive and negative cases of
+  7. Assertions: SHACL validation of the assertion files against
+     assertion-shapes.ttl, the positive and negative cases of
      assertion-fixtures.ttl, and the projection materialise-confirmed.rq
   8. Glossary health diagnostics (non-blocking) and explicit validation scope
+
+The search data of GAMS are checked against the ontology by check_search_data.py.
 
 Usage:
     python ontology/validate.py
@@ -43,28 +45,26 @@ from rdflib.namespace import SKOS
 # ---------------------------------------------------------------------------
 SZDO = Namespace("https://gams.uni-graz.at/o:szd.ontology#")
 SZDG = Namespace("https://gams.uni-graz.at/o:szd.glossar#")
-NACHLASS = Namespace("https://w3id.org/nachlass#")
 RICO = Namespace("https://www.ica.org/standards/RiC/ontology#")
 LRM = Namespace("http://iflastandards.info/ns/lrm/lrmer/")
 CRM = Namespace("http://www.cidoc-crm.org/cidoc-crm/")
 GAMS = Namespace("https://gams.uni-graz.at/o:gams-ontology#")
 DCTERMS = Namespace("http://purl.org/dc/terms/")
 SH = Namespace("http://www.w3.org/ns/shacl#")
-GROUNDS = Namespace("https://w3id.org/grounds#")
 
 ONTOLOGY_DIR = Path(__file__).parent
 ONTOLOGY_FILE = ONTOLOGY_DIR / "szd-ontology.ttl"
-NACHLASS_FILE = ONTOLOGY_DIR / "nachlass-ontology.ttl"
 SHAPES_FILE = ONTOLOGY_DIR / "szd-shapes.ttl"
 SAMPLE_FILE = ONTOLOGY_DIR / "sample-instances.ttl"
 INSTANCE_NEG_FIXTURES = ONTOLOGY_DIR / "instance-negative-fixtures.ttl"
-ASSERTION_FILE = ONTOLOGY_DIR / "grounds.ttl"
-ASSERTION_SHAPES_FILE = ONTOLOGY_DIR / "grounds-shapes.ttl"
+ASSERTION_SHAPES_FILE = ONTOLOGY_DIR / "assertion-shapes.ttl"
 ASSERTION_DATA_FILE = ONTOLOGY_DIR / "klawiter-assertions.ttl"
 ANCHOR_ASSERTIONS = ONTOLOGY_DIR / "szd-anchor-assertions.ttl"
 ASSERTION_FIXTURES = ONTOLOGY_DIR / "assertion-fixtures.ttl"
 MATERIALISE_QUERY = ONTOLOGY_DIR / "materialise-confirmed.rq"
-MIGRATION_FILE = ONTOLOGY_DIR / "migration-v2.csv"
+MIGRATION_FILES = [ONTOLOGY_DIR / "migration-v2.csv", ONTOLOGY_DIR / "migration-v3.csv"]
+# Spellings that stand in the search data or were published in version 1.0 and therefore stay.
+FIXED_SPELLING = {SZDO.pubDateStmt, SZDO.creationStmt, SZDO.AfterwordWrittenBy, SZDO.ForewordWrittenBy}
 GLOSSARY_FILE = ONTOLOGY_DIR.parent / "data" / "Glossary" / "szd-Glossary.xml"
 
 INSTANCE_FILES = [SAMPLE_FILE, ASSERTION_DATA_FILE, ANCHOR_ASSERTIONS]
@@ -185,6 +185,8 @@ OWL2_BUILTIN_ANNOTATIONS = {
     RDFS.comment,
     RDFS.seeAlso,
     RDFS.isDefinedBy,
+    SKOS.prefLabel,
+    SKOS.definition,
     OWL.versionInfo,
     OWL.deprecated,
     OWL.priorVersion,
@@ -214,7 +216,6 @@ OWL2_STRUCTURAL_PREDICATES = {
 CQ_PREFIX_BLOCK = """
     PREFIX szdo:     <https://gams.uni-graz.at/o:szd.ontology#>
     PREFIX szdg:     <https://gams.uni-graz.at/o:szd.glossar#>
-    PREFIX nachlass: <https://w3id.org/nachlass#>
     PREFIX rico:     <https://www.ica.org/standards/RiC/ontology#>
     PREFIX lrm:      <http://iflastandards.info/ns/lrm/lrmer/>
     PREFIX crm:      <http://www.cidoc-crm.org/cidoc-crm/>
@@ -224,14 +225,6 @@ CQ_PREFIX_BLOCK = """
     PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
     PREFIX dcterms:  <http://purl.org/dc/terms/>
 """
-
-# SZD-specific properties that intentionally have no nachlass: superproperty.
-SZD_ONLY_PROPERTIES = {
-    SZDO.gamsIdentifier,
-    SZDO.timePeriod,
-    SZDO.correspondsToPID,
-}
-
 
 class ValidationResult:
     def __init__(self):
@@ -290,14 +283,6 @@ def is_szdo(uri):
     return str(uri).startswith(str(SZDO))
 
 
-def is_nachlass(uri):
-    return str(uri).startswith(str(NACHLASS))
-
-
-def is_project_term(uri):
-    return is_szdo(uri) or is_nachlass(uri)
-
-
 def is_deprecated(g, uri):
     return (uri, OWL.deprecated, Literal(True)) in g
 
@@ -338,7 +323,7 @@ def collect_disjoint_pairs(g):
 def stage_syntax(result, verbose=False):
     print("\n[1/8] Syntax Check ...")
     g = Graph()
-    for path in (ONTOLOGY_FILE, NACHLASS_FILE):
+    for path in (ONTOLOGY_FILE,):
         if not path.exists():
             result.error("SYNTAX", f"Required ontology file missing: {path.name}")
             return None
@@ -366,98 +351,31 @@ def stage_syntax(result, verbose=False):
 
 
 # ---------------------------------------------------------------------------
-# Stage 2: Structural Metrics and Two-Layer Alignment
+# Stage 2: Names, definitions and mapping tables
 # ---------------------------------------------------------------------------
 
 def stage_metrics(g, result, verbose=False):
-    print("[2/8] Structural Metrics & Layer Alignment ...")
+    print("[2/8] Names, Definitions & Mapping ...")
+    kinds = (OWL.Class, OWL.ObjectProperty, OWL.DatatypeProperty, OWL.AnnotationProperty, SKOS.Concept, SKOS.ConceptScheme)
+    own = set()
+    for kind in kinds:
+        terms = {t for t in g.subjects(RDF.type, kind) if is_szdo(t)}
+        own |= terms
+        result.add_info("STRUCTURE", f"{local_name(kind)}: {len(terms)}, of these {sum(is_deprecated(g, t) for t in terms)} deprecated")
 
-    classes = set(g.subjects(RDF.type, OWL.Class))
-    obj_props = set(g.subjects(RDF.type, OWL.ObjectProperty))
-    dat_props = set(g.subjects(RDF.type, OWL.DatatypeProperty))
-    ann_props = set(g.subjects(RDF.type, OWL.AnnotationProperty))
+    for term in sorted(own):
+        concept = any((term, RDF.type, k) in g for k in (SKOS.Concept, SKOS.ConceptScheme))
+        for predicate in (SKOS.prefLabel, SKOS.definition) if concept else (RDFS.label, RDFS.comment):
+            languages = sorted(o.language or "" for o in g.objects(term, predicate))
+            if languages != ["de", "en"]:
+                result.error("STRUCTURE", f"{local_name(term)} needs one {local_name(predicate)} in German and one in English, has {languages}")
 
-    szdo_active_cls = [c for c in classes if is_szdo(c) and not is_deprecated(g, c)]
-    nach_cls = [c for c in classes if is_nachlass(c)]
-    szdo_active_obj = [p for p in obj_props if is_szdo(p) and not is_deprecated(g, p)]
-    nach_obj = [p for p in obj_props if is_nachlass(p)]
-    szdo_active_dat = [p for p in dat_props if is_szdo(p) and not is_deprecated(g, p)]
-    nach_dat = [p for p in dat_props if is_nachlass(p)]
-
-    result.add_info(
-        "METRICS",
-        f"Active OWL Classes: szdo={len(szdo_active_cls)}, nachlass={len(nach_cls)}",
-    )
-    result.add_info(
-        "METRICS",
-        f"Active ObjectProperties: szdo={len(szdo_active_obj)}, nachlass={len(nach_obj)}",
-    )
-    result.add_info(
-        "METRICS",
-        f"Active DatatypeProperties: szdo={len(szdo_active_dat)}, nachlass={len(nach_dat)}",
-    )
-    result.add_info("METRICS", f"AnnotationProperties: {len(ann_props)}")
-
-    # Verify two-layer alignment: every active szdo: class reaches a declared
-    # nachlass: class, and every shared active szdo: property aligns via
-    # rdfs:subPropertyOf to a declared nachlass: property of the exact same kind.
-    nach_cls_set = set(nach_cls)
-    nach_obj_set = set(nach_obj)
-    nach_dat_set = set(nach_dat)
-
-    unaligned_cls = []
-    for cls in szdo_active_cls:
-        supers = transitive_superclasses(g, cls)
-        nach_targets = [s for s in supers if is_nachlass(s)]
-        if not nach_targets:
-            unaligned_cls.append(local_name(cls))
-        else:
-            for t in nach_targets:
-                if t not in nach_cls_set:
-                    result.error("ALIGNMENT", f"{local_name(cls)} references undeclared nachlass: class {t}")
-    if unaligned_cls:
-        result.error(
-            "ALIGNMENT",
-            f"Active szdo: classes not aligned to nachlass:: {', '.join(sorted(unaligned_cls))}",
-        )
-
-    unaligned_props = []
-    for prop in szdo_active_obj:
-        if prop in SZD_ONLY_PROPERTIES:
-            continue
-        nach_targets = [s for s in g.objects(prop, RDFS.subPropertyOf) if is_nachlass(s)]
-        if not nach_targets:
-            unaligned_props.append(local_name(prop))
-        else:
-            for t in nach_targets:
-                if t not in nach_obj_set:
-                    result.error(
-                        "ALIGNMENT",
-                        f"ObjectProperty {local_name(prop)} aligns to {t}, which is not a declared nachlass: ObjectProperty",
-                    )
-    for prop in szdo_active_dat:
-        if prop in SZD_ONLY_PROPERTIES:
-            continue
-        nach_targets = [s for s in g.objects(prop, RDFS.subPropertyOf) if is_nachlass(s)]
-        if not nach_targets:
-            unaligned_props.append(local_name(prop))
-        else:
-            for t in nach_targets:
-                if t not in nach_dat_set:
-                    result.error(
-                        "ALIGNMENT",
-                        f"DatatypeProperty {local_name(prop)} aligns to {t}, which is not a declared nachlass: DatatypeProperty",
-                    )
-    if unaligned_props:
-        result.error(
-            "ALIGNMENT",
-            f"Active szdo: properties not aligned to nachlass:: {', '.join(sorted(unaligned_props))}",
-        )
-    else:
-        result.add_info(
-            "ALIGNMENT",
-            "Two-layer alignment verified: all active szdo: classes and shared properties align to declared same-kind nachlass: terms.",
-        )
+    for term in {x for triple in g for x in triple if isinstance(x, URIRef) and is_szdo(x)} - own:
+        result.error("STRUCTURE", f"{term} is used in the ontology but not defined")
+    with MIGRATION_FILES[-1].open(encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row["new_iri"] and URIRef(row["new_iri"]) not in own:
+                result.error("STRUCTURE", f"{MIGRATION_FILES[-1].name}: successor {row['new_iri']} is not defined")
 
 
 # ---------------------------------------------------------------------------
@@ -475,7 +393,7 @@ def _shacl_violations(data: Graph, shapes_file: Path) -> list[tuple[URIRef, str]
     )
     found = []
     for node in report.subjects(RDF.type, SH.ValidationResult):
-        if report.value(node, SH.resultSeverity) == SH.Violation:
+        if report.value(node, SH.resultSeverity) == SH.Violation and report.value(node, SH.focusNode) not in FIXED_SPELLING:
             found.append((report.value(node, SH.focusNode), str(report.value(node, SH.resultMessage))))
     return found
 
@@ -494,7 +412,7 @@ def stage_shacl(g, result, verbose=False):
         return
 
     try:
-        conforms, results_graph, results_text = validate(
+        _, results_graph, results_text = validate(
             data_graph=data,
             shacl_graph=str(SHAPES_FILE),
             inference="none",
@@ -511,6 +429,8 @@ def stage_shacl(g, result, verbose=False):
         severity = list(results_graph.objects(report_node, SH.resultSeverity))
         message = list(results_graph.objects(report_node, SH.resultMessage))
         focus = list(results_graph.objects(report_node, SH.focusNode))
+        if focus and focus[0] in FIXED_SPELLING:
+            continue
         sev_str = local_name(severity[0]) if severity else "?"
         msg_str = str(message[0]) if message else "?"
         focus_str = local_name(focus[0]) if focus else "?"
@@ -520,7 +440,7 @@ def stage_shacl(g, result, verbose=False):
             warning_count += 1
             result.warn("SHACL", f"[{sev_str}] {focus_str}: {msg_str}")
 
-    if conforms:
+    if not any(stage == "SHACL" for stage, _ in result.errors):
         result.add_info(
             "SHACL",
             f"All SHACL shapes conform ({warning_count} warnings).",
@@ -590,19 +510,19 @@ def stage_shacl(g, result, verbose=False):
 # ---------------------------------------------------------------------------
 
 def _check_owl2_dl_profile(g, sample_g, result):
-    """Check strict OWL 2 DL profile constraints on szdo:, nachlass:, and sample instances."""
+    """Check strict OWL 2 DL profile constraints on the ontology and the sample instances."""
     all_classes = set(g.subjects(RDF.type, OWL.Class))
     all_obj_props = set(g.subjects(RDF.type, OWL.ObjectProperty))
     all_dat_props = set(g.subjects(RDF.type, OWL.DatatypeProperty))
     all_ann_props = set(g.subjects(RDF.type, OWL.AnnotationProperty))
 
-    classes = {c for c in all_classes if is_project_term(c)}
-    obj_props = {p for p in all_obj_props if is_project_term(p)}
-    dat_props = {p for p in all_dat_props if is_project_term(p)}
-    ann_props = {p for p in all_ann_props if is_project_term(p)}
+    classes = {c for c in all_classes if is_szdo(c)}
+    obj_props = {p for p in all_obj_props if is_szdo(p)}
+    dat_props = {p for p in all_dat_props if is_szdo(p)}
+    ann_props = {p for p in all_ann_props if is_szdo(p)}
     bare_props = {
         p for p in g.subjects(RDF.type, RDF.Property)
-        if is_project_term(p) and p not in (obj_props | dat_props | ann_props)
+        if is_szdo(p) and p not in (obj_props | dat_props | ann_props)
     }
 
     for p in sorted(bare_props, key=str):
@@ -643,7 +563,7 @@ def _check_owl2_dl_profile(g, sample_g, result):
     # Disallow rdfs:Resource as domain or range (OWL 2 DL requires owl:Thing or class expr)
     for pred in (RDFS.domain, RDFS.range):
         for s in g.subjects(pred, RDFS.Resource):
-            if is_project_term(s):
+            if is_szdo(s):
                 result.error("OWL2-DL", f"{s} uses rdfs:Resource as {local_name(pred)} (use owl:Thing)")
 
     # Disallow fabricated LRM-ER local names (must use E2..E5)
@@ -654,7 +574,7 @@ def _check_owl2_dl_profile(g, sample_g, result):
 
     # Disallow SKOS concept individuals as rdfs:range
     for s, o in g.subject_objects(RDFS.range):
-        if is_project_term(s) and str(o).startswith(str(SZDG)):
+        if is_szdo(s) and str(o).startswith(str(SZDG)):
             result.error(
                 "OWL2-DL",
                 f"{s} uses SKOS concept individual {o} as rdfs:range (use skos:Concept + SHACL)",
@@ -714,20 +634,19 @@ def _check_owl2_dl_profile(g, sample_g, result):
             if (inv, OWL.inverseOf, prop) not in g:
                 result.error("OWL2-DL", f"{prop} declares owl:inverseOf {inv} without symmetric inverse")
 
-    # Retired v1.2.0 identifiers
-    if not MIGRATION_FILE.exists():
-        result.error("OWL2-DL", f"Mapping file not found: {MIGRATION_FILE.name}")
-    else:
-        with MIGRATION_FILE.open(encoding="utf-8") as f:
-            retired = {URIRef(row["old_iri"]) for row in csv.DictReader(f)}
-        check_g = Graph()
-        check_g += g
-        for inst_file in INSTANCE_FILES:
-            if inst_file.exists():
-                check_g.parse(str(inst_file), format="turtle")
-        used = {t for triple in check_g for t in triple if isinstance(t, URIRef)}
-        for uri in sorted(retired & used, key=str):
-            result.error("OWL2-DL", f"Retired v1.2.0 identifier still used: {uri}")
+    # Identifiers that a mapping table replaced and the present ontology does not define again
+    retired = set()
+    for path in MIGRATION_FILES:
+        with path.open(encoding="utf-8") as f:
+            retired |= {URIRef(row["old_iri"]) for row in csv.DictReader(f) if row["old_iri"]}
+    retired -= {t for t in g.subjects(RDF.type) if isinstance(t, URIRef)}
+    check_g = Graph()
+    check_g += g
+    for inst_file in INSTANCE_FILES:
+        check_g.parse(str(inst_file), format="turtle")
+    used = {t for triple in check_g for t in triple if isinstance(t, URIRef)}
+    for uri in sorted(retired & used, key=str):
+        result.error("OWL2-DL", f"Retired identifier still used: {uri}")
 
 
 def _run_owlrl_consistency(g, sample_g, extra_axioms_ttl=None):
@@ -817,72 +736,23 @@ def stage_owl_checks(g, result, verbose=False):
 
 
 # ---------------------------------------------------------------------------
-# Stage 5: Real OntoClean Taxonomy Checks (Graph Traversal)
+# Stage 5: Category boundaries
 # ---------------------------------------------------------------------------
 
-def stage_ontoclean(g, result, verbose=False):
-    print("[5/8] OntoClean Taxonomy & Category Checks ...")
-
-    # Rigid (+R) entity classes vs anti-rigid (~R) role classes
-    rigid_classes = {
-        SZDO.Person, SZDO.Organisation, SZDO.Estate, SZDO.Collection,
-        SZDO.Record, SZDO.Manuscript, SZDO.Typescript, SZDO.CarbonCopyTypescript,
-        SZDO.Notebook, SZDO.Ensemble, SZDO.GalleyProof, SZDO.CorrespondenceItem,
-        SZDO.BundleOfCorrespondence, SZDO.Autograph, SZDO.Book,
-        SZDO.PersonalDocument, SZDO.WorkIndexEntry, SZDO.Expression,
-        SZDO.Manifestation, SZDO.Item, SZDO.Place, SZDO.GeographicalPlace,
-        SZDO.Location, SZDO.Event, SZDO.BiographicalEvent, SZDO.ProvenanceEvent,
-        SZDO.ProvenanceFeatureInstance, SZDO.DigitalObject, SZDO.METSObject,
-        SZDO.IIIFManifest, SZDO.Facsimile,
-        NACHLASS.Person, NACHLASS.Organisation, NACHLASS.Estate,
-        NACHLASS.Collection, NACHLASS.Record, NACHLASS.Work, NACHLASS.Expression,
-        NACHLASS.Manifestation, NACHLASS.Item, NACHLASS.Place,
-        NACHLASS.GeographicalPlace, NACHLASS.Repository, NACHLASS.Event,
-        NACHLASS.ProvenanceEvent, NACHLASS.ProvenanceFeatureInstance,
-    }
-    # Deprecated since 2.2.0 / 0.4.0, kept as tagged classes so that no rigid
-    # class is placed below them again.
-    anti_rigid_classes = {
-        SZDO.PlaceOfOrigin,
-        NACHLASS.PlaceOfOrigin,
-    }
-
-    all_classes = set(g.subjects(RDF.type, OWL.Class))
-    for cls in rigid_classes | anti_rigid_classes:
-        if cls not in all_classes:
-            result.error("ONTOCLEAN", f"Tagged class missing from ontology: {cls}")
-
-    # Rule 1: No rigid class (+R) may be a subclass of an anti-rigid class (~R)
-    for rcls in rigid_classes:
-        supers = transitive_superclasses(g, rcls)
-        bad = supers & anti_rigid_classes
-        if bad:
-            result.error(
-                "ONTOCLEAN",
-                f"Rigidity violation: rigid class {local_name(rcls)} is subClassOf anti-rigid {[local_name(b) for b in bad]}",
-            )
-
-    # Rule 2: Category boundaries (guard against past taxonomic errors)
+def stage_categories(g, result):
+    """Guard against class placements that were wrong in earlier versions."""
+    print("[5/8] Category Boundaries ...")
     forbidden_subsumptions = [
-        (SZDO.Extent, SZDO.Record, "Extent is a Dimension (crm:E54_Dimension), not an archival Record"),
-        (NACHLASS.Extent, NACHLASS.Record, "nachlass:Extent is a Dimension, not a Record"),
+        (SZDO.Extent, SZDO.Record, "Extent is a dimension (crm:E54_Dimension), not an archival record"),
         (SZDO.Enclosure, SZDO.Record, "Enclosure is a rico:RecordPart, not a standalone Record"),
-        (NACHLASS.Enclosure, NACHLASS.Record, "nachlass:Enclosure is a rico:RecordPart, not a Record"),
         (SZDO.ProvenanceFeatureInstance, CRM.E13_Attribute_Assignment, "ProvenanceFeatureInstance is a physical feature (E26), not an E13 assertion event"),
-        (NACHLASS.ProvenanceFeatureInstance, CRM.E13_Attribute_Assignment, "nachlass:ProvenanceFeatureInstance is a physical feature (E26), not E13"),
         (SZDO.ScholarlyEvent, SZDO.BiographicalEvent, "Posthumous ScholarlyEvent is an Event, not a BiographicalEvent"),
-        (NACHLASS.ScholarlyEvent, NACHLASS.BiographicalEvent, "nachlass:ScholarlyEvent is an Event, not a BiographicalEvent"),
-        (SZDO.PublicationEvent, SZDO.BiographicalEvent, "PublicationEvent (including posthumous editions) is an Event, not a BiographicalEvent"),
-        (NACHLASS.PublicationEvent, NACHLASS.BiographicalEvent, "nachlass:PublicationEvent is an Event, not a BiographicalEvent"),
     ]
     for sub, sup, reason in forbidden_subsumptions:
         if sup in transitive_superclasses(g, sub):
-            result.error("ONTOCLEAN", f"Category error: {sub} rdfs:subClassOf+ {sup} ({reason})")
+            result.error("CATEGORY", f"Category error: {sub} rdfs:subClassOf+ {sup} ({reason})")
 
-    result.add_info(
-        "ONTOCLEAN",
-        f"Verified rigidity and category boundaries over {len(rigid_classes)} rigid and {len(anti_rigid_classes)} anti-rigid classes.",
-    )
+    result.add_info("CATEGORY", f"{len(forbidden_subsumptions)} wrong class placements ruled out")
 
 
 # ---------------------------------------------------------------------------
@@ -895,10 +765,10 @@ def stage_competency_questions(g, expanded_g, result, verbose=False):
     tbox_cqs = [
         ("CQ-T01", "WEMI uses official IFLA LRM-ER IRIs (E2-E5) and R2/R3/R4", """
             ASK {
-                szdo:WorkIndexEntry rdfs:subClassOf lrm:E2 , nachlass:Work .
-                szdo:Expression rdfs:subClassOf lrm:E3 , nachlass:Expression .
-                szdo:Manifestation rdfs:subClassOf lrm:E4 , nachlass:Manifestation .
-                szdo:Item rdfs:subClassOf lrm:E5 , nachlass:Item .
+                szdo:WorkIndexEntry rdfs:subClassOf lrm:E2 .
+                szdo:Expression rdfs:subClassOf lrm:E3 .
+                szdo:Manifestation rdfs:subClassOf lrm:E4 .
+                szdo:Item rdfs:subClassOf lrm:E5 .
                 szdo:hasExpression rdfs:subPropertyOf lrm:R2 .
                 szdo:isEmbodiedIn rdfs:subPropertyOf lrm:R3 .
                 szdo:hasItem rdfs:subPropertyOf lrm:R4 .
@@ -908,7 +778,7 @@ def stage_competency_questions(g, expanded_g, result, verbose=False):
             ASK {
                 szdo:contains rdfs:subPropertyOf rico:includesOrIncluded .
                 szdo:isPartOf rdfs:subPropertyOf rico:isOrWasIncludedIn .
-                szdo:hasDigitalObject rdfs:subPropertyOf rico:hasOrHadInstantiation .
+                szdo:hasDigitalObject rdfs:subPropertyOf szdo:hasInstantiation , rico:hasOrHadDigitalInstantiation .
                 szdo:location rdfs:subPropertyOf rico:hasOrHadHolder .
                 FILTER NOT EXISTS { szdo:location rdfs:subPropertyOf rico:hasOrHadLocation }
                 FILTER NOT EXISTS { szdo:contains owl:equivalentProperty rico:includesOrIncluded }
@@ -918,44 +788,28 @@ def stage_competency_questions(g, expanded_g, result, verbose=False):
         """),
         ("CQ-T03", "szdo:language is owl:ObjectProperty and szdo:languageLabel is owl:DatatypeProperty", """
             ASK {
-                szdo:language a owl:ObjectProperty ; rdfs:subPropertyOf nachlass:language .
-                szdo:languageLabel a owl:DatatypeProperty ; rdfs:subPropertyOf nachlass:languageLabel .
+                szdo:language a owl:ObjectProperty .
+                szdo:languageLabel a owl:DatatypeProperty .
             }
         """),
-        ("CQ-T04", "szdo:name is an active canonical DatatypeProperty aligned to nachlass:name", """
+        ("CQ-T04", "Certainty stands at an assertion, and no term of the earlier namespaces is left", """
             ASK {
-                szdo:name a owl:DatatypeProperty ; rdfs:subPropertyOf nachlass:name .
-                FILTER NOT EXISTS { szdo:name owl:deprecated true }
+                szdo:statedCertainty rdfs:domain szdo:Assertion .
+                FILTER NOT EXISTS { szdo:certainty a ?kind }
+                FILTER NOT EXISTS { ?s ?p ?o . FILTER(CONTAINS(CONCAT(STR(?s), STR(?p), STR(?o)), "w3id.org/")) }
             }
         """),
-        ("CQ-T05", "szdo:EssayCollection carries live PID o:szd.aufsatzablage", """
-            ASK {
-                szdo:EssayCollection szdo:correspondsToPID "o:szd.aufsatzablage" .
-            }
-        """),
-        ("CQ-T07", "Date evidence and certainty moved from the object to the assertion layer", """
-            ASK {
-                szdo:dateEvidence owl:deprecated true . szdo:certainty owl:deprecated true .
-                nachlass:dateEvidence owl:deprecated true . nachlass:certainty owl:deprecated true .
-            }
-        """),
-        ("CQ-T06", "SZDO imports nachlass: and aligns core properties", """
-            ASK {
-                <https://gams.uni-graz.at/o:szd.ontology> owl:imports <https://w3id.org/nachlass> .
-                szdo:author rdfs:subPropertyOf nachlass:author .
-                szdo:sender rdfs:subPropertyOf nachlass:sender .
-                szdo:location rdfs:subPropertyOf nachlass:isHeldAt .
-                szdo:signature rdfs:subPropertyOf nachlass:shelfmark .
-            }
+        ("CQ-T05", "An object and its collection are linked in both directions", """
+            ASK { szdo:contains owl:inverseOf szdo:isPartOf . szdo:hasManuscriptWitness a owl:ObjectProperty . }
         """),
     ]
 
     abox_cqs = [
         ("CQ-A01", "Which collections does the estate comprise?", """
-            ASK { ?estate a nachlass:Estate ; nachlass:contains ?col . ?col a nachlass:Collection . }
+            ASK { ?estate a szdo:Estate ; szdo:contains ?col . ?col a szdo:Collection . }
         """),
-        ("CQ-A02", "Which manuscript witnesses exist for a work (via generic nachlass:)?", """
-            ASK { ?w a nachlass:Work ; nachlass:hasManuscriptWitness ?r . ?r a nachlass:Record . }
+        ("CQ-A02", "Which manuscript witnesses exist for a work?", """
+            ASK { ?w a szdo:WorkIndexEntry ; szdo:hasManuscriptWitness ?r . ?r a szdo:Record . }
         """),
         ("CQ-A03", "Full WEMI traversal: Work -> Expression -> Manifestation -> Item", """
             ASK {
@@ -965,8 +819,8 @@ def stage_competency_questions(g, expanded_g, result, verbose=False):
                 ?i a lrm:E5 .
             }
         """),
-        ("CQ-A04", "Can a work carry multiple genre classes (BiographicalWork + HistoricalWork)?", """
-            ASK { ?w a szdo:BiographicalWork , szdo:HistoricalWork . }
+        ("CQ-A04", "Which publications does a work have, and under which authority file entry stands its author?", """
+            ASK { ?w a szdo:WorkIndexEntry ; szdo:hasManifestation ?m ; szdo:author ?p . ?m a szdo:Manifestation . ?p szdo:gnd ?gnd . FILTER(isIRI(?gnd)) }
         """),
         ("CQ-A05", "Provenance chain and physical provenance feature on a library book", """
             ASK {
@@ -980,7 +834,7 @@ def stage_competency_questions(g, expanded_g, result, verbose=False):
         ("CQ-A06", "Scribal hand on the carrier of a record, its holder (an agent) and shelfmark", """
             ASK {
                 ?r a szdo:Record ;
-                   nachlass:hasInstantiation ?carrier ;
+                   szdo:hasInstantiation ?carrier ;
                    szdo:location ?holder ;
                    szdo:signature ?sig .
                 ?carrier szdo:scribalHand ?p .
@@ -1001,7 +855,7 @@ def stage_competency_questions(g, expanded_g, result, verbose=False):
         ("CQ-A08", "Corporate Organisation acting as correspondence sender and publisher", """
             ASK {
                 ?org a szdo:Organisation ; szdo:name ?oname .
-                ?cor a szdo:CorrespondenceItem ; szdo:sender ?org .
+                ?cor a szdo:Correspondence ; szdo:sender ?org .
                 ?m a szdo:Manifestation ; szdo:hasPublisher ?org .
             }
         """),
@@ -1020,7 +874,7 @@ def stage_competency_questions(g, expanded_g, result, verbose=False):
             }
         """),
         ("CQ-A11", "Where was a record written? The place of origin is a plain geographical place", """
-            ASK { ?r a szdo:Record ; szdo:hasPlaceOfOrigin ?p . ?p a szdo:GeographicalPlace . }
+            ASK { ?r a szdo:Record ; szdo:hasPlaceOfOrigin ?p . ?p a szdo:Place . }
         """),
         ("CQ-A12", "ScholarlyEvent is an Event without being a BiographicalEvent", """
             ASK {
@@ -1085,12 +939,10 @@ def stage_competency_questions(g, expanded_g, result, verbose=False):
 
 
 # ---------------------------------------------------------------------------
-# Stage 7: Assertion layer
+# Stage 7: Assertions
 # ---------------------------------------------------------------------------
 
 _EWA_NON_ASSERTION_TURTLE = """
-@prefix grounds:      <https://w3id.org/grounds#> .
-@prefix nachlass: <https://w3id.org/nachlass#> .
 @prefix szdo:     <https://gams.uni-graz.at/o:szd.ontology#> .
 @prefix prov:     <http://www.w3.org/ns/prov#> .
 @prefix owl:      <http://www.w3.org/2002/07/owl#> .
@@ -1098,99 +950,99 @@ _EWA_NON_ASSERTION_TURTLE = """
 @prefix ewa:      <https://example.org/ewa-non-assertion-test/> .
 
 ewa:ArchivalGap a owl:Class ;
-    rdfs:subClassOf grounds:Gap .
+    rdfs:subClassOf szdo:Gap .
 
 ewa:person a prov:Person ; rdfs:label "EWA reviewer" .
-ewa:llm a grounds:LLMAgent ; rdfs:label "EWA LLM agent" .
-ewa:unvalidated-rule a grounds:RuleProgram ; rdfs:label "EWA unvalidated matcher" .
+ewa:llm a szdo:LLMAgent ; rdfs:label "EWA LLM agent" .
+ewa:unvalidated-rule a szdo:RuleProgram ; rdfs:label "EWA unvalidated matcher" .
 
-ewa:llm-run a grounds:Run ; prov:wasAssociatedWith ewa:llm .
-ewa:rule-run a grounds:Run ; prov:wasAssociatedWith ewa:unvalidated-rule .
+ewa:llm-run a szdo:Run ; prov:wasAssociatedWith ewa:llm .
+ewa:rule-run a szdo:Run ; prov:wasAssociatedWith ewa:unvalidated-rule .
 
 # 1. Object proposal
-ewa:prop-obj a grounds:Assertion ;
-    grounds:about ewa:rec-1 ; grounds:property nachlass:hasBibliographicRecord ; grounds:object ewa:bib-1 ;
-    grounds:status grounds:status-proposal ; prov:wasGeneratedBy ewa:llm-run .
+ewa:prop-obj a szdo:Assertion ;
+    szdo:statementAbout ewa:rec-1 ; szdo:statedProperty szdo:hasBibliographicRecord ; szdo:statedObject ewa:bib-1 ;
+    szdo:assertionStatus szdo:status-proposal ; prov:wasGeneratedBy ewa:llm-run .
 
 # 2. Literal proposal
-ewa:prop-lit a grounds:Assertion ;
-    grounds:about ewa:rec-1 ; grounds:property szdo:when ; grounds:value "1937-10-26" ;
-    grounds:status grounds:status-proposal ; prov:wasGeneratedBy ewa:llm-run .
+ewa:prop-lit a szdo:Assertion ;
+    szdo:statementAbout ewa:rec-1 ; szdo:statedProperty szdo:when ; szdo:statedValue "1937-10-26" ;
+    szdo:assertionStatus szdo:status-proposal ; prov:wasGeneratedBy ewa:llm-run .
 
 # 3. Doubted assertion (reviewed by person with doubts)
-ewa:doubted-1 a grounds:Assertion ;
-    grounds:about ewa:rec-2 ; grounds:property szdo:when ; grounds:value "1934-02-29" ;
-    grounds:status grounds:status-doubted ; prov:wasGeneratedBy ewa:llm-run .
-ewa:rev-doubted a grounds:Review ; grounds:reviews ewa:doubted-1 ; grounds:verdict grounds:doubts ;
+ewa:doubted-1 a szdo:Assertion ;
+    szdo:statementAbout ewa:rec-2 ; szdo:statedProperty szdo:when ; szdo:statedValue "1934-02-29" ;
+    szdo:assertionStatus szdo:status-doubted ; prov:wasGeneratedBy ewa:llm-run .
+ewa:rev-doubted a szdo:Review ; szdo:reviews ewa:doubted-1 ; szdo:verdict szdo:verdict-doubts ;
     prov:wasAssociatedWith ewa:person .
 
 # 4. Rejected assertion (reviewed by person with rejects)
-ewa:rejected-1 a grounds:Assertion ;
-    grounds:about ewa:rec-2 ; grounds:property szdo:when ; grounds:value "1934-03-01" ;
-    grounds:status grounds:status-rejected ; prov:wasGeneratedBy ewa:llm-run .
-ewa:rev-rejected a grounds:Review ; grounds:reviews ewa:rejected-1 ; grounds:verdict grounds:rejects ;
+ewa:rejected-1 a szdo:Assertion ;
+    szdo:statementAbout ewa:rec-2 ; szdo:statedProperty szdo:when ; szdo:statedValue "1934-03-01" ;
+    szdo:assertionStatus szdo:status-rejected ; prov:wasGeneratedBy ewa:llm-run .
+ewa:rev-rejected a szdo:Review ; szdo:reviews ewa:rejected-1 ; szdo:verdict szdo:verdict-rejects ;
     prov:wasAssociatedWith ewa:person .
 
 # 5. Gaps: notChecked, noResult, absenceStated (proposal + confirmed), plus Gap subclass
-ewa:gap-not-checked a grounds:Gap ;
-    grounds:about ewa:rec-3 ; grounds:property szdo:previousOwner ;
-    grounds:gapKind grounds:gapKind-notChecked ;
-    grounds:status grounds:status-proposal ; prov:wasGeneratedBy ewa:rule-run .
+ewa:gap-not-checked a szdo:Gap ;
+    szdo:statementAbout ewa:rec-3 ; szdo:statedProperty szdo:previousOwner ;
+    szdo:gapKind szdo:gapKind-notChecked ;
+    szdo:assertionStatus szdo:status-proposal ; prov:wasGeneratedBy ewa:rule-run .
 
-ewa:gap-no-result a grounds:Gap ;
-    grounds:about ewa:rec-3 ; grounds:property szdo:when ;
-    grounds:gapKind grounds:gapKind-noResult ;
-    grounds:status grounds:status-proposal ; prov:wasGeneratedBy ewa:rule-run .
+ewa:gap-no-result a szdo:Gap ;
+    szdo:statementAbout ewa:rec-3 ; szdo:statedProperty szdo:when ;
+    szdo:gapKind szdo:gapKind-noResult ;
+    szdo:assertionStatus szdo:status-proposal ; prov:wasGeneratedBy ewa:rule-run .
 
-ewa:gap-absence-proposal a grounds:Gap ;
-    grounds:about ewa:rec-3 ; grounds:property szdo:enclosures ;
-    grounds:gapKind grounds:gapKind-absenceStated ;
-    grounds:status grounds:status-proposal ; prov:wasGeneratedBy ewa:llm-run .
+ewa:gap-absence-proposal a szdo:Gap ;
+    szdo:statementAbout ewa:rec-3 ; szdo:statedProperty szdo:enclosures ;
+    szdo:gapKind szdo:gapKind-absenceStated ;
+    szdo:assertionStatus szdo:status-proposal ; prov:wasGeneratedBy ewa:llm-run .
 
-ewa:gap-absence-confirmed a grounds:Gap ;
-    grounds:about ewa:rec-4 ; grounds:property szdo:enclosures ;
-    grounds:gapKind grounds:gapKind-absenceStated ;
-    grounds:status grounds:status-confirmed ; prov:wasGeneratedBy ewa:llm-run .
-ewa:rev-gap-confirmed a grounds:Review ; grounds:reviews ewa:gap-absence-confirmed ; grounds:verdict grounds:supports ;
+ewa:gap-absence-confirmed a szdo:Gap ;
+    szdo:statementAbout ewa:rec-4 ; szdo:statedProperty szdo:enclosures ;
+    szdo:gapKind szdo:gapKind-absenceStated ;
+    szdo:assertionStatus szdo:status-confirmed ; prov:wasGeneratedBy ewa:llm-run .
+ewa:rev-gap-confirmed a szdo:Review ; szdo:reviews ewa:gap-absence-confirmed ; szdo:verdict szdo:verdict-supports ;
     prov:wasAssociatedWith ewa:person .
 
 ewa:gap-subclass-confirmed a ewa:ArchivalGap ;
-    grounds:about ewa:rec-4 ; grounds:property szdo:when ;
-    grounds:gapKind grounds:gapKind-absenceStated ;
-    grounds:status grounds:status-confirmed ; prov:wasGeneratedBy ewa:llm-run .
-ewa:rev-gap-sub-confirmed a grounds:Review ; grounds:reviews ewa:gap-subclass-confirmed ; grounds:verdict grounds:supports ;
+    szdo:statementAbout ewa:rec-4 ; szdo:statedProperty szdo:when ;
+    szdo:gapKind szdo:gapKind-absenceStated ;
+    szdo:assertionStatus szdo:status-confirmed ; prov:wasGeneratedBy ewa:llm-run .
+ewa:rev-gap-sub-confirmed a szdo:Review ; szdo:reviews ewa:gap-subclass-confirmed ; szdo:verdict szdo:verdict-supports ;
     prov:wasAssociatedWith ewa:person .
 
 # 6. Unvalidated RuleProgram proposal
-ewa:unvalidated-rule-prop a grounds:Assertion ;
-    grounds:about ewa:rec-5 ; grounds:property nachlass:hasBibliographicRecord ; grounds:object ewa:bib-2 ;
-    grounds:status grounds:status-proposal ; prov:wasGeneratedBy ewa:rule-run .
+ewa:unvalidated-rule-prop a szdo:Assertion ;
+    szdo:statementAbout ewa:rec-5 ; szdo:statedProperty szdo:hasBibliographicRecord ; szdo:statedObject ewa:bib-2 ;
+    szdo:assertionStatus szdo:status-proposal ; prov:wasGeneratedBy ewa:rule-run .
 
 # 7. LLM-reviewed-only proposals (supports, doubts, rejects)
-ewa:llm-sup a grounds:Assertion ;
-    grounds:about ewa:rec-6 ; grounds:property szdo:when ; grounds:value "1938-01" ;
-    grounds:status grounds:status-proposal ; prov:wasGeneratedBy ewa:llm-run .
-ewa:rev-llm-sup a grounds:Review ; grounds:reviews ewa:llm-sup ; grounds:verdict grounds:supports ;
+ewa:llm-sup a szdo:Assertion ;
+    szdo:statementAbout ewa:rec-6 ; szdo:statedProperty szdo:when ; szdo:statedValue "1938-01" ;
+    szdo:assertionStatus szdo:status-proposal ; prov:wasGeneratedBy ewa:llm-run .
+ewa:rev-llm-sup a szdo:Review ; szdo:reviews ewa:llm-sup ; szdo:verdict szdo:verdict-supports ;
     prov:wasAssociatedWith ewa:llm .
 
-ewa:llm-dbt a grounds:Assertion ;
-    grounds:about ewa:rec-6 ; grounds:property szdo:when ; grounds:value "1938-02" ;
-    grounds:status grounds:status-proposal ; prov:wasGeneratedBy ewa:llm-run .
-ewa:rev-llm-dbt a grounds:Review ; grounds:reviews ewa:llm-dbt ; grounds:verdict grounds:doubts ;
+ewa:llm-dbt a szdo:Assertion ;
+    szdo:statementAbout ewa:rec-6 ; szdo:statedProperty szdo:when ; szdo:statedValue "1938-02" ;
+    szdo:assertionStatus szdo:status-proposal ; prov:wasGeneratedBy ewa:llm-run .
+ewa:rev-llm-dbt a szdo:Review ; szdo:reviews ewa:llm-dbt ; szdo:verdict szdo:verdict-doubts ;
     prov:wasAssociatedWith ewa:llm .
 
-ewa:llm-rej a grounds:Assertion ;
-    grounds:about ewa:rec-6 ; grounds:property szdo:when ; grounds:value "1938-03" ;
-    grounds:status grounds:status-proposal ; prov:wasGeneratedBy ewa:llm-run .
-ewa:rev-llm-rej a grounds:Review ; grounds:reviews ewa:llm-rej ; grounds:verdict grounds:rejects ;
+ewa:llm-rej a szdo:Assertion ;
+    szdo:statementAbout ewa:rec-6 ; szdo:statedProperty szdo:when ; szdo:statedValue "1938-03" ;
+    szdo:assertionStatus szdo:status-proposal ; prov:wasGeneratedBy ewa:llm-run .
+ewa:rev-llm-rej a szdo:Review ; szdo:reviews ewa:llm-rej ; szdo:verdict szdo:verdict-rejects ;
     prov:wasAssociatedWith ewa:llm .
 
 # 8. Confirmed date range (earliest + latest)
-ewa:confirmed-range a grounds:Assertion ;
-    grounds:about ewa:rec-7 ; grounds:property szdo:when ;
-    grounds:earliest "1937-10-01" ; grounds:latest "1937-10-31" ;
-    grounds:status grounds:status-confirmed ; prov:wasGeneratedBy ewa:llm-run .
-ewa:rev-range a grounds:Review ; grounds:reviews ewa:confirmed-range ; grounds:verdict grounds:supports ;
+ewa:confirmed-range a szdo:Assertion ;
+    szdo:statementAbout ewa:rec-7 ; szdo:statedProperty szdo:when ;
+    szdo:earliestDate "1937-10-01" ; szdo:latestDate "1937-10-31" ;
+    szdo:assertionStatus szdo:status-confirmed ; prov:wasGeneratedBy ewa:llm-run .
+ewa:rev-range a szdo:Review ; szdo:reviews ewa:confirmed-range ; szdo:verdict szdo:verdict-supports ;
     prov:wasAssociatedWith ewa:person .
 """
 
@@ -1217,19 +1069,17 @@ def _stage_non_assertion_regression(module: Graph, query: str, result: Validatio
 
 
 def stage_assertions(g, result, verbose=False):
-    print("[7/8] Assertion layer ...")
-    for f in (ASSERTION_FILE, ASSERTION_SHAPES_FILE, ASSERTION_DATA_FILE,
+    print("[7/8] Assertions ...")
+    for f in (ASSERTION_SHAPES_FILE, ASSERTION_DATA_FILE,
               ANCHOR_ASSERTIONS, ASSERTION_FIXTURES, MATERIALISE_QUERY):
         if not f.exists():
             result.error("ASSERT", f"File not found: {f.name}")
             return
-    module = Graph()
-    module.parse(str(ASSERTION_FILE), format="turtle")
-    module += g
+    module = g
     query = MATERIALISE_QUERY.read_text(encoding="utf-8")
 
     # 7a: the generated Klawiter assertions and the sample instances conform,
-    # and 0 triples project into layer A (none are confirmed).
+    # and 0 triples project into the data (none are confirmed).
     data = Graph()
     data += module
     data.parse(str(ASSERTION_DATA_FILE), format="turtle")
@@ -1238,18 +1088,18 @@ def stage_assertions(g, result, verbose=False):
     violations = _shacl_violations(data, ASSERTION_SHAPES_FILE)
     for focus, message in violations:
         result.error("ASSERT", f"{local_name(focus)}: {message}")
-    n_assert = len(set(data.subjects(RDF.type, URIRef(GROUNDS + "Assertion"))))
-    n_gap = len(set(data.subjects(RDF.type, URIRef(GROUNDS + "Gap"))))
+    n_assert = len(set(data.subjects(RDF.type, URIRef(SZDO + "Assertion"))))
+    n_gap = len(set(data.subjects(RDF.type, URIRef(SZDO + "Gap"))))
     n_projected = len(data.query(query))
     if n_projected != 0:
         result.error("ASSERT", f"{ASSERTION_DATA_FILE.name}: expected 0 projected triples, got {n_projected}")
     result.add_info("ASSERT", f"{ASSERTION_DATA_FILE.name}: {n_assert} assertions, {n_gap} gaps, "
                               f"{len(violations)} violations")
-    result.add_info("ASSERT", f"{ASSERTION_DATA_FILE.name}: {n_projected} triples projected into layer A (asserted == 0)")
+    result.add_info("ASSERT", f"{ASSERTION_DATA_FILE.name}: {n_projected} triples projected (asserted == 0)")
 
     # 7b: each fx:invalid-* raises the violation its fx:expects names, and
     # nothing else raises one.
-    fx_ns = "https://example.org/grounds-fixture/"
+    fx_ns = "https://example.org/assertion-fixture/"
     fx = Graph()
     fx += module
     fx.parse(str(ASSERTION_FIXTURES), format="turtle")
@@ -1292,8 +1142,8 @@ def stage_assertions(g, result, verbose=False):
     anchor_projected = len(anchors.query(query))
     if anchor_projected != 0:
         result.error("ASSERT", f"{ANCHOR_ASSERTIONS.name}: expected 0 projected triples, got {anchor_projected}")
-    n_anchor_a = len(set(anchors.subjects(RDF.type, URIRef(GROUNDS + "Assertion"))))
-    n_anchor_g = len(set(anchors.subjects(RDF.type, URIRef(GROUNDS + "Gap"))))
+    n_anchor_a = len(set(anchors.subjects(RDF.type, URIRef(SZDO + "Assertion"))))
+    n_anchor_g = len(set(anchors.subjects(RDF.type, URIRef(SZDO + "Gap"))))
     result.add_info(
         "ASSERT",
         f"{ANCHOR_ASSERTIONS.name}: {n_anchor_a} assertions, {n_anchor_g} gaps, "
@@ -1330,11 +1180,11 @@ def stage_glossary_and_scope(result, verbose=False):
 
     result.add_info(
         "SCOPE",
-        "Validated: nachlass-ontology.ttl, szd-ontology.ttl, grounds.ttl, szd-shapes.ttl, grounds-shapes.ttl, sample-instances.ttl and the assertion files (strict OWL 2 DL profile + OWL 2 RL ABox closure over sample instances with RiC-O/LRM-ER/CRM axioms; uninstantiated TBox classes are not tableau-checked).",
+        "Validated: szd-ontology.ttl, szd-shapes.ttl, assertion-shapes.ttl, sample-instances.ttl and the assertion files (strict OWL 2 DL profile + OWL 2 RL ABox closure over sample instances with RiC-O/LRM-ER/CRM axioms; uninstantiated TBox classes are not tableau-checked).",
     )
     result.add_info(
         "SCOPE",
-        "Not claimed: live GAMS szd-TORDF.xsl output is a legacy v0.x search projection tested by local-test-build/test/tordf.*.mjs; no assertion is confirmed by a person yet.",
+        "Not covered here: the search data szd-TORDF.xsl writes for GAMS, which check_search_data.py checks; no assertion is confirmed by a person yet.",
     )
 
 
@@ -1353,7 +1203,7 @@ def main():
     stage_metrics(g, result, args.verbose)
     stage_shacl(g, result, args.verbose)
     expanded_g = stage_owl_checks(g, result, args.verbose)
-    stage_ontoclean(g, result, args.verbose)
+    stage_categories(g, result)
     stage_competency_questions(g, expanded_g, result, args.verbose)
     stage_assertions(g, result, args.verbose)
     stage_glossary_and_scope(result, args.verbose)

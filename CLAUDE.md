@@ -58,7 +58,7 @@ Arbeitsregeln für Agenten im Datenrepository von Stefan Zweig Digital. Beschrei
 
 - `python -m pytest -q scripts` läuft vor jedem Commit, der Skripte berührt.
 - Jede geschriebene TEI-Datei ist wohlgeformt, bevor sie committet wird.
-- Nach Änderungen an `ontology/` läuft `python ontology/validate.py` (prüft das formale OWL-2-DL-Modell `nachlass:`/`szdo:` samt der handkuratierten `ontology/sample-instances.ttl`). Das produktive GAMS-v0.x-Such-RDF (`szd-TORDF.xsl`) prüft `local-test-build/` (`npm run test:data`), für `o:szd.klawiter` zusätzlich `klawiter-rescue/pipeline/szd_preflight.py`.
+- Nach Änderungen an `ontology/` läuft `python ontology/validate.py` (prüft das formale OWL-2-DL-Modell `szdo:` samt der handkuratierten `ontology/sample-instances.ttl`). Das produktive GAMS-v0.x-Such-RDF (`szd-TORDF.xsl`) prüft `local-test-build/` (`npm run test:data`), für `o:szd.klawiter` zusätzlich `klawiter-rescue/pipeline/szd_preflight.py`.
 - Ein Umzug eines Skripts zieht jede Referenz nach, in Dokumenten, in Pfaden über `parents[...]` und in Generator-Kommentaren, und das Skript läuft danach.
 
 ## Git und Produktion

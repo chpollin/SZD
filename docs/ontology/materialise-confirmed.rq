@@ -1,29 +1,29 @@
-# Projects the assertion layer (layer B) into layer A.
+# Copies confirmed assertions into the data.
 #
 # Only an assertion that a person confirmed, or that a validated rule program
 # confirmed, becomes a plain triple <about> <property> <object|value>. Gaps,
-# proposals, doubted and rejected assertions stay in layer B, and so do
+# proposals, doubted and rejected assertions stay among the assertions, and so do
 # confirmed date ranges, which have no single value. A confirmed assertion
-# leaves layer A only when a later assertion that is itself confirmed
+# leaves the data only when a later assertion that is itself confirmed
 # supersedes it; a proposal cannot remove a confirmed fact. The query trusts
 # the status, so it runs only over data that conforms to
-# grounds-shapes.ttl. Run over the union of the assertion
+# assertion-shapes.ttl. Run over the union of the assertion
 # files; the result is regenerated, never edited by hand.
 
-PREFIX grounds:      <https://w3id.org/grounds#>
+PREFIX szdo:     <https://gams.uni-graz.at/o:szd.ontology#>
 PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
 
 CONSTRUCT { ?s ?p ?o }
 WHERE {
-    ?a grounds:about ?s ;
-       grounds:property ?p ;
-       grounds:status ?status .
-    { ?a grounds:object ?o } UNION { ?a grounds:value ?o }
-    FILTER (?status IN (grounds:status-confirmed, grounds:status-confirmedByRule))
-    FILTER NOT EXISTS { ?a rdf:type/rdfs:subClassOf* grounds:Gap }
+    ?a szdo:statementAbout ?s ;
+       szdo:statedProperty ?p ;
+       szdo:assertionStatus ?status .
+    { ?a szdo:statedObject ?o } UNION { ?a szdo:statedValue ?o }
+    FILTER (?status IN (szdo:status-confirmed, szdo:status-confirmedByRule))
+    FILTER NOT EXISTS { ?a rdf:type/rdfs:subClassOf* szdo:Gap }
     FILTER NOT EXISTS {
-        ?later grounds:supersedes+ ?a ; grounds:status ?laterStatus .
-        FILTER (?laterStatus IN (grounds:status-confirmed, grounds:status-confirmedByRule))
+        ?later szdo:supersedes+ ?a ; szdo:assertionStatus ?laterStatus .
+        FILTER (?laterStatus IN (szdo:status-confirmed, szdo:status-confirmedByRule))
     }
 }

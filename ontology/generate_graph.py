@@ -1,11 +1,10 @@
-"""
-SZDO Ontology Graph Data Generator
-====================================
+"""Writes docs/ontology/szd-graph.json, the data of the ontology graph (visualize.html).
 
-Extracts nodes (classes) and edges (properties, subClassOf) from
-szd-ontology.ttl and outputs a JSON file for the D3.js visualization.
-Title and version come from the ontology header, layer labels and colours
-from graph-config.json, which generate_docs.py also reads for its sections.
+Nodes are the classes of szd-ontology.ttl that are not deprecated, edges their
+subclass axioms and the links between them. The colour of a class follows the
+section it stands in. Sections are the headings of the Turtle file, and
+graph-config.json holds their names, colours and introductions, which
+generate_docs.py reads as well.
 
 Regime: flat script pipeline (rdflib only).
 
@@ -13,196 +12,156 @@ Usage:
     python ontology/generate_graph.py
 """
 
+from __future__ import annotations
+
 import json
+import re
 import sys
 from pathlib import Path
 
 from rdflib import OWL, RDF, RDFS, BNode, Graph, Literal, Namespace, URIRef
+from rdflib.collection import Collection
+from rdflib.namespace import DCTERMS
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-ONTOLOGY_FILE = Path(__file__).parent / "szd-ontology.ttl"
-OUTPUT_FILE = Path(__file__).parent.parent / "docs" / "ontology" / "szd-graph.json"
-CONFIG_FILE = Path(__file__).parent / "graph-config.json"
+HERE = Path(__file__).parent
+ONTOLOGY_FILE = HERE / "szd-ontology.ttl"
+CONFIG_FILE = HERE / "graph-config.json"
+OUTPUT_FILE = HERE.parent / "docs" / "ontology" / "szd-graph.json"
 ONTOLOGY_IRI = URIRef("https://gams.uni-graz.at/o:szd.ontology")
-
 SZDO = Namespace("https://gams.uni-graz.at/o:szd.ontology#")
-RICO = Namespace("https://www.ica.org/standards/RiC/ontology#")
-LRM = Namespace("http://iflastandards.info/ns/lrm/lrmer/")
-CRM = Namespace("http://www.cidoc-crm.org/cidoc-crm/")
-
-
-def load_config() -> dict:
-    """Return graph-config.json: layers (label, label_en, color), classToLayer, defaultColor."""
-    with CONFIG_FILE.open(encoding="utf-8") as f:
-        return json.load(f)
 
 
 def local_name(uri: object) -> str:
-    s = str(uri)
-    return s.split("#")[-1] if "#" in s else s.split("/")[-1]
+    return re.split(r"[#/]", str(uri))[-1]
 
 
-def is_szdo(uri: object) -> bool:
-    return str(uri).startswith(str(SZDO))
+def is_own(uri: object) -> bool:
+    return isinstance(uri, URIRef) and uri.startswith(SZDO)
 
 
 def is_deprecated(g: Graph, uri: object) -> bool:
     return (uri, OWL.deprecated, Literal(True)) in g
 
 
-def _get_lang_dict(g: Graph, uri: object, predicate: URIRef) -> dict[str, str]:
-    """Extract a {language: text} dict for a given predicate on uri."""
-    result = {}
-    for obj in g.objects(uri, predicate):
-        if hasattr(obj, "language") and obj.language:
-            result[obj.language] = str(obj)
-    return result
+def by_language(g: Graph, uri: object, predicate: URIRef) -> dict[str, str]:
+    return {o.language: str(o) for o in g.objects(uri, predicate) if getattr(o, "language", None)}
 
 
-def read_ontology_version(g: Graph) -> str:
-    """Read owl:versionInfo from the ontology URI in the graph."""
-    version_info = list(g.objects(ONTOLOGY_IRI, OWL.versionInfo))
-    return str(version_info[0]) if version_info else "unknown"
+def union_members(g: Graph, node: object) -> list[object]:
+    """Members of an owl:unionOf blank node, or the node itself."""
+    if isinstance(node, BNode):
+        union = g.value(node, OWL.unionOf)
+        return list(Collection(g, union)) if union else []
+    return [node]
 
 
-def read_ontology_titles(g: Graph) -> dict[str, str]:
-    """Read the language-tagged dcterms:title values of the ontology header."""
-    return _get_lang_dict(g, ONTOLOGY_IRI, URIRef("http://purl.org/dc/terms/title"))
+def read_sections() -> list[dict]:
+    """The sections of graph-config.json, each with the terms below its heading, in the order of the Turtle file."""
+    sections = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))["sections"]
+    by_heading = {s["heading"]: {**s, "terms": []} for s in sections}
+    current = None
+    for line in ONTOLOGY_FILE.read_text(encoding="utf-8").splitlines():
+        if line.startswith("# "):
+            current = by_heading.get(line[2:].strip())
+        elif match := re.match(r"szdo:([\w-]+)\s*$", line):
+            if current is None:
+                raise SystemExit(f"szdo:{match[1]} stands under no heading of {CONFIG_FILE.name}")
+            current["terms"].append(match[1])
+    empty = [h for h, s in by_heading.items() if not s["terms"]]
+    if empty:
+        raise SystemExit(f"No terms below {empty} in {ONTOLOGY_FILE.name}")
+    return list(by_heading.values())
 
 
-def collect_nodes(g: Graph, class_to_layer: dict, layer_colors: dict) -> tuple[list[dict], set[str]]:
-    """Collect non-deprecated SZDO classes as node dicts.
-
-    Returns a tuple (nodes, node_ids) where nodes is a list of dicts
-    and node_ids is a set of local names.
-    """
+def collect_nodes(g: Graph, section_of: dict[str, dict]) -> list[dict]:
+    domains = [
+        c
+        for kind in (OWL.ObjectProperty, OWL.DatatypeProperty)
+        for p in g.subjects(RDF.type, kind)
+        if not is_deprecated(g, p)
+        for d in g.objects(p, RDFS.domain)
+        for c in union_members(g, d)
+    ]
     nodes = []
-    node_ids = set()
-    properties = set(g.subjects(RDF.type, OWL.ObjectProperty)) | set(g.subjects(RDF.type, OWL.DatatypeProperty))
-
-    for cls in g.subjects(RDF.type, OWL.Class):
-        if not is_szdo(cls) or is_deprecated(g, cls):
-            continue
+    for cls in sorted(c for c in g.subjects(RDF.type, OWL.Class) if is_own(c) and not is_deprecated(g, c)):
         name = local_name(cls)
-        labels = _get_lang_dict(g, cls, RDFS.label)
-        comments = _get_lang_dict(g, cls, RDFS.comment)
-
-        layer = class_to_layer.get(name, "other")
-
-        # Count properties where this class is domain
-        prop_count = 0
-        for prop in properties:
-            if is_deprecated(g, prop):
-                continue
-            for dom in g.objects(prop, RDFS.domain):
-                if dom == cls:
-                    prop_count += 1
-
-        nodes.append({
-            "id": name,
-            "uri": str(cls),
-            "label_de": labels.get("de", name),
-            "label_en": labels.get("en", name),
-            "comment_de": comments.get("de", ""),
-            "comment_en": comments.get("en", ""),
-            "layer": layer,
-            "color": layer_colors.get(layer, "#999"),
-            "properties": prop_count,
-        })
-        node_ids.add(name)
-
-    return nodes, node_ids
+        labels, comments = by_language(g, cls, RDFS.label), by_language(g, cls, RDFS.comment)
+        nodes.append(
+            {
+                "id": name,
+                "uri": str(cls),
+                "label_de": labels["de"],
+                "label_en": labels["en"],
+                "comment_de": comments["de"],
+                "comment_en": comments["en"],
+                "layer": section_of[name]["id"],
+                "color": section_of[name]["color"],
+                "properties": domains.count(cls),
+            }
+        )
+    return nodes
 
 
-def collect_edges(g: Graph, node_ids: set[str], class_to_layer: dict, layer_colors: dict, default_color: str) -> list[dict]:
-    """Collect subClassOf and ObjectProperty edges as a list of edge dicts."""
-    edges = []
-
-    # SubClassOf edges
-    for cls in g.subjects(RDF.type, OWL.Class):
-        if not is_szdo(cls) or is_deprecated(g, cls):
-            continue
-        src = local_name(cls)
-        for parent in g.objects(cls, RDFS.subClassOf):
-            if is_szdo(parent) and not is_deprecated(g, parent):
-                tgt = local_name(parent)
-                if src in node_ids and tgt in node_ids:
-                    edges.append({
-                        "source": src,
-                        "target": tgt,
-                        "type": "subClassOf",
-                        "label": "subClassOf",
-                        "color": "#999",
-                    })
-
-    # Object Property edges (domain -> range)
-    for prop in g.subjects(RDF.type, OWL.ObjectProperty):
-        if not is_szdo(prop) or is_deprecated(g, prop):
-            continue
-        pname = local_name(prop)
-        labels = _get_lang_dict(g, prop, RDFS.label)
-
-        domains = [local_name(d) for d in g.objects(prop, RDFS.domain)
-                   if is_szdo(d) and not isinstance(d, BNode) and local_name(d) in node_ids]
-        ranges = [local_name(r) for r in g.objects(prop, RDFS.range)
-                  if is_szdo(r) and not isinstance(r, BNode) and local_name(r) in node_ids]
-
-        for d in domains:
-            for r in ranges:
-                edges.append({
-                    "source": d,
-                    "target": r,
-                    "type": "property",
-                    "label": pname,
-                    "label_de": labels.get("de", pname),
-                    "color": layer_colors.get(class_to_layer.get(d, "other"), default_color),
-                })
-
+def collect_edges(g: Graph, nodes: list[dict]) -> list[dict]:
+    known = {URIRef(n["uri"]): n for n in nodes}
+    edges = [
+        {
+            "source": known[c]["id"],
+            "target": known[p]["id"],
+            "type": "subClassOf",
+            "label": "subClassOf",
+            "color": "#999",
+        }
+        for c in known
+        for p in sorted(g.objects(c, RDFS.subClassOf))
+        if p in known
+    ]
+    for prop in sorted(p for p in g.subjects(RDF.type, OWL.ObjectProperty) if is_own(p) and not is_deprecated(g, p)):
+        ends = [
+            [c for node in g.objects(prop, side) for c in union_members(g, node) if c in known]
+            for side in (RDFS.domain, RDFS.range)
+        ]
+        for d in ends[0]:
+            for r in ends[1]:
+                edges.append(
+                    {
+                        "source": known[d]["id"],
+                        "target": known[r]["id"],
+                        "type": "property",
+                        "label": local_name(prop),
+                        "label_de": by_language(g, prop, RDFS.label)["de"],
+                        "color": known[d]["color"],
+                    }
+                )
     return edges
 
 
 def main() -> None:
-    print("SZDO Graph Data Generator")
-    print("=" * 40)
-
-    config = load_config()
-    layer_colors = {key: val["color"] for key, val in config["layers"].items()}
-    layer_labels = {key: val["label"] for key, val in config["layers"].items()}
-    layer_labels_en = {key: val.get("label_en", val["label"]) for key, val in config["layers"].items()}
-    class_to_layer = config["classToLayer"]
-    default_color = config.get("defaultColor", "#7A1B2D")
-
-    g = Graph()
-    g.parse(str(ONTOLOGY_FILE), format="turtle")
-    print(f"Loaded {len(g)} triples.")
-
-    version = read_ontology_version(g)
-    titles = read_ontology_titles(g)
-    print(f"Ontology version: {version}")
-
-    nodes, node_ids = collect_nodes(g, class_to_layer, layer_colors)
-    edges = collect_edges(g, node_ids, class_to_layer, layer_colors, default_color)
-
-    graph_data = {
+    g = Graph().parse(ONTOLOGY_FILE, format="turtle")
+    sections = read_sections()
+    nodes = collect_nodes(g, {t: s for s in sections for t in s["terms"]})
+    edges = collect_edges(g, nodes)
+    shown = [s for s in sections if any(n["layer"] == s["id"] for n in nodes)]
+    titles = by_language(g, ONTOLOGY_IRI, DCTERMS.title)
+    data = {
         "nodes": nodes,
         "edges": edges,
-        "layers": layer_labels,
-        "layersEn": layer_labels_en,
-        "layerColors": layer_colors,
+        "layers": {s["id"]: s["label"] for s in shown},
+        "layersEn": {s["id"]: s["heading"] for s in shown},
+        "layerColors": {s["id"]: s["color"] for s in shown},
         "meta": {
-            "title": titles.get("en") or titles.get("de") or "",
+            "title": titles["en"],
             "titles": titles,
-            "version": version,
+            "version": str(g.value(ONTOLOGY_IRI, OWL.versionInfo)),
             "nodeCount": len(nodes),
             "edgeCount": len(edges),
         },
     }
-
-    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_FILE.write_text(json.dumps(graph_data, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Written {len(nodes)} nodes, {len(edges)} edges to {OUTPUT_FILE}")
+    OUTPUT_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"{len(nodes)} nodes, {len(edges)} edges -> {OUTPUT_FILE}")
 
 
 if __name__ == "__main__":

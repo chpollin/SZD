@@ -1,4 +1,4 @@
-# Real-data Stefan Zweig Digital anchor assertions (layer B).
+# Real-data Stefan Zweig Digital anchor assertions.
 #
 # Models verified epistemic cases from the SZD TEI-XML sources across three
 # clusters:
@@ -13,13 +13,12 @@
 #           publication date + unidentified stamp gap).
 #
 # Every assertion is unconfirmed (proposal, doubted, or gap) so that 0 triples
-# project into layer A via materialise-confirmed.rq until a person reviews and
+# project into the data via materialise-confirmed.rq until a person reviews and
 # confirms them.
 
 @prefix a:        <https://gams.uni-graz.at/o:szd.assertion#> .
 @prefix dcterms:  <http://purl.org/dc/terms/> .
 @prefix klawiter: <https://chpollin.github.io/klawiter-rescue/id/> .
-@prefix grounds:      <https://w3id.org/grounds#> .
 @prefix prov:     <http://www.w3.org/ns/prov#> .
 @prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix szdo:     <https://gams.uni-graz.at/o:szd.ontology#> .
@@ -29,18 +28,18 @@
 
 # --- Agents and Runs ---
 
-a:agent-anchor-audit-2026-12-11 a grounds:LLMAgent ;
+a:agent-anchor-audit-2026-12-11 a szdo:LLMAgent ;
     rdfs:label "SZD TEI anchor-case extraction agent (2026-12-11)" .
 
-a:run-anchor-audit-2026-12-11 a grounds:Run ;
+a:run-anchor-audit-2026-12-11 a szdo:Run ;
     dcterms:date "2026-12-11"^^xsd:date ;
     rdfs:label "Anchor-case assertion extraction from SZD TEI-XML sources" ;
     prov:wasAssociatedWith a:agent-anchor-audit-2026-12-11 .
 
-a:rule-calendar-validator a grounds:RuleProgram ;
+a:rule-calendar-validator a szdo:RuleProgram ;
     rdfs:label "Gregorian calendar date validator (flags impossible ISO dates)" .
 
-a:run-calendar-validator-2026-12-11 a grounds:Run ;
+a:run-calendar-validator-2026-12-11 a szdo:Run ;
     dcterms:date "2026-12-11"^^xsd:date ;
     rdfs:label "Calendar validation over SZDKOR correspondence dates" ;
     prov:wasAssociatedWith a:rule-calendar-validator .
@@ -51,61 +50,61 @@ a:run-calendar-validator-2026-12-11 a grounds:Run ;
 # =============================================================================
 
 # A1: Cross-Konvolut duplicate identification for SZ-SAM/B10.12 (o:szd.1134)
-a:anchor-A1-duplicate-B10-12 a grounds:Assertion ;
-    grounds:about <https://gams.uni-graz.at/o:szd.1134> ;
-    grounds:property szdo:seeAlso ;
-    grounds:object <https://gams.uni-graz.at/o:szd.korrespondenzen.zweig-lotte#SZDKOR.zweig-lotte.8> ;
-    grounds:refersTo "cross-Konvolut duplicate identification for shelfmark SZ-SAM/B10.12" ;
-    grounds:taskKind grounds:linking ;
-    grounds:certainty grounds:certainty-high ;
-    grounds:uncertaintyCause grounds:cause-source ;
-    grounds:quote "SZ-SAM/B10.12: SZDKOR.meingast-anna.B.120 ('Lotte Altmann an Anna Meingast', 26. Oktober 1937., o:szd.1134) duplicates SZDKOR.zweig-lotte.8 ('Stefan Zweig an Zweig Lotte, [Date Unknown]', missing @when, identical correspDesc Lotte Zweig -> Anna Meingast)" ;
-    grounds:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen.meingast-anna#SZDKOR.meingast-anna.B.120> ,
+a:anchor-A1-duplicate-B10-12 a szdo:Assertion ;
+    szdo:statementAbout <https://gams.uni-graz.at/o:szd.1134> ;
+    szdo:statedProperty szdo:seeAlso ;
+    szdo:statedObject <https://gams.uni-graz.at/o:szd.korrespondenzen.zweig-lotte#SZDKOR.zweig-lotte.8> ;
+    szdo:refersTo "cross-Konvolut duplicate identification for shelfmark SZ-SAM/B10.12" ;
+    szdo:taskKind szdo:task-linking ;
+    szdo:statedCertainty szdo:certainty-high ;
+    szdo:uncertaintyCause szdo:cause-source ;
+    szdo:quote "SZ-SAM/B10.12: SZDKOR.meingast-anna.B.120 ('Lotte Altmann an Anna Meingast', 26. Oktober 1937., o:szd.1134) duplicates SZDKOR.zweig-lotte.8 ('Stefan Zweig an Zweig Lotte, [Date Unknown]', missing @when, identical correspDesc Lotte Zweig -> Anna Meingast)" ;
+    szdo:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen.meingast-anna#SZDKOR.meingast-anna.B.120> ,
                  <https://gams.uni-graz.at/o:szd.korrespondenzen.zweig-lotte#SZDKOR.zweig-lotte.8> ;
-    grounds:status grounds:status-proposal ;
+    szdo:assertionStatus szdo:status-proposal ;
     prov:wasGeneratedBy a:run-anchor-audit-2026-12-11 .
 
 # A2: Deduced writing place London on SZ-AAP/B1.111 (o:szd.701)
-a:anchor-A2-place-B1-111 a grounds:Assertion ;
-    grounds:about <https://gams.uni-graz.at/o:szd.701> ;
-    grounds:property szdo:hasPlaceOfOrigin ;
-    grounds:object <https://sws.geonames.org/2643743/> ;
-    grounds:refersTo "deduced writing place London" ;
-    grounds:taskKind grounds:inferring ;
-    grounds:certainty grounds:certainty-medium ;
-    grounds:uncertaintyCause grounds:cause-context ;
-    grounds:quote "<placeName ana='deduced'>London</placeName> (SZ-AAP/B1.111, Brief an Herbert Reichner vom 26. Oktober 1937)" ;
-    grounds:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen.reichner-herbert#SZDKOR.reichner-herbert.B.111> ;
-    grounds:status grounds:status-proposal ;
+a:anchor-A2-place-B1-111 a szdo:Assertion ;
+    szdo:statementAbout <https://gams.uni-graz.at/o:szd.701> ;
+    szdo:statedProperty szdo:hasPlaceOfOrigin ;
+    szdo:statedObject <https://sws.geonames.org/2643743/> ;
+    szdo:refersTo "deduced writing place London" ;
+    szdo:taskKind szdo:task-inferring ;
+    szdo:statedCertainty szdo:certainty-medium ;
+    szdo:uncertaintyCause szdo:cause-context ;
+    szdo:quote "<placeName ana='deduced'>London</placeName> (SZ-AAP/B1.111, Brief an Herbert Reichner vom 26. Oktober 1937)" ;
+    szdo:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen.reichner-herbert#SZDKOR.reichner-herbert.B.111> ;
+    szdo:assertionStatus szdo:status-proposal ;
     prov:wasGeneratedBy a:run-anchor-audit-2026-12-11 .
 
 # A3: Cross-link from SZ-AAP/B1.111 (o:szd.701) to 1919 E. P. Tal work SZDWRK.196 / klawiter:wiki-152
-a:anchor-A3-worklink-B1-111 a grounds:Assertion ;
-    grounds:about <https://gams.uni-graz.at/o:szd.701> ;
-    grounds:property szdo:seeAlso ;
-    grounds:object szdwrk:SZDWRK.196 ;
-    grounds:refersTo "1919 E. P. Tal enclosure relating to Fahrten, Landschaften und Städte (SZDWRK.196 / klawiter:wiki-152)" ;
-    grounds:taskKind grounds:linking ;
-    grounds:certainty grounds:certainty-medium ;
-    grounds:uncertaintyCause grounds:cause-context ;
-    grounds:quote "Abschrift eines Briefes von E. P. Tal & Co. Verlag an Stefan Zweig, 21. Juni 1919" ;
-    grounds:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen.reichner-herbert#SZDKOR.reichner-herbert.B.111> ,
+a:anchor-A3-worklink-B1-111 a szdo:Assertion ;
+    szdo:statementAbout <https://gams.uni-graz.at/o:szd.701> ;
+    szdo:statedProperty szdo:seeAlso ;
+    szdo:statedObject szdwrk:SZDWRK.196 ;
+    szdo:refersTo "1919 E. P. Tal enclosure relating to Fahrten, Landschaften und Städte (SZDWRK.196 / klawiter:wiki-152)" ;
+    szdo:taskKind szdo:task-linking ;
+    szdo:statedCertainty szdo:certainty-medium ;
+    szdo:uncertaintyCause szdo:cause-context ;
+    szdo:quote "Abschrift eines Briefes von E. P. Tal & Co. Verlag an Stefan Zweig, 21. Juni 1919" ;
+    szdo:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen.reichner-herbert#SZDKOR.reichner-herbert.B.111> ,
                  klawiter:wiki-152 ;
-    grounds:status grounds:status-proposal ;
+    szdo:assertionStatus szdo:status-proposal ;
     prov:wasGeneratedBy a:run-anchor-audit-2026-12-11 .
 
 # A4: Linking Reichner's 28 Oct 1937 reply SZ-AAP/B1.115 (o:szd.1754) into the dispute cluster
-a:anchor-A4-reply-B1-115 a grounds:Assertion ;
-    grounds:about <https://gams.uni-graz.at/o:szd.1754> ;
-    grounds:property szdo:seeAlso ;
-    grounds:object <https://gams.uni-graz.at/o:szd.701> ;
-    grounds:refersTo "28 Oct 1937 reply by Herbert Reichner with E. P. Tal carbon-copy enclosure in the Oct 1937 publishing-rights dispute cluster" ;
-    grounds:taskKind grounds:linking ;
-    grounds:certainty grounds:certainty-high ;
-    grounds:uncertaintyCause grounds:cause-context ;
-    grounds:quote "Brief an Stefan Zweig vom 28. Oktober 1937; Beilage: Durchschlag eines Briefes an E. P. Tal & Co. Verlag" ;
-    grounds:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen.reichner-herbert#SZDKOR.reichner-herbert.B.115> ;
-    grounds:status grounds:status-proposal ;
+a:anchor-A4-reply-B1-115 a szdo:Assertion ;
+    szdo:statementAbout <https://gams.uni-graz.at/o:szd.1754> ;
+    szdo:statedProperty szdo:seeAlso ;
+    szdo:statedObject <https://gams.uni-graz.at/o:szd.701> ;
+    szdo:refersTo "28 Oct 1937 reply by Herbert Reichner with E. P. Tal carbon-copy enclosure in the Oct 1937 publishing-rights dispute cluster" ;
+    szdo:taskKind szdo:task-linking ;
+    szdo:statedCertainty szdo:certainty-high ;
+    szdo:uncertaintyCause szdo:cause-context ;
+    szdo:quote "Brief an Stefan Zweig vom 28. Oktober 1937; Beilage: Durchschlag eines Briefes an E. P. Tal & Co. Verlag" ;
+    szdo:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen.reichner-herbert#SZDKOR.reichner-herbert.B.115> ;
+    szdo:assertionStatus szdo:status-proposal ;
     prov:wasGeneratedBy a:run-anchor-audit-2026-12-11 .
 
 
@@ -114,77 +113,77 @@ a:anchor-A4-reply-B1-115 a grounds:Assertion ;
 # =============================================================================
 
 # B1: Inferred year 1941 on SZ-AAL/B1.124 (o:szd.3049, SZDKOR.altmann-hannah.116)
-a:anchor-B1-date-B1-124 a grounds:Assertion ;
-    grounds:about <https://gams.uni-graz.at/o:szd.3049> ;
-    grounds:property szdo:when ;
-    grounds:value "1941-05-06" ;
-    grounds:refersTo "inferred writing date (missing year supplied editorially; bracketed in German title)" ;
-    grounds:taskKind grounds:inferring ;
-    grounds:certainty grounds:certainty-medium ;
-    grounds:uncertaintyCause grounds:cause-source ;
-    grounds:quote "6. May (title: Brief von Stefan Zweig an Hannah Altmann [6. Mai 1941])" ;
-    grounds:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen.altmann-hannah#SZDKOR.altmann-hannah.116> ;
-    grounds:status grounds:status-proposal ;
+a:anchor-B1-date-B1-124 a szdo:Assertion ;
+    szdo:statementAbout <https://gams.uni-graz.at/o:szd.3049> ;
+    szdo:statedProperty szdo:when ;
+    szdo:statedValue "1941-05-06" ;
+    szdo:refersTo "inferred writing date (missing year supplied editorially; bracketed in German title)" ;
+    szdo:taskKind szdo:task-inferring ;
+    szdo:statedCertainty szdo:certainty-medium ;
+    szdo:uncertaintyCause szdo:cause-source ;
+    szdo:quote "6. May (title: Brief von Stefan Zweig an Hannah Altmann [6. Mai 1941])" ;
+    szdo:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen.altmann-hannah#SZDKOR.altmann-hannah.116> ;
+    szdo:assertionStatus szdo:status-proposal ;
     prov:wasGeneratedBy a:run-anchor-audit-2026-12-11 .
 
 # B2: Explicitly missing enclosure on SZ-AAL/B1.124 (o:szd.3049)
-a:anchor-B2-gap-enclosure-B1-124 a grounds:Gap ;
-    grounds:about <https://gams.uni-graz.at/o:szd.3049> ;
-    grounds:property szdo:enclosures ;
-    grounds:gapKind grounds:gapKind-absenceStated ;
-    grounds:refersTo "missing power-of-attorney enclosure" ;
-    grounds:taskKind grounds:structuring ;
-    grounds:quote "Vollmacht, fehlt / Power of attorney, missing" ;
-    grounds:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen.altmann-hannah#SZDKOR.altmann-hannah.116> ;
-    grounds:status grounds:status-proposal ;
+a:anchor-B2-gap-enclosure-B1-124 a szdo:Gap ;
+    szdo:statementAbout <https://gams.uni-graz.at/o:szd.3049> ;
+    szdo:statedProperty szdo:enclosures ;
+    szdo:gapKind szdo:gapKind-absenceStated ;
+    szdo:refersTo "missing power-of-attorney enclosure" ;
+    szdo:taskKind szdo:task-structuring ;
+    szdo:quote "Vollmacht, fehlt / Power of attorney, missing" ;
+    szdo:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen.altmann-hannah#SZDKOR.altmann-hannah.116> ;
+    szdo:assertionStatus szdo:status-proposal ;
     prov:wasGeneratedBy a:run-anchor-audit-2026-12-11 .
 
 # B3: Impossible calendar date 1934-02-29 on SZ-SAM/AK.157 (o:szd.440, SZDKOR.reitter-eugenie.65)
-a:anchor-B3-impossible-date-AK-157 a grounds:Assertion ;
-    grounds:about <https://gams.uni-graz.at/o:szd.440> ;
-    grounds:property szdo:when ;
-    grounds:value "1934-02-29" ;
-    grounds:refersTo "verbatim date '29. II. 34' contradicting silent editorial title '1934-02-28'" ;
-    grounds:taskKind grounds:rendering ;
-    grounds:certainty grounds:certainty-low ;
-    grounds:uncertaintyCause grounds:cause-source ;
-    grounds:quote "<date when='1934-02-29'>29. II. 34</date> vs. <title>Eugenie Reitter an Stefan Zweig, 1934-02-28</title>" ;
-    grounds:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen.reitter-eugenie#SZDKOR.reitter-eugenie.65> ;
-    grounds:status grounds:status-doubted ;
+a:anchor-B3-impossible-date-AK-157 a szdo:Assertion ;
+    szdo:statementAbout <https://gams.uni-graz.at/o:szd.440> ;
+    szdo:statedProperty szdo:when ;
+    szdo:statedValue "1934-02-29" ;
+    szdo:refersTo "verbatim date '29. II. 34' contradicting silent editorial title '1934-02-28'" ;
+    szdo:taskKind szdo:task-rendering ;
+    szdo:statedCertainty szdo:certainty-low ;
+    szdo:uncertaintyCause szdo:cause-source ;
+    szdo:quote "<date when='1934-02-29'>29. II. 34</date> vs. <title>Eugenie Reitter an Stefan Zweig, 1934-02-28</title>" ;
+    szdo:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen.reitter-eugenie#SZDKOR.reitter-eugenie.65> ;
+    szdo:assertionStatus szdo:status-doubted ;
     prov:wasGeneratedBy a:run-calendar-validator-2026-12-11 .
 
-a:review-B3-calendar-AK-157 a grounds:Review ;
+a:review-B3-calendar-AK-157 a szdo:Review ;
     dcterms:date "2026-12-11"^^xsd:date ;
-    grounds:reviews a:anchor-B3-impossible-date-AK-157 ;
-    grounds:verdict grounds:doubts ;
-    grounds:rationale "1934 is not a leap year; 1934-02-29 is not a valid Gregorian calendar date and conflicts with the editorial title date 1934-02-28." ;
+    szdo:reviews a:anchor-B3-impossible-date-AK-157 ;
+    szdo:verdict szdo:verdict-doubts ;
+    szdo:rationale "1934 is not a leap year; 1934-02-29 is not a valid Gregorian calendar date and conflicts with the editorial title date 1934-02-28." ;
     prov:wasAssociatedWith a:rule-calendar-validator .
 
-# B4 & B5: Writing date vs. earlier postmark kept separate via grounds:refersTo on SZ-SAM/AK.61 (o:szd.631)
-a:anchor-B4-writing-date-AK-61 a grounds:Assertion ;
-    grounds:about <https://gams.uni-graz.at/o:szd.631> ;
-    grounds:property szdo:when ;
-    grounds:value "1918-06-18" ;
-    grounds:refersTo "writing date" ;
-    grounds:taskKind grounds:rendering ;
-    grounds:certainty grounds:certainty-medium ;
-    grounds:uncertaintyCause grounds:cause-source ;
-    grounds:quote "<date when='1918-06-18'>18. 6. 18</date> (written date on picture postcard SZ-SAM/AK.61)" ;
-    grounds:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen.fontana-oskar-maurus#SZDKOR.fontana-oskar-maurus.252> ;
-    grounds:status grounds:status-proposal ;
+# B4 & B5: Writing date vs. earlier postmark kept separate via szdo:refersTo on SZ-SAM/AK.61 (o:szd.631)
+a:anchor-B4-writing-date-AK-61 a szdo:Assertion ;
+    szdo:statementAbout <https://gams.uni-graz.at/o:szd.631> ;
+    szdo:statedProperty szdo:when ;
+    szdo:statedValue "1918-06-18" ;
+    szdo:refersTo "writing date" ;
+    szdo:taskKind szdo:task-rendering ;
+    szdo:statedCertainty szdo:certainty-medium ;
+    szdo:uncertaintyCause szdo:cause-source ;
+    szdo:quote "<date when='1918-06-18'>18. 6. 18</date> (written date on picture postcard SZ-SAM/AK.61)" ;
+    szdo:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen.fontana-oskar-maurus#SZDKOR.fontana-oskar-maurus.252> ;
+    szdo:assertionStatus szdo:status-proposal ;
     prov:wasGeneratedBy a:run-anchor-audit-2026-12-11 .
 
-a:anchor-B5-postmark-AK-61 a grounds:Assertion ;
-    grounds:about <https://gams.uni-graz.at/o:szd.631> ;
-    grounds:property szdo:when ;
-    grounds:value "1918-06-16" ;
-    grounds:refersTo "postmark" ;
-    grounds:taskKind grounds:rendering ;
-    grounds:certainty grounds:certainty-medium ;
-    grounds:uncertaintyCause grounds:cause-source ;
-    grounds:quote "<note type='postalStamp'>16. JUN 18</note> (postmark two days earlier than written date 18. 6. 18 on SZ-SAM/AK.61)" ;
-    grounds:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen.fontana-oskar-maurus#SZDKOR.fontana-oskar-maurus.252> ;
-    grounds:status grounds:status-proposal ;
+a:anchor-B5-postmark-AK-61 a szdo:Assertion ;
+    szdo:statementAbout <https://gams.uni-graz.at/o:szd.631> ;
+    szdo:statedProperty szdo:when ;
+    szdo:statedValue "1918-06-16" ;
+    szdo:refersTo "postmark" ;
+    szdo:taskKind szdo:task-rendering ;
+    szdo:statedCertainty szdo:certainty-medium ;
+    szdo:uncertaintyCause szdo:cause-source ;
+    szdo:quote "<note type='postalStamp'>16. JUN 18</note> (postmark two days earlier than written date 18. 6. 18 on SZ-SAM/AK.61)" ;
+    szdo:evidence <https://gams.uni-graz.at/o:szd.korrespondenzen.fontana-oskar-maurus#SZDKOR.fontana-oskar-maurus.252> ;
+    szdo:assertionStatus szdo:status-proposal ;
     prov:wasGeneratedBy a:run-anchor-audit-2026-12-11 .
 
 
@@ -193,55 +192,55 @@ a:anchor-B5-postmark-AK-61 a grounds:Assertion ;
 # =============================================================================
 
 # C1: Uncertain scribalHand attribution for Lotte Zweig (?) on flap binder of SZDMSK.8 (o:szd.273, SZ-AAP/W4.3)
-a:anchor-C1-scribal-hand-W4-3 a grounds:Assertion ;
-    grounds:about <https://gams.uni-graz.at/o:szd.273> ;
-    grounds:property szdo:scribalHand ;
-    grounds:object <https://gams.uni-graz.at/o:szd.personen#SZDPER.1555> ;
-    grounds:refersTo "flap binder inscribed 'Montaigne I-V' in blue pencil" ;
-    grounds:taskKind grounds:interpreting ;
-    grounds:certainty grounds:certainty-low ;
-    grounds:uncertaintyCause grounds:cause-source ;
-    grounds:quote "Flügelmappe, Aufschrift „Montaigne I-V“ von Lotte Zweigs Hand (?) in blauem Buntstift" ;
-    grounds:evidence <https://gams.uni-graz.at/o:szd.werke#SZDMSK.8> ;
-    grounds:status grounds:status-proposal ;
+a:anchor-C1-scribal-hand-W4-3 a szdo:Assertion ;
+    szdo:statementAbout <https://gams.uni-graz.at/o:szd.273> ;
+    szdo:statedProperty szdo:scribalHand ;
+    szdo:statedObject <https://gams.uni-graz.at/o:szd.personen#SZDPER.1555> ;
+    szdo:refersTo "flap binder inscribed 'Montaigne I-V' in blue pencil" ;
+    szdo:taskKind szdo:task-interpreting ;
+    szdo:statedCertainty szdo:certainty-low ;
+    szdo:uncertaintyCause szdo:cause-source ;
+    szdo:quote "Flügelmappe, Aufschrift „Montaigne I-V“ von Lotte Zweigs Hand (?) in blauem Buntstift" ;
+    szdo:evidence <https://gams.uni-graz.at/o:szd.werke#SZDMSK.8> ;
+    szdo:assertionStatus szdo:status-proposal ;
     prov:wasGeneratedBy a:run-anchor-audit-2026-12-11 .
 
 # C2: Uncertain later leaf insertion by Richard Friedenthal on SZDMSK.8 (o:szd.273, SZ-AAP/W4.3)
-a:anchor-C2-leaf-insertion-W4-3 a grounds:Assertion ;
-    grounds:about <https://gams.uni-graz.at/o:szd.273> ;
-    grounds:property szdo:partyInvolved ;
-    grounds:object <https://gams.uni-graz.at/o:szd.personen#SZDPER.435> ;
-    grounds:refersTo "likely later insertion of at least 1 leaf" ;
-    grounds:taskKind grounds:interpreting ;
-    grounds:certainty grounds:certainty-low ;
-    grounds:uncertaintyCause grounds:cause-source ;
-    grounds:quote "Zumindest 1 Blatt vermutlich nachträglich hinzugefügt von Richard Friedenthal" ;
-    grounds:evidence <https://gams.uni-graz.at/o:szd.werke#SZDMSK.8> ;
-    grounds:status grounds:status-proposal ;
+a:anchor-C2-leaf-insertion-W4-3 a szdo:Assertion ;
+    szdo:statementAbout <https://gams.uni-graz.at/o:szd.273> ;
+    szdo:statedProperty szdo:partyInvolved ;
+    szdo:statedObject <https://gams.uni-graz.at/o:szd.personen#SZDPER.435> ;
+    szdo:refersTo "likely later insertion of at least 1 leaf" ;
+    szdo:taskKind szdo:task-interpreting ;
+    szdo:statedCertainty szdo:certainty-low ;
+    szdo:uncertaintyCause szdo:cause-source ;
+    szdo:quote "Zumindest 1 Blatt vermutlich nachträglich hinzugefügt von Richard Friedenthal" ;
+    szdo:evidence <https://gams.uni-graz.at/o:szd.werke#SZDMSK.8> ;
+    szdo:assertionStatus szdo:status-proposal ;
     prov:wasGeneratedBy a:run-anchor-audit-2026-12-11 .
 
 # C3: Approximate publication date on Petrópolis Montaigne Essais SZDBIB.212 (SZDSTA.20)
-a:anchor-C3-pubdate-SZDBIB-212 a grounds:Assertion ;
-    grounds:about <https://gams.uni-graz.at/o:szd.bibliothek#SZDBIB.212> ;
-    grounds:property szdo:dateOfPublication ;
-    grounds:value "1875" ;
-    grounds:refersTo "approximate publication date (TEI precision='low')" ;
-    grounds:taskKind grounds:inferring ;
-    grounds:certainty grounds:certainty-low ;
-    grounds:uncertaintyCause grounds:cause-source ;
-    grounds:quote "<date precision='low' when='1875'>um 1875 / ca. 1875</date> (Garnier Frères, Paris; Petrópolis SZDSTA.20)" ;
-    grounds:evidence <https://gams.uni-graz.at/o:szd.bibliothek#SZDBIB.212> ;
-    grounds:status grounds:status-proposal ;
+a:anchor-C3-pubdate-SZDBIB-212 a szdo:Assertion ;
+    szdo:statementAbout <https://gams.uni-graz.at/o:szd.bibliothek#SZDBIB.212> ;
+    szdo:statedProperty szdo:dateOfPublication ;
+    szdo:statedValue "1875" ;
+    szdo:refersTo "approximate publication date (TEI precision='low')" ;
+    szdo:taskKind szdo:task-inferring ;
+    szdo:statedCertainty szdo:certainty-low ;
+    szdo:uncertaintyCause szdo:cause-source ;
+    szdo:quote "<date precision='low' when='1875'>um 1875 / ca. 1875</date> (Garnier Frères, Paris; Petrópolis SZDSTA.20)" ;
+    szdo:evidence <https://gams.uni-graz.at/o:szd.bibliothek#SZDBIB.212> ;
+    szdo:assertionStatus szdo:status-proposal ;
     prov:wasGeneratedBy a:run-anchor-audit-2026-12-11 .
 
 # C4: Unidentified provenance stamp 'Apfel' on SZDBIB.212 (notChecked gap)
-a:anchor-C4-stamp-gap-SZDBIB-212 a grounds:Gap ;
-    grounds:about <https://gams.uni-graz.at/o:szd.bibliothek#SZDBIB.212> ;
-    grounds:property szdo:previousOwner ;
-    grounds:gapKind grounds:gapKind-notChecked ;
-    grounds:refersTo "unidentified owner stamp '[Schriftzug:] Apfel'" ;
-    grounds:taskKind grounds:linking ;
-    grounds:quote "Stempel: [Schriftzug:] Apfel (Petrópolis, Biblioteca Central Municipal Gabriela Mistral, SZDSTA.20)" ;
-    grounds:evidence <https://gams.uni-graz.at/o:szd.bibliothek#SZDBIB.212> ;
-    grounds:status grounds:status-proposal ;
+a:anchor-C4-stamp-gap-SZDBIB-212 a szdo:Gap ;
+    szdo:statementAbout <https://gams.uni-graz.at/o:szd.bibliothek#SZDBIB.212> ;
+    szdo:statedProperty szdo:previousOwner ;
+    szdo:gapKind szdo:gapKind-notChecked ;
+    szdo:refersTo "unidentified owner stamp '[Schriftzug:] Apfel'" ;
+    szdo:taskKind szdo:task-linking ;
+    szdo:quote "Stempel: [Schriftzug:] Apfel (Petrópolis, Biblioteca Central Municipal Gabriela Mistral, SZDSTA.20)" ;
+    szdo:evidence <https://gams.uni-graz.at/o:szd.bibliothek#SZDBIB.212> ;
+    szdo:assertionStatus szdo:status-proposal ;
     prov:wasGeneratedBy a:run-anchor-audit-2026-12-11 .
