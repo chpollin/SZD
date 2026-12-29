@@ -90,7 +90,7 @@ URL: https://stefanzweig.digital/o:szd.werke#[ID]
 
 ## 7. Licences
 
-All content of the portal, data and texts, is published under Creative Commons BY 4.0, and the code of gams-www under the MIT licence (`LICENSE` in gams-www), as decided on 2026-10-09. The Imprint datastream of `context:szd`, the licence badge in the page footer (`szd-static.xsl`) and the Dublin Core crosswalk ([szd-MODStoDC_MAPPING.xsl](../gams/szd-MODStoDC_MAPPING.xsl)), which writes `dc:rights`, state CC BY 4.0, as do the data repository in its `CITATION.cff` and the sources of the static pages in its `webpage/` folder. The crosswalk is a documented copy that neither GAMS instance references (read on 2026-10-28), see [gams/README.md](../gams/README.md). The production datastreams `STARTSEITE`, `ABOUT` and `MISCELLANEOUS` of `context:szd` still declared CC BY-NC-SA 4.0 in their TEI headers on 2026-10-09, and their replacement is tracked in the [plan](plan.md#production).
+All content of the portal, data and texts, is published under Creative Commons BY 4.0, and the code of gams-www under the MIT licence (`LICENSE` in gams-www), as decided on 2026-10-09. The Imprint datastream of `context:szd`, the licence badge in the page footer (`szd-static.xsl`) and the Dublin Core crosswalk ([szd-MODStoDC_MAPPING.xsl](../gams/szd-MODStoDC_MAPPING.xsl)), which writes `dc:rights`, state CC BY 4.0, as do the data repository in its `CITATION.cff` and the sources of the static pages in its `webpage/` folder. The crosswalk is a documented copy that neither GAMS instance references (read on 2026-10-28), see [gams/README.md](../gams/README.md). In production the news page `MISCELLANEOUS` of `context:szd` states CC BY 4.0 since 2026-12-29. `STARTSEITE` and `ABOUT` declared CC BY-NC-SA 4.0 in their TEI headers on 2026-10-09 and are not replaced for now (operator, 2026-10-13, [plan](plan.md#production)).
 
 The TEI files carry CC BY 4.0 in their `availability` element. The licences of code, documentation and archival data of the data repository are stated in its [README](../README.md#licence). Whether the archival research data fall under CC BY 4.0 or remain with the archive is an [operator question](plan.md#data-questions).
 
@@ -142,7 +142,7 @@ The website (https://stefanzweig.digital) names the participants, this document 
 |-------------|------|
 | Literaturarchiv Salzburg (LAS), Paris Lodron University of Salzburg | Academic publisher of the portal, administration of the domain, sources, digitisation, cataloguing and curation of the catalogue data |
 | Zentrum für Informationsmodellierung (Centre for Information Modelling, ZIM), University of Graz | Provider of the information and services, digital infrastructure and operator of the GAMS platform, development of the portal from 2016 to 2021 |
-| Digital Humanities Craft OG (DHCraft) | Project lead and development since 2022, data modelling, ontology, technical implementation |
+| Digital Humanities Craft OG (DHCraft) | Development since 2022 (project lead see the open question above), data modelling, ontology, technical implementation |
 | Fotohof Salzburg | Production of the digital facsimiles of the Salzburg holdings |
 | Daniel A. Reed Library (SUNY Fredonia) | Partner, holdings |
 | National Library of Israel (Jerusalem) | Partner, holdings |

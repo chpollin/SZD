@@ -23,19 +23,29 @@ The heading carries the date or the period and mostly a state word, `integriert`
 
 The entries up to 2026-12-24 were joined into milestones on 2026-12-29. Their full wording stands in Git, in this file at commit `0e41075b`. Earlier wordings of the presentation-layer entries up to 2026-10-28 are in the history of gams-www.
 
-## 2026-12-29 integriert Klawiter file with further towns and volumes
+## 2026-12-29 korrigiert knowledge base read by an independent agent and condensed
 
-- Trigger: the operator asked to close the remaining gaps of the Klawiter data that follow a clear pattern, before the ingest.
-- Changed: `data/Klawiter/SZDKLA.xml` comes from klawiter-rescue `f17be56` and replaces the file from `fb82c17`, which was never ingested ([plan](plan.md#production-ingest), item 3). It names the town and the volume in more entries and puts the editor of a volume with the volume.
-- Evidence: `check_data.py`, the unit, page and RDF tests and `szd_preflight.py` of klawiter-rescue pass with the new file. No person has checked its values.
+- Trigger: the operator asked to curate and distil the knowledge base (`/promptotyping curate and distill`).
+- Found: an LLM agent without the reasoning of the author compared all documents with the data, the code and Git and named 25 points. Each was checked in the files before it was taken over. Several documents still announced steps that were finished on 2026-12-29, two sent a reader to an ingest of facsimiles the operator has declined, and [rdf-mapping](rdf-mapping.md) described version 2.1.0 of the ontology.
+- Corrected: these passages, the terms the search data use ([ontology](ontology.md#data-sources)), the sorting of the catalogue lists ([testing](testing.md#cross-check-with-the-java-processor)) and checks of September that read like a verification by a person although nobody is recorded for them.
+- Condensed: finished steps left the [plan](plan.md#production-ingest), and the entries of this day on the Klawiter file and on the ontology are joined below. The full wording stands in Git, in this file at commit `8149cf1e`.
+- Proposed to the operator: three changes in `CLAUDE.md` and one in the README of gams-www.
+- Not done: grounding against external sources and a new reading of GAMS. No person has checked the corrections.
 
-## 2026-12-29 integriert ontology and Klawiter file finished for the ingest
+## 2026-12-29 integriert Klawiter file for the next ingest
 
-- Trigger: the operator asked to finish the data and the ontology, with the two rules on films and on the rejection by a person.
-- Found: an agent without the reasoning of the author read the definitions and named thirteen points, among them a spoken reading described as a musical setting, a missing part-of relation for works in several parts and labels that did not match their definition. All are corrected in `ontology/szd-ontology.ttl`. The file for GAMS built before is therefore outdated and has been replaced.
-- Decided: the ontology goes to GAMS with the two rules by order of the operator, who has not judged the single definitions. They stay the work of agents until a person has ([ontology](ontology.md)).
-- Changed: `data/Klawiter/SZDKLA.xml` comes from klawiter-rescue `fb82c17`. It reads days, months, volumes and the numbers of texts as the Wiki states them ([plan](plan.md#production-ingest), item 3).
-- Evidence: `ontology/validate.py` passes. `check_data.py`, the unit, page and RDF tests and `szd_preflight.py` of klawiter-rescue pass with the new file. No person has checked its values.
+- Trigger: the operator asked to finish the Klawiter data and to close the remaining gaps that follow a clear pattern, before the ingest.
+- Changed: `data/Klawiter/SZDKLA.xml` comes from klawiter-rescue `8179f0c` ([plan](plan.md#production-ingest)). It replaces the files from `b728810`, `fb82c17` and `f17be56`, none of which was ingested. It adds editors, contributors and series, reads days, months, volumes, numbers and towns as the Wiki states them, and marks pages that only refer to another one.
+- Evidence: `check_data.py`, the unit, page and RDF tests and `szd_preflight.py` of klawiter-rescue pass with the file. LLM agents compared samples with the Wiki text, no person has.
+
+## 2026-12-29 integriert one ontology under one address, finished for the ingest
+
+- Trigger: the operator asked to use the GAMS address of the ontology directly, agreed to replace the three ontology files by the draft with one address, and asked to finish it for the ingest.
+- Changed: `ontology/szd-ontology.ttl` is version 3.0.0 and joins `szdo:`, `nachlass:` and `grounds:` under `o:szd.ontology`. `nachlass-ontology.ttl`, `grounds.ttl` and the draft folder are removed, shapes, samples, assertions, scripts and the documentation page follow, and [ontology](ontology.md) is written anew. `ontology/build_gams_xml.py` writes the form GAMS serves, `ontology/check_search_data.py` compares the search data of all holdings with the ontology.
+- Corrected: many definitions of the draft said what the name of a term promises and not what the search data hold. An agent without the reasoning of the author then named thirteen further points, among them a spoken reading described as a musical setting and a missing part-of relation for works in several parts.
+- Decided: `isSubjectOf` loses its link to LRMer `R12i`, because that would type a study as a work while the data describe it as an edition. The ontology goes to GAMS with the rules on films and on the rejection by a person, by order of the operator, who has not judged the single definitions. They stay the work of agents until a person has.
+- Found: two faults of the search data ([plan](plan.md#known-findings-without-a-planned-fix)).
+- Evidence: `validate.py`, `check_alignment_owlrl.py` and both parts of `check_search_data.py` pass. The ontology file read back holds the triples of the Turtle file, and the stylesheet of GAMS renders it locally. GAMS still serves version 1.0.
 
 ## 2026-12-29 entschieden old branches deleted, two rules of the ontology settled for acceptance
 
@@ -55,7 +65,7 @@ The entries up to 2026-12-24 were joined into milestones on 2026-12-29. Their fu
 
 - Trigger: the operator ran the GAMS update and ingested the Klawiter file, the news page, the query and the glossary.
 - Changed: the release `b7b629a` labels the issue of a Klawiter entry once (`8f2fc51`), takes the bibliography out of the top navigation (`4701dc0`), leads permalinks to their entry and indexes entries without a publication (`1c99105`), and links the values of an entry to the registers (`a5974d7`).
-- Found: production serves gams-www `b7b629a`. TEI and RDF of `o:szd.klawiter` agree with the local files. Cirilo logged an error for the RDF in both ingests of the day, which was a 504 Gateway Time-out. The RDF was missing after the first and complete after the second.
+- Found: production serves gams-www `b7b629a`. The Klawiter file comes from klawiter-rescue `4d2a1ce` (`5f6389dc`, LF SHA-256 `3e879b67b079f4a0c04b587e4a527435c06ea57cb8e7a1353487ce99983774b8`), holds 7,106 publications and keeps all 5,054 identifiers of the file before. Its TEI equals the local file element by element, its RDF has the 72,738 triples of the local build. News page, query and glossary on GAMS agree with the package. Cirilo logged an error for the RDF in both ingests of the day, which was a 504 Gateway Time-out. The RDF was missing after the first and complete after the second.
 - Corrected: the [ingest procedure](deployment-architecture.md#ingesting-tei-with-cirilo) named the cause of this message as unknown and took a renewed ingest for the remedy. Only the comparison with GAMS decides.
 - Decided: the operator leaves the 17 facsimile objects as they are, does not ingest their packages and has deleted the 17 duplicates ([README of the repair](../scripts/facsimile_repair_2026_12_28/README.md#decision-of-29-december-2026)).
 - Evidence: comparison by the coordinating session. A second session compared the TEI again, counted the publications in the RDF and read one view of the bibliography in both languages.
@@ -67,36 +77,12 @@ The entries up to 2026-12-24 were joined into milestones on 2026-12-29. Their fu
 - Changed: `js/klawiter.js` leads to the method address (gams-www `17ca4be`), and `klawiter.smoke.mjs` tests the short address.
 - Evidence: the test fails on the former script and passes on the new one, the suites `unit` and `pages` pass. Production has the fault until the next GAMS update.
 
-## 2026-12-29 integriert editors and series in the Klawiter file, ontology as RDF/XML
-
-- Trigger: the operator asked to finish both remaining ingests now.
-- Changed: `data/Klawiter/SZDKLA.xml` comes from klawiter-rescue `b728810` and holds 87 further persons and 27 series in 94 publications. The other changed lines renumber references to the source text.
-- Changed: `ontology/build_gams_xml.py` writes the ontology in the form GAMS serves.
-- Evidence: `check_data.py`, `pytest scripts` and the RDF tests pass on the new file. The search data grow by 261 triples, three for each person. The ontology file read back holds the triples of the Turtle file, and the stylesheet of GAMS renders it locally. Neither file is ingested yet.
-
-## 2026-12-29 integriert one ontology under one address
-
-- Trigger: the operator agreed to replace the three ontology files by the draft with one address and asked for a better version of it.
-- Changed: `ontology/szd-ontology.ttl` is version 3.0.0 and holds the terms of the estate and of the assertions. `nachlass-ontology.ttl`, `grounds.ttl` and the draft folder are removed, shapes, samples, assertions, scripts and the documentation page follow. [ontology](ontology.md) is written anew and shorter.
-- Changed: `ontology/check_search_data.py` compares the search data of all holdings with the ontology. The former plan item of such a check is done.
-- Corrected: the draft counted the extent as text in a few places only. It is text at every single letter.
-- Decided: `isSubjectOf` loses its link to LRMer `R12i`, because that would type a study as a work while the data describe it as an edition.
-- Evidence: `validate.py`, `check_alignment_owlrl.py` and both parts of `check_search_data.py` pass, the latter on the RDF of all holdings built locally. An LLM agent without knowledge of the project read the page and named contradictions and unclear wording, of which the evidenced ones are corrected. No person has read the definitions yet, and GAMS still serves version 1.0.
-
 ## 2026-12-29 integriert old branches dissolved
 
 - Trigger: the operator asked for all old branches to be dissolved and everything to stand on the main branch.
 - Changed: deleted because their content stands completely on the main branch, in `SZD` on GitHub `chore/frontmatter-migration` (`aa1c2eae`), in `gams-www` `backup/develop-before-rebase-2026-12-09` (`75e418c`) and `wip-review-fixes` (`bb3bc67`), in klawiter-rescue on GitHub `wikidata-link-rule` (`eb16dad`). `gams-www-split` (`ab451ca5`) was already gone from GitHub.
 - Changed: `.gitignore` holds both ignore rules of `remove-unreleased-files`, for the print volumes before and for the mail draft now.
 - Evidence: comparison of every commit and every added line with the main branch. The remaining branches wait for the operator.
-
-## 2026-12-29 integriert variant of one ontology in one namespace
-
-- Trigger: task of the operator to use the GAMS address of the ontology directly and to finish the model with its namespaces ([plan](plan.md#ontology)).
-- Changed: a folder `ontology/variant-one-namespace/` held the draft of version 3.0.0, which joins `szdo:`, `nachlass:` and `grounds:` under `o:szd.ontology`, a table with a decision for every term, and a check script.
-- Corrected: an LLM agent that did not know the reasons of the author compared the draft with the stylesheet, the data and version 1.0. Many definitions said what the name of a term promises and not what the search data hold, some mapped terms changed their meaning, and the check looked for contradictions but not for statements at the wrong kind of entry. The points used were checked in the built RDF.
-- Found: two faults of the search data ([plan](plan.md#known-findings-without-a-planned-fix)).
-- Evidence: the four parts of `check_variant.py` pass on the RDF of all holdings, and the new check fails on a planted fault. No person has read the definitions.
 
 ## 2026-12-29 verdichtet journal condensed after a comparison with the topic documents
 
@@ -108,7 +94,7 @@ The entries up to 2026-12-24 were joined into milestones on 2026-12-29. Their fu
 ## 2026-12-29 integriert next Klawiter file rebuilt, branches compared
 
 - Trigger: the operator ended the pause. Earlier instructions, relayed by the coordinating session, asked for a leaner Klawiter file with links to the registers of this site and for the old branches to be cleaned up.
-- Changed: `data/Klawiter/SZDKLA.xml` comes from klawiter-rescue `4d2a1ce` ([plan](plan.md#production-ingest), item 3). The instructions of the ingest package name the website release as the first step.
+- Changed: `data/Klawiter/SZDKLA.xml` comes from klawiter-rescue `4d2a1ce`. The instructions of the ingest package name the website release as the first step.
 - Changed: the branches `ingest-2026-12-28` (`8bebf7dc`) and `ontology-assertion-layer` (`785637c9`) are deleted, both contained in `master`. The others stood with a recommendation in the plan and are deleted since ([entry](#2026-12-29-entschieden-old-branches-deleted-two-rules-of-the-ontology-settled-for-acceptance)).
 - Evidence: `check_data.py`, the unit and page tests and `tordf-klawiter.smoke.mjs` pass with the new file. Its RDF differs from that of the version of 2026-12-28 only in added search text.
 

@@ -97,7 +97,7 @@ Outside `local-test-build/`, the data repository runs these checks from the repo
 
 ## Cross-check with the Java processor
 
-The harness renders with SaxonJS, GAMS and Cirilo with Saxon for Java. Cirilo keeps its own copy, Saxon-HE 9.5 as `zsaxon9he.jar`, and a Java 8 in the cache of OpenWebStart under `~/.cache/icedtea-web/`. With `java -cp zsaxon9he.jar net.sf.saxon.Transform` the materialised stylesheets of a snapshot (`build-snap/<label>/xsl`) and of an RDF build run on the same inputs. This belongs before a release that touches many stylesheets, because the processors differ in what they accept and in sorting. An `xsl:sort` without `lang` or `collation` sorts by code point in Java and by language in SaxonJS, so a German title starting with an umlaut lands after Z on GAMS while the harness shows it in place. Every sort of titles or names on the pages therefore carries `lang="de"` or the filing key. The search page still sorts with `lang="ger"`, which is no valid code ([search-architecture](search-architecture.md#open-findings-in-the-renderer)).
+The harness renders with SaxonJS, GAMS and Cirilo with Saxon for Java. Cirilo keeps its own copy, Saxon-HE 9.5 as `zsaxon9he.jar`, and a Java 8 in the cache of OpenWebStart under `~/.cache/icedtea-web/`. With `java -cp zsaxon9he.jar net.sf.saxon.Transform` the materialised stylesheets of a snapshot (`build-snap/<label>/xsl`) and of an RDF build run on the same inputs. This belongs before a release that touches many stylesheets, because the processors differ in what they accept and in sorting. An `xsl:sort` without `lang` or `collation` sorts by code point in Java and by language in SaxonJS, so a German title starting with an umlaut lands after Z on GAMS while the harness shows it in place. The registers therefore sort with `lang="de"` or the filing key. The catalogue lists (`szd-entry.xsl`) and the search page still sort with `lang="ger"`, which is no valid code. How the Java processor orders umlauts with it has not been tested ([search-architecture](search-architecture.md#open-findings-in-the-renderer)).
 
 ## What only GAMS shows
 
@@ -108,7 +108,7 @@ The Cocoon translation catalogue lies on the server, so the `i18n:text` keys sta
 Every change to a page stylesheet, to JavaScript or to `szd-TORDF.xsl` runs through the harness before the push.
 
 - A change to CSS, JavaScript or page XSLT runs `npm run test:frontend`. It does not rebuild RDF. A change meant to be invisible also needs a snapshot comparison with the commit before it.
-- A change to the RDF transformation runs `npm run test:data`, which builds and checks the RDF without rendering the pages. Preserve a baseline with `--rev` before the change; intended RDF differences must be stated explicitly.
+- A change to the RDF transformation runs `npm run test:data`, which builds and checks the RDF without rendering the pages, and `ontology/check_search_data.py` on the result. Preserve a baseline with `--rev` before the change; intended RDF differences must be stated explicitly.
 - Shared rendering infrastructure, the language fixture used by both builds, or dependency changes require both areas (`npm test`). Changes confined to test routing are checked with `npm run test:scope`; they do not require unchanged rendering pipelines to be rebuilt.
 - Documentation-only changes need no rendering test. The data gate checks the RDF generation of gams-www, not every kind of TEI curation. Source-data validation stays with the scripts of the data repository, among them `scripts/check_data.py`.
 

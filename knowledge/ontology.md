@@ -62,7 +62,7 @@ Only a person sets the status `status-confirmed` or `status-rejected` or release
 - Identifiers are English and ASCII, classes in UpperCamelCase and properties in lowerCamelCase. `szd-shapes.ttl` checks ASCII and the case of the first letter, not the language. Exceptions in the case are `pubDateStmt`, `creationStmt`, `ForewordWrittenBy` and `AfterwordWrittenBy`, which the search data or version 1.0 carry and `validate.py` exempts. German names of version 1.0 stay as deprecated terms, for example `hatSchreibstoff` and `originalSignatur`.
 - Where the search data have a term, that term is used, also where another word would be nearer (`signature` for the shelfmark, `when` for the date, `page` for the page count). `glossar`, `objecttyp` and `Enclosur` stay for the same reason, each with a German and an English name.
 - A term of the assertions has a longer name where the bare word would be misread beside the estate, for example `statementAbout` and `statedCertainty`.
-- The glossary concepts (`szdg:`, [szd-Glossary.xml](../data/Glossary/szd-Glossary.xml)) keep their identifiers, for example `szdg:DatumEvidenz`. They belong to the glossary.
+- The glossary concepts (`szdg:`, [szd-Glossary.xml](../data/Glossary/szd-Glossary.xml)) keep their identifiers for now, for example `szdg:DatumEvidenz`. They belong to the glossary, and whether they are renamed with it is an [operator question](plan.md#data-questions).
 
 ## Addresses of the entries
 
@@ -96,7 +96,7 @@ Only a person sets the status `status-confirmed` or `status-rejected` or release
 | `Klawiter/SZDKLA.xml` | `o:szd.klawiter` | `Manifestation` | |
 | theme pages | `o:szd.thema.*` | `Collection` | |
 
-The more precise classes belong to the model. The search data do not use them.
+The more precise classes belong to the model. The search data do not use them, except `Person` for contributors of the Klawiter bibliography ([rdf-mapping](rdf-mapping.md#klawiter-bibliography)).
 
 The terms the search data use are listed in [search-terms.txt](../ontology/search-terms.txt), which `check_search_data.py` writes. How the stylesheet derives them is described in [rdf-mapping](rdf-mapping.md), the collections in [collections](collections.md).
 
@@ -232,7 +232,7 @@ A missing shelfmark is a warning, because books in private ownership have invent
 
 ## Documentation site
 
-`ontology/generate_docs.py` builds the page of all terms, the JSON-LD file and the data of the graph `visualize.html`. Section names, colours and introductions stand in `ontology/graph-config.json`. The workflow `.github/workflows/deploy-ontology-docs.yml` validates and rebuilds the site when the ontology changes.
+`ontology/generate_docs.py` builds the page of all terms, the JSON-LD file and the data of the graph `visualize.html`. Section names, colours and introductions stand in `ontology/graph-config.json`. The workflow `.github/workflows/deploy-ontology-docs.yml` runs `validate.py` and rebuilds the site when one of the files it lists changes. The sample instances, the fixtures and the migration tables are not among them, and the alignment and search data checks run only locally ([testing](testing.md)).
 
 ## References
 

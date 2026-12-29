@@ -29,7 +29,7 @@ The served code of gams-www exists in three places that do not synchronise by th
 | ZimLab, `https://zimlab.uni-graz.at/gams/projects/szd/gams-www.git` | Git remote `origin` of gams-www and source of truth of the served files, reachable from the university network or over VPN |
 | Production checkout | checkout of `origin/main`, served at `https://gams.uni-graz.at/szd/` and through the public domain `https://stefanzweig.digital/` |
 
-The operator took staging out of use on 2026-12-28, after it had not been reachable for development since 2026-10-13. Changes are tested locally and go directly to production. Until then a checkout of `origin/develop` on the staging server, the gamsdev mirror, served `https://gams-staging.uni-graz.at/gamsdev/pollin/szd/gams-www/`, and the staging objects referenced it. Production went live with the full frontend overhaul on 2026-10-09.
+The operator took staging out of use on 2026-12-28, after its gamsdev mirror had not been reachable for development since 2026-10-13. Changes are tested locally and go directly to production. Until then a checkout of `origin/develop` on the staging server, the gamsdev mirror, served `https://gams-staging.uni-graz.at/gamsdev/pollin/szd/gams-www/`, and the staging objects referenced it. Production went live with the full frontend overhaul on 2026-10-09.
 
 ## Branches
 

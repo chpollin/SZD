@@ -170,7 +170,7 @@ The data repository, with the folders this knowledge base refers to:
 SZD/
 ├── data/                     curated TEI sources, one folder per collection, and derived/ (ignored by Git)
 ├── ontology/                 SZDO sources, shapes, sample instances and validation
-├── scripts/                  import, repair, check and reconciliation scripts, each folder with a README
+├── scripts/                  import, repair, check and reconciliation scripts, most folders with a README
 ├── docs/                     GitHub Pages site, with the ontology reference and the Lebenskalender prototype
 ├── webpage/                  sources of the static pages of context:szd
 ├── szd-zenodo-backup/        Zenodo pipeline

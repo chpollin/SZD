@@ -104,17 +104,17 @@ An archive-side checkup list against the catalogue view of `o:szd.lebensdokument
 
 | Signature | Reported | Finding | Remedy |
 |---|---|---|---|
-| SZ-AP2/L-S1.1 Adressbuch | viewer broken | `o:szd.174` complete, IIIF manifest invalid because of quotes in a structure label | METS package with corrected labels built, ingest open ([plan](plan.md#production-ingest)) |
+| SZ-AP2/L-S1.1 Adressbuch | viewer broken | `o:szd.174` complete, IIIF manifest invalid because of quotes in a structure label | METS package with corrected labels built, not ingested by operator decision of 2026-12-29, so the manifest stays invalid ([README](../scripts/facsimile_repair_2026_12_28/README.md#decision-of-29-december-2026)) |
 | SZ-AAP/L2 Tagebuch 1914 | viewer broken | `o:szd.67` complete, same manifest defect | same |
 | SZ-AAP/L11 Notizbuch Paris 1936 | facsimile link missing | `o:szd.76` exists in the facsimile context, TEI entry SZDLEB.12 had no PID | PID added, index re-ingested on 10 September 2026, link live |
 | SZ-AP2/L-S12 Register der Aufsätze | facsimile link missing | `o:szd.175` exists, TEI entry SZDLEB.71 had no PID | PID added, index re-ingested on 10 September 2026, link live |
 | SZ-AAP/L2 [Beilage] K. u. k. Kriegsarchiv Offene Order | no facsimile | no facsimile source anywhere, neither in the Tagebuch book structure nor as a `SZ_AAP_L2_Beilage` folder | the archive checks the server files |
 
-A Beilage object follows the Works pattern, a separate object that keeps the main signature in `dc:source` and marks itself with "[Beilage]" in the title (as `o:szd.234` for SZ-AAP/W45), so no new signature suffix is needed. The delivery of the two PIDs was confirmed on 17 September 2026 against the production `TEI_SOURCE` and the rendered catalogue. The manifest defect and its repair are described in [collections.md](collections.md#iiif-structure-labels-in-book-sources).
+A Beilage object follows the Works pattern, a separate object that keeps the main signature in `dc:source` and marks itself with "[Beilage]" in the title (as `o:szd.234` for SZ-AAP/W45), so no new signature suffix is needed. The two PIDs were found delivered on 17 September 2026 in the production `TEI_SOURCE` and the rendered catalogue. The manifest defect and its repair are described in [collections.md](collections.md#iiif-structure-labels-in-book-sources).
 
 ## Archive checkup (September 2026)
 
-On 16 September 2026 the archive delivered a defect list for all catalogue views, compiled against the productive instance. The list was verified item by item on 17 September 2026 against the working tree, the productive datastreams and the presentation layer. The verification notes are archive-internal and stay outside the repository.
+On 16 September 2026 the archive delivered a defect list for all catalogue views, compiled against the productive instance. Its items were compared one by one on 17 September 2026 with the working tree, the productive datastreams and the presentation layer. This document does not record who compared them. The notes are archive-internal and stay outside the repository.
 
 Each finding received one class, which names where its cause lies and who can settle it. The script READMEs use these names.
 
@@ -144,7 +144,7 @@ Corrected in the working tree, each with a script that logs every change and ver
 - the facsimile PIDs of the Works and Aufsatzablage entries the archive reported,
 - the evidenced defects of the Konvolut files, once all of them were in the repository ([scripts/checkup_2026_09_konvolute/](../scripts/checkup_2026_09_konvolute/README.md)).
 
-The corporate bodies left the person index for the organisation index ([collections.md](collections.md#organisation-index-szdorg)). The presentation-layer causes were fixed in gams-www (commit `8ec067b` and later). The data corrections are in production since the ingest of 2026-12-28, apart from the facsimile objects, whose METS packages still wait ([plan](plan.md#production-ingest)).
+The corporate bodies left the person index for the organisation index ([collections.md](collections.md#organisation-index-szdorg)). The presentation-layer causes were fixed in gams-www (commit `8ec067b` and later). The data corrections are in production since the ingest of 2026-12-28, apart from the 17 facsimile objects, which stay as they are by operator decision of 2026-12-29 ([README](../scripts/facsimile_repair_2026_12_28/README.md#decision-of-29-december-2026)).
 
 ### Colour-coded person index list
 
