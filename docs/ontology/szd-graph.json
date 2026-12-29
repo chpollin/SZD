@@ -170,8 +170,8 @@
       "uri": "https://gams.uni-graz.at/o:szd.ontology#Estate",
       "label_de": "Nachlass",
       "label_en": "Estate",
-      "comment_de": "Die Schriftstücke, die Stefan Zweig bei seinem Tod besaß, heute auf Einrichtungen in Salzburg, Fredonia und Jerusalem aufgeteilt. Seine Bibliothek und seine Autographensammlung werden mit dem Nachlass verzeichnet, obwohl sie verstreut sind und Teile davon ihm schon zu Lebzeiten nicht mehr gehörten.",
-      "comment_en": "The papers Stefan Zweig owned at his death, today divided among institutions in Salzburg, Fredonia and Jerusalem. His library and his autograph collection are described with the estate, although they are dispersed and parts of them had left his possession during his lifetime.",
+      "comment_de": "Die Schriftstücke, die Stefan Zweig bei seinem Tod besaß, heute vor allem auf Einrichtungen in Salzburg, Fredonia und Jerusalem aufgeteilt. Seine Bibliothek, seine Autographensammlung und Briefe von seiner Hand zählen hier mit zum Nachlass, obwohl sie verstreut sind und ihm vieles davon bei seinem Tod nicht mehr gehörte.",
+      "comment_en": "The papers Stefan Zweig owned at his death, today divided mainly among institutions in Salzburg, Fredonia and Jerusalem. His library, his autograph collection and letters written by him are counted as part of the estate here, although they are dispersed and much of this was no longer his at his death.",
       "layer": "estate",
       "color": "#1a6b47",
       "properties": 0
@@ -192,8 +192,8 @@
       "uri": "https://gams.uni-graz.at/o:szd.ontology#Expression",
       "label_de": "Fassung",
       "label_en": "Expression",
-      "comment_de": "Fassung eines Werks in einer Sprache oder Form, etwa Originaltext, Übersetzung oder Vertonung.",
-      "comment_en": "A version of a work in one language or form, such as the original text, a translation or a setting to music.",
+      "comment_de": "Fassung eines Werks in einer Sprache oder Form, etwa Originaltext, Übersetzung oder Lesung.",
+      "comment_en": "A version of a work in one language or form, such as the original text, a translation or a reading.",
       "layer": "works",
       "color": "#2c5aa0",
       "properties": 2
@@ -434,8 +434,8 @@
       "uri": "https://gams.uni-graz.at/o:szd.ontology#Release",
       "label_de": "Freigabe",
       "label_en": "Release",
-      "comment_de": "Entscheidung einer Person, dass eine bestätigte Aussage für einen bestimmten Zweck verwendet werden darf. Die Person ist dafür verantwortlich.",
-      "comment_en": "Decision of a person that a confirmed assertion may be used for a certain purpose. The person takes responsibility for it.",
+      "comment_de": "Entscheidung einer Person, dass eine von einer Person bestätigte Aussage für einen bestimmten Zweck verwendet werden darf. Die Person ist dafür verantwortlich.",
+      "comment_en": "Decision of a person that an assertion confirmed by a person may be used for a certain purpose. The person takes responsibility for it.",
       "layer": "assertions",
       "color": "#9b3a4e",
       "properties": 2

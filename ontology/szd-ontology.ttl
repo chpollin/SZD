@@ -113,8 +113,8 @@ szdo:Estate
     a owl:Class ;
     rdfs:subClassOf rico:RecordSet ;
     rdfs:label "Nachlass"@de , "Estate"@en ;
-    rdfs:comment "Die Schriftstücke, die Stefan Zweig bei seinem Tod besaß, heute auf Einrichtungen in Salzburg, Fredonia und Jerusalem aufgeteilt. Seine Bibliothek und seine Autographensammlung werden mit dem Nachlass verzeichnet, obwohl sie verstreut sind und Teile davon ihm schon zu Lebzeiten nicht mehr gehörten."@de ,
-        "The papers Stefan Zweig owned at his death, today divided among institutions in Salzburg, Fredonia and Jerusalem. His library and his autograph collection are described with the estate, although they are dispersed and parts of them had left his possession during his lifetime."@en .
+    rdfs:comment "Die Schriftstücke, die Stefan Zweig bei seinem Tod besaß, heute vor allem auf Einrichtungen in Salzburg, Fredonia und Jerusalem aufgeteilt. Seine Bibliothek, seine Autographensammlung und Briefe von seiner Hand zählen hier mit zum Nachlass, obwohl sie verstreut sind und ihm vieles davon bei seinem Tod nicht mehr gehörte."@de ,
+        "The papers Stefan Zweig owned at his death, today divided mainly among institutions in Salzburg, Fredonia and Jerusalem. His library, his autograph collection and letters written by him are counted as part of the estate here, although they are dispersed and much of this was no longer his at his death."@en .
 
 szdo:Collection
     a owl:Class ;
@@ -422,8 +422,8 @@ szdo:Expression
     a owl:Class ;
     rdfs:subClassOf lrm:E3 ;
     rdfs:label "Fassung"@de , "Expression"@en ;
-    rdfs:comment "Fassung eines Werks in einer Sprache oder Form, etwa Originaltext, Übersetzung oder Vertonung."@de ,
-        "A version of a work in one language or form, such as the original text, a translation or a setting to music."@en .
+    rdfs:comment "Fassung eines Werks in einer Sprache oder Form, etwa Originaltext, Übersetzung oder Lesung."@de ,
+        "A version of a work in one language or form, such as the original text, a translation or a reading."@en .
 
 szdo:Manifestation
     a owl:Class ;
@@ -502,8 +502,8 @@ szdo:hasPart
     a owl:ObjectProperty ;
     rdfs:subPropertyOf lrm:R18 ;
     rdfs:label "hat Teil"@de , "has part"@en ;
-    rdfs:comment "Verbindet ein Sammelwerk mit einem enthaltenen Werk."@de ,
-        "Links a compilation to a work it contains."@en ;
+    rdfs:comment "Verbindet ein mehrteiliges Werk, etwa einen Zyklus, mit einem seiner Teile."@de ,
+        "Links a work in several parts, such as a cycle, to one of its parts."@en ;
     rdfs:domain szdo:WorkIndexEntry ;
     rdfs:range szdo:WorkIndexEntry .
 
@@ -711,8 +711,8 @@ szdo:affectedPerson
     a owl:ObjectProperty ;
     rdfs:subPropertyOf rico:hasOrHadSubject ;
     rdfs:label "handelt von Person"@de , "is about person"@en ;
-    rdfs:comment "Person, um die es im Objekt geht, ohne dass sie mitgewirkt hat. Enger als szdo:relationToPerson."@de ,
-        "Person the object is about, who took no part in it. Narrower than szdo:relationToPerson."@en ;
+    rdfs:comment "Person, um die es im Objekt geht, ohne dass sie mitgewirkt hat."@de ,
+        "Person the object is about, who took no part in it."@en ;
     rdfs:domain rico:RecordResource ;
     rdfs:range szdo:Agent .
 
@@ -827,8 +827,8 @@ szdo:Place
 szdo:concernsPerson
     a owl:ObjectProperty ;
     rdfs:label "hat beteiligte Person"@de , "has person involved"@en ;
-    rdfs:comment "Verbindet ein Ereignis mit einer beteiligten Person. In den Suchdaten steht dafür szdo:relationTo, das auch auf Objekte zeigt."@de ,
-        "Links an event to a person who took part. The search data use szdo:relationTo for this, which points to objects as well."@en ;
+    rdfs:comment "Verbindet ein Ereignis mit einer beteiligten Person. Die Suchdaten kennen nur szdo:relationTo, das alle genannten Personen und Objekte verbindet."@de ,
+        "Links an event to a person who took part. The search data have only szdo:relationTo, which links every person and object named."@en ;
     rdfs:domain szdo:Event ;
     rdfs:range szdo:Person .
 
@@ -991,8 +991,8 @@ szdo:pid
 szdo:correspondsToPID
     a owl:AnnotationProperty ;
     rdfs:label "entspricht PID"@de , "corresponds to PID"@en ;
-    rdfs:comment "Nennt zu einer Klasse das Objekt in GAMS, dessen Einträge ihr angehören, etwa o:szd.bibliothek zu szdo:Book."@de ,
-        "Gives for a class the object in GAMS whose entries belong to it, such as o:szd.bibliothek for szdo:Book."@en .
+    rdfs:comment "Nennt zu einer Klasse das Objekt in GAMS, dessen Einträge ihr in der Regel angehören, etwa o:szd.bibliothek zu szdo:Book."@de ,
+        "Gives for a class the object in GAMS whose entries as a rule belong to it, such as o:szd.bibliothek for szdo:Book."@en .
 
 # Assertions and what they rest on
 
@@ -1028,8 +1028,8 @@ szdo:Release
     a owl:Class ;
     rdfs:subClassOf prov:Activity ;
     rdfs:label "Freigabe"@de , "Release"@en ;
-    rdfs:comment "Entscheidung einer Person, dass eine bestätigte Aussage für einen bestimmten Zweck verwendet werden darf. Die Person ist dafür verantwortlich."@de ,
-        "Decision of a person that a confirmed assertion may be used for a certain purpose. The person takes responsibility for it."@en .
+    rdfs:comment "Entscheidung einer Person, dass eine von einer Person bestätigte Aussage für einen bestimmten Zweck verwendet werden darf. Die Person ist dafür verantwortlich."@de ,
+        "Decision of a person that an assertion confirmed by a person may be used for a certain purpose. The person takes responsibility for it."@en .
 
 szdo:RuleProgram
     a owl:Class ;
@@ -1135,8 +1135,8 @@ szdo:score
 szdo:statedCertainty
     a owl:ObjectProperty ;
     rdfs:label "Sicherheit"@de , "stated certainty"@en ;
-    rdfs:comment "Wie sicher die Angabe nach der Quelle ist. Entspricht dem Attribut cert in TEI."@de ,
-        "How certain the statement is according to the source. Corresponds to the attribute cert in TEI."@en ;
+    rdfs:comment "Wie sicher die Angabe ist. Entspricht dem Attribut cert in TEI."@de ,
+        "How certain the statement is. Corresponds to the attribute cert in TEI."@en ;
     rdfs:domain szdo:Assertion ;
     rdfs:range skos:Concept .
 
@@ -1334,8 +1334,8 @@ szdo:gapKind-absenceStated
 szdo:CertaintyScheme
     a skos:ConceptScheme ;
     skos:prefLabel "Grade der Sicherheit"@de , "Degrees of certainty"@en ;
-    skos:definition "Die vier Werte des Attributs cert in TEI."@de ,
-        "The four values of the attribute cert in TEI."@en .
+    skos:definition "Die vier benannten Werte des Attributs cert in TEI."@de ,
+        "The four named values of the attribute cert in TEI."@en .
 
 szdo:certainty-high
     a skos:Concept ;
@@ -1369,7 +1369,7 @@ szdo:UncertaintyCauseScheme
     a skos:ConceptScheme ;
     skos:prefLabel "Ursachen der Unsicherheit"@de , "Causes of uncertainty"@en ;
     skos:definition "Woran eine sichere Angabe scheitert."@de ,
-        "What prevents a certain statement."@en .
+        "What prevents a statement from being certain."@en .
 
 szdo:cause-source
     a skos:Concept ;
@@ -1388,7 +1388,7 @@ szdo:cause-context
 szdo:cause-instrument
     a skos:Concept ;
     skos:inScheme szdo:UncertaintyCauseScheme ;
-    skos:prefLabel "Verfahren"@de , "instrument"@en ;
+    skos:prefLabel "Verfahren"@de , "method"@en ;
     skos:definition "Das Verfahren, etwa Texterkennung oder ein LLM, reicht für eine Entscheidung nicht aus."@de ,
         "The method, such as text recognition or an LLM, is not sufficient for a decision."@en .
 
@@ -1485,8 +1485,8 @@ szdo:relation-none
     a skos:Concept ;
     skos:inScheme szdo:RelationKindScheme ;
     skos:prefLabel "keine Beziehung"@de , "unrelated"@en ;
-    skos:definition "Die Seite beschreibt ein anderes Werk."@de ,
-        "The page describes a different work."@en .
+    skos:definition "Die Seite beschreibt etwas, das mit diesem Werk nichts zu tun hat."@de ,
+        "The page describes something unrelated to this work."@en .
 
 szdo:VerdictScheme
     a skos:ConceptScheme ;
@@ -1654,8 +1654,8 @@ szdo:Enclosur
 szdo:text
     a owl:DatatypeProperty ;
     rdfs:label "Text"@de , "Text"@en ;
-    rdfs:comment "Wortlaut der Angabe, bei der dieser Text steht, für Suche und Trefferliste."@de ,
-        "Wording of the statement this text stands at, for the search and the list of results."@en ;
+    rdfs:comment "Die Angabe als lesbarer Text, etwa Umfang, Veröffentlichung oder Einband, für Suche und Trefferliste."@de ,
+        "The statement as readable text, such as extent, publication or binding, for the search and the list of results."@en ;
     rdfs:range rdfs:Literal .
 
 szdo:head
@@ -1930,7 +1930,7 @@ szdo:relationToPerson
 
 szdo:connectedWithPerson
     a owl:ObjectProperty ;
-    rdfs:label "nennt Person auf Themenseite"@de , "connected with person"@en ;
+    rdfs:label "nennt Person auf Themenseite"@de , "names person on theme page"@en ;
     rdfs:comment "Person, die eine Themenseite nennt."@de ,
         "Person named on a theme page."@en ;
     rdfs:domain szdo:Collection ;
@@ -1939,7 +1939,7 @@ szdo:connectedWithPerson
 
 szdo:connectedWithDocument
     a owl:ObjectProperty ;
-    rdfs:label "nennt Objekt auf Themenseite"@de , "connected with document"@en ;
+    rdfs:label "nennt Objekt auf Themenseite"@de , "names object on theme page"@en ;
     rdfs:comment "Objekt, das eine Themenseite zeigt oder nennt."@de ,
         "Object shown or named on a theme page."@en ;
     rdfs:domain szdo:Collection ;

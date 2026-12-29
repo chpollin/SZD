@@ -23,6 +23,14 @@ The heading carries the date or the period and mostly a state word, `integriert`
 
 The entries up to 2026-12-24 were joined into milestones on 2026-12-29. Their full wording stands in Git, in this file at commit `0e41075b`. Earlier wordings of the presentation-layer entries up to 2026-10-28 are in the history of gams-www.
 
+## 2026-12-29 integriert ontology and Klawiter file finished for the ingest
+
+- Trigger: the operator asked to finish the data and the ontology, with the two rules on films and on the rejection by a person.
+- Found: an agent without the reasoning of the author read the definitions and named thirteen points, among them a spoken reading described as a musical setting, a missing part-of relation for works in several parts and labels that did not match their definition. All are corrected in `ontology/szd-ontology.ttl`. The file for GAMS built before is therefore outdated and has been replaced.
+- Decided: the ontology goes to GAMS with the two rules by order of the operator, who has not judged the single definitions. They stay the work of agents until a person has ([ontology](ontology.md)).
+- Changed: `data/Klawiter/SZDKLA.xml` comes from klawiter-rescue `fb82c17`. It reads days, months, volumes and the numbers of texts as the Wiki states them ([plan](plan.md#production-ingest), item 3).
+- Evidence: `ontology/validate.py` passes. `check_data.py`, the unit, page and RDF tests and `szd_preflight.py` of klawiter-rescue pass with the new file. No person has checked its values.
+
 ## 2026-12-29 entschieden old branches deleted, two rules of the ontology settled for acceptance
 
 - Trigger: the operator asked to finish the open points of the day, among them the deletion of the old branches.
