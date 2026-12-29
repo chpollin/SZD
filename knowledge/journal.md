@@ -24,12 +24,20 @@ The entries come in two forms, kept in one chronological order since the merge o
 - Entries of the presentation layer, written in gams-www until 2026-10-28, follow the Promptotyping convention. Their heading carries the entry type, `integriert` for integrated knowledge, `verworfen` for a rejected point, `korrigiert` for a correction and `verdichtet` for a compaction of this journal, and their body names source, target and result. The Git history of gams-www keeps every earlier wording of these entries and of the presentation-layer knowledge up to the merge.
 - Entries of the data repository are work-diary entries, one per substantive session, whose heading carries the date after a comma and whose body is labelled Changed, Decided, Checked, Found, Integrated and Open. The entries up to the organisation places of 2026-09-24 were written in German and translated on 2026-09-24, and Git keeps their wording.
 
+## 2026-12-29 integriert next Klawiter file rebuilt, branches compared
+
+- Source: the operator ended the pause. Earlier instructions, relayed by the coordinating session, asked for a leaner Klawiter file with links to the registers of this site and for the old branches to be cleaned up.
+- Changed: `data/Klawiter/SZDKLA.xml` comes from klawiter-rescue `4d2a1ce` ([plan](plan.md#production-ingest), item 3). The folder `10-klawiter-neu` of the ingest package holds the same file, and its instructions name the website release as the first step.
+- Checked: `check_data.py`, the unit and page tests and the test of the Klawiter search data with the new file. RDF built from the version of 2026-12-28 and from the new file differs only in added search text.
+- Deleted: the branches `ingest-2026-12-28` (`8bebf7dc`) and `ontology-assertion-layer` (`785637c9`), both contained in `master`. The others stand with a recommendation in the [plan](plan.md#branches).
+- Open: website release and ingest by the operator, the deletion of the remaining branches, the ontology and the condensing of this journal.
+
 ## 2026-12-29 integriert test of the Klawiter search data repaired, work paused
 
 - Source: a review of klawiter-rescue by an independent LLM agent, and the operator's wish to pause all work.
 - Corrected: `local-test-build/test/tordf-klawiter.smoke.mjs` demanded more than 300 entries without a publication and would have failed on the next Klawiter file. It now counts them in the file, passes on it and fails when one is missing (`83e9f3e2`).
 - Not checked: the whole suite `rdf` was stopped for the pause before it had finished. Only the Klawiter test has run on the current file.
-- Open: the next Klawiter file waits for its rebuild, and the ingest of the present one is paused. Branches and the ontology follow in the order of the [plan of klawiter-rescue](https://github.com/chpollin/klawiter-rescue/blob/main/knowledge/plan.md#resume-after-the-pause-of-2026-12-29). This journal is long, and the operator asked for it to be condensed after the facts are carried into the topic documents.
+- Open: the next Klawiter file waits for its rebuild, and the ingest of the present one is paused. Branches and the ontology follow in the order of the [plan of klawiter-rescue](https://github.com/chpollin/klawiter-rescue/blob/main/knowledge/plan.md#next-steps-after-the-rebuilt-file). This journal is long, and the operator asked for it to be condensed after the facts are carried into the topic documents.
 
 ## 2026-12-28 verworfen registration at w3id.org and approval by the archive
 
